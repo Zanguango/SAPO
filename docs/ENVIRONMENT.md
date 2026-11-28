@@ -108,7 +108,7 @@ Variables previstas:
 - PORT: puerto HTTP de la API.
 - DB_HOST: servidor PostgreSQL.
 - DB_PORT: puerto de PostgreSQL.
-- DB_NAME: nombre de base de datos; inicialmente sapo_db.
+- DB_NAME: nombre de la base de datos de desarrollo; `sapo_db`.
 - DB_USER: usuario de conexión con privilegios mínimos necesarios.
 - DB_PASSWORD: contraseña local, que nunca debe versionarse.
 
