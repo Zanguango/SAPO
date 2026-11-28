@@ -193,6 +193,7 @@ Cada historia debe tener criterios de aceptación verificables. Cada tarea debe 
 - **Backup posterior a la migración:** se comprobó en el Explorador de Windows la existencia de `sapo_db_post_migracion_20261128.backup`, con un tamaño de 168 KB y fecha de modificación 28/11/2026 a las 18:58. La carpeta visible es `…\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS`; la captura no muestra los directorios anteriores a `VIU`. El archivo es posterior a la migración y a las pruebas, y anterior al cambio de nombre.
 - Node.js, npm, Git y el cliente `psql`: no reconocidos como comandos en CMD en las comprobaciones del 26/11; instalar o corregir PATH antes de desarrollar el backend.
 - Backend, frontend y conexión Node.js/Express–PostgreSQL: todavía no implementados.
+- La planificación de Sprint 2 (01–14/12/2026) se ha preparado como propuesta para aprobación; incluye SAPO-002 y la tarea técnica #51, con una estimación conjunta de 14 horas. No debe tratarse como sprint aprobado hasta su validación por el profesor.
 - La base `sapo_db` es la instancia de desarrollo vigente. No se debe eliminar ni sobrescribir `sapo_db_original_20261128` mientras no exista una política de conservación y un backup externo verificado.
 
 ## 11. Pautas de continuidad
