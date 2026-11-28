@@ -34,7 +34,7 @@ Dejo documentado cómo preparar los registros de entidades vinculadas que deben 
 
 Este orden es una guía de dependencias, no una indicación para volver a insertar registros que ya existen.
 
-## 4. Estado de los datos en mi base local — 26/11/2026
+## 4. Estado histórico de los datos en la instancia original — 26/11/2026
 
 He comprobado en pgAdmin que mi base `sapo_db` contiene:
 
@@ -57,15 +57,29 @@ Los siete tipos de incidente visibles en pgAdmin son:
 6. DESAPARICION
 7. OTROS
 
-La columna `fecha_creacion` de estos siete registros muestra el 17/11/2026 alrededor de las 18:48:43, antes del inicio del Sprint 1. La organización ya existe según el recuento, aunque debo recuperar el detalle y el origen de su alta.
+La columna `fecha_creacion` de estos siete registros muestra el 17/11/2026 alrededor de las 18:48:43, antes del inicio del Sprint 1. La organización ya existía según el recuento, aunque no se ha recuperado el detalle ni el origen de su alta.
 
-No modificaré ni duplicaré estos registros mientras investigo cómo se crearon.
+Este apartado describe la instancia histórica con el nombre que tenía en la comprobación del 26/11/2026. Tras la migración se conserva como `sapo_db_original_20261128`, con las conexiones deshabilitadas. No se modificaron ni duplicaron sus registros durante el ensayo.
 
-## 5. Datos iniciales del esquema
+## 5. Estado de la base activa tras la migración — 28/11/2026
+
+El 28/11/2026 la copia restaurada y migrada quedó activada con el nombre `sapo_db`. La instancia histórica se conserva como `sapo_db_original_20261128`, sin conexiones habilitadas. La comprobación posterior al cambio de nombre confirmó los recuentos de referencia siguientes:
+
+| Tabla o catálogo | Registros comprobados |
+|---|---:|
+| `ORGANIZACION` | 1 |
+| `TIPO_INCIDENTE` | 7 |
+| `PERFIL` | 3 |
+| `ESTADO_INCIDENTE` | 4 |
+| `TRANSICION_ESTADO_INCIDENTE` | 5 |
+
+Los recuentos acreditan la presencia de registros vinculados de catálogo en la base activa, pero no identifican por sí mismos su procedencia ni sustituyen una comparación individual de todas las filas. El script reproducible de `ORGANIZACION` y `TIPO_INCIDENTE` no existe todavía; continúa pendiente en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La futura carga deberá ser idempotente y se probará en una base aislada antes de cualquier uso en `sapo_db`.
+
+## 6. Datos iniciales del esquema
 
 El esquema de referencia contempla los registros iniciales de perfiles, estados y transiciones. La organización y los siete tipos de incidente que aparecen en mi instancia local deben conservarse o poder reproducirse mediante una carga específica. Para ello revisaré el Query History de pgAdmin y los scripts de preparación anteriores.
 
-## 6. Carga reproducible
+## 7. Carga reproducible
 
 Cuando haya recuperado el origen de los registros, versionaré el mecanismo correspondiente dentro de este directorio. Si no puedo recuperar el script original, prepararé una carga equivalente tras verificar columnas, restricciones y reglas de negocio.
 
@@ -76,6 +90,6 @@ Antes de utilizarla:
 4. compararé los recuentos antes y después;
 5. documentaré el resultado y enlazaré el commit a la tarea técnica.
 
-## 7. Tarea de seguimiento
+## 8. Tarea de seguimiento
 
 La investigación queda registrada en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51), relacionada con SAPO-003. No volveré a insertar los siete tipos ni la organización en mi base local como parte de esta investigación.
