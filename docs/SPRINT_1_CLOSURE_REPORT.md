@@ -49,7 +49,7 @@ La checklist de seguridad establece el uso de datos ficticios, la ausencia de co
 
 ## 3. Trabajo técnico complementario fuera del Sprint Backlog
 
-Entre el 27 y el 28/11/2026 se ejecutó la tarea técnica #56, separada del esfuerzo de 14 horas y de las cuatro historias aprobadas para Sprint 1. El trabajo incluyó el diagnóstico ampliado de compatibilidad, la restauración de una copia aislada, la migración incremental, la auditoría estructural posterior y la batería de pruebas de integridad.
+Entre el 26 y el 28/11/2026 se desarrollaron las tareas técnicas #54, #55 y #56, separadas del esfuerzo de 14 horas y de las cuatro historias aprobadas para Sprint 1. La #54 cubrió el contraste del esquema histórico; la #55, la validación del esquema canónico desde una base vacía en CI; y la #56, el diagnóstico ampliado de compatibilidad, la restauración de una copia aislada, la migración incremental, la auditoría estructural posterior y la batería de pruebas de integridad.
 
 Tras superar las verificaciones, la copia migrada se promovió a base activa `sapo_db`; la instancia histórica se conservó como `sapo_db_original_20261128`, con conexiones deshabilitadas. La verificación posterior confirmó los recuentos estructurales y de catálogo indicados en el apartado anterior. Se comprobó además la existencia del backup `sapo_db_post_migracion_20261128.backup`, de 168 KB, modificado el 28/11/2026 a las 18:58.
 
