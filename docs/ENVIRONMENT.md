@@ -7,7 +7,7 @@
 | Sistema de trabajo | Windows 11 | Entorno local utilizado para el proyecto. |
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
-| Base local | sapo_db, esquema public | Conexión confirmada; 24 tablas, 31 claves foráneas y los recuentos de datos de referencia indicados en el apartado 3. |
+| Base local | `sapo_db`, esquema `public` | Base activa procedente de la copia migrada. Verificación del 28/11: 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones `fn_*`; catálogos: 1 organización, 7 tipos de incidente, 3 perfiles, 4 estados y 5 transiciones. |
 | Backend | JavaScript, Node.js y Express | Tecnología elegida. La API todavía no está implementada. En CMD, node y npm no se reconocieron como comandos el 26/11; instalación o PATH pendiente. |
 | Frontend | HTML, CSS y JavaScript | Tecnología prevista; interfaz aún no implementada. |
 | Control de versiones | Git y GitHub | Repositorio público disponible en GitHub. En CMD, git no se reconoció como comando el 26/11; instalación o PATH pendiente. |
@@ -40,7 +40,7 @@ SELECT version();
 SELECT current_database(), current_schema();
 ```
 
-## 3. Comprobación local de la base de datos — 26/11/2026
+## 3. Comprobación histórica de la base de datos — 26/11/2026 (antes de la migración)
 
 He ejecutado una consulta de verificación en pgAdmin 4, conectado a sapo_db. El resultado mostrado es:
 
@@ -61,6 +61,29 @@ He ejecutado una consulta de verificación en pgAdmin 4, conectado a sapo_db. El
 Los recuentos de tablas y claves foráneas son una comprobación de la instancia en ejecución; no equivalen a una inspección individual de cada columna, índice, restricción, función y trigger.
 
 La organización y los siete tipos de incidente ya existen en mi base local. El candidato SQL revisado incluye los datos iniciales de PERFIL, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE, pero no incorpora registros de ORGANIZACION ni TIPO_INCIDENTE. La procedencia de los registros locales de estas dos tablas se está investigando en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La equivalencia exacta entre el SQL candidato y todos los objetos de `sapo_db` no está certificada.
+
+### Estado posterior a la migración y activación de la base de desarrollo — 28/11/2026
+
+El ensayo de migración incremental se realizó sobre la copia restaurada `sapo_db_migracion_prueba`. Tras superar la batería de pruebas y las comprobaciones posteriores, la copia se renombró como `sapo_db` y se habilitaron las conexiones. La instancia histórica se renombró como `sapo_db_original_20261128` y quedó con las conexiones deshabilitadas.
+
+La verificación ejecutada desde pgAdmin 4, conectada a la nueva `sapo_db`, devolvió:
+
+| Indicador | Resultado |
+|---|---:|
+| Tablas | 24 |
+| Columnas | 187 |
+| Claves foráneas | 31 |
+| Índices de catálogo | 71 |
+| Restricciones CHECK | 50 |
+| Triggers no internos | 48 |
+| Funciones propias `fn_*` | 37 |
+| ORGANIZACION | 1 |
+| TIPO_INCIDENTE | 7 |
+| PERFIL | 3 |
+| ESTADO_INCIDENTE | 4 |
+| TRANSICION_ESTADO_INCIDENTE | 5 |
+
+Los recuentos coinciden con los resultados obtenidos en la copia migrada antes de su cambio de nombre. La comprobación de los cinco catálogos no equivale a una comparación individual de todas las filas de negocio. pgAdmin informó de la finalización de un backup posterior a la migración y a las pruebas, anterior al cambio de nombre; la ruta y el tamaño del archivo quedan pendientes de comprobar en el sistema de archivos.
 
 ## 4. Disponibilidad de herramientas de línea de comandos — 26/11/2026
 
