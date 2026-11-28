@@ -111,9 +111,19 @@ El alcance de esta conclusión queda delimitado por las verificaciones realizada
 - Las pruebas funcionales cubren los casos incluidos en `TEST_REGLAS_INTEGRIDAD.sql`; no constituyen una prueba de carga, rendimiento, despliegue o integración con sistemas externos.
 - La migración se aplicó únicamente a la copia restaurada. La base original `sapo_db` no fue modificada y el ensayo no autoriza su actualización.
 
-En consecuencia, el resultado demuestra la viabilidad del script incremental en el entorno de ensayo descrito. Cualquier aplicación posterior sobre `sapo_db` deberá tratarse como una actuación independiente, con una evaluación y autorización específicas.
+En consecuencia, el resultado demuestra la viabilidad del script incremental en el entorno de ensayo descrito. La activación posterior de la copia migrada como base `sapo_db` se documenta en el apartado siguiente; la instancia histórica original se conserva con el nombre `sapo_db_original_20261128`.
 
-## 9. Evidencias y artefactos relacionados
+## 9. Activación de la copia migrada como base de desarrollo
+
+Una vez completadas las pruebas sobre `sapo_db_migracion_prueba`, se realizó una copia de seguridad posterior a la migración y a la batería funcional. pgAdmin 4 informó de la finalización correcta del proceso de backup sobre esa base antes del cambio de nombre. La ruta de destino y el tamaño del archivo no quedaron acreditados en las capturas revisadas y, por tanto, se mantienen como comprobaciones documentales pendientes.
+
+Para efectuar el cambio de nombre se conectó pgAdmin a la base de mantenimiento `postgres`. Se verificó que no quedaban sesiones activas en ninguna de las dos bases y se deshabilitaron temporalmente las conexiones. La instancia histórica `sapo_db` se renombró como `sapo_db_original_20261128`; la copia restaurada `sapo_db_migracion_prueba` se renombró como `sapo_db`. Finalmente, se habilitaron las conexiones únicamente para la nueva base activa. La consulta de catálogo confirmó `datallowconn=true` para `sapo_db` y `datallowconn=false` para `sapo_db_original_20261128`.
+
+La verificación posterior, realizada desde un Query Tool conectado a la nueva `sapo_db`, confirmó 24 tablas, 187 columnas, 31 claves foráneas, 71 índices de catálogo, 50 restricciones CHECK, 48 triggers no internos y 37 funciones propias `fn_*`. Una segunda consulta confirmó los catálogos: una organización, siete tipos de incidente, tres perfiles, cuatro estados y cinco transiciones permitidas. Los valores coinciden con los resultados obtenidos en la copia migrada antes del renombrado.
+
+La activación acredita la continuidad de la estructura y de los recuentos de catálogo consultados. No constituye una comparación individual de todas las filas de negocio ni una prueba integral de la aplicación. La instancia histórica se conserva sin cambios de datos y con las conexiones deshabilitadas; no se eliminó ninguna de las dos bases.
+
+## 10. Evidencias y artefactos relacionados
 
 - [Esquema canónico](../database/schema/SAPO_SCHEMA.sql).
 - [Script de migración incremental](../database/migrations/20261127_migracion_incremental_sapo_db.sql).
