@@ -5,7 +5,7 @@
 **Autor:** Ignacio Teruel Cuartero  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO)  
 **Tablero:** [SAPO – Gestión del proyecto](https://github.com/users/Zanguango/projects/1)  
-**Versión:** 1.3 — 26 de noviembre de 2026
+**Versión:** 1.4 — 28 de noviembre de 2026
 
 > **Naturaleza del proyecto.** S.A.P.O. es un prototipo académico de un escenario simulado y utiliza exclusivamente datos ficticios. No se conecta con sistemas policiales, judiciales ni administrativos reales. «Avanzado» alude a la integración funcional, no a inteligencia artificial ni a capacidades predictivas. El resultado es un prototipo en entorno de desarrollo o demostración, no un sistema de producción.
 
@@ -539,3 +539,22 @@ El repositorio contiene el código y la documentación versionada. GitHub Issues
 - [Tablero de gestión](https://github.com/users/Zanguango/projects/1)
 
 La selección de historias podrá revisarse en la planificación, manteniendo como prioridad el circuito principal y evitando ampliar el alcance sin justificación.
+
+### Revisión de coherencia con GitHub Projects — 28/11/2026
+
+El Product Backlog de este documento prevalece como referencia de prioridad y alcance. En la revisión del tablero se localizaron campos `Prioridad` y `Alcance` que no reflejan esta tabla:
+
+| Issue / historia | Prioridad que debe figurar | Alcance que debe figurar |
+|---|---|---|
+| #17 / SAPO-017 — Datos de organización | Alta | Incremento |
+| #18 / SAPO-018 — Detección de pendientes | Alta | Incremento |
+| #19 / SAPO-019 — Avisos de seguimiento | Alta | Incremento |
+| #20 / SAPO-020 — Reporte por periodo/estado | Alta | Incremento |
+| #41 / SAPO-021 — Reporte por tipo/detalle | Alta | Incremento |
+| #42 / SAPO-022 — Estadística | Alta | Incremento |
+| #43 / SAPO-023 — Auditoría mínima | Media | Incremento |
+| #49 / SAPO-029 — Copia/restauración | Media | Incremento |
+| #52 / SAPO-031 — Normalización 1FN–3FN | Alta | Incremento |
+| #53 / SAPO-032 — Interfaces del 50 % y salidas | Alta | Incremento |
+
+Las issues #52 y #53 deben conservarse abiertas. La tarea técnica #51 está relacionada con la provisión reproducible de catálogos y se incorpora a la propuesta de Sprint 2, pero no es una historia adicional del total de 32 elementos del Product Backlog. La asignación de iteraciones se realiza en GitHub Projects y no altera el alcance global.
