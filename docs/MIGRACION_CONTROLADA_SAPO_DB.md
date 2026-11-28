@@ -1,100 +1,124 @@
-# Ensayo de migración controlada de `sapo_db`
+# Informe técnico del ensayo de migración incremental de `sapo_db`
 
-**Proyecto:** S.A.P.O. — 47GIIN  
-**Motor de referencia:** PostgreSQL 18.7  
-**Base original:** `sapo_db`  
-**Copia de ensayo:** `sapo_db_migracion_prueba`
+**Proyecto:** S.A.P.O. — Proyecto de Ingeniería de Software (47GIIN)  
+**Fecha de ejecución:** 28/11/2026  
+**Motor de base de datos:** PostgreSQL 18.7  
+**Base de datos de origen:** `sapo_db`  
+**Base de datos de ensayo:** `sapo_db_migracion_prueba`  
+**Esquema de referencia:** [`database/schema/SAPO_SCHEMA.sql`](../database/schema/SAPO_SCHEMA.sql)
 
-## 1. Objetivo y estado actual
+## 1. Objeto y alcance
 
-Este procedimiento prepara una copia restaurada de la base local para ensayar una futura migración incremental hacia el esquema canónico de `database/schema/SAPO_SCHEMA.sql`.
+Este informe recoge el análisis de compatibilidad entre la instancia local histórica `sapo_db` y el esquema canónico de S.A.P.O., así como la ejecución y validación de una migración incremental sobre una restauración aislada.
 
-El diagnóstico real de compatibilidad de datos ejecutado el 27/11/2026 sobre `sapo_db` devolvió **12 reglas OK y 0 filas incompatibles**. Esto cubre las restricciones CHECK nuevas o reforzadas consultadas por el script; no valida por sí solo funciones, triggers, permisos ni todos los comportamientos.
+El trabajo tuvo como finalidad comprobar la viabilidad técnica del ajuste sin modificar la base de datos original. Por tanto, todas las operaciones de definición de datos y las pruebas funcionales descritas en este documento se realizaron exclusivamente sobre `sapo_db_migracion_prueba`. La instancia `sapo_db` se mantuvo intacta.
 
-La comparación estructural previa encontró coincidencia en las 24 tablas, 187 columnas, tipos/longitudes/precisión, valores por defecto, 31 claves foráneas y 71 índices de catálogo. Persisten diferencias de CHECK, triggers y funciones descritas en [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
+El ensayo se efectuó con datos ficticios del prototipo académico. No se utilizaron sistemas externos ni datos operativos reales.
 
-**No se debe ejecutar el esquema canónico completo ni una migración sobre `sapo_db`.** La base original se conserva intacta. El único destino permitido para el ensayo es la copia `sapo_db_migracion_prueba`.
+## 2. Diagnóstico de compatibilidad inicial
 
-## 2. Reglas de seguridad
+El diagnóstico ampliado de metadatos de `sapo_db`, realizado el 27/11/2026, confirmó PostgreSQL 18.7 y las extensiones `btree_gist` 1.8 y `plpgsql` 1.0. La comparación con el esquema canónico identificó coincidencia en la estructura relacional principal y diferencias concentradas en restricciones y comportamiento de funciones y triggers.
 
-- Usar únicamente datos ficticios del prototipo académico.
-- No ejecutar DDL, pruebas ni scripts de migración en `sapo_db`.
-- No borrar, recrear ni renombrar la base original.
-- No sustituir la copia por una base creada desde cero: debe ser una restauración de la base original.
-- No ejecutar `SAPO_SCHEMA.sql` sobre la copia restaurada: se preparará un script incremental específico.
-- No subir archivos `.backup`, volcados SQL ni datos de la base al repositorio Git.
-- Si pgAdmin muestra errores de propietario, extensión o restauración, detenerse y conservar el mensaje exacto; no improvisar opciones.
+| Elemento | Instancia local | Esquema canónico | Resultado |
+|---|---:|---:|---|
+| Tablas | 24 | 24 | Coinciden |
+| Columnas | 187 | 187 | Coinciden |
+| Tipos, longitudes y precisión | 187 | 187 | Coinciden |
+| Nulabilidad, identidad y valores por defecto | 187 | 187 | Coinciden |
+| Claves foráneas | 31 | 31 | Coinciden |
+| Índices de catálogo | 71 | 71 | Coinciden |
+| Restricciones CHECK | 40 | 50 | Faltaban 10; otras 2 eran menos restrictivas |
+| Triggers | 42 | 48 | Faltaban 6; 2 tenían eventos distintos |
+| Funciones propias `fn_*` | 36 | 37 | Faltaba 1 |
 
-## 3. Crear una copia de seguridad de `sapo_db`
+Las diez restricciones CHECK ausentes eran: `ck_aviso_fecha_gestion`, `ck_auditoria_snapshots_objeto`, `ck_ejecucion_codigo`, `ck_ejecucion_identificador`, `ck_ejecucion_error_fallida`, `ck_alerta_texto`, `ck_alerta_ocurrencia_cronologia`, `ck_alerta_estado_fechas`, `ck_alerta_observacion_final` y `ck_actuacion_descripcion`.
 
-En pgAdmin 4:
+Las dos restricciones existentes que requerían refuerzo eran `ck_alerta_fechas`, que no imponía la cronología entre resolución y cierre, y `ck_aviso_origen_deduplicacion`, que admitía claves de deduplicación automática compuestas por espacios.
 
-1. En el árbol del servidor PostgreSQL 18, localiza **Databases → sapo_db**.
-2. Pulsa con el botón derecho sobre `sapo_db` y selecciona **Backup…**.
-3. En **General**, elige una ruta local fuera del repositorio, por ejemplo `C:\SAPO_BACKUPS\sapo_db_pre_migracion_20261127.backup`. Crea previamente la carpeta si no existe.
-4. Selecciona el formato **Custom**.
-5. En las opciones de volcado, incluye el esquema y los datos. No selecciones opciones equivalentes a **Only schema** ni **Only data**; deben incluirse las secciones pre-data, data y post-data.
-6. Inicia el backup y comprueba que pgAdmin termina sin errores y que el archivo existe y tiene tamaño distinto de cero.
+Los seis triggers ausentes protegían frente al borrado físico las entidades ORGANIZACION, USUARIO, PERSONA, INCIDENTE, ANTECEDENTE y UBICACION. Además, `trg_proteger_archivado_persona` tenía limitado su evento a `UPDATE OF activo`, mientras que el esquema canónico contempla cualquier `UPDATE`; `trg_validar_aviso_seguimiento` no incluía el evento `DELETE`.
 
-Este archivo es la copia de seguridad de referencia. No lo edites ni lo guardes dentro del repositorio.
+El diagnóstico de compatibilidad de datos realizado sobre `sapo_db` el 27/11/2026 comprobó doce reglas relacionadas con las nuevas restricciones CHECK y devolvió **12 reglas correctas y 0 filas incompatibles**. Este resultado se limita a las condiciones consultadas y no sustituye las comprobaciones estructurales y funcionales posteriores.
 
-## 4. Crear y restaurar la base aislada
+## 3. Restauración y línea base de comparación
 
-1. En **Databases**, selecciona **Create → Database…**.
-2. Nombre: `sapo_db_migracion_prueba`.
-3. Propietario: el mismo rol local que administra `sapo_db`, siempre que esté disponible.
-4. Crea la base vacía. No uses `sapo_db` como destino.
-5. Pulsa con el botón derecho sobre `sapo_db_migracion_prueba` y selecciona **Restore…**.
-6. Selecciona el archivo `.backup` recién generado y el formato **Custom**.
-7. Restaura esquema y datos completos en la base vacía. No actives opciones de limpieza de objetos existentes.
-8. Espera al resultado de pgAdmin. Si hay errores de roles, propietario o extensiones, detén el proceso y guarda el mensaje completo para revisarlo antes de continuar.
+Se generó una copia de seguridad completa de `sapo_db` en formato Custom, incluyendo esquema y datos, y se restauró en una base independiente denominada `sapo_db_migracion_prueba`. Antes de aplicar cambios estructurales se creó un segundo backup de esta copia restaurada.
 
-La restauración tiene que crear una copia de los objetos y filas que había en `sapo_db`; no debe crear una versión vacía del esquema canónico.
+La verificación previa a la migración se realizó mediante `database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql`. La comparación de los resultados de origen y copia confirmó los recuentos de las 24 tablas y la conservación de los catálogos consultados: una organización, siete tipos de incidente, tres perfiles base, cuatro estados y cinco transiciones. Los identificadores y valores de esos catálogos coincidieron entre origen y copia.
 
-## 5. Comprobar la copia antes de migrar
+La exportación de verificación de la copia contenía 45 filas. Al comparar origen y copia se contrastaron 44 filas de recuentos y catálogos; la fila restante correspondía a la identificación de la base de datos y, por su naturaleza, difería en el nombre. Esta verificación aportó una línea base de recuentos y catálogos, pero no constituyó una comparación fila a fila de todas las tablas de negocio.
 
-Abre un Query Tool independiente en cada base y ejecuta únicamente:
+Los archivos de backup se conservaron fuera del repositorio. No se incorporaron volcados ni datos de la base de datos a Git.
 
-`database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql`
+## 4. Diseño y ejecución de la migración incremental
 
-Ejecuta primero en `sapo_db` y después en `sapo_db_migracion_prueba`. Guarda los dos CSV y compáralos.
+La migración se versionó en [`database/migrations/20261127_migracion_incremental_sapo_db.sql`](../database/migrations/20261127_migracion_incremental_sapo_db.sql).
 
-Criterios mínimos:
+El script incorpora una guarda que limita su ejecución a `sapo_db_migracion_prueba` y verifica la versión de PostgreSQL, el inventario estructural esperado y las condiciones de compatibilidad de datos antes de aplicar DDL. También comprueba la presencia de los objetos locales que deben sustituirse y la ausencia de los objetos que se incorporan.
 
-- La primera fila debe identificar la base consultada correctamente.
-- Deben aparecer los recuentos de las 24 tablas y coincidir entre origen y copia.
-- Debe conservarse la organización local y los siete tipos de incidente.
-- Los identificadores, nombres y estados de organización, tipos de incidente, perfiles, estados y transiciones deben coincidir entre ambas salidas.
-- Los recuentos conocidos antes de la copia son: 1 organización, 7 tipos de incidente, 4 estados y 5 transiciones.
-- El diagnóstico de metadatos de solo lectura debe seguir mostrando, antes de migrar, el mismo inventario local: 24 tablas, 187 columnas, 31 FK, 71 índices, 42 triggers y 36 funciones propias.
+Los cambios aplicados fueron los siguientes:
 
-**No continúes** si falta una fila, cambia un identificador de catálogo o difiere un recuento. Primero debe resolverse la calidad de la copia.
+- Incorporación de las diez restricciones CHECK ausentes y sustitución de las dos definiciones menos restrictivas por sus expresiones canónicas. Las restricciones se añadieron como `NOT VALID` y posteriormente se validaron contra los datos existentes.
+- Sustitución de nueve funciones por sus definiciones del esquema canónico: `fn_bloquear_eliminacion_fisica`, `fn_proteger_archivado_persona`, `fn_proteger_incidente_archivado`, `fn_proteger_documento_asociado`, `fn_validar_aviso_seguimiento`, `fn_validar_alerta_tecnica`, `fn_validar_actuacion_alerta`, `fn_validar_alta_incidente` y `fn_validar_transicion_incidente`.
+- Ajuste de los eventos de `trg_proteger_archivado_persona` y `trg_validar_aviso_seguimiento`.
+- Incorporación de seis triggers de bloqueo de borrado físico para ORGANIZACION, USUARIO, PERSONA, INCIDENTE, ANTECEDENTE y UBICACION.
 
-## 6. Preparar el ensayo incremental
+No se recrearon tablas, columnas, claves foráneas ni índices, dado que estos elementos ya coincidían con el esquema canónico.
 
-Una vez validada la restauración:
+La ejecución se realizó el 28/11/2026 desde pgAdmin 4, con la conexión confirmada a PostgreSQL 18.7 y a la base `sapo_db_migracion_prueba`. El resultado mostró los mensajes **«Preflight correcto»** y **«POSTFLIGHT CORRECTO: 50 CHECK validadas, 48 triggers y 37 funciones propias»**, seguidos de `COMMIT` y `Query returned successfully`. La transacción terminó sin errores.
 
-1. Crear un segundo backup de `sapo_db_migracion_prueba` con un nombre que identifique que es la copia previa a la migración.
-2. Preparar y revisar un script incremental específico para el esquema local. El script debe comprobar al inicio que `current_database()` es `sapo_db_migracion_prueba` y abortar ante cualquier otro nombre.
-3. Aplicar los cambios solo en esa copia. El alcance esperado comprende las CHECK ausentes o menos restrictivas, la función común de bloqueo de borrado físico, los seis triggers de protección, los dos eventos de trigger distintos y las funciones cuyo comportamiento difiere del canónico.
-4. No recrear tablas, columnas, claves foráneas ni índices que ya coinciden.
-5. Ejecutar `database/tests/TEST_REGLAS_INTEGRIDAD.sql` únicamente después de aplicar y revisar el script incremental. La batería abre una transacción y termina con `ROLLBACK`; los valores de secuencias de identidad pueden avanzar aunque las filas de prueba se reviertan.
-6. Repetir el diagnóstico de metadatos y la consulta de recuentos/catálogos. Verificar los 50 CHECK, 48 triggers, 37 nombres de funciones propias y que los datos originales continúan presentes.
-7. Documentar incidencias, resultado y evidencia antes de decidir si existe un plan de migración aceptable.
+## 5. Verificación estructural posterior
 
-No se considera superado el ensayo solo porque el script termine sin errores: deben superarse también las comprobaciones estructurales y funcionales y conservarse los datos.
+Una vez aplicada la migración se ejecutó `database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql`. El CSV obtenido confirmó los siguientes valores:
 
-## 7. Decisión después del ensayo
+| Elemento | Resultado posterior |
+|---|---:|
+| Tablas | 24 |
+| Columnas | 187 |
+| Claves foráneas | 31 |
+| Índices de catálogo | 71 |
+| Restricciones CHECK | 50 |
+| Triggers no internos | 48 |
+| Funciones propias `fn_*` | 37 |
 
-- **Éxito:** documentar el procedimiento y dejar `sapo_db` original intacta. Cualquier aplicación posterior sobre la instancia original requerirá autorización expresa y una ventana de trabajo independiente.
-- **Fallo:** descartar la copia de ensayo y restaurar de nuevo el backup en otra base aislada. No intentar una reversión improvisada ni tocar la instancia original.
+El resultado incluyó los seis triggers nuevos de protección frente al borrado físico y los dos triggers con eventos ajustados. También se verificó la presencia de los 37 nombres de funciones propias del esquema canónico. La estructura posterior quedó alineada con los recuentos del esquema de referencia.
 
-## 8. Evidencias que deben conservarse
+## 6. Comprobación de conservación de datos
 
-- Archivo de backup original y resultado satisfactorio del backup (fuera de Git).
-- CSV de `VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql` para origen y copia.
-- Resultado de restauración de pgAdmin.
-- Script incremental revisado y commit que lo versiona.
-- Resultado de `TEST_REGLAS_INTEGRIDAD.sql`.
-- CSV de metadatos y comprobación posterior de recuentos/catálogos.
-- Conclusión y decisión registradas en la tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56).
+Tras la migración se volvió a ejecutar `database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql`. La exportación posterior, de 45 filas, coincidió exactamente con la exportación de la copia anterior a la migración.
+
+A continuación se ejecutó la batería funcional y se repitió la consulta de verificación. La exportación final volvió a contener 45 filas y coincidió con la obtenida antes de las pruebas. En el ámbito cubierto por esta consulta no se observaron variaciones en los recuentos de las 24 tablas ni en los identificadores y valores de los catálogos verificados.
+
+La comparación acredita la conservación de los recuentos y catálogos consultados. No implica que se haya realizado una comparación individual de cada fila de todas las tablas.
+
+## 7. Pruebas estructurales y funcionales
+
+La batería `database/tests/TEST_REGLAS_INTEGRIDAD.sql` se ejecutó el 28/11/2026 exclusivamente sobre `sapo_db_migracion_prueba`.
+
+El conjunto de pruebas comprueba el inventario básico del esquema y aplica casos positivos y negativos sobre los ciclos de vida de personas archivadas, alertas técnicas y sus actuaciones, avisos de seguimiento, auditoría y ejecuciones de procesos. Entre otros comportamientos, verifica restricciones cronológicas, transiciones de estado, inmutabilidad, campos obligatorios y rechazo de operaciones no permitidas.
+
+pgAdmin devolvió el aviso **«OK: todas las pruebas estructurales y funcionales han terminado correctamente»**, seguido de `ROLLBACK` y `Query returned successfully`. La transacción revirtió las filas creadas durante las pruebas. Como es habitual en PostgreSQL, los valores de las secuencias de identidad pueden avanzar aunque las inserciones se reviertan; por tanto, no se afirma que sus contadores hayan recuperado los valores previos.
+
+La verificación de recuentos y catálogos posterior a la batería coincidió con la línea base anterior a las pruebas, lo que confirma que no quedaron filas de prueba en las tablas cubiertas por el diagnóstico.
+
+## 8. Resultado y limitaciones
+
+El ensayo de migración incremental se considera **satisfactorio en la copia aislada `sapo_db_migracion_prueba`**. La ejecución completó la transacción, alcanzó los recuentos canónicos de restricciones, triggers y funciones, superó la auditoría estructural, conservó los recuentos y catálogos contrastados y finalizó la batería de integridad sin errores.
+
+El alcance de esta conclusión queda delimitado por las verificaciones realizadas:
+
+- La compatibilidad previa cubrió doce reglas concretas de datos.
+- La comparación de conservación se basó en recuentos y catálogos seleccionados, no en una comparación íntegra de todas las filas de negocio.
+- Las pruebas funcionales cubren los casos incluidos en `TEST_REGLAS_INTEGRIDAD.sql`; no constituyen una prueba de carga, rendimiento, despliegue o integración con sistemas externos.
+- La migración se aplicó únicamente a la copia restaurada. La base original `sapo_db` no fue modificada y el ensayo no autoriza su actualización.
+
+En consecuencia, el resultado demuestra la viabilidad del script incremental en el entorno de ensayo descrito. Cualquier aplicación posterior sobre `sapo_db` deberá tratarse como una actuación independiente, con una evaluación y autorización específicas.
+
+## 9. Evidencias y artefactos relacionados
+
+- [Esquema canónico](../database/schema/SAPO_SCHEMA.sql).
+- [Script de migración incremental](../database/migrations/20261127_migracion_incremental_sapo_db.sql).
+- [Diagnóstico estructural de solo lectura](../database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql).
+- [Verificación de recuentos y catálogos](../database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql).
+- [Diagnóstico de compatibilidad de datos previo](../database/diagnostics/VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql).
+- [Batería de pruebas de integridad](../database/tests/TEST_REGLAS_INTEGRIDAD.sql).
+- [Tarea técnica #56](https://github.com/Zanguango/SAPO/issues/56).
