@@ -12,7 +12,7 @@ Este documento es la referencia documental única del diseño de la base de dato
 
 Durante el Sprint 1 no se creó ni se volvió a ejecutar el esquema: se revisó el modelo existente, se delimitó su aplicación al circuito práctico y se documentaron sus relaciones y dependencias. Para la implementación práctica, el circuito prioritario se centra en registrar y consultar incidencias ficticias asociadas a personas. El resto de entidades forman parte del modelo global y se incorporarán funcionalmente solo cuando correspondan al alcance aprobado.
 
-La base utiliza claves primarias, claves foráneas, restricciones, índices y mecanismos de integridad para mantener la coherencia entre los registros. El esquema SQL canónico se conserva como [referencia versionada](../database/schema/SAPO_SCHEMA.sql). Se ha validado en PostgreSQL 18.7 desde una base vacía y ha superado la batería automatizada de estructura e integridad en [GitHub Actions, ejecución #6](https://github.com/Zanguango/SAPO/actions/runs/45885898980). La validación se realizó en una instancia CI desechable; no se ha aplicado a la base local `sapo_db`.
+La base utiliza claves primarias, claves foráneas, restricciones, índices y mecanismos de integridad para mantener la coherencia entre los registros. El esquema SQL canónico se conserva como [referencia versionada](../database/schema/SAPO_SCHEMA.sql). Se validó en PostgreSQL 18.7 desde una base vacía y superó la batería automatizada de estructura e integridad en [GitHub Actions, ejecución #6](https://github.com/Zanguango/SAPO/actions/runs/45885898980). Esa validación se realizó en una instancia CI desechable. Posteriormente, el script de migración incremental se aplicó a una restauración aislada de la base histórica, no mediante la ejecución completa del esquema canónico sobre dicha instancia. Tras las pruebas, la copia migrada se promovió a base activa `sapo_db`; la original se conserva con el nombre `sapo_db_original_20261128`.
 
 ## 2. Estructura general
 
@@ -105,28 +105,34 @@ El modelo de datos no implica que la API, la interfaz, los CRUD, los informes, l
 
 ## 8. Estado de la base local
 
-Antes del inicio del Sprint 1 ya había creado la base local `sapo_db` y ejecutado el esquema. Ese trabajo constituye la situación de partida del proyecto y no lo contabilizo como trabajo realizado dentro del sprint.
+Antes del Sprint 1 ya existía una instancia local denominada `sapo_db`, creada y ejecutada como trabajo previo. El 26/11/2026 se verificaron en ella PostgreSQL 18.7, esquema `public`, 24 tablas, 31 claves foráneas, una organización, siete tipos de incidente, cuatro estados y cinco transiciones. Estos datos constituyen el diagnóstico histórico anterior a la migración y no deben confundirse con la verificación posterior.
 
-El 26/11/2026 he verificado en pgAdmin 4 que mi instancia utiliza PostgreSQL 18.7, esquema `public`, y contiene:
+El 28/11/2026 se completó el ensayo de migración incremental sobre la restauración `sapo_db_migracion_prueba`. Una vez superadas la auditoría estructural, las comprobaciones de conservación y la batería de pruebas funcionales, esa copia se renombró como `sapo_db` y se habilitaron sus conexiones. La instancia histórica original se renombró como `sapo_db_original_20261128`, sin modificar sus datos, y permanece con las conexiones deshabilitadas.
+
+La comprobación posterior al cambio de nombre, ejecutada desde pgAdmin 4 conectado a la nueva `sapo_db`, confirmó:
 
 | Indicador | Resultado |
 |---|---:|
 | Tablas | 24 |
+| Columnas | 187 |
 | Claves foráneas | 31 |
+| Índices de catálogo | 71 |
+| Restricciones CHECK | 50 |
+| Triggers no internos | 48 |
+| Funciones propias `fn_*` | 37 |
 | Organizaciones | 1 |
 | Tipos de incidente | 7 |
-| Estados | 4 |
-| Transiciones | 5 |
-| Personas | 0 |
-| Incidentes | 0 |
+| Perfiles | 3 |
+| Estados de incidente | 4 |
+| Transiciones permitidas | 5 |
 
-La captura de pgAdmin confirma los recuentos locales de tablas y claves foráneas. Esta comprobación no equivale a una auditoría individual de cada columna, índice, restricción, función y trigger de la instancia. Para completar esa comparación sin modificar datos ni objetos se ha preparado [el diagnóstico SQL de solo lectura](../database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql), asociado a la [tarea técnica #54](https://github.com/Zanguango/SAPO/issues/54).
+Los resultados estructurales y los cinco recuentos de catálogo coinciden con los obtenidos en la copia migrada antes de su activación. La verificación no representa una comparación individual de todas las filas de todas las tablas ni una prueba integral del backend, que todavía no está implementado.
 
-Los siete tipos de incidente aparecen con fecha de creación 17/11/2026 a las 18:48:43 aproximadamente, anterior al inicio del Sprint 1. La consulta de recuento confirma que existe una organización, pero todavía debo recuperar el origen de su alta y de los tipos de incidente para poder reproducirlos desde una base vacía.
+La comparación de compatibilidad previa y los detalles del ensayo se encuentran en [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md), asociado a la [tarea técnica #56](https://github.com/Zanguango/SAPO/issues/56).
 
 ## 9. Datos iniciales y reproducibilidad
 
-He separado el diseño del esquema de los datos de demostración. El esquema SQL canónico incluye los tres perfiles base, los cuatro estados de incidente y las cinco transiciones de estado. No incorpora registros iniciales de ORGANIZACION ni TIPO_INCIDENTE. La organización y los siete tipos de incidente ya existen en la instancia local; la recuperación de su procedencia y la definición de una carga reproducible se mantienen en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación técnica realizada en la tarea #56 confirmó la coincidencia de las 24 tablas, 187 columnas, 31 claves foráneas y 71 índices, y documentó las diferencias restantes en restricciones CHECK, triggers y funciones. El ensayo incremental se validó en una copia restaurada; la instancia original `sapo_db` no se modificó.
+He separado el diseño del esquema de los datos de demostración. El esquema SQL canónico incluye los tres perfiles base, los cuatro estados de incidente y las cinco transiciones de estado. No incorpora registros iniciales de ORGANIZACION ni TIPO_INCIDENTE. La organización y los siete tipos de incidente existen en la base activa `sapo_db`; la recuperación de su procedencia y la definición de una carga reproducible se mantienen en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación técnica de la tarea #56 confirmó la coincidencia inicial de las 24 tablas, 187 columnas, 31 claves foráneas y 71 índices, y documentó las diferencias en restricciones CHECK, triggers y funciones. La migración incremental se validó en una copia restaurada que posteriormente se activó como `sapo_db`. La instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.
 
 No volveré a insertar esos registros ni a recrear la base hasta localizar su origen o preparar una carga equivalente que:
 - use datos exclusivamente ficticios;
@@ -246,7 +252,7 @@ La compatibilidad de datos se comprobó sobre `sapo_db` mediante [`VERIFICAR_COM
 
 El ensayo incremental se completó el 28/11/2026 sobre la copia restaurada `sapo_db_migracion_prueba`. La migración terminó con `COMMIT`; la verificación posterior confirmó 50 CHECK, 48 triggers y 37 funciones propias. La auditoría estructural registró 24 tablas, 187 columnas, 31 claves foráneas y 71 índices. La batería funcional finalizó correctamente con `ROLLBACK`, y las comprobaciones posteriores de recuentos y catálogos coincidieron con la línea base anterior a las pruebas.
 
-Los resultados, evidencias y limitaciones están desarrollados en el [informe técnico del ensayo](MIGRACION_CONTROLADA_SAPO_DB.md). La comparación de recuentos y catálogos no equivale a una comparación individual de todas las filas de negocio. **El ensayo se considera satisfactorio en la copia aislada; la base original `sapo_db` permanece intacta.** No se ejecutó el esquema canónico completo ni la migración incremental sobre esa instancia. Cualquier actualización futura de `sapo_db` requiere una decisión y autorización independientes. La tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) quedó cerrada tras documentar el resultado del ensayo.
+Los resultados, evidencias y limitaciones están desarrollados en el [informe técnico del ensayo](MIGRACION_CONTROLADA_SAPO_DB.md). La comparación de recuentos y catálogos no equivale a una comparación individual de todas las filas de negocio. **El ensayo se considera satisfactorio en la copia restaurada, que posteriormente se activó como base de desarrollo `sapo_db`; la instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.** No se ejecutó el esquema canónico completo sobre la instancia histórica. La tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) quedó cerrada tras documentar el ensayo.
  
 ### Reglas adicionales aceptadas para el modelo definitivo
 
@@ -298,7 +304,7 @@ Estas reglas pertenecen al modelo global de datos. Su aceptación no amplía por
 
 Las cuatro diferencias de comportamiento identificadas en el primer contraste ya se han incorporado al esquema canónico. Además, se ha adoptado una política coherente de conservación histórica que bloquea el borrado físico de organización, usuario, persona, incidente, antecedente y ubicación mediante una función común y seis triggers adicionales. El esquema canónico contiene 24 tablas, 31 claves foráneas, 38 índices, 48 triggers, 41 sentencias de definición y 37 nombres de función distintos.
 
-El esquema canónico se ha creado desde cero en PostgreSQL 18.7 mediante GitHub Actions y ha superado la batería reproducible [`database/tests/TEST_REGLAS_INTEGRIDAD.sql`](../database/tests/TEST_REGLAS_INTEGRIDAD.sql), documentada en [`database/tests/README.md`](../database/tests/README.md). La ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980) terminó con éxito: el flujo usó la ruta definitiva `database/schema/SAPO_SCHEMA.sql`, instaló el esquema y todas las pruebas finalizaron con el aviso esperado y `ROLLBACK`. Esta validación cubre la creación limpia y los casos automatizados, no todos los caminos posibles del backend ni la equivalencia exacta con la instancia local. Posteriormente, la tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) documentó el contraste con `sapo_db` y el ensayo satisfactorio de migración incremental en una copia restaurada. `sapo_db` no se ha modificado; cualquier actualización futura de esa instancia requiere una decisión y autorización independientes.
+El esquema canónico se ha creado desde cero en PostgreSQL 18.7 mediante GitHub Actions y ha superado la batería reproducible [`database/tests/TEST_REGLAS_INTEGRIDAD.sql`](../database/tests/TEST_REGLAS_INTEGRIDAD.sql), documentada en [`database/tests/README.md`](../database/tests/README.md). La ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980) terminó con éxito: el flujo usó la ruta definitiva `database/schema/SAPO_SCHEMA.sql`, instaló el esquema y todas las pruebas finalizaron con el aviso esperado y `ROLLBACK`. Esta validación cubre la creación limpia y los casos automatizados, no todos los caminos posibles del backend ni la equivalencia exacta con la instancia histórica. Posteriormente, la tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) documentó el contraste con la instancia original y el ensayo satisfactorio de migración incremental en una copia restaurada. Esa copia fue promovida a base activa `sapo_db`; la instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.
 
 El CSV contiene metadatos del esquema, no filas de las tablas de catálogo. Por tanto, no permite identificar la procedencia ni comprobar el contenido de la organización y de los siete tipos de incidente que ya existen localmente; ese trabajo continúa en la [tarea #51](https://github.com/Zanguango/SAPO/issues/51).
 
