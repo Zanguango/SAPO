@@ -75,13 +75,19 @@ A 26/11/2026, las cuatro historias seleccionadas aparecen cerradas como `Done`:
 
 La [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51) permanece en estado Backlog como seguimiento de la procedencia y reproducibilidad de los datos de ORGANIZACION y TIPO_INCIDENTE. No debe confundirse con la creación inicial del esquema, que es trabajo previo al Sprint 1.
 
-## 4. Pendientes y límites que siguen abiertos
+## 4. Trabajo técnico complementario documentado fuera del Sprint Backlog
+
+Entre el 27 y el 28/11/2026 se desarrolló la tarea técnica #56, independiente de las cuatro historias comprometidas en la planificación aprobada. Incluyó el diagnóstico ampliado de compatibilidad, la restauración de una copia aislada, la ejecución de la migración incremental, la verificación estructural y las pruebas de integridad. Este trabajo no se contabiliza dentro de las 14 horas estimadas del Sprint 1 ni altera retrospectivamente su Sprint Backlog.
+
+Tras superar las verificaciones, la copia migrada se promovió a base activa `sapo_db`; la instancia histórica se conservó como `sapo_db_original_20261128` y mantiene las conexiones deshabilitadas. La existencia y el tamaño de 168 KB del backup posterior a la migración quedaron comprobados en el Explorador de Windows. Los detalles, resultados y límites se documentan en [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md).
+
+## 5. Pendientes y límites que siguen abiertos
 
 - La justificación formal de 1FN, 2FN y 3FN para el modelo global sigue pendiente. No se da por acreditada por el mero recuento de tablas y claves.
-- El candidato SQL está versionado en `database/schema/SAPO_CORREGIDO_REVISION_ESTATICA_CANDIDATO.sql`, pero todavía no se ha certificado que coincida exactamente con `sapo_db`; el repositorio no debe tratarlo como volcado confirmado de la instancia local.
+- El SQL canónico se conserva en `database/schema/SAPO_SCHEMA.sql` y el ensayo de migración incremental se versionó por separado en `database/migrations/`. La base activa `sapo_db` corresponde a la copia restaurada y migrada; la instancia histórica se conserva como `sapo_db_original_20261128`. La auditoría posterior confirmó la estructura y los catálogos consultados, sin constituir una comparación individual de todas las filas de negocio.
 - La procedencia o carga reproducible de ORGANIZACION y TIPO_INCIDENTE sigue abierta en la tarea #51.
 - Node.js, npm, Git y el cliente `psql` deben instalarse o configurarse en PATH antes del desarrollo del backend en Sprint 2.
-- Antes del cierre del 30/11/2026 se deben preparar el informe de avance, el vídeo de máximo cinco minutos y la planificación de la siguiente iteración, conforme a las instrucciones de la asignatura.
+- Para el cierre formal del 30/11/2026 se preparan el informe de avance, el vídeo de máximo cinco minutos y la planificación propuesta de Sprint 2, conforme a las instrucciones de la asignatura. El enlace del vídeo se incorporará cuando se haya grabado y alojado.
 
 ## 5. Criterio de trazabilidad
 
