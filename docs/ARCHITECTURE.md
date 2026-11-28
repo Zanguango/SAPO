@@ -65,7 +65,7 @@ Las operaciones relevantes de los flujos comprometidos crearán eventos de audit
 
 ### Datos iniciales ficticios
 
-Los scripts de esquema y de carga se mantendrán separados. El diseño del esquema y las dependencias del circuito están documentados en [DATABASE_DESIGN.md](DATABASE_DESIGN.md), que es la única referencia documental del modelo. El orden previsto de carga de datos ficticios está descrito en [database/seeds/README.md](../database/seeds/README.md). La procedencia de los registros locales de ORGANIZACION y TIPO_INCIDENTE sigue pendiente en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La existencia de esta documentación no significa que los scripts de esquema o carga estén actualmente versionados ni implementados en el repositorio.
+Los scripts de esquema y de carga se mantienen separados. El esquema canónico está versionado en [database/schema/SAPO_SCHEMA.sql](../database/schema/SAPO_SCHEMA.sql) y la migración incremental aplicada a una restauración está registrada en [database/migrations/20261127_migracion_incremental_sapo_db.sql](../database/migrations/20261127_migracion_incremental_sapo_db.sql). El diseño del esquema y las dependencias del circuito están documentados en [DATABASE_DESIGN.md](DATABASE_DESIGN.md), única referencia documental del modelo. El orden previsto de carga de datos ficticios está descrito en [database/seeds/README.md](../database/seeds/README.md). La procedencia de los registros actuales de `ORGANIZACION` y `TIPO_INCIDENTE`, así como la carga idempotente para reproducirlos, sigue pendiente en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La existencia del documento de seeds no significa que esa carga ya esté implementada.
 
 ## 4. Flujo principal previsto
 
