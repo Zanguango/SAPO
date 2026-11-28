@@ -185,6 +185,8 @@ Cada historia debe tener criterios de aceptación verificables. Cada tarea debe 
 - Cierre formal del Sprint 1: pendiente del 30/11/2026, con informe PDF, planificación de la siguiente iteración y vídeo de máximo cinco minutos.
 - Tarea técnica #51: abierta, para recuperar/reproducir la organización y los siete tipos de incidente mediante una carga idempotente y sin duplicados.
 - Tarea técnica #54: cerrada tras comparar el primer estado estructural de la instancia local con el diseño anterior.
+- Tarea técnica #55: cerrada tras validar la creación desde cero del esquema canónico y la batería de integridad en CI PostgreSQL 18.7.
+- Tareas técnicas #54–56: trabajo complementario, no incluido en las cuatro historias del Sprint Backlog aprobado.
 - Tarea técnica #56: cerrada tras completar el diagnóstico de compatibilidad, la migración incremental sobre una copia restaurada y su verificación funcional.
 - **Base de desarrollo activa:** `sapo_db`, que corresponde a la copia restaurada y migrada. Tras el ensayo, el 28/11/2026 se renombró `sapo_db_migracion_prueba` a `sapo_db` y se habilitaron sus conexiones (`datallowconn=true`).
 - **Base histórica conservada:** `sapo_db_original_20261128`, correspondiente a la instancia anterior. Se renombró sin modificar sus datos y mantiene las conexiones deshabilitadas (`datallowconn=false`).
