@@ -115,7 +115,7 @@ En consecuencia, el resultado demuestra la viabilidad del script incremental en 
 
 ## 9. Activación de la copia migrada como base de desarrollo
 
-Una vez completadas las pruebas sobre `sapo_db_migracion_prueba`, se realizó una copia de seguridad posterior a la migración y a la batería funcional. pgAdmin 4 informó de la finalización correcta del proceso de backup sobre esa base antes del cambio de nombre. La ruta de destino y el tamaño del archivo no quedaron acreditados en las capturas revisadas y, por tanto, se mantienen como comprobaciones documentales pendientes.
+Una vez completadas las pruebas sobre `sapo_db_migracion_prueba`, se realizó una copia de seguridad posterior a la migración y a la batería funcional. pgAdmin 4 informó de la finalización correcta del proceso. La inspección posterior en el Explorador de Windows confirmó la existencia de `sapo_db_post_migracion_20261128.backup`, con un tamaño de 168 KB y fecha de modificación 28/11/2026 a las 18:58. La carpeta visible es `…\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS`; la captura no permite determinar los directorios anteriores a `VIU`. El archivo se generó antes del cambio de nombre de la base.
 
 Para efectuar el cambio de nombre se conectó pgAdmin a la base de mantenimiento `postgres`. Se verificó que no quedaban sesiones activas en ninguna de las dos bases y se deshabilitaron temporalmente las conexiones. La instancia histórica `sapo_db` se renombró como `sapo_db_original_20261128`; la copia restaurada `sapo_db_migracion_prueba` se renombró como `sapo_db`. Finalmente, se habilitaron las conexiones únicamente para la nueva base activa. La consulta de catálogo confirmó `datallowconn=true` para `sapo_db` y `datallowconn=false` para `sapo_db_original_20261128`.
 
