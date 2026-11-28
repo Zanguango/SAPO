@@ -13,7 +13,7 @@
 3. Preparar las páginas del repositorio: README, arquitectura, diseño de datos, entorno, checklist de seguridad y registro del Sprint 1.
 4. En pgAdmin mostrar únicamente consultas de recuentos estructurales y de catálogos. No abrir filas de personas o incidencias ni mostrar datos reales.
 5. Tener preparada la carpeta `SAPO_BACKUPS` para mostrar el archivo `sapo_db_post_migracion_20261128.backup` (168 KB).
-6. Verificar que el tablero se ha corregido según la lista del informe y que la iteración Sprint 2 está creada con las asignaciones propuestas. No mostrar campos que sigan mal configurados.
+6. Corregir los campos Prioridad/Alcance antes de grabar. Retirar Sprint 1 de #51 y #54–56; no mostrar asignaciones que sigan mal configuradas. La iteración Sprint 2 y las asignaciones #2/#51 solo se incorporarán tras aprobación del profesor.
 7. Grabar pantalla completa o ventana del navegador con el cursor visible. Usar zoom suficiente para que los nombres de archivos y tablas se lean.
 
 ## Guion cronometrado
@@ -72,7 +72,7 @@
 
 **Locución:**
 
-«Las cuatro historias comprometidas en la planificación aprobada están cerradas: SAPO-001, SAPO-003, SAPO-028 y SAPO-030, con una estimación conjunta de 14 horas. Permanecen abiertos el análisis formal de normalización 1FN, 2FN y 3FN, el modelado de interfaces del 50 por ciento del producto y la preparación reproducible de catálogos. No se han implementado todavía CRUD, login ni frontend, porque no formaban parte del Sprint 1.»
+«Las cuatro historias comprometidas en la planificación aprobada están cerradas: SAPO-001, SAPO-003, SAPO-028 y SAPO-030, con una estimación conjunta de 14 horas. Las tareas técnicas #54, #55 y #56 se han registrado aparte, fuera del Sprint Backlog aprobado. Permanecen abiertos el análisis formal de normalización 1FN, 2FN y 3FN, el modelado de interfaces del 50 por ciento del producto y la preparación reproducible de catálogos. No se han implementado todavía CRUD, login ni frontend, porque no formaban parte del Sprint 1.»
 
 ### 4:20–4:50 — Sprint 2 y cierre
 
