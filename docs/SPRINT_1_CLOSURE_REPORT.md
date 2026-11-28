@@ -85,7 +85,7 @@ El Product Backlog de `docs/PRODUCT_BACKLOG.md` prevalece para la prioridad y el
 | #52 SAPO-031 — Normalización | Alta | Incremento |
 | #53 SAPO-032 — Interfaces y salidas | Alta | Incremento |
 
-Además, #51 no debe figurar como tarea completada de Sprint 1: sigue abierta y se propone para Sprint 2. La #56 debe quedar sin iteración Sprint 1, pues fue trabajo técnico complementario independiente. Deben crearse en GitHub Projects la iteración Sprint 2 (01–14/12/2026) y la asignación propuesta de #2 y #51. También debe comprobarse que #1, #3, #48 y #50 figuran como Finalizado/Done y asignadas a Sprint 1. La edición de campos personalizados de GitHub Projects queda pendiente de ejecución en la interfaz del tablero.
+Además, #51, #54, #55 y #56 aparecen asignadas actualmente a Sprint 1, aunque no pertenecen a las cuatro historias del Sprint Backlog aprobado. Deben retirarse esas cuatro asignaciones; #51 se propone para Sprint 2 y #54–56 quedan sin iteración como trabajo técnico complementario. Tras la aprobación del profesor, crear la iteración Sprint 2 (01–14/12/2026) y asignar #2 y #51. Confirmar que #1, #3, #48 y #50 figuran como Finalizado/Done y asignadas a Sprint 1. La edición de campos personalizados de GitHub Projects queda pendiente de ejecución en la interfaz del tablero.
 
 ## 5. Avance global
 
