@@ -60,7 +60,7 @@ He ejecutado una consulta de verificación en pgAdmin 4, conectado a sapo_db. El
 
 Los recuentos de tablas y claves foráneas son una comprobación de la instancia en ejecución; no equivalen a una inspección individual de cada columna, índice, restricción, función y trigger.
 
-La organización y los siete tipos de incidente ya existen en mi base local. El candidato SQL revisado incluye los datos iniciales de PERFIL, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE, pero no incorpora registros de ORGANIZACION ni TIPO_INCIDENTE. La procedencia de los registros locales de estas dos tablas se está investigando en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La equivalencia exacta entre el SQL candidato y todos los objetos de `sapo_db` no está certificada.
+La organización y los siete tipos de incidente ya existían en la instancia histórica. El esquema canónico incluye los registros iniciales de `PERFIL`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE`, pero no incorpora registros de `ORGANIZACION` ni `TIPO_INCIDENTE`. La procedencia de estos dos catálogos y la carga idempotente para reproducirlos siguen abiertas en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación de compatibilidad y la migración incremental posterior se documentan en `docs/MIGRACION_CONTROLADA_SAPO_DB.md`.
 
 ### Estado posterior a la migración y activación de la base de desarrollo — 28/11/2026
 
@@ -93,7 +93,7 @@ He comprobado por separado que `node`, `npm` y `git` no se reconocen en CMD; se 
 
 ## 5. Trabajo previo al Sprint 1
 
-Antes de iniciar el Sprint 1 ya había preparado el esquema SQL de S.A.P.O., creado la base local `sapo_db` y ejecutado el esquema. Este trabajo es la base de partida del proyecto y no lo contabilizo como esfuerzo realizado dentro del Sprint 1. La fecha exacta de esos trabajos previos no se está reconstruyendo retrospectivamente. El diseño está descrito en [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md), único documento de referencia del modelo. El candidato `SAPO_CORREGIDO_REVISION_ESTATICA_CANDIDATO.sql` está versionado en `database/schema/`. Aún no se ha certificado que sea exactamente el esquema aplicado en `sapo_db`. Las decisiones de alcance y continuidad están en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+Antes de iniciar el Sprint 1 ya existían el modelo SQL y la instancia local histórica `sapo_db`; ese trabajo constituye la situación de partida y no se contabiliza como esfuerzo de Sprint 1. La fecha exacta de su preparación no se reconstruye retrospectivamente. El diseño está descrito en [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md), único documento de referencia del modelo. El SQL canónico actual se conserva en `database/schema/SAPO_SCHEMA.sql`; el script incremental está en `database/migrations/`. La base activa `sapo_db` procede de la copia restaurada y migrada, mientras que la instancia histórica se conserva como `sapo_db_original_20261128`. Las decisiones de alcance y continuidad están en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
 Durante el Sprint 1 he documentado el circuito práctico, verificado la instancia local y definido cómo preparar datos ficticios relacionados. El registro de esas actividades está en [docs/SPRINT_1_WORKLOG.md](SPRINT_1_WORKLOG.md).
 
@@ -112,11 +112,11 @@ Variables previstas:
 - DB_USER: usuario de conexión con privilegios mínimos necesarios.
 - DB_PASSWORD: contraseña local, que nunca debe versionarse.
 
-El archivo de ejemplo contiene valores de muestra, no credenciales reales. Todavía no existe un backend que consuma esta configuración.
+El archivo de ejemplo contiene valores de muestra, no credenciales reales. Todavía no existe un backend que consuma esta configuración. `DB_NAME` ya se ha fijado en `sapo_db`; `DB_USER=sapo_app` es el nombre previsto para la cuenta de aplicación, cuya creación y asignación de privilegios mínimos se verificarán al implementar SAPO-002.
 
 ## 7. Datos iniciales ficticios
 
-Mantendré los scripts de datos iniciales separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La organización y los siete tipos de incidente ya están en mi base local, junto con los catálogos de estados y transiciones. Antes de recrear el entorno, documentaré y versionaré una carga reproducible de esos datos de referencia, evitando duplicar los que ya existen.
+Mantendré los scripts de datos iniciales separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La base activa `sapo_db` contiene una organización, siete tipos de incidente, cuatro estados y cinco transiciones, verificados el 28/11/2026 después de la migración y del cambio de nombre. El mecanismo idempotente para reproducir la organización y los tipos de incidente aún no está implementado; se abordará en la tarea técnica #51 y se probará primero en una copia aislada.
 
 La secuencia de preparación está documentada en database/seeds/README.md.
 
