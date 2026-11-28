@@ -3,7 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 27/11/2026  
+**Revisión de coherencia:** 28/11/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -100,7 +100,7 @@ No contar Create, Read, Update y Delete como cuatro CRUD independientes: el conj
 
 El esquema SQL canónico contiene 24 tablas, 31 claves foráneas, 38 índices explícitos y 48 triggers; sus 41 sentencias `CREATE OR REPLACE FUNCTION` corresponden a 37 nombres propios distintos. El diagnóstico de solo lectura exportado desde `sapo_db` el 26/11/2026 (PostgreSQL 18.7) registra 24 tablas, 187 columnas, 31 claves foráneas, 71 índices de catálogo, 42 triggers y 36 funciones propias (`fn_*`). Las 38 denominaciones de índices explícitos del diseño inicial aparecen en la instancia. Los 71 índices de catálogo incluyen también los generados por claves primarias y restricciones de unicidad/exclusión. El catálogo recoge 248 rutinas en total, incluidas las de PostgreSQL y extensiones. La instancia registra las extensiones `btree_gist` 1.8 y `plpgsql` 1.0.
 
-El primer contraste identificó cuatro diferencias de comportamiento en un trigger y tres funciones. Se aceptaron las protecciones locales como reglas del modelo global y se incorporaron al esquema SQL canónico validado: bloqueo del borrado físico y mayor control del ciclo de vida de alertas técnicas; reglas para creación, archivo y reactivación de avisos; e inmutabilidad y finalización controlada de ejecuciones de proceso. Estas decisiones no amplían por sí mismas el alcance práctico del Sprint 1. El esquema canónico se ha instalado desde cero y ha superado las pruebas automáticas en PostgreSQL 18.7, ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980). No se ha ejecutado sobre `sapo_db`; su posible actualización queda separada en la [tarea #56](https://github.com/Zanguango/SAPO/issues/56).
+El primer contraste identificó cuatro diferencias de comportamiento en un trigger y tres funciones. Se aceptaron las protecciones locales como reglas del modelo global y se incorporaron al esquema SQL canónico validado: bloqueo del borrado físico y mayor control del ciclo de vida de alertas técnicas; reglas para creación, archivo y reactivación de avisos; e inmutabilidad y finalización controlada de ejecuciones de proceso. Estas decisiones no amplían por sí mismas el alcance práctico del Sprint 1. El esquema canónico se ha instalado desde cero y ha superado las pruebas automáticas en PostgreSQL 18.7, ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980). No se ha aplicado sobre `sapo_db`. La evaluación y el ensayo de una migración incremental sobre una copia restaurada se completaron posteriormente en la tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56); la base original continúa intacta.
 
 ### Decisiones de dominio y modelo
 
@@ -185,7 +185,7 @@ Cada historia debe tener criterios de aceptación verificables. Cada tarea debe 
 - Cierre formal del Sprint 1: pendiente del 30/11/2026, con informe PDF, planificación de la siguiente iteración y vídeo de máximo cinco minutos.
 - Tarea técnica #51: abierta, para recuperar/reproducir la organización y los siete tipos de incidente sin duplicarlos.
 - Tarea técnica #54: cerrada tras comparar el primer estado estructural de `sapo_db` con el diseño anterior.
-- Tarea técnica #56: abierta para comparar la instancia local con el esquema canónico validado y decidir, sin modificarla, si procede una migración controlada.
+- Tarea técnica #56: cerrada tras completar el diagnóstico de compatibilidad y el ensayo satisfactorio de migración incremental en `sapo_db_migracion_prueba`. La base original `sapo_db` no se modificó.
 - Ensayo de migración de #56: documentado como informe técnico en [`docs/MIGRACION_CONTROLADA_SAPO_DB.md`](MIGRACION_CONTROLADA_SAPO_DB.md). El diagnóstico inicial de `sapo_db` confirmó 24 tablas, 187 columnas, 31 FK y 71 índices coincidentes con el esquema canónico; las diferencias se limitaban a CHECK, triggers y funciones. La compatibilidad previa de datos devolvió 12 reglas OK y 0 filas incompatibles. La base se restauró como `sapo_db_migracion_prueba` y se creó un segundo backup antes del DDL. El script incremental se ejecutó el 28/11/2026 exclusivamente en la copia: `COMMIT`, 50 CHECK validadas, 48 triggers y 37 funciones propias. La auditoría posterior confirmó 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones propias. La batería funcional terminó correctamente con `ROLLBACK`; el diagnóstico final de 45 filas coincidió con la línea base previa a la migración y a las pruebas. **Ensayo satisfactorio en la copia aislada.** La comparación no cubre todas las filas de negocio y no autoriza a migrar la base original, que permanece intacta. La tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) está cerrada.
 - Node.js, npm, Git y el cliente `psql`: no reconocidos como comandos en CMD en las comprobaciones del 26/11; instalar o corregir PATH antes de desarrollar el backend.
 - Backend, frontend y conexión Node.js/Express–PostgreSQL: todavía no implementados.
