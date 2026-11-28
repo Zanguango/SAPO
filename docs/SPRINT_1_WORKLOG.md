@@ -71,9 +71,9 @@ Las estimaciones reflejan el esfuerzo planificado. El cumplimiento de criterios 
 
 ## 4. Trabajo técnico complementario fuera del Sprint Backlog
 
-Entre el 27 y el 28/11/2026 se desarrolló la tarea técnica #56, independiente de las cuatro historias comprometidas en la planificación aprobada. Incluyó el diagnóstico ampliado de compatibilidad, la restauración de una copia aislada, la ejecución de la migración incremental, la verificación estructural y las pruebas de integridad. Este trabajo no se contabiliza dentro de las 14 horas estimadas del Sprint 1 ni altera retrospectivamente su Sprint Backlog.
+Entre el 26 y el 28/11/2026 se desarrollaron las tareas técnicas #54, #55 y #56, independientes de las cuatro historias comprometidas en la planificación aprobada. La #54 recogió el contraste del esquema histórico; la #55, la validación del esquema canónico desde una base vacía en CI; y la #56, el diagnóstico ampliado de compatibilidad, la restauración de una copia aislada, la migración incremental, la verificación estructural y las pruebas de integridad. Este trabajo técnico complementario no se contabiliza dentro de las 14 horas estimadas del Sprint 1 ni altera retrospectivamente su Sprint Backlog.
 
-Tras superar las verificaciones, la copia migrada se promovió a base activa `sapo_db`; la instancia histórica se conservó como `sapo_db_original_20261128` y mantiene las conexiones deshabilitadas. La existencia y el tamaño de 168 KB del backup posterior a la migración quedaron comprobados en el Explorador de Windows. Los detalles, resultados y límites se documentan en [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md).
+Tras superar las verificaciones, la copia migrada se promovió a base activa `sapo_db`; la instancia histórica se conservó como `sapo_db_original_20261128` y mantiene las conexiones deshabilitadas. La existencia y el tamaño de 168 KB del backup posterior a la migración quedaron comprobados en el Explorador de Windows. Las tareas #54–56 se registran como trabajo técnico complementario, no como historias del Sprint Backlog aprobado. Los detalles de la migración, resultados y límites se documentan en [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md).
 
 ## 5. Pendientes y límites
 
