@@ -1,6 +1,6 @@
-# Estructura inicial del proyecto
+# Estructura del proyecto S.A.P.O.
 
-La estructura organiza el código y la documentación de S.A.P.O. de acuerdo con la arquitectura cliente-servidor por capas. Los directorios se crean como base de trabajo; su existencia no implica que las funcionalidades estén implementadas.
+La estructura versionada organiza el repositorio de acuerdo con la arquitectura cliente-servidor por capas. Los directorios de frontend y backend son todavía una base preparatoria; la existencia de carpetas no implica que sus funcionalidades estén implementadas.
 
 ```text
 SAPO/
@@ -16,19 +16,32 @@ SAPO/
 │       ├── routes/.gitkeep
 │       └── services/.gitkeep
 ├── database/
-│   ├── schema/.gitkeep
-│   └── seeds/
-│       ├── .gitkeep
-│       └── README.md
+│   ├── schema/
+│   │   └── SAPO_SCHEMA.sql
+│   ├── migrations/
+│   │   └── 20261127_migracion_incremental_sapo_db.sql
+│   ├── diagnostics/
+│   │   ├── AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql
+│   │   ├── VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql
+│   │   └── VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql
+│   ├── seeds/
+│   │   └── README.md
+│   └── tests/
+│       ├── README.md
+│       └── TEST_REGLAS_INTEGRIDAD.sql
 ├── docs/
 │   ├── PROJECT_BASELINE.md
 │   ├── PRODUCT_BACKLOG.md
 │   ├── SPRINT_1_PLAN.md
+│   ├── SPRINT_1_WORKLOG.md
+│   ├── SPRINT_2_PLAN.md
+│   ├── SPRINT_1_CLOSURE_REPORT.md
+│   ├── SPRINT_1_VIDEO_SCRIPT.md
 │   ├── ARCHITECTURE.md
 │   ├── PROJECT_STRUCTURE.md
 │   ├── DATABASE_DESIGN.md
 │   ├── ENVIRONMENT.md
-│   ├── SPRINT_1_WORKLOG.md
+│   ├── MIGRACION_CONTROLADA_SAPO_DB.md
 │   └── SECURITY_CHECKLIST.md
 ├── frontend/
 │   ├── css/.gitkeep
@@ -38,31 +51,32 @@ SAPO/
     └── unit/.gitkeep
 ```
 
-## Directorios
+## Directorios y artefactos
 
-| Ruta | Responsabilidad prevista |
+| Ruta | Responsabilidad y estado |
 |---|---|
-| `docs/` | Línea base de decisiones, Product Backlog, planificación y documentación técnica y metodológica. |
-| `backend/src/config/` | Configuración de la aplicación y acceso a parámetros de entorno. |
-| `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso. |
-| `backend/src/middleware/` | Autenticación, autorización y tratamiento transversal de peticiones. |
-| `backend/src/repositories/` | Acceso a datos y consultas PostgreSQL. |
-| `backend/src/routes/` | Definición y agrupación de endpoints de la API REST. |
-| `backend/src/services/` | Reglas de negocio y coordinación de operaciones. |
-| `frontend/css/` | Hojas de estilo de la interfaz web. |
-| `frontend/js/` | Lógica de interacción y consumo de la API desde el navegador. |
-| `database/schema/` | Contiene el esquema canónico `SAPO_SCHEMA.sql`, validado desde una base vacía con PostgreSQL 18.7. La instancia `sapo_db` permanece sin modificar. |
-| `database/seeds/` | Estrategia documentada; la carga reproducible de organización y tipos de incidente sigue pendiente (#51). |
-| `database/diagnostics/` | Consultas de diagnóstico de solo lectura para comparar la instancia local con el esquema canónico para valorar una migración segura (#56). |
-| `tests/unit/` | Pruebas unitarias. |
-| `tests/integration/` | Pruebas de integración entre componentes y persistencia. |
+| `backend/src/config/` | Configuración de la API y acceso a variables de entorno. La conexión aún está pendiente de implementación (SAPO-002). |
+| `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso; estructura preparada, sin controladores funcionales. |
+| `backend/src/middleware/` | Autenticación, autorización y tratamiento transversal; estructura preparada, sin middleware funcional. |
+| `backend/src/repositories/` | Acceso a datos PostgreSQL; estructura preparada, sin repositorios funcionales. |
+| `backend/src/routes/` | Definición de endpoints de la API REST; estructura preparada, sin rutas funcionales. |
+| `backend/src/services/` | Reglas de negocio y coordinación de operaciones; estructura preparada, sin servicios funcionales. |
+| `database/schema/` | Contiene el esquema canónico versionado `SAPO_SCHEMA.sql`, validado desde una base PostgreSQL 18.7 vacía. |
+| `database/migrations/` | Contiene el script incremental usado en el ensayo aislado y en la copia que posteriormente quedó activa como `sapo_db`. |
+| `database/diagnostics/` | Consultas de solo lectura para inventario estructural, compatibilidad de datos y comprobación de copias restauradas. |
+| `database/seeds/` | Contiene la estrategia y el orden de carga; el script idempotente para organización y tipos de incidente sigue pendiente (#51). |
+| `database/tests/` | Batería SQL de pruebas estructurales y funcionales de integridad, ejecutada sobre una copia aislada. |
+| `frontend/` | Carpetas preparadas para CSS y JavaScript; la interfaz aún no está implementada. |
+| `tests/unit/` y `tests/integration/` | Ubicación prevista para las pruebas del backend y de la integración API–PostgreSQL; todavía sin suites de aplicación. |
+| `docs/` | Línea base, backlog, planificación, registro de trabajo, arquitectura, diseño de datos, entorno, seguridad e informes técnicos. |
 
 ## Convenciones iniciales
 
 - Mantener la lógica de negocio en servicios, no en controladores HTTP.
-- Mantener el acceso SQL encapsulado en repositorios.
+- Encapsular el acceso SQL en repositorios y utilizar consultas parametrizadas.
 - No incluir archivos `.env`, contraseñas, tokens ni datos personales reales.
-- Mantener versionado el esquema canónico validado; cualquier sincronización con `sapo_db` requiere una migración separada, revisada y documentada.
-- Versionar por separado los scripts idempotentes de carga de datos ficticios cuando se complete la tarea #51.
-- Mantener separados el esquema de base de datos y los scripts de carga de datos.
-- Añadir archivos de código cuando se implemente cada componente, no crear código vacío para simular funcionalidad.
+- Mantener separado el esquema SQL de los scripts de carga ficticia.
+- Versionar scripts de carga idempotentes y probarlos primero en una base aislada.
+- La base de desarrollo activa es `sapo_db`, que procede de una restauración migrada y verificada. La instancia histórica se conserva como `sapo_db_original_20261128`, con conexiones deshabilitadas.
+- Cualquier modificación del esquema debe vincularse a un requisito o historia y registrarse mediante una migración revisada y versionada.
+- Añadir código cuando se implemente cada componente; no crear lógica vacía para simular funcionalidad.
