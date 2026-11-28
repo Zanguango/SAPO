@@ -15,7 +15,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Estrategia de datos iniciales ficticios](database/seeds/README.md)
 - [Diagnóstico de esquema local (solo lectura)](database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql)
 - [Verificación de copia restaurada (solo lectura)](database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql)
-- [Procedimiento de migración controlada de sapo_db](docs/MIGRACION_CONTROLADA_SAPO_DB.md)
+- [Informe técnico del ensayo de migración incremental](docs/MIGRACION_CONTROLADA_SAPO_DB.md)
 - [Registro de trabajo del Sprint 1](docs/SPRINT_1_WORKLOG.md)
 - [Diseño de la base de datos — referencia documental única](docs/DATABASE_DESIGN.md)
 - [Checklist de seguridad y privacidad](docs/SECURITY_CHECKLIST.md)
@@ -43,10 +43,10 @@ El incremento académico, aproximadamente el 20 % del producto, incluye el circu
 
 La estructura es preparatoria: las carpetas no implican que las capas o funcionalidades estén implementadas.
 
-## Estado (26/11/2026)
+## Estado (28/11/2026)
 
 Las historias SAPO-001, SAPO-003, SAPO-028 y SAPO-030 del Sprint 1 aparecen cerradas como `Done` en GitHub Projects. La planificación del Sprint 1 (19–30/11/2026) fue aprobada por el profesor el 26/11/2026; el cierre formal de la iteración está previsto para el 30/11/2026.
 
-La estructura inicial y la documentación de arquitectura, modelo de datos, entorno, seguridad y línea base de alcance están versionadas. El backend, la interfaz y la conexión Node.js/Express–PostgreSQL todavía no están implementados. Los siguientes sprints deben entregar el incremento funcional mínimo definido en la propuesta aprobada.
+La estructura inicial y la documentación de arquitectura, modelo de datos, entorno, seguridad y línea base de alcance están versionadas. El ensayo de migración incremental se completó satisfactoriamente en la copia aislada `sapo_db_migracion_prueba`; la instancia original `sapo_db` permanece intacta. El backend, la interfaz y la conexión Node.js/Express–PostgreSQL todavía no están implementados. El cierre formal del Sprint 1 está previsto para el 30/11/2026; los siguientes sprints deben entregar el incremento funcional mínimo definido en la propuesta aprobada.
 
-**Referencia del modelo de datos:** `docs/DATABASE_DESIGN.md` es el único documento de diseño de la base de datos. El esquema SQL se preparó y ejecutó antes del Sprint 1. El repositorio conserva `database/schema/SAPO_SCHEMA.sql` como esquema canónico, validado desde una base vacía con PostgreSQL 18.7 y con su batería automatizada. No se ha aplicado a la instancia local `sapo_db`; la recuperación o reproducción de las semillas de organización y tipos de incidente sigue pendiente.
+**Referencia del modelo de datos:** `docs/DATABASE_DESIGN.md` es el único documento de diseño de la base de datos. El esquema SQL se preparó y ejecutó antes del Sprint 1. El repositorio conserva `database/schema/SAPO_SCHEMA.sql` como esquema canónico, validado desde una base vacía con PostgreSQL 18.7 y con su batería automatizada. La migración incremental hacia ese modelo se ensayó con éxito en `sapo_db_migracion_prueba`, sin aplicarla a la instancia original `sapo_db`. La recuperación o reproducción de las semillas de organización y tipos de incidente sigue pendiente en la tarea técnica #51.
