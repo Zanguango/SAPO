@@ -83,7 +83,7 @@ La verificación ejecutada desde pgAdmin 4, conectada a la nueva `sapo_db`, devo
 | ESTADO_INCIDENTE | 4 |
 | TRANSICION_ESTADO_INCIDENTE | 5 |
 
-Los recuentos coinciden con los resultados obtenidos en la copia migrada antes de su cambio de nombre. La comprobación de los cinco catálogos no equivale a una comparación individual de todas las filas de negocio. pgAdmin informó de la finalización de un backup posterior a la migración y a las pruebas, anterior al cambio de nombre; la ruta y el tamaño del archivo quedan pendientes de comprobar en el sistema de archivos.
+Los recuentos coinciden con los resultados obtenidos en la copia migrada antes de su cambio de nombre. La comprobación de los cinco catálogos no equivale a una comparación individual de todas las filas de negocio. También se verificó en el Explorador de Windows el archivo `sapo_db_post_migracion_20261128.backup`, de 168 KB, modificado el 28/11/2026 a las 18:58, dentro de `…\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS`. La parte inicial de la ruta no aparece en la captura.
 
 ## 4. Disponibilidad de herramientas de línea de comandos — 26/11/2026
 
