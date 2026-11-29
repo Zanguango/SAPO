@@ -7,7 +7,8 @@
 **Iteración:** 1 — Sprint 1  
 **Periodo:** 19/11/2026–30/11/2026  
 **Actualización documental:** 29/11/2026  
-**Fecha prevista de emisión:** 30/11/2026 (tras la comprobación final del cierre)  
+**Fecha de emisión:** 29/11/2026  
+**Cierre formal de Sprint 1:** previsto para el 30/11/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Herramienta de seguimiento:** https://github.com/users/Zanguango/projects/1  
 **Vídeo de cierre:** Grabado y publicado; enlace incorporado en esta versión: https://youtu.be/2A_PbxtvO3E
