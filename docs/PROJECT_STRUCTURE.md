@@ -36,7 +36,6 @@ SAPO/
 │   ├── SPRINT_1_WORKLOG.md
 │   ├── SPRINT_2_PLAN.md
 │   ├── SPRINT_1_CLOSURE_REPORT.md
-│   ├── SPRINT_1_VIDEO_SCRIPT.md
 │   ├── ARCHITECTURE.md
 │   ├── PROJECT_STRUCTURE.md
 │   ├── DATABASE_DESIGN.md
