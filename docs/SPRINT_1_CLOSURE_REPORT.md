@@ -6,11 +6,11 @@
 **Responsable:** Ignacio Teruel Cuartero  
 **Iteración:** 1 — Sprint 1  
 **Periodo:** 19/11/2026–30/11/2026  
-**Borrador elaborado:** 28/11/2026  
+**Actualización documental:** 29/11/2026  
 **Fecha prevista de emisión:** 30/11/2026 (tras la comprobación final del cierre)  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Herramienta de seguimiento:** https://github.com/users/Zanguango/projects/1  
-**Vídeo de cierre:** Pendiente de grabación, publicación e incorporación del enlace accesible.
+**Vídeo de cierre:** Grabado y publicado; enlace incorporado en esta versión: https://youtu.be/2A_PbxtvO3E
 
 ## 1. Resumen ejecutivo
 
@@ -20,7 +20,7 @@ La planificación definitiva, aprobada por el profesor el 26/11/2026, estableci�
 
 **Avance global orientativo: 12,5 %**, calculado como 4 de los 32 elementos del Product Backlog completados. Es un indicador simple por recuento de elementos, sin ponderación por esfuerzo ni complejidad; no representa un 12,5 % de software funcional. El backend, la interfaz y la conexión Node.js/Express–PostgreSQL continúan sin implementar.
 
-El cierre formal de la iteración está previsto para el 30/11/2026. Este borrador consolida las evidencias disponibles a 28/11/2026; el enlace del vídeo y la comprobación final del tablero deberán incorporarse antes de remitir el documento.
+El cierre formal de la iteración está previsto para el 30/11/2026. Esta actualización, fechada el 29/11/2026, incorpora el enlace del vídeo de cierre y recoge la confirmación del responsable de que los ajustes del tablero GitHub Projects se han realizado.
 
 ## 2. Avances respecto de la planificación aprobada
 
@@ -66,9 +66,9 @@ El ensayo de migración se considera satisfactorio en la copia restaurada. La co
 | Normalización | No existe todavía justificación formal por relación de 1FN, 2FN y 3FN. | SAPO-031 (#52) permanece abierta. |
 | Diseño de interfaces | No se ha acreditado el modelado del 50 % de pantallas ni de las salidas. | SAPO-032 (#53) permanece abierta. |
 | Copia y restauración | Existe backup post-migración, pero no se ha documentado una restauración de prueba posterior. | SAPO-029 (#49) permanece abierta; debe probarse en instancia aislada. |
-| GitHub Projects | Se identificaron campos Prioridad/Alcance no alineados con el Product Backlog e iteraciones asignadas de forma incoherente a algunas tareas técnicas. | Requiere sincronización manual del tablero antes de presentar la evidencia final. |
+| GitHub Projects | Se detectaron desajustes iniciales entre campos Prioridad/Alcance, iteraciones y el Product Backlog. | El responsable confirmó el 29/11/2026 que los ajustes del tablero se han aplicado; la futura iteración Sprint 2 sigue condicionada a la aprobación del profesor. |
 
-### 4.1 Ajustes de GitHub Projects antes de la entrega
+### 4.1 Ajustes de GitHub Projects realizados
 
 El Product Backlog de `docs/PRODUCT_BACKLOG.md` prevalece para la prioridad y el alcance. La revisión del tablero detectó los siguientes valores que deben quedar alineados:
 
@@ -85,7 +85,7 @@ El Product Backlog de `docs/PRODUCT_BACKLOG.md` prevalece para la prioridad y el
 | #52 SAPO-031 — Normalización | Alta | Incremento |
 | #53 SAPO-032 — Interfaces y salidas | Alta | Incremento |
 
-Además, #51, #54, #55 y #56 aparecen asignadas actualmente a Sprint 1, aunque no pertenecen a las cuatro historias del Sprint Backlog aprobado. Deben retirarse esas cuatro asignaciones; #51 se propone para Sprint 2 y #54–56 quedan sin iteración como trabajo técnico complementario. Tras la aprobación del profesor, crear la iteración Sprint 2 (01–14/12/2026) y asignar #2 y #51. Confirmar que #1, #3, #48 y #50 figuran como Finalizado/Done y asignadas a Sprint 1. La edición de campos personalizados de GitHub Projects queda pendiente de ejecución en la interfaz del tablero.
+El responsable confirmó el 29/11/2026 que los ajustes de campos Prioridad/Alcance se han aplicado en el tablero conforme a los valores de la tabla anterior. También confirmó la corrección de las iteraciones: #51 se ha retirado de Sprint 1 y queda propuesta para Sprint 2 una vez aprobada; #54, #55 y #56 se han retirado de Sprint 1 y quedan sin iteración, como trabajo técnico complementario. Las cuatro historias aprobadas (#1, #3, #48 y #50) se mantienen como Finalizado/Done en Sprint 1. La creación formal de Sprint 2 y la asignación de #2 y #51 quedan condicionadas a la aprobación del profesor.
 
 ## 5. Avance global
 
@@ -115,13 +115,13 @@ El resultado esperado es una API Node.js/Express mínima conectada a `sapo_db`, 
 - Entorno: [docs/ENVIRONMENT.md](ENVIRONMENT.md)
 - Checklist de seguridad: [docs/SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md)
 - Informe técnico de migración: [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md)
-- Vídeo de cierre (máximo cinco minutos): **pendiente de grabación, publicación e incorporación del enlace accesible**.
+- Vídeo de cierre (máximo cinco minutos): https://youtu.be/2A_PbxtvO3E (enlace facilitado por el responsable; publicación comprobada por este).
 
 ## 8. Conclusión
 
 El Sprint 1 ha completado las cuatro historias de preparación seleccionadas y ha dejado versionadas las bases documentales para iniciar el desarrollo del backend. Se mantienen pendientes los requisitos de diseño formal de normalización e interfaces, la carga reproducible de catálogos, la disponibilidad de herramientas de desarrollo y la prueba de restauración aislada.
 
-El cierre formal se realizará el 30/11/2026, tras actualizar el tablero, grabar y publicar el vídeo de máximo cinco minutos e incorporar su enlace. La planificación de Sprint 2 se presenta como propuesta para aprobación y no como iteración ya autorizada.
+El vídeo de cierre ya está grabado y publicado, y su enlace se incorpora en este informe. Según confirmación del responsable, los ajustes del tablero también se han realizado. El cierre formal de la iteración se efectuará el 30/11/2026. La planificación de Sprint 2 se presenta como propuesta para aprobación y no como iteración ya autorizada.
 
 ---
 
