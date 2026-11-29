@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Dejo documentado cómo preparar los registros de entidades vinculadas que deben existir antes de ejecutar el circuito de personas e incidencias. Mantengo separados el esquema SQL y los datos iniciales para poder crear y probar la base de forma controlada. El diseño global y las dependencias entre entidades se describen en [docs/DATABASE_DESIGN.md](../../docs/DATABASE_DESIGN.md), único documento de referencia del modelo. Las reglas de alcance y continuidad están en [docs/PROJECT_BASELINE.md](../../docs/PROJECT_BASELINE.md).
+Este documento describe la preparación de los registros de entidades vinculadas necesarios para ejecutar el circuito de personas e incidencias. El esquema SQL y los datos iniciales se gestionan por separado para permitir la creación y validación controladas de la base. El diseño global y las dependencias entre entidades se describen en [docs/DATABASE_DESIGN.md](../../docs/DATABASE_DESIGN.md), único documento de referencia del modelo. Las reglas de alcance y continuidad se recogen en [docs/PROJECT_BASELINE.md](../../docs/PROJECT_BASELINE.md).
 
 ## 2. Reglas de preparación
 
@@ -12,7 +12,7 @@ Dejo documentado cómo preparar los registros de entidades vinculadas que deben 
 - Preparar cargas idempotentes para que puedan ejecutarse más de una vez sin duplicar registros.
 - Mantener separados los datos de catálogo y los registros creados mediante operaciones de la aplicación.
 - No incluir contraseñas en texto plano ni credenciales reales.
-- Probar cualquier nueva carga en una base aislada antes de utilizarla en mi instancia local.
+- Validar cualquier nueva carga en una base aislada antes de utilizarla en la base local de desarrollo.
 
 ## 3. Orden de preparación previsto
 
@@ -36,7 +36,7 @@ Este orden es una guía de dependencias, no una indicación para volver a insert
 
 ## 4. Estado histórico de los datos en la instancia original — 26/11/2026
 
-He comprobado en pgAdmin que mi base `sapo_db` contiene:
+La consulta realizada en pgAdmin sobre la instancia histórica `sapo_db` el 26/11/2026 devolvió los siguientes recuentos:
 
 | Tabla | Registros |
 |---|---:|
@@ -77,19 +77,19 @@ Los recuentos acreditan la presencia de registros vinculados de catálogo en la 
 
 ## 6. Datos iniciales del esquema
 
-El esquema de referencia contempla los registros iniciales de perfiles, estados y transiciones. La organización y los siete tipos de incidente que aparecen en mi instancia local deben conservarse o poder reproducirse mediante una carga específica. Para ello revisaré el Query History de pgAdmin y los scripts de preparación anteriores.
+El esquema de referencia contempla los registros iniciales de perfiles, estados y transiciones. La organización y los siete tipos de incidente existentes en la instancia histórica deben conservarse y poder reproducirse mediante una carga específica. Su procedencia se debe contrastar con el Query History de pgAdmin y con los scripts de preparación disponibles.
 
 ## 7. Carga reproducible
 
-Cuando haya recuperado el origen de los registros, versionaré el mecanismo correspondiente dentro de este directorio. Si no puedo recuperar el script original, prepararé una carga equivalente tras verificar columnas, restricciones y reglas de negocio.
+Una vez identificada la procedencia de los registros, el mecanismo de carga correspondiente se incorporará a este directorio. Si no se localiza el script original, se preparará una carga equivalente tras verificar las columnas, restricciones y reglas de negocio.
 
-Antes de utilizarla:
-1. la ejecutaré en una base de pruebas;
-2. comprobaré que no duplica registros si se repite;
-3. comprobaré que respeta las claves foráneas y los valores únicos;
-4. compararé los recuentos antes y después;
-5. documentaré el resultado y enlazaré el commit a la tarea técnica.
+Antes de su utilización, la carga deberá:
+1. ejecutarse en una base de pruebas;
+2. demostrar que no duplica registros al repetirse;
+3. respetar las claves foráneas y los valores únicos;
+4. permitir la comparación de recuentos antes y después;
+5. dejar documentados los resultados y el commit asociado a la tarea técnica.
 
 ## 8. Tarea de seguimiento
 
-La investigación queda registrada en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51), relacionada con SAPO-003. No volveré a insertar los siete tipos ni la organización en mi base local como parte de esta investigación.
+La investigación está registrada en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51), relacionada con SAPO-003. Durante esta investigación no deben volver a insertarse los siete tipos ni la organización en la base local, ya que esos registros ya están presentes.
