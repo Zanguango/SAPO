@@ -17,14 +17,14 @@ Los resultados de las comprobaciones individuales de comandos se detallan en el 
 
 ## 2. Requisitos previos para el desarrollo
 
-Para desarrollar y ejecutar el prototipo necesitaré:
+El desarrollo y la ejecución del prototipo requieren:
 - PostgreSQL y la base sapo_db.
 - pgAdmin o un cliente PostgreSQL equivalente.
 - Node.js y npm para instalar dependencias y ejecutar la futura API.
 - Git para trabajar con el repositorio.
 - Un navegador web moderno para probar la interfaz.
 
-Antes de iniciar el backend instalaré o configuraré las herramientas necesarias y comprobaré cada comando por separado en CMD o PowerShell. En las comprobaciones actuales, node, npm, git y psql no están disponibles como comandos:
+Antes de iniciar el desarrollo del backend, las herramientas necesarias deberán estar instaladas o accesibles desde CMD o PowerShell. Las comprobaciones registradas el 26/11/2026 mostraron que `node`, `npm`, `git` y `psql` no estaban disponibles como comandos:
 
 ```powershell
 node --version
@@ -42,7 +42,7 @@ SELECT current_database(), current_schema();
 
 ## 3. Comprobación histórica de la base de datos — 26/11/2026 (antes de la migración)
 
-He ejecutado una consulta de verificación en pgAdmin 4, conectado a sapo_db. El resultado mostrado es:
+La consulta de verificación ejecutada en pgAdmin 4 sobre la instancia histórica `sapo_db` el 26/11/2026 devolvió los siguientes resultados:
 
 | Indicador | Resultado |
 |---|---:|
@@ -87,22 +87,19 @@ Los recuentos coinciden con los resultados obtenidos en la copia migrada antes d
 
 ## 4. Disponibilidad de herramientas de línea de comandos — 26/11/2026
 
-He consultado Help → About en pgAdmin y he confirmado la versión 9.19 (Desktop), con Python 3.13.14 y Electron 45.2.3. Esta captura completa el inventario de pgAdmin.
+La información de Help → About de pgAdmin registra la versión 9.19 (Desktop), Python 3.13.14 y Electron 45.2.3. Estos datos completan el inventario del entorno de administración.
 
-He comprobado por separado que `node`, `npm` y `git` no se reconocen en CMD; se conservan las capturas individuales como evidencia. También he ejecutado `psql --version` por separado y tampoco se reconoce como comando. Esto puede significar que las herramientas no están instaladas o que sus directorios no están configurados en PATH. Antes del desarrollo del backend habrá que instalar Node.js y Git o corregir PATH; para usar `psql`, habrá que instalar las herramientas cliente o añadir su carpeta `bin` al PATH.
+Las comprobaciones individuales en CMD mostraron que `node`, `npm` y `git` no se reconocían como comandos; también se comprobó que `psql --version` no estaba disponible. Las capturas correspondientes se conservan como evidencia. Esto puede significar que las herramientas no están instaladas o que sus directorios no están configurados en PATH. Antes del desarrollo del backend habrá que instalar Node.js y Git o corregir PATH; para usar `psql`, habrá que instalar las herramientas cliente o añadir su carpeta `bin` al PATH.
 
 ## 5. Trabajo previo al Sprint 1
 
 Antes de iniciar el Sprint 1 ya existían el modelo SQL y la instancia local histórica `sapo_db`; ese trabajo constituye la situación de partida y no se contabiliza como esfuerzo de Sprint 1. La fecha exacta de su preparación no se reconstruye retrospectivamente. El diseño está descrito en [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md), único documento de referencia del modelo. El SQL canónico actual se conserva en `database/schema/SAPO_SCHEMA.sql`; el script incremental está en `database/migrations/`. La base activa `sapo_db` procede de la copia restaurada y migrada, mientras que la instancia histórica se conserva como `sapo_db_original_20261128`. Las decisiones de alcance y continuidad están en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
-Durante el Sprint 1 he documentado el circuito práctico, verificado la instancia local y definido cómo preparar datos ficticios relacionados. El registro de esas actividades está en [docs/SPRINT_1_WORKLOG.md](SPRINT_1_WORKLOG.md).
+Durante el Sprint 1 se documentaron el circuito práctico, el estado de la instancia local y los criterios para preparar datos ficticios relacionados. El registro de esas actividades está en [docs/SPRINT_1_WORKLOG.md](SPRINT_1_WORKLOG.md).
 
 ## 6. Variables de entorno del futuro backend
 
-He preparado backend/.env.example como plantilla de nombres de configuración. Cuando implemente la API:
-1. Copiaré el ejemplo a un archivo local .env.
-2. Completaré los valores únicamente en ese archivo local.
-3. No subiré .env, contraseñas, tokens ni secretos a GitHub.
+La plantilla `backend/.env.example` contiene los nombres de configuración previstos para la API. Cuando se implemente el backend, se utilizará un archivo local `.env` creado a partir de esa plantilla. Los valores locales no se incorporarán al repositorio; tampoco se versionarán contraseñas, tokens ni otros secretos.
 
 Variables previstas:
 - PORT: puerto HTTP de la API.
@@ -116,10 +113,10 @@ El archivo de ejemplo contiene valores de muestra, no credenciales reales. Todav
 
 ## 7. Datos iniciales ficticios
 
-Mantendré los scripts de datos iniciales separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La base activa `sapo_db` contiene una organización, siete tipos de incidente, cuatro estados y cinco transiciones, verificados el 28/11/2026 después de la migración y del cambio de nombre. El mecanismo idempotente para reproducir la organización y los tipos de incidente aún no está implementado; se abordará en la tarea técnica #51 y se probará primero en una copia aislada.
+Los scripts de datos iniciales se mantendrán separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La base activa `sapo_db` contiene una organización, siete tipos de incidente, cuatro estados y cinco transiciones, verificados el 28/11/2026 después de la migración y del cambio de nombre. El mecanismo idempotente para reproducir la organización y los tipos de incidente aún no está implementado; se abordará en la tarea técnica #51 y se probará primero en una copia aislada.
 
 La secuencia de preparación está documentada en database/seeds/README.md.
 
 ## 8. Arranque de la aplicación
 
-Todavía no puedo proporcionar comandos de ejecución del producto: el backend y el frontend no están implementados. Cuando cree el proyecto Node.js/Express y la interfaz, completaré este apartado con instalación de dependencias, configuración local y comandos de arranque verificados.
+Los comandos de ejecución del producto quedan pendientes de la implementación del backend y del frontend. Una vez disponibles, este apartado incorporará los requisitos de instalación, la configuración local y los comandos de arranque verificados.
