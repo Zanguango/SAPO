@@ -66,7 +66,7 @@ El ensayo de migración se considera satisfactorio en la copia restaurada. La co
 | Normalización | No existe todavía justificación formal por relación de 1FN, 2FN y 3FN. | SAPO-031 (#52) permanece abierta. |
 | Diseño de interfaces | No se ha acreditado el modelado del 50 % de pantallas ni de las salidas. | SAPO-032 (#53) permanece abierta. |
 | Copia y restauración | Existe backup post-migración, pero no se ha documentado una restauración de prueba posterior. | SAPO-029 (#49) permanece abierta; debe probarse en instancia aislada. |
-| GitHub Projects | Se detectaron desajustes iniciales entre campos Prioridad/Alcance, iteraciones y el Product Backlog. | El responsable confirmó el 29/11/2026 que los ajustes del tablero se han aplicado; la futura iteración Sprint 2 sigue condicionada a la aprobación del profesor. |
+| GitHub Projects | Se detectaron desajustes iniciales entre campos Prioridad/Alcance, iteraciones y el Product Backlog. | Los campos e iteraciones se ajustaron el 29/11/2026 conforme al Product Backlog; la futura iteración Sprint 2 sigue condicionada a la aprobación del profesor. |
 
 ### 4.1 Ajustes de GitHub Projects realizados
 
