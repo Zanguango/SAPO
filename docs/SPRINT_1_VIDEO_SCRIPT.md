@@ -13,7 +13,7 @@
 3. Preparar las páginas del repositorio: README, arquitectura, diseño de datos, entorno, checklist de seguridad y registro del Sprint 1.
 4. En pgAdmin mostrar únicamente consultas de recuentos estructurales y de catálogos. No abrir filas de personas o incidencias ni mostrar datos reales.
 5. Tener preparada la carpeta `SAPO_BACKUPS` para mostrar el archivo `sapo_db_post_migracion_20261128.backup` (168 KB).
-6. Corregir los campos Prioridad/Alcance antes de grabar. Retirar Sprint 1 de #51 y #54–56; no mostrar asignaciones que sigan mal configuradas. La iteración Sprint 2 y las asignaciones #2/#51 solo se incorporarán tras aprobación del profesor.
+6. Antes de la grabación, alinear los campos Prioridad/Alcance con el Product Backlog y retirar Sprint 1 de #51 y #54–56. #51 queda propuesta para Sprint 2; #54–56, sin iteración. La creación formal de Sprint 2 y la asignación de #2/#51 quedan condicionadas a la aprobación del profesor.
 7. Grabar pantalla completa o ventana del navegador con el cursor visible. Usar zoom suficiente para que los nombres de archivos y tablas se lean.
 
 ## Guion cronometrado
@@ -91,8 +91,10 @@
 - [ ] No aparecen datos personales reales, credenciales, tokens ni secretos.
 - [ ] No se afirma que exista una aplicación funcional, CRUD, login o conexión backend operativa.
 - [ ] Se denomina Sprint 2 «propuesta» si aún no hay aprobación del profesor.
-- [ ] El vídeo se publica en una ubicación accesible para el profesor y se copia el enlace en el informe PDF.
+- [x] El vídeo se ha publicado y el enlace se ha incorporado al informe PDF: https://youtu.be/2A_PbxtvO3E
 
 ## Enlace de publicación
 
-**URL accesible del vídeo:** pendiente de grabación y publicación.
+**URL del vídeo publicado:** https://youtu.be/2A_PbxtvO3E
+
+El enlace ha sido facilitado por el responsable y su publicación ha sido comprobada por este.
