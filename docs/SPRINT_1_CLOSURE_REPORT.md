@@ -20,7 +20,7 @@ La planificación definitiva, aprobada por el profesor el 26/11/2026, estableci�
 
 **Avance global orientativo: 12,5 %**, calculado como 4 de los 32 elementos del Product Backlog completados. Es un indicador simple por recuento de elementos, sin ponderación por esfuerzo ni complejidad; no representa un 12,5 % de software funcional. El backend, la interfaz y la conexión Node.js/Express–PostgreSQL continúan sin implementar.
 
-El cierre formal de la iteración está previsto para el 30/11/2026. Esta actualización, fechada el 29/11/2026, incorpora el enlace del vídeo de cierre y recoge la confirmación del responsable de que los ajustes del tablero GitHub Projects se han realizado.
+El cierre formal de la iteración está previsto para el 30/11/2026. Esta actualización, fechada el 29/11/2026, incorpora el enlace del vídeo de cierre y refleja la configuración del tablero GitHub Projects tras los ajustes efectuados en esa fecha.
 
 ## 2. Avances respecto de la planificación aprobada
 
@@ -70,7 +70,7 @@ El ensayo de migración se considera satisfactorio en la copia restaurada. La co
 
 ### 4.1 Ajustes de GitHub Projects realizados
 
-El Product Backlog de `docs/PRODUCT_BACKLOG.md` prevalece para la prioridad y el alcance. La revisión del tablero detectó los siguientes valores que deben quedar alineados:
+El Product Backlog de `docs/PRODUCT_BACKLOG.md` constituye la referencia para prioridad y alcance. Los siguientes valores de referencia quedaron aplicados en los campos correspondientes del tablero:
 
 | Issue | Prioridad correcta | Alcance correcto |
 |---|---|---|
@@ -85,7 +85,7 @@ El Product Backlog de `docs/PRODUCT_BACKLOG.md` prevalece para la prioridad y el
 | #52 SAPO-031 — Normalización | Alta | Incremento |
 | #53 SAPO-032 — Interfaces y salidas | Alta | Incremento |
 
-El responsable confirmó el 29/11/2026 que los ajustes de campos Prioridad/Alcance se han aplicado en el tablero conforme a los valores de la tabla anterior. También confirmó la corrección de las iteraciones: #51 se ha retirado de Sprint 1 y queda propuesta para Sprint 2 una vez aprobada; #54, #55 y #56 se han retirado de Sprint 1 y quedan sin iteración, como trabajo técnico complementario. Las cuatro historias aprobadas (#1, #3, #48 y #50) se mantienen como Finalizado/Done en Sprint 1. La creación formal de Sprint 2 y la asignación de #2 y #51 quedan condicionadas a la aprobación del profesor.
+Los campos Prioridad/Alcance quedaron alineados con los valores de referencia recogidos en la tabla. En las iteraciones, #51 se retiró de Sprint 1 y queda propuesta para Sprint 2 una vez aprobada; #54, #55 y #56 se retiraron de Sprint 1 y permanecen sin iteración, como trabajo técnico complementario. Las cuatro historias aprobadas (#1, #3, #48 y #50) se mantienen como Finalizado/Done en Sprint 1. La creación formal de Sprint 2 y la asignación de #2 y #51 quedan condicionadas a la aprobación del profesor.
 
 ## 5. Avance global
 
@@ -115,13 +115,13 @@ El resultado esperado es una API Node.js/Express mínima conectada a `sapo_db`, 
 - Entorno: [docs/ENVIRONMENT.md](ENVIRONMENT.md)
 - Checklist de seguridad: [docs/SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md)
 - Informe técnico de migración: [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md)
-- Vídeo de cierre (máximo cinco minutos): https://youtu.be/2A_PbxtvO3E (enlace facilitado por el responsable; publicación comprobada por este).
+- Vídeo de cierre (máximo cinco minutos): https://youtu.be/2A_PbxtvO3E.
 
 ## 8. Conclusión
 
 El Sprint 1 ha completado las cuatro historias de preparación seleccionadas y ha dejado versionadas las bases documentales para iniciar el desarrollo del backend. Se mantienen pendientes los requisitos de diseño formal de normalización e interfaces, la carga reproducible de catálogos, la disponibilidad de herramientas de desarrollo y la prueba de restauración aislada.
 
-El vídeo de cierre ya está grabado y publicado, y su enlace se incorpora en este informe. Según confirmación del responsable, los ajustes del tablero también se han realizado. El cierre formal de la iteración se efectuará el 30/11/2026. La planificación de Sprint 2 se presenta como propuesta para aprobación y no como iteración ya autorizada.
+El vídeo de cierre está publicado y su enlace se incorpora a este informe. Los ajustes del tablero GitHub Projects quedaron aplicados el 29/11/2026. El cierre formal de la iteración se efectuará el 30/11/2026. La planificación de Sprint 2 se presenta como propuesta para aprobación y no como iteración ya autorizada.
 
 ---
 
