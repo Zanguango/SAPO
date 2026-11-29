@@ -2,7 +2,7 @@
 
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Duración objetivo:** 4 minutos y 50 segundos (máximo permitido: 5 minutos)  
-**Fecha prevista de grabación:** antes del cierre formal del 30/11/2026  
+**Estado del vídeo:** grabado y publicado; enlace incorporado al informe de cierre.  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -13,7 +13,7 @@
 3. Preparar las páginas del repositorio: README, arquitectura, diseño de datos, entorno, checklist de seguridad y registro del Sprint 1.
 4. En pgAdmin mostrar únicamente consultas de recuentos estructurales y de catálogos. No abrir filas de personas o incidencias ni mostrar datos reales.
 5. Tener preparada la carpeta `SAPO_BACKUPS` para mostrar el archivo `sapo_db_post_migracion_20261128.backup` (168 KB).
-6. Antes de la grabación, alinear los campos Prioridad/Alcance con el Product Backlog y retirar Sprint 1 de #51 y #54–56. #51 queda propuesta para Sprint 2; #54–56, sin iteración. La creación formal de Sprint 2 y la asignación de #2/#51 quedan condicionadas a la aprobación del profesor.
+6. Antes de grabar se alinearon los campos Prioridad/Alcance con el Product Backlog y se retiró Sprint 1 de #51 y #54–56. #51 quedó propuesta para Sprint 2; #54–56, sin iteración. La creación formal de Sprint 2 y la asignación de #2/#51 quedaron condicionadas a la aprobación del profesor.
 7. Grabar pantalla completa o ventana del navegador con el cursor visible. Usar zoom suficiente para que los nombres de archivos y tablas se lean.
 
 ## Guion cronometrado
