@@ -22,7 +22,7 @@ Cuando dos documentos parezcan contradecirse, aplicar este orden:
 7. **Histórico del Product Backlog del 17/11/2026:** `SAPO_Product_Backlog.xlsx`, `SAPO_Product_Backlog.csv` y `SAPO_Product_Backlog_Entrega.pdf` son snapshots históricos y no la fuente vigente. El Excel/CSV y el PDF no coinciden en varios campos de alcance; la propuesta aprobada, los requisitos oficiales y el Product Backlog actual prevalecen.
 8. **Prototipo anterior:** `sapo.zip` contiene un frontend y un backend antiguos basados en SQLite. Es referencia histórica, no la arquitectura vigente PostgreSQL/Node.js prevista para 47GIIN. El RAR de la actividad 45GIIN no se ha vuelto a extraer en esta revisión.
 
-La propuesta describe un plan inicial de sprints hasta enero de 2027. Como el Sprint 1 se replanificó y quedó aprobado para el 19–30 de noviembre, las fechas posteriores deben revisarse y aprobarse de nuevo. No se deben copiar automáticamente las fechas antiguas ni solapar iteraciones.
+La propuesta describe un plan inicial de sprints hasta enero de 2027. Como el Sprint 1 se replanificó y quedó aprobado para el 19–30 de noviembre, las fechas de las iteraciones posteriores se revisan de forma individual. La planificación del Sprint 2 (01–14/12/2026) quedó aprobada el 01/12/2026. No se deben copiar automáticamente las fechas antiguas ni solapar iteraciones.
 
 ## 2. Naturaleza y límites del producto
 
