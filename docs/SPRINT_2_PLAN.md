@@ -1,11 +1,12 @@
-# Planificación propuesta del Sprint 2 — S.A.P.O.
+# Planificación aprobada del Sprint 2 — S.A.P.O.
 
-<small>**Estado:** propuesta para aprobación del profesor. No iniciar el periodo como sprint aprobado hasta obtener su validación.</small>
+<small>**Estado:** aprobada por el profesor el 01/12/2026, en la evaluación del artefacto «Cierre iteración 1 + Planificación iteración 2».</small>
 
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Responsable:** Ignacio Teruel Cuartero  
 **Fecha de preparación:** 28/11/2026  
+**Fecha de aprobación:** 01/12/2026  
 **Periodo propuesto:** 01/12/2026–14/12/2026 (14 días naturales)  
 **Esfuerzo estimado:** 14 horas  
 **Repositorio:** https://github.com/Zanguango/SAPO  
@@ -39,7 +40,7 @@ Al cierre del sprint se espera disponer de:
 - **Duración:** 14 días naturales, dentro del intervalo de 7 a 21 días indicado por la asignatura.
 - **Esfuerzo estimado:** 14 horas de trabajo individual.
 
-Las fechas quedan condicionadas a la aprobación del profesor. La planificación no reutiliza las fechas antiguas de la propuesta inicial.
+La planificación fue aprobada por el profesor el 01/12/2026. El periodo 01–14/12/2026 queda autorizado como Sprint 2. La planificación no reutiliza las fechas antiguas de la propuesta inicial.
 
 ## 4. Sprint Backlog
 
