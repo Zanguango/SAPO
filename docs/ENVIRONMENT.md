@@ -107,6 +107,23 @@ Node.js 26.14.0 pertenece a la línea **26.x Lithium**, clasificada como LTS por
 
 Fuentes de versión y estado LTS: [Node.js v26.14.0](https://nodejs.org/en/download/archive/v26.14.0) · [Calendario oficial de versiones](https://nodejs.org/en/about/previous-releases).
 
+### 4.2. Inicialización de la API y prueba del endpoint de estado — 02/12/2026
+
+Se inicializó el proyecto Node.js en `backend/` mediante npm y se incorporó Express como dependencia. La instalación añadió 65 paquetes, auditó 66 y no informó vulnerabilidades en esa ejecución. El manifiesto declara Express `^5.3.0`.
+
+La aplicación se organizó de acuerdo con la arquitectura por capas:
+
+- `backend/src/index.js`: punto de entrada y arranque del servidor HTTP.
+- `backend/src/app.js`: configuración de Express, middleware JSON y tratamiento de rutas no encontradas.
+- `backend/src/routes/health.routes.js`: definición de la ruta GET de estado.
+- `backend/src/controllers/health.controller.js`: respuesta del endpoint de estado.
+
+Se configuraron los scripts npm `dev` (`node --watch src/index.js`) y `start` (`node src/index.js`). La ejecución local mediante `npm run dev` inició el servidor en el puerto 3000. La petición manual `GET http://localhost:3000/api/health` devolvió una respuesta JSON con `status: "ok"`, `service: "sapo-api"` y marca temporal ISO 8601; la comprobación se realizó desde el navegador el 02/12/2026.
+
+**Resultado para SAPO-002:** T2 — inicialización del proyecto, incorporación de Express, configuración de scripts y estructura mínima — completada con una prueba local de arranque y respuesta HTTP.
+
+**Límite de esta prueba:** el endpoint solo acredita que la API HTTP está operativa. No consulta PostgreSQL, no comprueba credenciales ni verifica el estado de la base `sapo_db`; esos trabajos permanecen en T3–T6.
+
 ## 5. Trabajo previo al Sprint 1
 
 Antes de iniciar el Sprint 1 ya existían el modelo SQL y la instancia local histórica `sapo_db`; ese trabajo constituye la situación de partida y no se contabiliza como esfuerzo de Sprint 1. La fecha exacta de su preparación no se reconstruye retrospectivamente. El diseño está descrito en [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md), único documento de referencia del modelo. El SQL canónico actual se conserva en `database/schema/SAPO_SCHEMA.sql`; el script incremental está en `database/migrations/`. La base activa `sapo_db` procede de la copia restaurada y migrada, mientras que la instancia histórica se conserva como `sapo_db_original_20261128`. Las decisiones de alcance y continuidad están en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
