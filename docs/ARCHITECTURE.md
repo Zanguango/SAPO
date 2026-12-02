@@ -37,7 +37,7 @@ Presenta los formularios y vistas de consulta del prototipo. Recoge entradas del
 
 ### API REST
 
-Implementada previsiblemente con Node.js y Express. Expone los endpoints del circuito de personas e incidencias, recibe las peticiones de la interfaz y devuelve respuestas HTTP/JSON. La API constituye el límite de entrada al backend.
+La base ejecutable está iniciada con Node.js y Express. Expone actualmente el endpoint técnico `GET /api/health`, utilizado para verificar el arranque y la respuesta HTTP/JSON. Los endpoints del circuito de personas e incidencias todavía están pendientes. La API constituye el límite de entrada al backend.
 
 ### Middleware de autenticación y autorización
 
@@ -89,4 +89,4 @@ Los scripts de esquema y de carga se mantienen separados. El esquema canónico e
 
 ## 6. Estado de implementación
 
-En el Sprint 1 se han documentado la arquitectura lógica y la estructura inicial del repositorio. En este momento, el backend Node.js/Express, los endpoints, la autenticación, las operaciones CRUD, el scheduler, los informes, la estadística y la conexión con PostgreSQL todavía no están implementados por el mero hecho de estar representados en este diseño. Su desarrollo se distribuirá entre los sprints posteriores según el Product Backlog y la planificación aprobada.
+En el Sprint 1 se documentaron la arquitectura lógica y la estructura inicial del repositorio. El 02/12/2026 se inicializó el backend Node.js/Express y se verificó localmente el arranque del servidor y el endpoint técnico `GET /api/health`. Esta comprobación no incluye acceso a datos. La conexión PostgreSQL, la autenticación, los permisos, los CRUD, el scheduler, los informes y la estadística siguen pendientes de implementación y se desarrollarán según el Product Backlog y las planificaciones aprobadas.
