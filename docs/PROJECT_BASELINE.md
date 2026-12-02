@@ -3,7 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 28/11/2026  
+**Revisión de coherencia:** 02/12/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -176,13 +176,21 @@ La plantilla de solicitud de cambios debe replicarse para cada cambio: fecha de 
 
 Cada historia debe tener criterios de aceptación verificables. Cada tarea debe tener estimación de esfuerzo, resultado y evidencia. No se asignan fechas retrospectivas a trabajos anteriores ni se declara funcional una capa que solo está documentada.
 
-## 10. Estado de referencia a 28/11/2026
+### Criterio de desglose y trazabilidad (evaluación del profesor, 01/12/2026)
+
+La evaluación del artefacto «Cierre iteración 1 + Planificación iteración 2» obtuvo el resultado **APROBADO**. El profesor consideró correctos los avances reflejados en el documento y en el vídeo, y correcta la planificación de la siguiente iteración. No se indicó una calificación numérica.
+
+Como pauta para el trabajo futuro, cuando una tarea incluida en la descomposición técnica necesite más trazabilidad que una casilla de verificación, se creará una **sub-issue** vinculada a la issue principal. El commit que integre los cambios deberá enlazarse a esa sub-issue, para conservar la relación entre el trabajo concreto, su evidencia y el elemento de backlog al que contribuye.
+
+La creación de sub-issues es condicional, no automática: se mantendrán las tareas en checklist cuando su seguimiento y verificación dentro de la issue principal sean suficientes. No se creará una sub-issue por cada paso técnico ni por cada casilla sin una necesidad real de seguimiento independiente.
+
+## 10. Estado de referencia a 02/12/2026
 
 - Propuesta final: entregada el 10/11/2026.
 - Evaluación de la propuesta en segunda instancia: APROBADO el 12/11/2026, con observación sobre disponer de datos de entidades vinculadas.
 - Sprint 1: planificación definitiva del 19 al 30/11/2026, 14 horas; planificación aprobada por el profesor el 26/11/2026.
 - Historias de Sprint 1 marcadas Done en GitHub: SAPO-001, SAPO-003, SAPO-028 y SAPO-030.
-- Cierre formal del Sprint 1: pendiente del 30/11/2026, con informe PDF, planificación de la siguiente iteración y vídeo de máximo cinco minutos.
+- Cierre del Sprint 1: el informe PDF, la planificación de la siguiente iteración y el vídeo se presentaron el 29/11/2026. El profesor evaluó el artefacto el 01/12/2026 con resultado **APROBADO** y consideró correctos tanto el documento como el vídeo.
 - Tarea técnica #51: abierta, para recuperar/reproducir la organización y los siete tipos de incidente mediante una carga idempotente y sin duplicados.
 - Tarea técnica #54: cerrada tras comparar el primer estado estructural de la instancia local con el diseño anterior.
 - Tarea técnica #55: cerrada tras validar la creación desde cero del esquema canónico y la batería de integridad en CI PostgreSQL 18.7.
@@ -195,7 +203,7 @@ Cada historia debe tener criterios de aceptación verificables. Cada tarea debe 
 - **Backup posterior a la migración:** se comprobó en el Explorador de Windows la existencia de `sapo_db_post_migracion_20261128.backup`, con un tamaño de 168 KB y fecha de modificación 28/11/2026 a las 18:58. La carpeta visible es `…\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS`; la captura no muestra los directorios anteriores a `VIU`. El archivo es posterior a la migración y a las pruebas, y anterior al cambio de nombre.
 - Node.js, npm, Git y el cliente `psql`: no reconocidos como comandos en CMD en las comprobaciones del 26/11; instalar o corregir PATH antes de desarrollar el backend.
 - Backend, frontend y conexión Node.js/Express–PostgreSQL: todavía no implementados.
-- La planificación de Sprint 2 (01–14/12/2026) se ha preparado como propuesta para aprobación; incluye SAPO-002 y la tarea técnica #51, con una estimación conjunta de 14 horas. No debe tratarse como sprint aprobado hasta su validación por el profesor.
+- Sprint 2: la planificación del periodo 01–14/12/2026 fue aprobada por el profesor el 01/12/2026 como parte de la evaluación del cierre de Sprint 1 y la planificación de la iteración 2. Incluye SAPO-002 y la tarea técnica #51, con una estimación conjunta de 14 horas.
 - La base `sapo_db` es la instancia de desarrollo vigente. No se debe eliminar ni sobrescribir `sapo_db_original_20261128` mientras no exista una política de conservación y un backup externo verificado.
 
 ## 11. Pautas de continuidad
