@@ -8,12 +8,18 @@ SAPO/
 ├── .gitignore
 ├── backend/
 │   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
 │   └── src/
+│       ├── app.js
+│       ├── index.js
 │       ├── config/.gitkeep
-│       ├── controllers/.gitkeep
+│       ├── controllers/
+│       │   └── health.controller.js
 │       ├── middleware/.gitkeep
 │       ├── repositories/.gitkeep
-│       ├── routes/.gitkeep
+│       ├── routes/
+│       │   └── health.routes.js
 │       └── services/.gitkeep
 ├── database/
 │   ├── schema/
@@ -55,10 +61,11 @@ SAPO/
 | Ruta | Responsabilidad y estado |
 |---|---|
 | `backend/src/config/` | Configuración de la API y acceso a variables de entorno. La conexión aún está pendiente de implementación (SAPO-002). |
-| `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso; estructura preparada, sin controladores funcionales. |
+| `backend/src/app.js` y `backend/src/index.js` | Configuración de Express y punto de entrada del servidor HTTP; arranque local verificado el 02/12/2026. |
+| `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso; contiene el controlador técnico `health.controller.js`. Los controladores funcionales del dominio siguen pendientes. |
 | `backend/src/middleware/` | Autenticación, autorización y tratamiento transversal; estructura preparada, sin middleware funcional. |
 | `backend/src/repositories/` | Acceso a datos PostgreSQL; estructura preparada, sin repositorios funcionales. |
-| `backend/src/routes/` | Definición de endpoints de la API REST; estructura preparada, sin rutas funcionales. |
+| `backend/src/routes/` | Definición de endpoints de la API REST; contiene `health.routes.js` para la ruta técnica `GET /api/health`. Las rutas de negocio siguen pendientes. |
 | `backend/src/services/` | Reglas de negocio y coordinación de operaciones; estructura preparada, sin servicios funcionales. |
 | `database/schema/` | Contiene el esquema canónico versionado `SAPO_SCHEMA.sql`, validado desde una base PostgreSQL 18.7 vacía. |
 | `database/migrations/` | Contiene el script incremental usado en el ensayo aislado y en la copia que posteriormente quedó activa como `sapo_db`. |
@@ -79,3 +86,4 @@ SAPO/
 - La base de desarrollo activa es `sapo_db`, que procede de una restauración migrada y verificada. La instancia histórica se conserva como `sapo_db_original_20261128`, con conexiones deshabilitadas.
 - Cualquier modificación del esquema debe vincularse a un requisito o historia y registrarse mediante una migración revisada y versionada.
 - Añadir código cuando se implemente cada componente; no crear lógica vacía para simular funcionalidad.
+- La ruta técnica `GET /api/health` solo comprueba la disponibilidad HTTP de la API; no debe interpretarse como una comprobación de conexión PostgreSQL.
