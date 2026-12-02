@@ -1,6 +1,6 @@
 # Entorno de desarrollo — S.A.P.O.
 
-## 1. Inventario del entorno (comprobación del 26/11/2026)
+## 1. Inventario del entorno (base de datos: 28/11/2026; herramientas: 02/12/2026)
 
 | Componente | Tecnología | Estado comprobado |
 |---|---|---|
@@ -8,12 +8,12 @@
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
 | Base local | `sapo_db`, esquema `public` | Base activa procedente de la copia migrada. Verificación del 28/11: 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones `fn_*`; catálogos: 1 organización, 7 tipos de incidente, 3 perfiles, 4 estados y 5 transiciones. |
-| Backend | JavaScript, Node.js y Express | Tecnología elegida. La API todavía no está implementada. En CMD, node y npm no se reconocieron como comandos el 26/11; instalación o PATH pendiente. |
+| Backend | JavaScript, Node.js y Express | Node.js v26.14.0 (LTS, línea Lithium) y npm 11.21.3 instalados y reconocidos desde CMD el 02/12/2026. La API todavía no está implementada. |
 | Frontend | HTML, CSS y JavaScript | Tecnología prevista; interfaz aún no implementada. |
-| Control de versiones | Git y GitHub | Repositorio público disponible en GitHub. En CMD, git no se reconoció como comando el 26/11; instalación o PATH pendiente. |
+| Control de versiones | Git y GitHub | Git 2.56.1.windows.2 instalado y reconocido desde PowerShell 5.1 el 02/12/2026. Repositorio público disponible en GitHub. |
 | Seguimiento | GitHub Projects | Tablero del proyecto y Sprint 1 configurados. |
 
-Los resultados de las comprobaciones individuales de comandos se detallan en el apartado 4. Que `psql` no se reconozca en CMD no implica que el servidor PostgreSQL no funcione: la conexión con `sapo_db` está confirmada desde pgAdmin 4. La línea base de decisiones y alcance del proyecto se mantiene en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+Las comprobaciones iniciales de comandos del 26/11/2026 se recogen en el apartado 4; la verificación posterior de Node.js, npm y Git se añade en el apartado 4.1. Que `psql` no se reconozca en CMD en la comprobación inicial no implica que el servidor PostgreSQL no funcione: la conexión con `sapo_db` está confirmada desde pgAdmin 4. La línea base de decisiones y alcance del proyecto se mantiene en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
 ## 2. Requisitos previos para el desarrollo
 
@@ -24,7 +24,7 @@ El desarrollo y la ejecución del prototipo requieren:
 - Git para trabajar con el repositorio.
 - Un navegador web moderno para probar la interfaz.
 
-Antes de iniciar el desarrollo del backend, las herramientas necesarias deberán estar instaladas o accesibles desde CMD o PowerShell. Las comprobaciones registradas el 26/11/2026 mostraron que `node`, `npm`, `git` y `psql` no estaban disponibles como comandos:
+Antes de iniciar el desarrollo del backend, las herramientas necesarias deberán estar instaladas o accesibles desde CMD o PowerShell. Las comprobaciones iniciales del 26/11/2026 mostraron que `node`, `npm`, `git` y `psql` no estaban disponibles como comandos. El 02/12/2026 se instalaron y verificaron Node.js, npm y Git, según el apartado 4.1; la disponibilidad de `psql` sigue sin actualizarse y no bloquea la conexión prevista mediante el paquete `pg` del backend:
 
 ```powershell
 node --version
@@ -90,6 +90,22 @@ Los recuentos coinciden con los resultados obtenidos en la copia migrada antes d
 La información de Help → About de pgAdmin registra la versión 9.19 (Desktop), Python 3.13.14 y Electron 45.2.3. Estos datos completan el inventario del entorno de administración.
 
 Las comprobaciones individuales en CMD mostraron que `node`, `npm` y `git` no se reconocían como comandos; también se comprobó que `psql --version` no estaba disponible. Las capturas correspondientes se conservan como evidencia. Esto puede significar que las herramientas no están instaladas o que sus directorios no están configurados en PATH. Antes del desarrollo del backend habrá que instalar Node.js y Git o corregir PATH; para usar `psql`, habrá que instalar las herramientas cliente o añadir su carpeta `bin` al PATH.
+
+### 4.1. Verificación posterior de Node.js, npm y Git — 02/12/2026
+
+Tras la instalación de las herramientas, se verificó su disponibilidad desde terminales nuevas:
+
+| Comando | Resultado | Terminal |
+|---|---|---|
+| `node --version` | `v26.14.0` | CMD |
+| `npm --version` | `11.21.3` | CMD |
+| `git --version` | `git version 2.56.1.windows.2` | Windows PowerShell 5.1 |
+
+Node.js 26.14.0 pertenece a la línea **26.x Lithium**, clasificada como LTS por el proyecto oficial de Node.js. Las tres herramientas se reconocieron correctamente al ejecutar sus comandos de versión. Las capturas de la comprobación se conservaron en el registro de trabajo de la conversación; no contienen rutas de instalación verificadas mediante `where.exe`.
+
+**Resultado para SAPO-002:** T1 — preparación y comprobación de Node.js LTS, npm y Git — completada el 02/12/2026. No implica que el backend, Express, la conexión PostgreSQL ni los CRUD estén implementados.
+
+Fuentes de versión y estado LTS: [Node.js v26.14.0](https://nodejs.org/en/download/archive/v26.14.0) · [Calendario oficial de versiones](https://nodejs.org/en/about/previous-releases).
 
 ## 5. Trabajo previo al Sprint 1
 
