@@ -13,7 +13,9 @@ SAPO/
 │   └── src/
 │       ├── app.js
 │       ├── index.js
-│       ├── config/.gitkeep
+│       ├── config/
+│       │   ├── .gitkeep
+│       │   └── env.js
 │       ├── controllers/
 │       │   └── health.controller.js
 │       ├── middleware/.gitkeep
@@ -60,7 +62,7 @@ SAPO/
 
 | Ruta | Responsabilidad y estado |
 |---|---|
-| `backend/src/config/` | Configuración de la API y acceso a variables de entorno. La conexión aún está pendiente de implementación (SAPO-002). |
+| `backend/src/config/` | Contiene `env.js`, que centraliza la carga de variables desde `.env` con `dotenv` y valida la configuración HTTP/BD. La conexión efectiva a PostgreSQL sigue pendiente (SAPO-002). |
 | `backend/src/app.js` y `backend/src/index.js` | Configuración de Express y punto de entrada del servidor HTTP; arranque local verificado el 02/12/2026. |
 | `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso; contiene el controlador técnico `health.controller.js`. Los controladores funcionales del dominio siguen pendientes. |
 | `backend/src/middleware/` | Autenticación, autorización y tratamiento transversal; estructura preparada, sin middleware funcional. |
