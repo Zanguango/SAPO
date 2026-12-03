@@ -8,7 +8,7 @@
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
 | Base local | `sapo_db`, esquema `public` | Base activa procedente de la copia migrada. Verificación del 28/11: 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones `fn_*`; catálogos: 1 organización, 7 tipos de incidente, 3 perfiles, 4 estados y 5 transiciones. |
-| Backend | JavaScript, Node.js y Express | Node.js v26.14.0 (LTS, línea Lithium) y npm 11.21.3 instalados y reconocidos desde CMD el 02/12/2026. La API todavía no está implementada. |
+| Backend | JavaScript, Node.js y Express | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0 y dotenv 18.0.10. API HTTP inicial operativa con `GET /api/health`; configuración centralizada mediante `src/config/env.js`. La conexión PostgreSQL sigue pendiente. |
 | Frontend | HTML, CSS y JavaScript | Tecnología prevista; interfaz aún no implementada. |
 | Control de versiones | Git y GitHub | Git 2.56.1.windows.2 instalado y reconocido desde PowerShell 5.1 el 02/12/2026. Repositorio público disponible en GitHub. |
 | Seguimiento | GitHub Projects | Tablero del proyecto y Sprint 1 configurados. |
@@ -122,7 +122,19 @@ Se configuraron los scripts npm `dev` (`node --watch src/index.js`) y `start` (`
 
 **Resultado para SAPO-002:** T2 — inicialización del proyecto, incorporación de Express, configuración de scripts y estructura mínima — completada. La prueba final tras la limpieza de los archivos se repitió satisfactoriamente el 03/12/2026. El código y los manifiestos quedaron integrados en la rama `main` mediante el commit [1ffa215](https://github.com/Zanguango/SAPO/commit/1ffa215b1907e7b1bdd25319d8cc78082865a9d7).
 
-**Límite de esta prueba:** el endpoint solo acredita que la API HTTP está operativa. No consulta PostgreSQL, no comprueba credenciales ni verifica el estado de la base `sapo_db`; esos trabajos permanecen en T3–T6.
+**Límite de esta prueba:** el endpoint solo acredita que la API HTTP está operativa. No consulta PostgreSQL, no comprueba credenciales ni verifica el estado de la base `sapo_db`; esos trabajos permanecen en T4–T6.
+
+### 4.3. Configuración de variables de entorno — 03/12/2026
+
+Se incorporó `dotenv@18.0.10` como dependencia del backend. La versión queda fijada en el manifiesto mediante el rango `^18.0.10` y en `package-lock.json` mediante la resolución exacta a `18.0.10`, con registro de descarga en `registry.npmjs.org`.
+
+Se creó el archivo local `backend/.env` a partir de `backend/.env.example`. La exclusión del archivo real se verificó con `git check-ignore -v .env`, que identificó la regla `.env` de `.gitignore`. El archivo local no se incorporó al commit ni se publicó en GitHub.
+
+La lectura de la configuración se centralizó en `backend/src/config/env.js`. El módulo carga el archivo `.env` mediante una ruta explícita, valida que los puertos sean enteros dentro del rango permitido y expone un objeto de configuración inmutable con los parámetros HTTP y de base de datos. `backend/src/index.js` utiliza ahora el puerto leído desde ese módulo. Las variables de conexión están definidas, pero la contraseña permanece vacía hasta la creación y configuración del rol PostgreSQL `sapo_app`.
+
+Tras el cambio, se arrancó nuevamente la API en modo desarrollo y la petición `GET http://localhost:3000/api/health` devolvió `status: "ok"` el 03/12/2026. Esta comprobación verifica la carga de configuración y la disponibilidad HTTP; no acredita todavía una conexión PostgreSQL.
+
+**Resultado para SAPO-002:** T3 — configuración externa, carga de variables y exclusión de `.env` del control de versiones — completada el 03/12/2026. Los cambios quedaron integrados en `main` mediante el commit [9ec60b4](https://github.com/Zanguango/SAPO/commit/9ec60b4d97b5ecd18cf4c43fbb79bb827f610707).
 
 ## 5. Trabajo previo al Sprint 1
 
