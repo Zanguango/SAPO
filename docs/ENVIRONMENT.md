@@ -120,7 +120,7 @@ La aplicación se organizó de acuerdo con la arquitectura por capas:
 
 Se configuraron los scripts npm `dev` (`node --watch src/index.js`) y `start` (`node src/index.js`). La ejecución local mediante `npm run dev` inició el servidor en el puerto 3000. La petición manual `GET http://localhost:3000/api/health` devolvió una respuesta JSON con `status: "ok"`, `service: "sapo-api"` y marca temporal ISO 8601; la comprobación se realizó desde el navegador el 02/12/2026.
 
-**Resultado para SAPO-002:** T2 — inicialización del proyecto, incorporación de Express, configuración de scripts y estructura mínima — completada con una prueba local de arranque y respuesta HTTP.
+**Resultado para SAPO-002:** T2 — inicialización del proyecto, incorporación de Express, configuración de scripts y estructura mínima — completada. La prueba final tras la limpieza de los archivos se repitió satisfactoriamente el 03/12/2026. El código y los manifiestos quedaron integrados en la rama `main` mediante el commit [1ffa215](https://github.com/Zanguango/SAPO/commit/1ffa215b1907e7b1bdd25319d8cc78082865a9d7).
 
 **Límite de esta prueba:** el endpoint solo acredita que la API HTTP está operativa. No consulta PostgreSQL, no comprueba credenciales ni verifica el estado de la base `sapo_db`; esos trabajos permanecen en T3–T6.
 
