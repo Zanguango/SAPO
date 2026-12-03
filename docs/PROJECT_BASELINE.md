@@ -3,7 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 02/12/2026  
+**Revisión de coherencia:** 03/12/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -184,7 +184,7 @@ Como pauta para el trabajo futuro, cuando una tarea incluida en la descomposici�
 
 La creación de sub-issues es condicional, no automática: se mantendrán las tareas en checklist cuando su seguimiento y verificación dentro de la issue principal sean suficientes. No se creará una sub-issue por cada paso técnico ni por cada casilla sin una necesidad real de seguimiento independiente.
 
-## 10. Estado de referencia a 02/12/2026
+## 10. Estado de referencia a 03/12/2026
 
 - Propuesta final: entregada el 10/11/2026.
 - Evaluación de la propuesta en segunda instancia: APROBADO el 12/11/2026, con observación sobre disponer de datos de entidades vinculadas.
@@ -203,7 +203,8 @@ La creación de sub-issues es condicional, no automática: se mantendrán las ta
 - **Backup posterior a la migración:** se comprobó en el Explorador de Windows la existencia de `sapo_db_post_migracion_20261128.backup`, con un tamaño de 168 KB y fecha de modificación 28/11/2026 a las 18:58. La carpeta visible es `…\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS`; la captura no muestra los directorios anteriores a `VIU`. El archivo es posterior a la migración y a las pruebas, y anterior al cambio de nombre.
 - Node.js, npm, Git y el cliente `psql`: no reconocidos como comandos en CMD en las comprobaciones del 26/11; instalar o corregir PATH antes de desarrollar el backend.
 - Verificación de herramientas posterior (02/12/2026): Node.js v26.14.0 LTS y npm 11.21.3 reconocidos desde CMD; Git 2.56.1.windows.2 reconocido desde PowerShell 5.1. Esta comprobación completa la dependencia de entorno de T1 en SAPO-002. La disponibilidad de `psql` no se ha vuelto a comprobar y no debe darse por instalada.
-- Backend, frontend y conexión Node.js/Express–PostgreSQL: todavía no implementados.
+- Verificación de T3 (03/12/2026): `dotenv@18.0.10` incorporado al backend; configuración HTTP/BD centralizada en `backend/src/config/env.js`; archivo local `.env` creado desde `.env.example` y exclusión comprobada con `git check-ignore`. Commit integrado en `main`: `9ec60b4`. La contraseña de `sapo_app` aún no está configurada y la conexión PostgreSQL sigue pendiente.
+- Backend: estructura inicial Node.js/Express implementada y ejecutable; endpoint técnico `GET /api/health` verificado el 02/12 y nuevamente el 03/12. Configuración centralizada con `dotenv@18.0.10` y `.env` local excluido de Git, verificada el 03/12 mediante el commit `9ec60b4`. La conexión Node.js/Express–PostgreSQL todavía no está implementada. Frontend y funcionalidades de negocio pendientes.
 - Sprint 2: la planificación del periodo 01–14/12/2026 fue aprobada por el profesor el 01/12/2026 como parte de la evaluación del cierre de Sprint 1 y la planificación de la iteración 2. Incluye SAPO-002 y la tarea técnica #51, con una estimación conjunta de 14 horas.
 - La base `sapo_db` es la instancia de desarrollo vigente. No se debe eliminar ni sobrescribir `sapo_db_original_20261128` mientras no exista una política de conservación y un backup externo verificado.
 
