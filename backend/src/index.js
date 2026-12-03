@@ -1,9 +1,8 @@
+const config = require("./config/env");
 const app = require("./app");
 
-const PORT = Number(process.env.PORT) || 3000;
-
-const server = app.listen(PORT, () => {
-    console.log(`S.A.P.O. API escuchando en el puerto ${PORT}`);
+const server = app.listen(config.port, () => {
+    console.log(`S.A.P.O. API escuchando en el puerto ${config.port}`);
 });
 
 function shutdown(signal) {
