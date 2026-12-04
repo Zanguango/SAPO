@@ -29,8 +29,8 @@
 - [x] Se incorpora `.gitignore` para excluir archivos locales `.env` y secretos.
 - [x] Se prepara `backend/.env.example` sin credenciales reales.
 - [ ] Comprobar antes de cada publicación que no se hayan incluido contraseñas, tokens o secretos.
-- [ ] Configurar el usuario de PostgreSQL de la aplicación con los privilegios mínimos necesarios cuando se conecte el backend.
-- [ ] No utilizar el propietario de la base ni un superusuario como cuenta de ejecución del backend.
+- [x] Crear el rol de inicio de sesión `sapo_app` con atributos administrativos desactivados, sin membresías heredadas; conceder `CONNECT` sobre `sapo_db` y `USAGE` sobre `public`, y verificar la autenticación independiente desde pgAdmin (T4, 04/12/2026).
+- [ ] Configurar y probar el backend Node.js para que utilice `sapo_app` y no el propietario de la base ni un superusuario (T5).
 - [ ] No conceder `TRUNCATE`, `ALTER`, `DROP` ni privilegios de administración del esquema al usuario de ejecución; separar las credenciales de migración de las credenciales de la aplicación.
 - [ ] No conceder privilegios `DELETE` sobre tablas cuya política de conservación sea archivo lógico; las operaciones de retirada deben usar el campo `activo` y sus reglas de negocio.
 
