@@ -8,7 +8,7 @@
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
 | Base local | `sapo_db`, esquema `public` | Base activa procedente de la copia migrada. Verificación del 28/11: 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones `fn_*`; catálogos: 1 organización, 7 tipos de incidente, 3 perfiles, 4 estados y 5 transiciones. |
-| Backend | JavaScript, Node.js y Express | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0 y dotenv 18.0.10. API HTTP inicial operativa con `GET /api/health`; configuración centralizada mediante `src/config/env.js`. La conexión PostgreSQL sigue pendiente. |
+| Backend | JavaScript, Node.js, Express y node-postgres | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0, dotenv 18.0.10 y pg 8.23.1. API HTTP operativa con `GET /api/health` y comprobación de conexión PostgreSQL en `GET /api/health/database`; pool configurado mediante `.env` y rol `sapo_app`. La interfaz y las funcionalidades de negocio siguen pendientes. |
 | Frontend | HTML, CSS y JavaScript | Tecnología prevista; interfaz aún no implementada. |
 | Control de versiones | Git y GitHub | Git 2.56.1.windows.2 instalado y reconocido desde PowerShell 5.1 el 02/12/2026. Repositorio público disponible en GitHub. |
 | Seguimiento | GitHub Projects | Tablero del proyecto y Sprint 1 configurados. |
@@ -138,7 +138,7 @@ Tras el cambio, se arrancó nuevamente la API en modo desarrollo y la petición 
 
 ### 4.4. Rol de aplicación PostgreSQL y conexión independiente — 04/12/2026
 
-El rol de inicio de sesión `sapo_app` se creó en PostgreSQL 18.7 para separar la futura conexión de la API de la cuenta administrativa `postgres`. La revisión de sus atributos confirmó:
+El rol de inicio de sesión `sapo_app` se creó en PostgreSQL 18.7 para separar la conexión de la API de la cuenta administrativa `postgres`. La revisión de sus atributos confirmó:
 
 | Atributo | Valor |
 |---|---|
@@ -156,7 +156,31 @@ La contraseña del rol se estableció localmente mediante las propiedades del ro
 
 **Resultado para SAPO-002:** T4 — creación del rol de aplicación, asignación de privilegios mínimos de conexión y uso del esquema, y verificación de autenticación independiente — completada el 04/12/2026.
 
-**Límite de esta prueba:** la conexión se verificó desde pgAdmin. El backend Node.js todavía no utiliza el rol ni ejecuta consultas a PostgreSQL; esa integración corresponde a T5. La variable local `DB_PASSWORD` debe completarse antes de probar el pool desde Node.js.
+**Límite de esta prueba:** esta sección documenta la creación del rol y su autenticación independiente desde pgAdmin. La integración del rol en el pool de Node.js y la consulta desde la API se completaron posteriormente en T5 (apartado 4.5).
+
+### 4.5. Pool PostgreSQL e integración desde Node.js — 04/12/2026
+
+Se incorporó `pg@8.23.1` al backend. El módulo `backend/src/config/database.js` configura un pool compartido con un máximo de cinco conexiones, tiempo de inactividad de 30.000 ms y tiempo máximo de establecimiento de conexión de 5.000 ms. Los parámetros se obtienen del módulo centralizado `backend/src/config/env.js`; la contraseña se carga exclusivamente desde el archivo local `.env`.
+
+El servicio `backend/src/services/database.service.js` ejecuta mediante `pool.query()` una consulta de solo lectura que identifica `current_database()`, `current_user`, `current_schema()` y `current_setting('server_version')`. La prueba directa desde Node.js devolvió `sapo_db`, `sapo_app`, `public` y PostgreSQL `18.7`.
+
+Se incorporó el endpoint técnico `GET /api/health/database`. En caso de conexión correcta devuelve HTTP 200 con un estado genérico de conexión, sin revelar el nombre de la base, el usuario, el esquema ni la versión. En caso de error devuelve HTTP 503 y un mensaje genérico. El registro de error se limita al código PostgreSQL; no se registran credenciales ni consultas.
+
+La prueba del endpoint devolvió HTTP 200 y `{"status":"ok","service":"sapo-api","database":{"status":"connected"}}` el 04/12/2026.
+
+**Resultado para SAPO-002:** T5 — configuración del pool, conexión con `sapo_db` mediante `sapo_app`, consulta de verificación y endpoint técnico — completada el 04/12/2026. Los cambios se integraron en `main` mediante el commit [c51c53a](https://github.com/Zanguango/SAPO/commit/c51c53a400832be5c9a592d0b277a40622130c0c).
+
+**Límite de esta implementación:** la consulta verifica la conexión y la identidad de la sesión; no implementa CRUD, repositorios de entidades ni operaciones funcionales del dominio.
+
+### 4.6. Pruebas de fallo, recuperación y cierre del pool — 04/12/2026
+
+La pérdida de conexión se simuló estableciendo temporalmente `DB_PORT=65432` en la sesión de PowerShell y arrancando la API con esa configuración. El endpoint `GET /api/health/database` devolvió HTTP 503 y el proceso registró únicamente el código `ECONNREFUSED`. La respuesta no incluyó trazas, consultas SQL, credenciales ni configuración interna.
+
+Para comprobar la recuperación, se eliminó la variable temporal `DB_PORT`, se reinició la API con los valores del archivo local `.env` y se repitió la petición. El endpoint volvió a devolver HTTP 200 con el estado genérico `connected`. Esta prueba acredita la recuperación tras restaurar la configuración y reiniciar la API; no se considera una prueba de reconexión automática dentro del mismo proceso.
+
+El cierre ordenado se verificó arrancando el servidor directamente con `node src/index.js` y enviando `SIGINT` mediante `Ctrl+C`. La secuencia ejecutó `server.close()`, esperó a `pool.end()` y registró `Servidor HTTP y pool PostgreSQL cerrados correctamente.`.
+
+**Resultado para SAPO-002:** T6 — simulación de pérdida de conexión, respuesta HTTP controlada, recuperación tras restaurar la configuración y reinicio, y cierre ordenado del pool — completada el 04/12/2026. Las pruebas corresponden al entorno local de desarrollo y no modificaron tablas ni datos.
 
 ## 5. Trabajo previo al Sprint 1
 
@@ -175,9 +199,9 @@ La plantilla `backend/.env.example` contiene los nombres de configuración utili
 | `DB_PORT` | Puerto PostgreSQL | `5432` |
 | `DB_NAME` | Base de datos | `sapo_db` |
 | `DB_USER` | Cuenta de conexión de la API | `sapo_app` |
-| `DB_PASSWORD` | Contraseña privada del rol | Pendiente de incorporar al archivo local `.env` |
+| `DB_PASSWORD` | Contraseña privada del rol | Configurada exclusivamente en el `.env` local; no versionada |
 
-El módulo `backend/src/config/env.js` carga y valida los parámetros de configuración. El rol `sapo_app` ya está creado y su autenticación se ha verificado de forma independiente desde pgAdmin (apartado 4.4). Antes de iniciar la conexión desde Node.js, debe completarse `DB_PASSWORD` exclusivamente en el archivo local `.env`. No se debe copiar la contraseña al archivo de ejemplo ni a ningún documento o commit.
+El módulo `backend/src/config/env.js` carga y valida los parámetros de configuración. El rol `sapo_app` se utiliza desde el pool PostgreSQL del backend. La contraseña permanece exclusivamente en el archivo local `.env`, que está excluido de Git; no debe copiarse al archivo de ejemplo, a documentos ni a commits.
 
 ## 7. Datos iniciales ficticios
 
@@ -192,4 +216,4 @@ Desde la carpeta `backend/`, con Node.js y las dependencias instaladas:
 - `npm run dev`: inicia la API en modo desarrollo mediante `node --watch src/index.js`.
 - `npm start`: inicia la API mediante `node src/index.js`.
 
-La ruta técnica `GET /api/health` se ha verificado localmente en `http://localhost:3000/api/health`. La conexión PostgreSQL desde Node.js y el resto de funcionalidades de negocio siguen pendientes de T5 y de las historias correspondientes. La interfaz web todavía no está implementada.
+Las rutas técnicas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. La conexión técnica no implica que estén implementados CRUD, repositorios funcionales ni reglas de negocio. La interfaz web todavía no está implementada.
