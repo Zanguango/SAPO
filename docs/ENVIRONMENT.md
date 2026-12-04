@@ -130,11 +130,33 @@ Se incorporó `dotenv@18.0.10` como dependencia del backend. La versión queda f
 
 Se creó el archivo local `backend/.env` a partir de `backend/.env.example`. La exclusión del archivo real se verificó con `git check-ignore -v .env`, que identificó la regla `.env` de `.gitignore`. El archivo local no se incorporó al commit ni se publicó en GitHub.
 
-La lectura de la configuración se centralizó en `backend/src/config/env.js`. El módulo carga el archivo `.env` mediante una ruta explícita, valida que los puertos sean enteros dentro del rango permitido y expone un objeto de configuración inmutable con los parámetros HTTP y de base de datos. `backend/src/index.js` utiliza ahora el puerto leído desde ese módulo. Las variables de conexión están definidas, pero la contraseña permanece vacía hasta la creación y configuración del rol PostgreSQL `sapo_app`.
+La lectura de la configuración se centralizó en `backend/src/config/env.js`. El módulo carga el archivo `.env` mediante una ruta explícita, valida que los puertos sean enteros dentro del rango permitido y expone un objeto de configuración inmutable con los parámetros HTTP y de base de datos. `backend/src/index.js` utiliza ahora el puerto leído desde ese módulo. El rol PostgreSQL `sapo_app` ya se ha creado y su contraseña se ha establecido mediante pgAdmin. La conexión independiente con dicho usuario quedó verificada el 04/12/2026 (apartado 4.4). La variable `DB_PASSWORD` del archivo local `.env` permanece pendiente de completar antes de probar la conexión desde Node.js.
 
 Tras el cambio, se arrancó nuevamente la API en modo desarrollo y la petición `GET http://localhost:3000/api/health` devolvió `status: "ok"` el 03/12/2026. Esta comprobación verifica la carga de configuración y la disponibilidad HTTP; no acredita todavía una conexión PostgreSQL.
 
 **Resultado para SAPO-002:** T3 — configuración externa, carga de variables y exclusión de `.env` del control de versiones — completada el 03/12/2026. Los cambios quedaron integrados en `main` mediante el commit [9ec60b4](https://github.com/Zanguango/SAPO/commit/9ec60b4d97b5ecd18cf4c43fbb79bb827f610707).
+
+### 4.4. Rol de aplicación PostgreSQL y conexión independiente — 04/12/2026
+
+El rol de inicio de sesión `sapo_app` se creó en PostgreSQL 18.7 para separar la futura conexión de la API de la cuenta administrativa `postgres`. La revisión de sus atributos confirmó:
+
+| Atributo | Valor |
+|---|---|
+| `rolcanlogin` | `true` |
+| `rolsuper` | `false` |
+| `rolcreatedb` | `false` |
+| `rolcreaterole` | `false` |
+| `rolreplication` | `false` |
+| `rolbypassrls` | `false` |
+| `rolinherit` | `false` |
+
+Se establecieron los privilegios explícitos `CONNECT` sobre la base `sapo_db` y `USAGE` sobre el esquema `public`. Las comprobaciones de privilegios efectivos devolvieron `CONNECT=true`, `CREATE DATABASE=false`, `USAGE SCHEMA=true` y `CREATE SCHEMA=false`. Los permisos generales que ya correspondían a `PUBLIC` no se retiraron. No se concedieron privilegios sobre tablas ni secuencias en esta fase.
+
+La contraseña del rol se estableció localmente mediante las propiedades del rol en pgAdmin; no se registra en la documentación. El 04/12/2026 se registró una conexión independiente en pgAdmin con el servidor `S.A.P.O. - sapo_app`. La consulta de identificación devolvió `current_database() = sapo_db`, `current_user = sapo_app`, `current_schema() = public` y versión `18.7`.
+
+**Resultado para SAPO-002:** T4 — creación del rol de aplicación, asignación de privilegios mínimos de conexión y uso del esquema, y verificación de autenticación independiente — completada el 04/12/2026.
+
+**Límite de esta prueba:** la conexión se verificó desde pgAdmin. El backend Node.js todavía no utiliza el rol ni ejecuta consultas a PostgreSQL; esa integración corresponde a T5. La variable local `DB_PASSWORD` debe completarse antes de probar el pool desde Node.js.
 
 ## 5. Trabajo previo al Sprint 1
 
@@ -142,19 +164,20 @@ Antes de iniciar el Sprint 1 ya existían el modelo SQL y la instancia local his
 
 Durante el Sprint 1 se documentaron el circuito práctico, el estado de la instancia local y los criterios para preparar datos ficticios relacionados. El registro de esas actividades está en [docs/SPRINT_1_WORKLOG.md](SPRINT_1_WORKLOG.md).
 
-## 6. Variables de entorno del futuro backend
+## 6. Variables de entorno del backend
 
-La plantilla `backend/.env.example` contiene los nombres de configuración previstos para la API. Cuando se implemente el backend, se utilizará un archivo local `.env` creado a partir de esa plantilla. Los valores locales no se incorporarán al repositorio; tampoco se versionarán contraseñas, tokens ni otros secretos.
+La plantilla `backend/.env.example` contiene los nombres de configuración utilizados por la API. El archivo local `backend/.env` se creó a partir de esa plantilla y está excluido del control de versiones mediante `.gitignore`. Los valores privados no se incorporan al repositorio; tampoco se versionan contraseñas, tokens ni otros secretos.
 
-Variables previstas:
-- PORT: puerto HTTP de la API.
-- DB_HOST: servidor PostgreSQL.
-- DB_PORT: puerto de PostgreSQL.
-- DB_NAME: nombre de la base de datos de desarrollo; `sapo_db`.
-- DB_USER: usuario de conexión con privilegios mínimos necesarios.
-- DB_PASSWORD: contraseña local, que nunca debe versionarse.
+| Variable | Finalidad | Valor local previsto |
+|---|---|---|
+| `PORT` | Puerto HTTP de la API | `3000` |
+| `DB_HOST` | Servidor PostgreSQL | `localhost` |
+| `DB_PORT` | Puerto PostgreSQL | `5432` |
+| `DB_NAME` | Base de datos | `sapo_db` |
+| `DB_USER` | Cuenta de conexión de la API | `sapo_app` |
+| `DB_PASSWORD` | Contraseña privada del rol | Pendiente de incorporar al archivo local `.env` |
 
-El archivo de ejemplo contiene valores de muestra, no credenciales reales. Todavía no existe un backend que consuma esta configuración. `DB_NAME` ya se ha fijado en `sapo_db`; `DB_USER=sapo_app` es el nombre previsto para la cuenta de aplicación, cuya creación y asignación de privilegios mínimos se verificarán al implementar SAPO-002.
+El módulo `backend/src/config/env.js` carga y valida los parámetros de configuración. El rol `sapo_app` ya está creado y su autenticación se ha verificado de forma independiente desde pgAdmin (apartado 4.4). Antes de iniciar la conexión desde Node.js, debe completarse `DB_PASSWORD` exclusivamente en el archivo local `.env`. No se debe copiar la contraseña al archivo de ejemplo ni a ningún documento o commit.
 
 ## 7. Datos iniciales ficticios
 
@@ -162,6 +185,11 @@ Los scripts de datos iniciales se mantendrán separados del esquema. Las cargas 
 
 La secuencia de preparación está documentada en database/seeds/README.md.
 
-## 8. Arranque de la aplicación
+## 8. Arranque del backend
 
-Los comandos de ejecución del producto quedan pendientes de la implementación del backend y del frontend. Una vez disponibles, este apartado incorporará los requisitos de instalación, la configuración local y los comandos de arranque verificados.
+Desde la carpeta `backend/`, con Node.js y las dependencias instaladas:
+
+- `npm run dev`: inicia la API en modo desarrollo mediante `node --watch src/index.js`.
+- `npm start`: inicia la API mediante `node src/index.js`.
+
+La ruta técnica `GET /api/health` se ha verificado localmente en `http://localhost:3000/api/health`. La conexión PostgreSQL desde Node.js y el resto de funcionalidades de negocio siguen pendientes de T5 y de las historias correspondientes. La interfaz web todavía no está implementada.
