@@ -30,7 +30,7 @@
 - [x] Se prepara `backend/.env.example` sin credenciales reales.
 - [ ] Comprobar antes de cada publicación que no se hayan incluido contraseñas, tokens o secretos.
 - [x] Crear el rol de inicio de sesión `sapo_app` con atributos administrativos desactivados, sin membresías heredadas; conceder `CONNECT` sobre `sapo_db` y `USAGE` sobre `public`, y verificar la autenticación independiente desde pgAdmin (T4, 04/12/2026).
-- [ ] Configurar y probar el backend Node.js para que utilice `sapo_app` y no el propietario de la base ni un superusuario (T5).
+- [x] Configurar y probar el backend Node.js para que utilice `sapo_app` y no el propietario de la base ni un superusuario (T5, 04/12/2026); la conexión por pool se verificó contra `sapo_db`.
 - [ ] No conceder `TRUNCATE`, `ALTER`, `DROP` ni privilegios de administración del esquema al usuario de ejecución; separar las credenciales de migración de las credenciales de la aplicación.
 - [ ] No conceder privilegios `DELETE` sobre tablas cuya política de conservación sea archivo lógico; las operaciones de retirada deben usar el campo `activo` y sus reglas de negocio.
 
@@ -41,6 +41,7 @@
 - [x] La arquitectura establece que los errores se tratarán en el backend.
 - [ ] Evitar exponer trazas, consultas SQL, contraseñas o configuración interna en las respuestas de la API.
 - [ ] Evitar registrar credenciales, tokens o datos de autenticación en logs.
+- [x] En el endpoint técnico de estado PostgreSQL, limitar el registro de fallos al código de error y devolver HTTP 503 con mensaje genérico, sin consultas, trazas, credenciales ni configuración interna (T5–T6, 04/12/2026).
 - [ ] Añadir pruebas para solicitudes inválidas y accesos no autorizados.
 - [ ] Verificar la creación de eventos de auditoría en las operaciones del prototipo.
 - [ ] Si en una evolución se incorpora la consulta del histórico completo (SAPO-024, Futuro), comprobar la autorización de los perfiles permitidos en backend.
