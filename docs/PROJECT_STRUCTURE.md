@@ -1,6 +1,6 @@
 # Estructura del proyecto S.A.P.O.
 
-La estructura versionada organiza el repositorio de acuerdo con la arquitectura cliente-servidor por capas. Los directorios de frontend y backend son todavía una base preparatoria; la existencia de carpetas no implica que sus funcionalidades estén implementadas.
+La estructura versionada organiza el repositorio de acuerdo con la arquitectura cliente-servidor por capas. El backend contiene una API técnica Express conectada a PostgreSQL para la comprobación de estado; los módulos de negocio, repositorios de entidades, middleware de autenticación/autorización y frontend siguen siendo preparatorios. La existencia de carpetas no implica que sus funcionalidades estén implementadas.
 
 ```text
 SAPO/
@@ -15,14 +15,17 @@ SAPO/
 │       ├── index.js
 │       ├── config/
 │       │   ├── .gitkeep
-│       │   └── env.js
+│       │   ├── env.js
+│       │   └── database.js
 │       ├── controllers/
 │       │   └── health.controller.js
 │       ├── middleware/.gitkeep
 │       ├── repositories/.gitkeep
 │       ├── routes/
 │       │   └── health.routes.js
-│       └── services/.gitkeep
+│       └── services/
+│           ├── .gitkeep
+│           └── database.service.js
 ├── database/
 │   ├── schema/
 │   │   └── SAPO_SCHEMA.sql
@@ -62,13 +65,13 @@ SAPO/
 
 | Ruta | Responsabilidad y estado |
 |---|---|
-| `backend/src/config/` | Contiene `env.js`, que centraliza la carga de variables desde `.env` con `dotenv` y valida la configuración HTTP/BD. La conexión efectiva a PostgreSQL sigue pendiente (SAPO-002). |
-| `backend/src/app.js` y `backend/src/index.js` | Configuración de Express y punto de entrada del servidor HTTP; arranque local verificado el 02/12/2026. |
+| `backend/src/config/` | Contiene `env.js`, que centraliza y valida la configuración externa, y `database.js`, que configura el pool PostgreSQL compartido con `pg`. La contraseña procede únicamente del `.env` local excluido de Git. |
+| `backend/src/app.js` y `backend/src/index.js` | Configuración de Express y punto de entrada del servidor HTTP; el cierre ordenado del servidor y del pool PostgreSQL se verificó el 04/12/2026. |
 | `backend/src/controllers/` | Adaptación de peticiones HTTP a casos de uso; contiene el controlador técnico `health.controller.js`. Los controladores funcionales del dominio siguen pendientes. |
 | `backend/src/middleware/` | Autenticación, autorización y tratamiento transversal; estructura preparada, sin middleware funcional. |
 | `backend/src/repositories/` | Acceso a datos PostgreSQL; estructura preparada, sin repositorios funcionales. |
-| `backend/src/routes/` | Definición de endpoints de la API REST; contiene `health.routes.js` para la ruta técnica `GET /api/health`. Las rutas de negocio siguen pendientes. |
-| `backend/src/services/` | Reglas de negocio y coordinación de operaciones; estructura preparada, sin servicios funcionales. |
+| `backend/src/routes/` | Contiene `health.routes.js`, con los endpoints técnicos `GET /api/health` y `GET /api/health/database`. Las rutas de negocio siguen pendientes. |
+| `backend/src/services/` | Contiene `database.service.js`, que ejecuta la consulta técnica de identificación de la conexión PostgreSQL. Los servicios funcionales del dominio siguen pendientes. |
 | `database/schema/` | Contiene el esquema canónico versionado `SAPO_SCHEMA.sql`, validado desde una base PostgreSQL 18.7 vacía. |
 | `database/migrations/` | Contiene el script incremental usado en el ensayo aislado y en la copia que posteriormente quedó activa como `sapo_db`. |
 | `database/diagnostics/` | Consultas de solo lectura para inventario estructural, compatibilidad de datos y comprobación de copias restauradas. |
