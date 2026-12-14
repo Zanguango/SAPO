@@ -48,6 +48,8 @@ SAPO/
 │   ├── SPRINT_1_PLAN.md
 │   ├── SPRINT_1_WORKLOG.md
 │   ├── SPRINT_2_PLAN.md
+│   ├── SPRINT_3_PLAN.md
+│   ├── ROADMAP_SPRINTS_3_5.md
 │   ├── SPRINT_1_CLOSURE_REPORT.md
 │   ├── ARCHITECTURE.md
 │   ├── PROJECT_STRUCTURE.md
@@ -82,7 +84,7 @@ SAPO/
 | `database/tests/` | Batería SQL de pruebas estructurales y funcionales de integridad, ejecutada sobre una copia aislada. |
 | `frontend/` | Carpetas preparadas para CSS y JavaScript; la interfaz aún no está implementada. |
 | `tests/unit/` y `tests/integration/` | Ubicación prevista para las pruebas del backend y de la integración API–PostgreSQL; todavía sin suites de aplicación. |
-| `docs/` | Línea base y directrices del profesor, backlog, planificación, registro de trabajo, arquitectura, diseño de datos, entorno, seguridad e informes técnicos, incluido `SEEDS_CATALOGOS_VALIDATION.md`. |
+| `docs/` | Línea base y directrices del profesor, backlog, planificaciones Sprint 1–3, hoja de ruta Sprint 3–5, registro de trabajo, arquitectura, diseño de datos, entorno, seguridad e informes técnicos. |
 
 ## Convenciones iniciales
 
