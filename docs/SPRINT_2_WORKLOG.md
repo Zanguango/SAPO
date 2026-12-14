@@ -197,7 +197,7 @@ Este porcentaje es un indicador simple por recuento, sin ponderación por horas 
 
 **Vídeo facilitado por el responsable:** [Cierre del Sprint 2 — S.A.P.O.](https://youtu.be/IDmnbNqbtD4).
 
-El vídeo se preparó siguiendo el guion de cierre, con una parte técnica y otra funcional, dentro del límite máximo de cinco minutos indicado por la asignatura. El enlace se incorpora para su visualización por el profesor.
+El vídeo se grabó siguiendo el guion de cierre, que organiza una parte técnica y otra funcional y fija una duración objetivo de 4 minutos y 50 segundos para respetar el máximo de cinco minutos indicado por la asignatura. Se incorpora el enlace facilitado por el responsable; la duración efectiva no se ha medido independientemente en este registro.
 
 ## 9. Documentación y evidencias relacionadas
 
@@ -207,7 +207,7 @@ El vídeo se preparó siguiendo el guion de cierre, con una parte técnica y otr
 - [Entorno de desarrollo y conexión PostgreSQL](ENVIRONMENT.md).
 - [Informe de validación de catálogos](SEEDS_CATALOGOS_VALIDATION.md).
 - [Diseño de la base de datos](DATABASE_DESIGN.md).
-- [Guion del vídeo de cierre del Sprint 2](https://youtu.be/IDmnbNqbtD4).
+- [Vídeo de cierre del Sprint 2](https://youtu.be/IDmnbNqbtD4).
 
 ---
 
