@@ -270,8 +270,40 @@ Antes de cambiar cualquier documento, issue o componente:
 ### 12.6. Aplicación y controles pendientes al 14/12/2026
 
 - Sprint 2 incluye la historia SAPO-002 (estimación aprobada: 8 h) y la tarea técnica #51 (estimación aprobada: 6 h). La #51 es una tarea técnica vinculada a SAPO-003, no una historia adicional del Product Backlog.
-- Ambas actividades figuran cerradas y el informe de Sprint 2 deberá reflejar el tiempo real utilizado por separado. Las horas reales todavía no constan en la documentación revisada; no deben deducirse de las estimaciones ni de las fechas de los commits.
+- Ambas actividades figuran cerradas. No se llevó un registro horario contemporáneo; para el informe se utilizará una aproximación retrospectiva explícita de 7 h para SAPO-002 y 5 h para la tarea técnica #51. Estas cifras no se presentarán como tiempos cronometrados.
 - La vista Kanban de GitHub Projects muestra 27 elementos pendientes, 0 en curso, 0 en revisión y 9 finalizados. El Product Backlog oficial contiene 32 historias; el resto de elementos finalizados incluye tareas técnicas. No calcular el avance funcional dividiendo las tarjetas completadas del tablero entre todas las tarjetas, porque se mezclarían historias y tareas técnicas.
-- La planificación aprobada documenta el periodo 01–14/12/2026, mientras que la iteración visible en GitHub Projects aparece como «Dec 01 – Dec 13». Resolver y documentar esta diferencia antes de cerrar formalmente el informe; no cambiar fechas retrospectivamente sin explicarlo.
-- El repositorio GitHub `Zanguango/SAPO` tiene visibilidad pública. La accesibilidad del proyecto GitHub Projects para el docente debe comprobarse por separado; la sesión del propietario no demuestra por sí sola el acceso externo.
+- El responsable ha ajustado en GitHub Projects la iteración Sprint 2 para que coincida con el periodo aprobado 01–14/12/2026. La discrepancia detectada en la revisión anterior queda resuelta según confirmación del responsable.
+- El responsable confirma que el tablero GitHub Projects tiene visibilidad pública y que el profesor puede acceder. La ausencia de observaciones de acceso en las correcciones es coherente con esa confirmación. Mantener pública la herramienta y el repositorio durante todos los sprints.
+
+
+
+## 13. Calendario acordado y hoja de ruta hasta la entrega final (14/12/2026)
+
+La cadencia acordada tras Sprint 2 es de tres iteraciones consecutivas de 14 días naturales, con informes al finalizar cada sprint y entrega final el 03/02/2027. El responsable ha confirmado que el periodo Sprint 2 del tablero ya se ajustó a las fechas aprobadas.
+
+| Iteración | Inicio | Fin | Informe/entrega |
+|---|---|---|---|
+| Sprint 2 | 01/12/2026 | 14/12/2026 | 14/12/2026 |
+| Sprint 3 | 15/12/2026 | 28/12/2026 | 29/12/2026 |
+| Sprint 4 | 29/12/2026 | 11/01/2027 | 12/01/2027 |
+| Sprint 5 | 12/01/2027 | 25/01/2027 | 26/01/2027 |
+| Entrega final | — | — | 03/02/2027 |
+
+La distribución preliminar por dependencias se documenta en `docs/ROADMAP_SPRINTS_3_5.md`. La propuesta detallada del Sprint 3 se encuentra en `docs/SPRINT_3_PLAN.md` y compromete provisionalmente SAPO-031 (#52) y SAPO-032 (#53), con 8 h estimadas por historia (16 h en total). La propuesta está pendiente de aprobación; no debe reflejarse como aprobada en GitHub Projects ni en el informe hasta que corresponda.
+
+### 13.1. Asignación por iteración propuesta
+
+- **Sprint 3:** #52 SAPO-031 (normalización 1FN–3FN) y #53 SAPO-032 (interfaces y salidas).
+- **Sprint 4:** #4, #5, #6, #7, #8, #12, #13, #14, #15, #17 y #43; autenticación/permisos, personas, incidencias, organización y auditoría mínima.
+- **Sprint 5:** #16, #18, #19, #20, #41, #42, #47 y #49; ficha integrada, automatización, informes, estadística, pruebas y restauración aislada.
+
+La asignación de Sprint 4 y Sprint 5 es una hoja de ruta de trabajo, no un compromiso formal ni una estimación de esfuerzo. Cada Sprint Planning debe confirmar la capacidad, descomponer tareas técnicas y obtener la aprobación correspondiente. SAPO-010 permanece condicionada y no se programa salvo que el flujo lo justifique.
+
+### 13.2. Controles de sincronización de GitHub Projects
+
+- Mantener Sprint 2 con periodo 01–14/12/2026 y las issues #2 y #51 en Finalizado.
+- Crear/mantener iteraciones consecutivas de Sprint 3 (15–28/12/2026), Sprint 4 (29/12/2026–11/01/2027) y Sprint 5 (12–25/01/2027).
+- Asignar #52 y #53 a Sprint 3 cuando se presente y valide la planificación.
+- No asignar aún las historias de Sprint 4 y Sprint 5 hasta preparar y aprobar las planificaciones respectivas.
+- Verificar que las tarjetas reflejen el estado real y que no queden historias parcialmente ejecutadas abiertas al cambiar de sprint.
 
