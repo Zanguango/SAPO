@@ -202,9 +202,11 @@ El vídeo se grabó siguiendo el guion de cierre, que organiza una parte técnic
 ## 9. Documentación y evidencias relacionadas
 
 - [Planificación aprobada del Sprint 2](SPRINT_2_PLAN.md).
+- [Informe de cierre del Sprint 2](SPRINT_2_CLOSURE_REPORT.md).
+- [Checklist de entregables mínimos por sprint](SPRINT_DELIVERABLES_CHECKLIST.md).
 - [Issue SAPO-002 (#2)](https://github.com/Zanguango/SAPO/issues/2).
 - [Tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51).
-- [Entorno de desarrollo y conexión PostgreSQL](ENVIRONMENT.md).
+- [Entorno de desarrollo y conexión PostgreSQL](ENVIRONMENT.md), incluida la nota operativa de PowerShell.
 - [Informe de validación de catálogos](SEEDS_CATALOGOS_VALIDATION.md).
 - [Diseño de la base de datos](DATABASE_DESIGN.md).
 - [Vídeo de cierre del Sprint 2](https://youtu.be/IDmnbNqbtD4).
