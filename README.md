@@ -16,6 +16,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Informe de cierre Sprint 2](docs/SPRINT_2_CLOSURE_REPORT.md)
 - [Checklist de entregables mínimos por sprint](docs/SPRINT_DELIVERABLES_CHECKLIST.md)
 - [Planificación propuesta Sprint 3](docs/SPRINT_3_PLAN.md)
+- [Registro diario Sprint 3](docs/SPRINT_3_WORKLOG.md)
 - [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Vídeo de cierre Sprint 1](https://youtu.be/2A_PbxtvO3E)
 - [Vídeo de cierre Sprint 2](https://youtu.be/IDmnbNqbtD4)
