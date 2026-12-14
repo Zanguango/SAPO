@@ -1,0 +1,116 @@
+# Entregables mínimos de cada sprint — S.A.P.O. (47GIIN)
+
+**Revisión:** 14/12/2026  
+**Fuentes:** documento del profesor «2026 12 03 Observaciones generales»; «Sobre la planificación y cierre de las iteraciones»; «Modelo de informe de avance» de VIU.
+
+Este documento es la lista de control operativa que se utilizará en los Sprints 3, 4 y 5. Distingue los requisitos expresos del profesor de las prácticas internas de trazabilidad de S.A.P.O.
+
+## 1. Antes de iniciar cada sprint — planificación
+
+### Requisitos de la entrega de planificación
+
+- [ ] PDF con formato de Trabajo Práctico VIU, carátula e índice cuando se presente como documento autónomo.
+- [ ] Objetivo de la iteración redactado en forma narrativa.
+- [ ] Incremento de producto esperado, explicado de manera verificable.
+- [ ] Fechas de inicio y finalización y duración del sprint.
+- [ ] Sprint Backlog con las historias de usuario que se comprometen en esa iteración.
+- [ ] Descomposición en tareas técnicas cuando corresponda.
+- [ ] Estimación en horas de cada historia de usuario y de cada tarea técnica.
+- [ ] Enlace a GitHub Projects y enlace al repositorio GitHub en el texto anexo de entrega.
+
+### Comprobaciones de planificación y tablero
+
+- [ ] La planificación, los issues, el Product Backlog y GitHub Projects describen el mismo alcance y periodo. No reconstruir la planificación retrospectivamente a partir del tablero.
+- [ ] El Product Backlog contiene historias/requisitos de producto, no tareas puramente técnicas.
+- [ ] Las tareas técnicas se incluyen en el Sprint Backlog (asociadas a una HU o en un backlog técnico de la iteración), con estimación en horas.
+- [ ] Toda tarea técnica recurrente se vuelve a incluir y estimar en cada sprint donde se realiza.
+- [ ] La iteración está configurada en GitHub Projects con las mismas fechas de la planificación.
+- [ ] El docente puede acceder al tablero y al repositorio durante el sprint.
+- [ ] No se compromete una HU que no tenga criterios de aceptación comprobables y capacidad razonable para terminarse en la iteración.
+
+## 2. Durante el sprint — trazabilidad del trabajo
+
+**Práctica interna del proyecto:** mantener `docs/SPRINT_N_WORKLOG.md` como registro cronológico y técnico. No sustituye a la planificación aprobada ni al informe PDF.
+
+- [ ] Registrar la fecha real de cada actividad cuando exista evidencia.
+- [ ] Separar historias del Product Backlog y tareas técnicas.
+- [ ] Enlazar issues, commits, scripts, documentos, pruebas y resultados.
+- [ ] Registrar problemas y su impacto, así como las decisiones adoptadas.
+- [ ] Registrar el tiempo real utilizado por HU y por tarea técnica. No deducirlo de la estimación ni de la duración entre commits.
+- [ ] Si no se llevó registro horario, utilizar una aproximación retrospectiva únicamente si el responsable puede darla; identificarla expresamente como aproximación y no como tiempo cronometrado.
+- [ ] Identificar los artefactos de diseño que se hayan creado o actualizado. Evitar sobredocumentar y reutilizar artefactos existentes cuando corresponda.
+- [ ] Si cambia el alcance, el periodo o el contenido comprometido, registrar el cambio y su justificación.
+
+## 3. Al cerrar cada sprint — informe de avance y cierre
+
+### PDF de cierre
+
+- [ ] Documento PDF con formato de Trabajo Práctico VIU, carátula e índice.
+- [ ] Número de informe, fecha de presentación, número/nombre del sprint y periodo.
+- [ ] Enlace al tablero y al repositorio.
+- [ ] Enlace accesible al vídeo de cierre, de duración máxima de cinco minutos.
+- [ ] Porcentaje de avance general del proyecto y explicación de cómo se calcula.
+- [ ] Avances logrados desde el informe anterior.
+- [ ] Estado de cada HU y tarea técnica comprometida: resultado, evidencia y desviaciones.
+- [ ] Tiempo real utilizado para cada HU y tarea técnica, separado de su estimación.
+- [ ] Problemas detectados y su impacto en el avance.
+- [ ] Trabajo previsto para las próximas semanas.
+- [ ] Explicación de cómo se validó el incremento y cómo se verificó la Definition of Done (DoD).
+- [ ] Artefactos de diseño creados/actualizados en el sprint, o indicación expresa de que no se generaron artefactos nuevos y referencia a los artefactos previos reutilizados.
+- [ ] La planificación detallada del siguiente sprint forma parte del mismo PDF y comienza en una página nueva.
+
+### Vídeo de cierre
+
+- [ ] Duración no superior a cinco minutos.
+- [ ] Parte técnica dirigida al Scrum Master, con lenguaje técnico.
+- [ ] Parte funcional dirigida al Product Owner, con lenguaje comprensible para una persona no informática.
+- [ ] Demostrar evidencias reales y diferenciar lo implementado de lo documentado o planificado.
+- [ ] No mostrar secretos, credenciales, tokens ni datos reales.
+
+## 4. Historias incompletas y cambios de sprint
+
+- [ ] No dejar HU parcialmente ejecutadas abiertas entre sprints.
+- [ ] Si una HU comprometida no puede completarse, dividirla expresamente en una HU con las funcionalidades terminadas y otra con las pendientes, con criterios de aceptación diferenciados, y explicarlo en el informe.
+- [ ] No cerrar HU futuras que no se hayan seleccionado ni iniciado.
+- [ ] Alinear cambios del tablero, planificación e informe; no alterar retrospectivamente el registro de lo aprobado.
+
+## 5. Artefactos de diseño
+
+Los artefactos se seleccionan según las necesidades del incremento; no se generan todos por obligación. El profesor cita, entre otros, modelo entidad-relación/lógico/físico, diagramas de componentes o despliegue, secuencia/actividades, wireframes/mockups, prototipos y especificaciones de API.
+
+- [ ] Diseñar antes de construir, refinando de manera iterativa.
+- [ ] Presentar cada artefacto en el sprint en que se genera.
+- [ ] Incorporar los artefactos de todos los sprints al informe final.
+- [ ] Cuando se reutilice un artefacto previo, enlazarlo e identificarlo como tal; no atribuir su creación al sprint actual.
+
+## 6. Documentación estándar de S.A.P.O. por iteración
+
+| Archivo | Función | Condición |
+|---|---|---|
+| `docs/SPRINT_N_PLAN.md` | Fuente versionada de objetivo, incremento, fechas, Sprint Backlog, tareas técnicas y estimaciones. | Una por sprint. |
+| PDF de planificación | Entrega académica de planificación; puede presentarse autónomamente o integrada como planificación del siguiente sprint en el PDF de cierre anterior, según las instrucciones de VIU. | Antes de ejecutar la iteración / con el cierre anterior. |
+| `docs/SPRINT_N_WORKLOG.md` | Cronología de ejecución, horas reales/retrospectivas, evidencias y problemas. | Práctica interna de trazabilidad recomendada para cada sprint. |
+| `docs/SPRINT_N_CLOSURE_REPORT.md` | Resumen Markdown trazable del cierre y enlaces; no sustituye al PDF. | Práctica interna de consistencia documental. |
+| PDF de informe de cierre + plan siguiente | Informe VIU y planificación detallada del siguiente sprint en una página nueva. | Una entrega al finalizar cada sprint. |
+| Guion del vídeo | Pantallas, locución y tiempos, preparación y comprobación técnica. | Material interno de apoyo; debe incorporar comandos y consultas exactas cuando se muestre terminal o base de datos. |
+
+## 7. Norma adicional para los guiones de vídeo
+
+Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutable:
+
+- Terminal concreta utilizada (PowerShell o CMD) y comandos en su sintaxis real.
+- Orden de ejecución, terminal principal/secundaria y comandos para arrancar/detener servicios.
+- Consultas SQL completas, nombre de la base a la que se deben ejecutar y resultado esperado.
+- Respuestas HTTP o resultados de pruebas que deben mostrarse.
+- Advertencias sobre bases de datos de destino y comandos que no deben ejecutarse.
+- Soluciones conocidas a problemas del entorno (por ejemplo, usar `npm.cmd` si PowerShell bloquea `npm.ps1`).
+- No modificar políticas de seguridad de Windows solo para facilitar la grabación; preferir el ejecutable `.cmd` cuando sea suficiente.
+
+## 8. Referencias oficiales
+
+- «2026 12 03 Observaciones generales», Dr. Horacio Daniel Kuna, 03/12/2026.
+- «Sobre la planificación y cierre de las iteraciones», VIU.
+- «Modelo de informe de avance», VIU.
+- Aplicación y directrices de continuidad en [PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+
+**Criterio de aplicación:** las casillas de las secciones 1 y 3 reflejan lo que la documentación académica exige. Los registros Markdown y el guion técnico son prácticas internas de S.A.P.O. para mejorar la trazabilidad; no se presentan como formatos obligatorios impuestos por la Universidad.
