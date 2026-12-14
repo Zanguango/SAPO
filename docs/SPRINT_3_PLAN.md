@@ -106,3 +106,10 @@ La secuencia es orientativa y mantiene el periodo de 14 días. Incluye los días
 ---
 
 **Límite del prototipo:** S.A.P.O. utiliza exclusivamente datos ficticios; no se conecta a sistemas reales ni se despliega en producción.
+
+
+## 9. Entregables y trazabilidad del sprint
+
+La planificación y el cierre seguirán la [checklist de entregables mínimos por sprint](SPRINT_DELIVERABLES_CHECKLIST.md). El registro cronológico de ejecución se mantendrá en `docs/SPRINT_3_WORKLOG.md`. Al cierre se generará `docs/SPRINT_3_CLOSURE_REPORT.md` y el PDF VIU contendrá la planificación de Sprint 4 a partir de una página nueva.
+
+El guion del vídeo de Sprint 3 incluirá las pantallas, locución y marcas de tiempo, además del anexo exacto de comandos PowerShell/CMD y consultas SQL que se utilicen en la demostración.
