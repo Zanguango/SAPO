@@ -75,7 +75,7 @@ SAPO/
 | `database/schema/` | Contiene el esquema canónico versionado `SAPO_SCHEMA.sql`, validado desde una base PostgreSQL 18.7 vacía. |
 | `database/migrations/` | Contiene el script incremental usado en el ensayo aislado y en la copia que posteriormente quedó activa como `sapo_db`. |
 | `database/diagnostics/` | Consultas de solo lectura para inventario estructural, compatibilidad de datos y comprobación de copias restauradas. |
-| `database/seeds/` | Contiene la estrategia y el orden de carga; el script idempotente para organización y tipos de incidente sigue pendiente (#51). |
+| `database/seeds/` | Contiene la carga idempotente de ORGANIZACION y TIPO_INCIDENTE y su documentación; validada en copias aisladas (#51). |
 | `database/tests/` | Batería SQL de pruebas estructurales y funcionales de integridad, ejecutada sobre una copia aislada. |
 | `frontend/` | Carpetas preparadas para CSS y JavaScript; la interfaz aún no está implementada. |
 | `tests/unit/` y `tests/integration/` | Ubicación prevista para las pruebas del backend y de la integración API–PostgreSQL; todavía sin suites de aplicación. |

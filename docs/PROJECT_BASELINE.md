@@ -119,7 +119,7 @@ El diseño del esquema evolucionó desde una definición anterior hacia una revi
 
 El primer contraste y las reglas aceptadas están documentados en `docs/DATABASE_DESIGN.md`. El esquema canónico `database/schema/SAPO_SCHEMA.sql` se creó desde una base vacía en PostgreSQL 18.7 y superó la batería reproducible `database/tests/TEST_REGLAS_INTEGRIDAD.sql` mediante GitHub Actions, ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980). Esa validación de CI no modificó las bases locales. La tarea #56 aplicó después una migración incremental, versionada y con guardas, exclusivamente sobre una copia restaurada; tras las pruebas y verificaciones, dicha copia quedó activada como la base de desarrollo `sapo_db`.
 
-El SQL incluye los registros iniciales de tres perfiles, cuatro estados y cinco transiciones. La base activa `sapo_db` contiene además una organización y siete tipos de incidente; los cinco recuentos de catálogo se volvieron a comprobar tras el cambio de nombre el 28/11/2026. La tarea técnica [#51](https://github.com/Zanguango/SAPO/issues/51) continúa pendiente para recuperar la procedencia y establecer una carga reproducible de esos dos catálogos, sin duplicar los registros existentes.
+El SQL incluye los registros iniciales de tres perfiles, cuatro estados y cinco transiciones. La base activa `sapo_db` contiene además una organización y siete tipos de incidente; los cinco recuentos de catálogo se volvieron a comprobar tras el cambio de nombre el 28/11/2026. La tarea técnica [#51](https://github.com/Zanguango/SAPO/issues/51) se cerró el 14/12/2026 tras incorporar y validar una carga reproducible de esos dos catálogos en copias aisladas. La procedencia histórica original no pudo recuperarse; la reproducción equivalente y sus resultados están documentados en `docs/SEEDS_CATALOGOS_VALIDATION.md`.
 
 Las cargas iniciales deben:
 - contener exclusivamente datos ficticios;
@@ -184,14 +184,14 @@ Como pauta para el trabajo futuro, cuando una tarea incluida en la descomposici�
 
 La creación de sub-issues es condicional, no automática: se mantendrán las tareas en checklist cuando su seguimiento y verificación dentro de la issue principal sean suficientes. No se creará una sub-issue por cada paso técnico ni por cada casilla sin una necesidad real de seguimiento independiente.
 
-## 10. Estado de referencia a 04/12/2026
+## 10. Estado de referencia a 14/12/2026
 
 - Propuesta final: entregada el 10/11/2026.
 - Evaluación de la propuesta en segunda instancia: APROBADO el 12/11/2026, con observación sobre disponer de datos de entidades vinculadas.
 - Sprint 1: planificación definitiva del 19 al 30/11/2026, 14 horas; planificación aprobada por el profesor el 26/11/2026.
 - Historias de Sprint 1 marcadas Done en GitHub: SAPO-001, SAPO-003, SAPO-028 y SAPO-030.
 - Cierre del Sprint 1: el informe PDF, la planificación de la siguiente iteración y el vídeo se presentaron el 29/11/2026. El profesor evaluó el artefacto el 01/12/2026 con resultado **APROBADO** y consideró correctos tanto el documento como el vídeo.
-- Tarea técnica #51: abierta, para recuperar/reproducir la organización y los siete tipos de incidente mediante una carga idempotente y sin duplicados.
+- Tarea técnica #51: cerrada el 14/12/2026 tras incorporar una carga idempotente para una organización y siete tipos de incidente y validarla en copias aisladas con datos y solo estructura.
 - Tarea técnica #54: cerrada tras comparar el primer estado estructural de la instancia local con el diseño anterior.
 - Tarea técnica #55: cerrada tras validar la creación desde cero del esquema canónico y la batería de integridad en CI PostgreSQL 18.7.
 - Tareas técnicas #54–56: trabajo complementario, no incluido en las cuatro historias del Sprint Backlog aprobado.

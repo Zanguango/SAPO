@@ -60,7 +60,7 @@ La consulta de verificación ejecutada en pgAdmin 4 sobre la instancia históric
 
 Los recuentos de tablas y claves foráneas son una comprobación de la instancia en ejecución; no equivalen a una inspección individual de cada columna, índice, restricción, función y trigger.
 
-La organización y los siete tipos de incidente ya existían en la instancia histórica. El esquema canónico incluye los registros iniciales de `PERFIL`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE`, pero no incorpora registros de `ORGANIZACION` ni `TIPO_INCIDENTE`. La procedencia de estos dos catálogos y la carga idempotente para reproducirlos siguen abiertas en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación de compatibilidad y la migración incremental posterior se documentan en `docs/MIGRACION_CONTROLADA_SAPO_DB.md`.
+La organización y los siete tipos de incidente ya existían en la instancia histórica. El esquema canónico incluye los registros iniciales de `PERFIL`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE`, pero no incorpora registros de `ORGANIZACION` ni `TIPO_INCIDENTE`. La revisión del Query History disponible y de los scripts del repositorio no permitió recuperar el procedimiento histórico de alta. El 14/12/2026 se incorporó una reproducción equivalente e idempotente, validada en copias aisladas; los resultados se documentan en `docs/SEEDS_CATALOGOS_VALIDATION.md` y en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación de compatibilidad y la migración incremental posterior se documentan en `docs/MIGRACION_CONTROLADA_SAPO_DB.md`.
 
 ### Estado posterior a la migración y activación de la base de desarrollo — 28/11/2026
 
@@ -205,7 +205,7 @@ El módulo `backend/src/config/env.js` carga y valida los parámetros de configu
 
 ## 7. Datos iniciales ficticios
 
-Los scripts de datos iniciales se mantendrán separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La base activa `sapo_db` contiene una organización, siete tipos de incidente, cuatro estados y cinco transiciones, verificados el 28/11/2026 después de la migración y del cambio de nombre. El mecanismo idempotente para reproducir la organización y los tipos de incidente aún no está implementado; se abordará en la tarea técnica #51 y se probará primero en una copia aislada.
+Los scripts de datos iniciales se mantendrán separados del esquema. Las cargas respetarán las dependencias entre entidades y utilizarán exclusivamente datos ficticios. La base activa `sapo_db` contiene una organización, siete tipos de incidente, cuatro estados y cinco transiciones, verificados el 28/11/2026 después de la migración y del cambio de nombre. La carga `database/seeds/01_catalogos_base.sql` reproduce una organización y siete tipos de incidente con valores ficticios observados en `sapo_db`. La prueba del 14/12/2026 se realizó dos veces sobre una copia restaurada con datos y dos veces sobre una copia restaurada solo con estructura; en ambas se validaron diez comprobaciones de diez. El historial de pgAdmin no permitió recuperar el procedimiento histórico de alta. Los resultados y esta limitación están documentados en `docs/SEEDS_CATALOGOS_VALIDATION.md`.
 
 La secuencia de preparación está documentada en database/seeds/README.md.
 
