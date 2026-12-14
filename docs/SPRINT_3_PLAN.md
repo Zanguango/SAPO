@@ -68,16 +68,29 @@ No se modificará el esquema SQL solo para que la documentación parezca normali
 
 **Criterios de aceptación:** existe un inventario completo; el 50 % modelado queda identificado y es comprobable; se representan los flujos principales seleccionados; los dos informes y la estadística tienen salidas definidas; los diseños son coherentes con las historias, permisos y modelo de datos.
 
-## 5. Secuencia temporal propuesta
+## 5. Calendario de trabajo por días
 
-| Fechas | Trabajo |
-|---|---|
-| 15–18/12/2026 | Revisión del esquema y elaboración de atributos, claves y dependencias funcionales (#52). |
-| 19–22/12/2026 | Justificación 1FN–3FN y revisión del tratamiento JSONB; cerrar la matriz (#52). |
-| 23–26/12/2026 | Inventario de pantallas, flujos y wireframes seleccionados (#53). |
-| 27–28/12/2026 | Salidas de informes/estadística, revisión cruzada, evidencias y cierre. |
+La dedicación estimada es de 16 horas. Para repartirla sin cargar demasiado cada jornada, se organizan nueve sesiones de entre 1 h 30 min y 2 h. Los sábados y domingos quedan libres. También se deja libre el 25/12 por Navidad.
 
-La secuencia es orientativa y mantiene el periodo de 14 días. Incluye los días festivos de Navidad; la disponibilidad efectiva de trabajo deberá gestionarse por el responsable sin modificar las fechas sin documentar el cambio.
+| Fecha | Dedicación | Trabajo previsto |
+|---|---:|---|
+| Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 tablas. **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
+| Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** completar la identificación de atributos, claves primarias/candidatas y dependencias funcionales. |
+| Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
+| Viernes 18/12 | 1 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. |
+| Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
+| Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
+| Martes 22/12 | 2 h | **#53 T1 (1 h):** inventariar todas las pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
+| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** completar la definición de los flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
+| Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
+| Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
+| Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
+| Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
+| **Total** | **16 h** | **#52: 8 h · #53: 8 h** |
+
+La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
+
+**Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
 ## 6. Validación y Definition of Done
 
@@ -91,7 +104,7 @@ La secuencia es orientativa y mantiene el periodo de 14 días. Incluye los días
 
 - La revisión de 24 tablas y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
 - El análisis JSONB puede concluir que algún atributo requiere descomposición o una justificación de diseño específica; cualquier cambio debe pasar por control de cambios.
-- El periodo incluye 24 y 25 de diciembre. La estimación de 16 horas presupone disponibilidad suficiente durante los 14 días naturales.
+- El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 16 horas se concentran en nueve jornadas entre el 15 y el 28/12.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
 ## 8. Enlaces
