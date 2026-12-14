@@ -179,6 +179,7 @@ Ambos elementos aparecen cerrados en GitHub. La validación corresponde a los cr
 | Riesgo sobre datos locales | La carga podría alterar registros si se ejecutara sobre la base incorrecta. | El seed y el diagnóstico incluyen preflight que restringe su ejecución a dos bases aisladas. |
 | Recuperación de conexión | La prueba de fallo no fue una reconexión automática en caliente. | Se documentó exactamente la recuperación comprobada: restaurar configuración y reiniciar la API. |
 | Registro horario | No hubo registro contemporáneo de tiempos. | Se consignan estimaciones retrospectivas de 7 h y 5 h, sin afirmar precisión cronometrada. |
+| PowerShell durante la preparación del vídeo | PowerShell bloqueó la ejecución de `npm.ps1` por la política de ejecución de scripts. | Se utilizó `npm.cmd` para consultar la versión y ejecutar el backend, sin modificar la política de seguridad de Windows. La incidencia no impidió grabar el vídeo. La solución queda documentada en `docs/ENVIRONMENT.md`, apartado 9. |
 | Alcance funcional | CRUD, login, permisos de aplicación, frontend, scheduler e informes siguen pendientes. | Se mantienen fuera del incremento del Sprint 2 y dentro de la hoja de ruta de sprints posteriores cuando corresponda. |
 
 ## 7. Estado de cierre y avance global
