@@ -3,7 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 04/12/2026  
+**Revisión de coherencia:** 14/12/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -224,3 +224,54 @@ Antes de cambiar cualquier documento, issue o componente:
 8. mantener el uso exclusivo de datos ficticios y la prohibición de conexiones reales.
 
 **Regla central:** la propuesta aprobada define qué debe contener el prototipo; el Product Backlog lo descompone en historias; GitHub Projects lo distribuye entre sprints; los documentos técnicos describen cómo se construye; y las evidencias verificables demuestran lo que realmente se ha terminado.
+
+
+## 12. Directrices del profesor incorporadas el 03/12/2026
+
+**Fuente:** documento «2026 12 03 Observaciones generales», del Dr. Horacio Daniel Kuna, y documento oficial «Sobre la planificación y cierre de las iteraciones». Estas directrices complementan la propuesta aprobada, los requisitos oficiales y las decisiones de alcance de esta línea base; no autorizan por sí mismas cambios funcionales.
+
+### 12.1. Coherencia y trazabilidad
+
+- Mantener coherencia entre GitHub Projects, issues, Product Backlog, Sprint Backlog, planificación, informe y repositorio. La planificación aprobada define el trabajo comprometido; el tablero y los commits deben reflejarlo, no utilizarse para reconstruir retrospectivamente una planificación que nunca existió.
+- Cuando cambien fechas, alcance, esfuerzo o contenido del Sprint, documentar el cambio en la planificación y explicarlo en el informe de esa iteración.
+- El docente debe poder acceder durante todos los sprints al repositorio GitHub y a la herramienta de seguimiento. Comprobar la accesibilidad de ambos enlaces y no asumir que el acceso del propietario demuestra el acceso del docente.
+- Mantener una cadencia regular y predecible. Las iteraciones deben durar entre 7 y 21 días, salvo ajuste documentado dentro de ese marco.
+
+### 12.2. Product Backlog y Sprint Backlog
+
+- El **Product Backlog** contiene historias de usuario/requisitos del producto; no incorporar tareas puramente técnicas de infraestructura o tecnología como elementos del backlog estándar.
+- El **Sprint Backlog** sí debe incluir las tareas técnicas necesarias para alcanzar el incremento. Se pueden asociar a una historia o agrupar en un backlog técnico específico de esa iteración.
+- Toda tarea técnica que se repita en varios sprints debe volver a figurar, con su estimación, en cada planificación donde se vaya a ejecutar.
+- Estimar en horas tanto las historias de usuario como las tareas técnicas en la planificación. En el informe de cierre registrar también las horas reales utilizadas para cada una; no sustituir el tiempo real por la estimación.
+- No dejar historias parcialmente ejecutadas abiertas entre sprints. Si una historia comprometida no puede completarse, dividirla de forma explícita en una historia con las funcionalidades terminadas y otra con las funcionalidades pendientes, con criterios de aceptación diferenciados, y explicar el cambio en el informe. Esta regla no obliga a cerrar historias futuras que permanecen sin seleccionar en el Product Backlog.
+
+### 12.3. Informe de cierre, vídeo y Definition of Done
+
+- Presentar el informe de avance al finalizar el sprint, no como informe intermedio.
+- El informe debe seguir el modelo y los requisitos de VIU e incluir, como mínimo, avances, problemas e impacto, trabajo previsto para la próxima iteración, enlaces de seguimiento y repositorio, vídeo de cierre y porcentaje de avance global. En el mismo documento debe incorporarse la planificación detallada de la iteración siguiente.
+- El vídeo debe durar como máximo cinco minutos y distinguir dos audiencias: una parte técnica, dirigida al Scrum Master y expresada con precisión técnica, y otra parte funcional, dirigida al Product Owner y explicada en lenguaje comprensible para una persona no informática.
+- El informe debe explicar cómo se validó el incremento y cómo se verificó la **Definition of Done (DoD)**. No basta con afirmar que una issue está cerrada o que un commit existe.
+- Como DoD operativa del proyecto, una historia/tarea solo se marcará como finalizada cuando sus criterios/resultado estén satisfechos, la validación correspondiente esté ejecutada y documentada, sus evidencias y artefactos estén enlazados, el código/documentación estén versionados cuando corresponda y el estado de la issue y del tablero coincidan con el resultado real. Una tarea incompleta no se declara Done; se divide o se replanifica según el apartado 12.2.
+
+### 12.4. Artefactos de diseño y orden de construcción
+
+- Identificar los artefactos de diseño necesarios para cada incremento, evitando la sobredocumentación. Pueden incluir modelos de datos, arquitectura/componentes, despliegue, secuencia, actividades, wireframes, prototipos o especificaciones de API, según el trabajo real del sprint.
+- Presentar los artefactos en el sprint en que se generan y volver a incluirlos en la documentación final del proyecto.
+- Diseñar antes de construir y mejorar el diseño de forma iterativa cuando aparezca nueva información. No generar diagramas o modelos como mera ingeniería inversa del código o de la base ya implementada.
+- Cuando se reutilice un artefacto previo, enlazarlo e identificarlo como diseño anterior; no atribuir su creación al sprint actual.
+
+### 12.5. Formato y entregables VIU
+
+- La planificación y el informe de cada sprint deben utilizar el formato de Trabajo Práctico de la Universidad y su plantilla, con carátula e índice.
+- La planificación del siguiente sprint debe comenzar en una página nueva del mismo PDF del informe de cierre.
+- El contenido debe respetar además el documento «Sobre la planificación y cierre de las iteraciones».
+- Ante dudas que afecten a interpretación o alcance, consultar al profesor por correo antes de introducir cambios materiales.
+
+### 12.6. Aplicación y controles pendientes al 14/12/2026
+
+- Sprint 2 incluye la historia SAPO-002 (estimación aprobada: 8 h) y la tarea técnica #51 (estimación aprobada: 6 h). La #51 es una tarea técnica vinculada a SAPO-003, no una historia adicional del Product Backlog.
+- Ambas actividades figuran cerradas y el informe de Sprint 2 deberá reflejar el tiempo real utilizado por separado. Las horas reales todavía no constan en la documentación revisada; no deben deducirse de las estimaciones ni de las fechas de los commits.
+- La vista Kanban de GitHub Projects muestra 27 elementos pendientes, 0 en curso, 0 en revisión y 9 finalizados. El Product Backlog oficial contiene 32 historias; el resto de elementos finalizados incluye tareas técnicas. No calcular el avance funcional dividiendo las tarjetas completadas del tablero entre todas las tarjetas, porque se mezclarían historias y tareas técnicas.
+- La planificación aprobada documenta el periodo 01–14/12/2026, mientras que la iteración visible en GitHub Projects aparece como «Dec 01 – Dec 13». Resolver y documentar esta diferencia antes de cerrar formalmente el informe; no cambiar fechas retrospectivamente sin explicarlo.
+- El repositorio GitHub `Zanguango/SAPO` tiene visibilidad pública. La accesibilidad del proyecto GitHub Projects para el docente debe comprobarse por separado; la sesión del propietario no demuestra por sí sola el acceso externo.
+
