@@ -37,7 +37,7 @@ Presenta los formularios y vistas de consulta del prototipo. Recoge entradas del
 
 ### API REST
 
-La base ejecutable está iniciada con Node.js y Express. Expone actualmente el endpoint técnico `GET /api/health`, utilizado para verificar el arranque y la respuesta HTTP/JSON. Los endpoints del circuito de personas e incidencias todavía están pendientes. La API constituye el límite de entrada al backend.
+La base ejecutable está iniciada con Node.js y Express. Expone actualmente los endpoints técnicos `GET /api/health` y `GET /api/health/database`. El primero verifica el arranque HTTP/JSON; el segundo consulta PostgreSQL mediante el pool y devuelve un estado genérico de conexión. Los endpoints del circuito de personas e incidencias todavía están pendientes. La API constituye el límite de entrada al backend.
 
 ### Middleware de autenticación y autorización
 
@@ -65,7 +65,7 @@ Las operaciones relevantes de los flujos comprometidos crearán eventos de audit
 
 ### Datos iniciales ficticios
 
-Los scripts de esquema y de carga se mantienen separados. El esquema canónico está versionado en [database/schema/SAPO_SCHEMA.sql](../database/schema/SAPO_SCHEMA.sql) y la migración incremental aplicada a una restauración está registrada en [database/migrations/20261127_migracion_incremental_sapo_db.sql](../database/migrations/20261127_migracion_incremental_sapo_db.sql). El diseño del esquema y las dependencias del circuito están documentados en [DATABASE_DESIGN.md](DATABASE_DESIGN.md), única referencia documental del modelo. El orden previsto de carga de datos ficticios está descrito en [database/seeds/README.md](../database/seeds/README.md). La procedencia de los registros actuales de `ORGANIZACION` y `TIPO_INCIDENTE`, así como la carga idempotente para reproducirlos, sigue pendiente en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La existencia del documento de seeds no significa que esa carga ya esté implementada.
+Los scripts de esquema y de carga se mantienen separados. El esquema canónico está versionado en [database/schema/SAPO_SCHEMA.sql](../database/schema/SAPO_SCHEMA.sql) y la migración incremental aplicada a una restauración está registrada en [database/migrations/20261127_migracion_incremental_sapo_db.sql](../database/migrations/20261127_migracion_incremental_sapo_db.sql). El diseño del esquema y las dependencias del circuito están documentados en [DATABASE_DESIGN.md](DATABASE_DESIGN.md), única referencia documental del modelo. La estrategia, las claves de negocio, el orden de dependencias y las instrucciones de carga están descritos en [database/seeds/README.md](../database/seeds/README.md). La carga idempotente de `ORGANIZACION` y `TIPO_INCIDENTE` está implementada en [database/seeds/01_catalogos_base.sql](../database/seeds/01_catalogos_base.sql), con diagnóstico de solo lectura en [VERIFICAR_SEEDS_CATALOGOS.sql](../database/diagnostics/VERIFICAR_SEEDS_CATALOGOS.sql). La tarea técnica [#51](https://github.com/Zanguango/SAPO/issues/51) se cerró el 14/12/2026 tras dos ejecuciones en cada una de dos bases aisladas y diez de diez comprobaciones correctas en ambas. Los resultados y la limitación de procedencia histórica están en [docs/SEEDS_CATALOGOS_VALIDATION.md](SEEDS_CATALOGOS_VALIDATION.md). Esta carga cubre los dos catálogos; no implica que existan CRUD funcionales ni que se haya cargado información personal o de incidencias.
 
 ## 4. Flujo principal previsto
 
