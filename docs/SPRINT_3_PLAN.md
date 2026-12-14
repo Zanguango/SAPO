@@ -123,6 +123,6 @@ La distribución por día es orientativa dentro de cada bloque, pero se mantiene
 
 ## 9. Entregables y trazabilidad del sprint
 
-La planificación y el cierre seguirán la [checklist de entregables mínimos por sprint](SPRINT_DELIVERABLES_CHECKLIST.md). El registro cronológico de ejecución se mantendrá en `docs/SPRINT_3_WORKLOG.md`. Al cierre se generará `docs/SPRINT_3_CLOSURE_REPORT.md` y el PDF VIU contendrá la planificación de Sprint 4 a partir de una página nueva.
+La planificación y el cierre seguirán la [checklist de entregables mínimos por sprint](SPRINT_DELIVERABLES_CHECKLIST.md). El registro cronológico de ejecución, con el calendario diario y espacios para anotar el tiempo real, se mantendrá en [docs/SPRINT_3_WORKLOG.md](SPRINT_3_WORKLOG.md). Al cierre se generará `docs/SPRINT_3_CLOSURE_REPORT.md` y el PDF VIU contendrá la planificación de Sprint 4 a partir de una página nueva.
 
 El guion del vídeo de Sprint 3 incluirá las pantallas, locución y marcas de tiempo, además del anexo exacto de comandos PowerShell/CMD y consultas SQL que se utilicen en la demostración.
