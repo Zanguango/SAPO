@@ -10,6 +10,8 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Product Backlog](docs/PRODUCT_BACKLOG.md)
 - [Planificación Sprint 1](docs/SPRINT_1_PLAN.md)
 - [Planificación Sprint 2 aprobada](docs/SPRINT_2_PLAN.md)
+- [Planificación propuesta Sprint 3](docs/SPRINT_3_PLAN.md)
+- [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Informe de cierre del Sprint 1](docs/SPRINT_1_CLOSURE_REPORT.md)
 - [Vídeo de cierre del Sprint 1 (publicado)](https://youtu.be/2A_PbxtvO3E)
 - [Arquitectura de la solución](docs/ARCHITECTURE.md)
