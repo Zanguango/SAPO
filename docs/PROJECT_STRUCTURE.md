@@ -34,8 +34,10 @@ SAPO/
 │   ├── diagnostics/
 │   │   ├── AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql
 │   │   ├── VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql
-│   │   └── VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql
+│   │   ├── VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql
+│   │   └── VERIFICAR_SEEDS_CATALOGOS.sql
 │   ├── seeds/
+│   │   ├── 01_catalogos_base.sql
 │   │   └── README.md
 │   └── tests/
 │       ├── README.md
@@ -52,6 +54,7 @@ SAPO/
 │   ├── DATABASE_DESIGN.md
 │   ├── ENVIRONMENT.md
 │   ├── MIGRACION_CONTROLADA_SAPO_DB.md
+│   ├── SEEDS_CATALOGOS_VALIDATION.md
 │   └── SECURITY_CHECKLIST.md
 ├── frontend/
 │   ├── css/.gitkeep
@@ -74,12 +77,12 @@ SAPO/
 | `backend/src/services/` | Contiene `database.service.js`, que ejecuta la consulta técnica de identificación de la conexión PostgreSQL. Los servicios funcionales del dominio siguen pendientes. |
 | `database/schema/` | Contiene el esquema canónico versionado `SAPO_SCHEMA.sql`, validado desde una base PostgreSQL 18.7 vacía. |
 | `database/migrations/` | Contiene el script incremental usado en el ensayo aislado y en la copia que posteriormente quedó activa como `sapo_db`. |
-| `database/diagnostics/` | Consultas de solo lectura para inventario estructural, compatibilidad de datos y comprobación de copias restauradas. |
-| `database/seeds/` | Contiene la carga idempotente de ORGANIZACION y TIPO_INCIDENTE y su documentación; validada en copias aisladas (#51). |
+| `database/diagnostics/` | Consultas de solo lectura para inventario estructural, compatibilidad de datos, comprobación de copias restauradas y verificación de los seeds de catálogos. |
+| `database/seeds/` | Contiene `01_catalogos_base.sql` y `README.md`: carga idempotente de una organización y siete tipos de incidente, reglas de negocio, orden de dependencias y procedimiento de ejecución; validado en copias aisladas (#51). |
 | `database/tests/` | Batería SQL de pruebas estructurales y funcionales de integridad, ejecutada sobre una copia aislada. |
 | `frontend/` | Carpetas preparadas para CSS y JavaScript; la interfaz aún no está implementada. |
 | `tests/unit/` y `tests/integration/` | Ubicación prevista para las pruebas del backend y de la integración API–PostgreSQL; todavía sin suites de aplicación. |
-| `docs/` | Línea base, backlog, planificación, registro de trabajo, arquitectura, diseño de datos, entorno, seguridad e informes técnicos. |
+| `docs/` | Línea base y directrices del profesor, backlog, planificación, registro de trabajo, arquitectura, diseño de datos, entorno, seguridad e informes técnicos, incluido `SEEDS_CATALOGOS_VALIDATION.md`. |
 
 ## Convenciones iniciales
 
@@ -91,4 +94,4 @@ SAPO/
 - La base de desarrollo activa es `sapo_db`, que procede de una restauración migrada y verificada. La instancia histórica se conserva como `sapo_db_original_20261128`, con conexiones deshabilitadas.
 - Cualquier modificación del esquema debe vincularse a un requisito o historia y registrarse mediante una migración revisada y versionada.
 - Añadir código cuando se implemente cada componente; no crear lógica vacía para simular funcionalidad.
-- La ruta técnica `GET /api/health` solo comprueba la disponibilidad HTTP de la API; no debe interpretarse como una comprobación de conexión PostgreSQL.
+- La ruta técnica `GET /api/health` solo comprueba la disponibilidad HTTP de la API. La conexión PostgreSQL se comprueba por separado mediante `GET /api/health/database`; ninguno de estos endpoints implementa operaciones funcionales del dominio.
