@@ -18,7 +18,7 @@ Cuando dos documentos parezcan contradecirse, aplicar este orden:
 3. **Evaluación de la propuesta en segunda instancia:** `Evaluación de la propuesta - segunda instancia - 12-11-2026.pdf`. Resultado: APROBADO. Observación del profesor: las funcionalidades que dependan de otras entidades deben disponer de datos vinculados mediante algún mecanismo. Esto exige preparar datos ficticios iniciales y reproducibles.
 4. **Planificación definitiva del Sprint 1:** `SAPO_Planificacion_Sprint_1_Definitiva.pdf`, periodo 19–30/11/2026, 14 horas y cuatro historias. Esta versión sustituye las fechas anteriores de Sprint 1 de la propuesta.
 5. **Instrucciones de planificación y cierre:** `47GIIN - Sobre la planificación y cierre de las iteraciones.pdf`, junto con `47GIIN - Modelo de informe de avance.docx`.
-6. **Documentación operativa del repositorio:** `docs/PROJECT_BASELINE.md` (línea base de continuidad), `docs/PRODUCT_BACKLOG.md`, `docs/DATABASE_DESIGN.md`, planificación, registro de trabajo, arquitectura, entorno, seguridad y semillas.
+6. **Documentación operativa del repositorio:** `docs/PROJECT_BASELINE.md` (línea base de continuidad), `docs/PRODUCT_BACKLOG.md`, `docs/DATABASE_DESIGN.md`, planificaciones, registros de trabajo de cada sprint, informes de cierre, arquitectura, entorno, seguridad y semillas.
 7. **Histórico del Product Backlog del 17/11/2026:** `SAPO_Product_Backlog.xlsx`, `SAPO_Product_Backlog.csv` y `SAPO_Product_Backlog_Entrega.pdf` son snapshots históricos y no la fuente vigente. El Excel/CSV y el PDF no coinciden en varios campos de alcance; la propuesta aprobada, los requisitos oficiales y el Product Backlog actual prevalecen.
 8. **Prototipo anterior:** `sapo.zip` contiene un frontend y un backend antiguos basados en SQLite. Es referencia histórica, no la arquitectura vigente PostgreSQL/Node.js prevista para 47GIIN. El RAR de la actividad 45GIIN no se ha vuelto a extraer en esta revisión.
 
@@ -270,10 +270,11 @@ Antes de cambiar cualquier documento, issue o componente:
 ### 12.6. Aplicación y controles pendientes al 14/12/2026
 
 - Sprint 2 incluye la historia SAPO-002 (estimación aprobada: 8 h) y la tarea técnica #51 (estimación aprobada: 6 h). La #51 es una tarea técnica vinculada a SAPO-003, no una historia adicional del Product Backlog.
-- Ambas actividades figuran cerradas. No se llevó un registro horario contemporáneo; para el informe se utilizará una aproximación retrospectiva explícita de 7 h para SAPO-002 y 5 h para la tarea técnica #51. Estas cifras no se presentarán como tiempos cronometrados.
+- Ambas actividades figuran cerradas. No se llevó un registro horario contemporáneo; el registro de Sprint 2 consigna una aproximación retrospectiva explícita de 7 h para SAPO-002 y 5 h para la tarea técnica #51. Estas cifras no se presentan como tiempos cronometrados. El detalle de ejecución y evidencias se documenta en `docs/SPRINT_2_WORKLOG.md`.
 - La vista Kanban de GitHub Projects muestra 27 elementos pendientes, 0 en curso, 0 en revisión y 9 finalizados. El Product Backlog oficial contiene 32 historias; el resto de elementos finalizados incluye tareas técnicas. No calcular el avance funcional dividiendo las tarjetas completadas del tablero entre todas las tarjetas, porque se mezclarían historias y tareas técnicas.
 - El responsable ha ajustado en GitHub Projects la iteración Sprint 2 para que coincida con el periodo aprobado 01–14/12/2026. La discrepancia detectada en la revisión anterior queda resuelta según confirmación del responsable.
 - El responsable confirma que el tablero GitHub Projects tiene visibilidad pública y que el profesor puede acceder. La ausencia de observaciones de acceso en las correcciones es coherente con esa confirmación. Mantener pública la herramienta y el repositorio durante todos los sprints.
+- El vídeo de cierre del Sprint 2 fue grabado y el responsable facilitó el enlace https://youtu.be/IDmnbNqbtD4. Se incorpora al README y al registro `docs/SPRINT_2_WORKLOG.md`.
 
 
 
@@ -303,7 +304,7 @@ La asignación de Sprint 4 y Sprint 5 es una hoja de ruta de trabajo, no un comp
 
 - Mantener Sprint 2 con periodo 01–14/12/2026 y las issues #2 y #51 en Finalizado.
 - Crear/mantener iteraciones consecutivas de Sprint 3 (15–28/12/2026), Sprint 4 (29/12/2026–11/01/2027) y Sprint 5 (12–25/01/2027).
-- Asignar #52 y #53 a Sprint 3 cuando se presente y valide la planificación.
+- El responsable confirma que #52 y #53 ya están asignadas a Sprint 3; la asignación en el tablero no equivale a aprobación docente de la planificación.
 - No asignar aún las historias de Sprint 4 y Sprint 5 hasta preparar y aprobar las planificaciones respectivas.
 - Verificar que las tarjetas reflejen el estado real y que no queden historias parcialmente ejecutadas abiertas al cambiar de sprint.
 
