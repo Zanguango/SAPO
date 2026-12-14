@@ -75,7 +75,7 @@ Entre el 26 y el 28/11/2026 se desarrollaron las tareas técnicas #54, #55 y #56
 
 Tras superar las verificaciones, la copia migrada se promovió a base activa `sapo_db`; la instancia histórica se conservó como `sapo_db_original_20261128` y mantiene las conexiones deshabilitadas. La existencia y el tamaño de 168 KB del backup posterior a la migración quedaron comprobados en el Explorador de Windows. Las tareas #54–56 se registran como trabajo técnico complementario, no como historias del Sprint Backlog aprobado. Los detalles de la migración, resultados y límites se documentan en [docs/MIGRACION_CONTROLADA_SAPO_DB.md](MIGRACION_CONTROLADA_SAPO_DB.md).
 
-## 5. Pendientes y límites
+## 5. Pendientes y límites identificados al cierre del Sprint 1 (30/11/2026)
 
 - La justificación formal de 1FN, 2FN y 3FN para el modelo global de 24 tablas sigue pendiente en SAPO-031 (#52).
 - El modelado de interfaces de al menos el 50 % del producto y de los reportes/estadística sigue pendiente en SAPO-032 (#53).
@@ -89,3 +89,7 @@ Tras superar las verificaciones, la copia migrada se promovió a base activa `sa
 El diseño SQL y la primera ejecución de la base pertenecen al trabajo previo al Sprint 1. La tarea técnica #56 se documenta como trabajo complementario independiente, sin incluirla en el cómputo de esfuerzo de las historias aprobadas. Las historias posteriores que reutilicen el esquema deberán enlazar [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md) y las evidencias existentes.
 
 Cualquier modificación futura del modelo deberá vincularse a un requisito o historia y documentarse mediante el procedimiento de control de cambios de la asignatura.
+
+## 7. Resolución posterior al Sprint 1 — 14/12/2026
+
+La tarea técnica #51, que en el cierre del Sprint 1 permanecía abierta, se completó durante el Sprint 2 y se cerró el 14/12/2026. Se versionaron `database/seeds/01_catalogos_base.sql` y `database/diagnostics/VERIFICAR_SEEDS_CATALOGOS.sql`, junto con el informe `docs/SEEDS_CATALOGOS_VALIDATION.md`. La carga se ejecutó dos veces en `sapo_db_seeds_prueba` y dos veces en `sapo_db_seeds_vacia`; ambas bases obtuvieron 10/10 comprobaciones correctas y cinco de cinco claves foráneas validadas. La procedencia técnica histórica no pudo recuperarse y queda documentada como limitación. Esta resolución posterior no modifica retrospectivamente el Sprint Backlog ni las evidencias del Sprint 1.
