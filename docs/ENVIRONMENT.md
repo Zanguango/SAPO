@@ -217,3 +217,55 @@ Desde la carpeta `backend/`, con Node.js y las dependencias instaladas:
 - `npm start`: inicia la API mediante `node src/index.js`.
 
 Las rutas técnicas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. La conexión técnica no implica que estén implementados CRUD, repositorios funcionales ni reglas de negocio. La interfaz web todavía no está implementada.
+
+
+## 9. Nota operativa de PowerShell: npm.ps1 y npm.cmd — 14/12/2026
+
+Durante la preparación de la demostración del Sprint 2, PowerShell bloqueó la ejecución de `npm.ps1` debido a la política de ejecución de scripts del sistema. Node.js y npm estaban instalados; el bloqueo afectaba al wrapper PowerShell, no al runtime de Node.js ni al backend.
+
+Para evitar cambiar la política de seguridad de Windows, se utilizó el ejecutable `npm.cmd` desde PowerShell. En el directorio `backend`, los comandos comprobados son:
+
+```powershell
+node --version
+npm.cmd --version
+git --version
+npm.cmd run dev
+```
+
+Para probar la API desde una segunda ventana de PowerShell:
+
+```powershell
+curl.exe -i http://localhost:3000/api/health
+curl.exe -i http://localhost:3000/api/health/database
+```
+
+Para simular una conexión PostgreSQL fallida en la ventana que ejecuta la API, detener primero el servidor con `Ctrl+C` y luego ejecutar:
+
+```powershell
+$env:DB_PORT = "65432"
+npm.cmd run dev
+```
+
+Tras comprobar la respuesta HTTP 503 desde la segunda ventana, detener de nuevo el servidor y restaurar el entorno:
+
+```powershell
+Remove-Item Env:DB_PORT -ErrorAction SilentlyContinue
+npm.cmd run dev
+```
+
+La petición posterior a `/api/health/database` debe volver a HTTP 200 si la configuración local es correcta. El cierre ordenado se comprueba con `Ctrl+C`.
+
+En CMD, la sintaxis de variable temporal es distinta:
+
+```cmd
+set DB_PORT=65432
+npm run dev
+```
+
+Para retirarla en CMD:
+
+```cmd
+set DB_PORT=
+```
+
+**Convención para futuras instrucciones de grabación:** indicar la terminal usada y proporcionar comandos con su sintaxis real. No recomendar cambiar `ExecutionPolicy` para resolver este caso cuando `npm.cmd` permite continuar sin modificar la configuración de seguridad.
