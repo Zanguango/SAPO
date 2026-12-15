@@ -26,7 +26,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 |---|---|---:|---:|---|---|
 | 15/12/2026 | Contraste del inventario y análisis inicial de las relaciones 1–4. Creación de la matriz. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Matriz inicial versionada y enlazada desde DATABASE_DESIGN.md. | Sin incidencias; no se modificó PostgreSQL. |
 | 15/12/2026 | Adelanto del análisis de las tablas de historial 5–7, previsto inicialmente para el 16/12. | No previsto inicialmente | 1 h (aprox. retrospectiva) | Atributos, claves candidatas temporales, dependencias y reglas de integridad incorporadas a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
-| 15/12/2026 | Adelanto de #52 T2 para las relaciones 8–10, previstas inicialmente para el 16/12. | 1 h 30 min previstas para el bloque del 16/12 | Pendiente de confirmar | Análisis inicial de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE incorporado a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
+| 15/12/2026 | Adelanto de #52 T2 para las relaciones 8–10, previstas inicialmente para el 16/12. | 1 h 30 min previstas para el bloque del 16/12 | 1 h (aprox. retrospectiva) | Análisis inicial de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE incorporado a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
 | 16/12/2026 | #52 T2: continuar con TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13). | 1 h 30 min | Pendiente de registrar | Pendiente | — |
 | 17/12/2026 | #52 T3: revisar atomicidad/1FN y comenzar análisis específico de JSONB. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
 | 18/12/2026 | Continuar T3 (0,5 h) y comenzar T4 (1 h): dependencias y 2FN/3FN. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
@@ -38,7 +38,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 25/12/2026 | Descanso por Navidad | — | — | No planificado | — |
 | 26–27/12/2026 | Descanso | — | — | No planificado | — |
 | 28/12/2026 | Final de T4 y T5: salidas, revisión de coherencia y evidencias. | 2 h | Pendiente de registrar | Pendiente | — |
-| **Total planificado** |  | **16 h** | **2 h confirmadas aprox. + bloque adelantado pendiente de tiempo** |  |  |
+| **Total planificado** |  | **16 h** | **3 h confirmadas aprox.** |  |  |
 
 ## 3. Registro de ejecución
 
@@ -48,7 +48,7 @@ Añadir una entrada al finalizar cada sesión:
 |---|---|---|---:|---|---|
 | 15/12/2026 | SAPO-031 (#52), T1/T2 parcial | Contraste del inventario y análisis inicial de atributos, claves y dependencias de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`. | Sin incidencias; sin cambios en PostgreSQL. |
 | 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 5–7: claves candidatas temporales derivadas de EXCLUDE, dependencias y reglas de integridad. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `6780302` y revisiones posteriores. | Sin incidencias; sin cambios en PostgreSQL. |
-| 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 8–10: atributos, claves alternativas normalizadas, dependencias y reglas de integridad. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `a87080d`. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 8–10: atributos, claves alternativas normalizadas, dependencias y reglas de integridad. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `a87080d`. | Sin incidencias; sin cambios en PostgreSQL. |
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | Pendiente |  |  |  |  |
