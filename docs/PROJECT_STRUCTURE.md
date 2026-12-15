@@ -58,6 +58,7 @@ SAPO/
 │   ├── ARCHITECTURE.md
 │   ├── PROJECT_STRUCTURE.md
 │   ├── DATABASE_DESIGN.md
+│   ├── NORMALIZATION_MATRIX.md
 │   ├── ENVIRONMENT.md
 │   ├── MIGRACION_CONTROLADA_SAPO_DB.md
 │   ├── SEEDS_CATALOGOS_VALIDATION.md
@@ -88,7 +89,7 @@ SAPO/
 | `database/tests/` | Batería SQL de pruebas estructurales y funcionales de integridad, ejecutada sobre una copia aislada. |
 | `frontend/` | Carpetas preparadas para CSS y JavaScript; la interfaz aún no está implementada. |
 | `tests/unit/` y `tests/integration/` | Ubicación prevista para las pruebas del backend y de la integración API–PostgreSQL; todavía sin suites de aplicación. |
-| `docs/` | Línea base y directrices del profesor, backlog, planificaciones Sprint 1–3, registros diarios Sprint 1–3, hoja de ruta Sprint 3–5, registros y cierres de Sprint 1 y Sprint 2, checklist mínima por sprint, arquitectura, diseño de datos, entorno, seguridad e informes técnicos. |
+| `docs/` | Línea base y directrices del profesor, backlog, planificaciones Sprint 1–3, registros diarios Sprint 1–3, hoja de ruta Sprint 3–5, registros y cierres de Sprint 1 y Sprint 2, checklist mínima por sprint, arquitectura, diseño de datos y matriz de normalización, entorno, seguridad e informes técnicos. |
 
 ## Convenciones iniciales
 
