@@ -24,7 +24,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 
 | Fecha | Trabajo previsto | Estimación de la sesión | Tiempo real | Estado / evidencia |
 |---|---|---:|---:|---|
-| 15/12/2026 | Se contrastó el inventario de las 24 relaciones del esquema canónico con DATABASE_DESIGN.md. Se inició el análisis de atributos y claves de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Se creó NORMALIZATION_MATRIX.md y se enlazó desde DATABASE_DESIGN.md. | 1 h 30 min previstas | Pendiente de confirmar | Inventario de 24 relaciones y matriz inicial versionados. | Sin incidencias; no se modificó la base de datos. |
+| 15/12/2026 | Se contrastó el inventario de las 24 relaciones del esquema canónico con DATABASE_DESIGN.md. Se inició el análisis de atributos y claves de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Se creó NORMALIZATION_MATRIX.md y se enlazó desde DATABASE_DESIGN.md. | 1 h (aprox.) | 1 h (aprox. retrospectiva) | Inventario de 24 relaciones y matriz inicial versionados. | Sin incidencias; no se modificó la base de datos. |
 | 16/12/2026 | Continuación de #52 T2 | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 17/12/2026 | #52 T3: 1FN y atomicidad/JSONB | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 18/12/2026 | Final de #52 T3 (0,5 h) y comienzo de #52 T4 (1 h) | 1 h 30 min | Pendiente de registrar | Pendiente |
@@ -44,7 +44,7 @@ Añadir una entrada al finalizar cada sesión:
 
 | Fecha | Historia/tarea | Trabajo realizado | Tiempo real | Evidencia / commit | Incidencias |
 |---|---|---|---:|---|---|
-| 15/12/2026 | Pendiente |  |  |  |  |
+| 15/12/2026 | Revisión del esquema e inicio de la matriz (#52) | 1 h (aprox.) | Inventario de 24 relaciones; análisis inicial de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO; matriz versionada. | Sin incidencias; sin cambios en PostgreSQL. |
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | Pendiente |  |  |  |  |
