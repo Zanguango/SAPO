@@ -24,7 +24,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 
 | Fecha | Trabajo previsto | Estimación de la sesión | Tiempo real | Estado / evidencia |
 |---|---|---:|---:|---|
-| 15/12/2026 | Se contrastó el inventario de las 24 relaciones del esquema canónico con DATABASE_DESIGN.md. Se inició el análisis de atributos y claves de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Se creó NORMALIZATION_MATRIX.md y se enlazó desde DATABASE_DESIGN.md. | 1 h (aprox.) | 1 h (aprox. retrospectiva) | Inventario de 24 relaciones y matriz inicial versionados. | Sin incidencias; no se modificó la base de datos. |
+| 15/12/2026 | Se contrastó el inventario de las 24 relaciones del esquema canónico con DATABASE_DESIGN.md. Se inició el análisis de atributos y claves de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Se creó NORMALIZATION_MATRIX.md y se enlazó desde DATABASE_DESIGN.md. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Inventario de 24 relaciones y matriz inicial versionados. | Sin incidencias; no se modificó la base de datos. |
 | 16/12/2026 | Continuación de #52 T2 | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 17/12/2026 | #52 T3: 1FN y atomicidad/JSONB | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 18/12/2026 | Final de #52 T3 (0,5 h) y comienzo de #52 T4 (1 h) | 1 h 30 min | Pendiente de registrar | Pendiente |
@@ -44,7 +44,8 @@ Añadir una entrada al finalizar cada sesión:
 
 | Fecha | Historia/tarea | Trabajo realizado | Tiempo real | Evidencia / commit | Incidencias |
 |---|---|---|---:|---|---|
-| 15/12/2026 | Revisión del esquema e inicio de la matriz (#52) | 1 h (aprox.) | Inventario de 24 relaciones; análisis inicial de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO; matriz versionada. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52) | Contraste del inventario completo y análisis inicial de atributos, claves y dependencias de las relaciones 1–4. Creación de la matriz. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`, commit de la matriz inicial. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52), adelanto de las tareas previstas para el 16/12 | Análisis de atributos, claves candidatas implícitas y dependencias de las relaciones 5–7; revisión de restricciones temporales y triggers asociados. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, contraste con `SAPO_SCHEMA.sql`, commit 6780302. | Sin incidencias; sin cambios en PostgreSQL. |
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | Pendiente |  |  |  |  |
@@ -58,7 +59,7 @@ Añadir una entrada al finalizar cada sesión:
 
 Registrar aquí cualquier diferencia respecto a la planificación: tareas que hayan requerido más o menos tiempo, dependencias, cambios aprobados, bloqueos y su impacto. Si se modifica el alcance, enlazar la issue o solicitud de cambio correspondiente.
 
-**Al inicio del Sprint 3:** no se registran incidencias de ejecución, ya que el trabajo todavía no ha comenzado.
+**Incidencias registradas a 15/12/2026:** no se han producido bloqueos y no se ha modificado la base de datos. El análisis adicional de las relaciones 5–7 se adelantó respecto al calendario inicial; su tiempo real queda pendiente de confirmar.
 
 ## 5. Validación y Definition of Done
 
