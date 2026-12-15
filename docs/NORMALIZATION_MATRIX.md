@@ -37,7 +37,7 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Análisis inicial documentado |
 | 8 | Personas y antecedentes | `PERSONA` | Pendiente |
 | 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Pendiente |
-| 10 | Personas y antecedentes | `ANTECEDENTE` | Pendiente |
+| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Pendiente |
 | 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Pendiente |
 | 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Pendiente |
 | 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Pendiente |
@@ -237,18 +237,111 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas de integridad relacionadas:** el perfil debe existir y estar activo. Para los perfiles `AGENTE` y `SUPERVISOR`, el trigger comprueba que exista una pertenencia organizativa y una adscripción a unidad vigentes en la fecha de inicio del perfil. Esta es una regla de consistencia temporal entre relaciones, no una dependencia funcional adicional entre los atributos almacenados en esta tabla.
 
+### 3.8. PERSONA
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_persona` | BIGINT IDENTITY | PK, NOT NULL |
+| `dni` | VARCHAR(20) | NOT NULL; CHECK: sin espacios laterales y no vacío |
+| `nombre` | VARCHAR(100) | NOT NULL |
+| `apellidos` | VARCHAR(150) | NOT NULL |
+| `fecha_nacimiento` | DATE | NULL permitido |
+| `telefono` | VARCHAR(30) | NULL permitido |
+| `email` | VARCHAR(254) | NULL permitido |
+| `domicilio` | TEXT | NULL permitido |
+| `observaciones` | TEXT | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_modificacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_persona`.
+- Clave candidata funcional: `UPPER(BTRIM(dni))`, por el índice único `uq_persona_dni_normalizado`. La unicidad se aplica al DNI una vez eliminados espacios laterales y convertidas las letras a mayúsculas; no es un UNIQUE convencional sobre el valor original sin transformar.
+
+**Dependencias funcionales relevantes:**
+- `id_persona → dni, nombre, apellidos, fecha_nacimiento, telefono, email, domicilio, observaciones, activo, fecha_creacion, fecha_modificacion`.
+- `UPPER(BTRIM(dni)) → id_persona` y, por transitividad, los demás atributos de la fila.
+
+**Justificación inicial:**
+- **1FN:** cada columna almacena un único valor de su dominio. El modelo no define listas ni grupos repetidos para teléfonos, correos o domicilios; se revisará en la validación final que el uso funcional mantenga ese criterio y no se introduzcan varios valores concatenados en un campo.
+- **2FN:** la PK es simple y no hay dependencia parcial respecto a una clave compuesta.
+- **3FN:** con las dependencias derivables del SQL, los atributos descriptivos dependen de la persona identificada y no se observa un atributo no clave que determine a otro atributo no clave. El DNI normalizado actúa como identificador alternativo de la misma fila, no como atributo descriptivo intermedio.
+
+**Reglas relacionadas:** el trigger `trg_proteger_dni_persona` impide cambiar el DNI en operaciones ordinarias; las correcciones excepcionales requieren un procedimiento administrativo auditado. Esta inmutabilidad no crea una dependencia funcional distinta, pero refuerza el uso del DNI como identificador estable. Las reglas de archivado de PERSONA también conservan su información histórica.
+
+### 3.9. TIPO_ANTECEDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_tipo_antecedente` | BIGINT IDENTITY | PK, NOT NULL |
+| `nombre` | VARCHAR(120) | NOT NULL |
+| `descripcion` | TEXT | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_tipo_antecedente`.
+- Clave candidata funcional: `LOWER(BTRIM(nombre))`, por el índice único `uq_tipo_antecedente_nombre`. La comparación ignora diferencias de mayúsculas y espacios laterales.
+- El SQL no incluye un CHECK que prohíba un nombre vacío o que obligue a almacenar el valor ya recortado; la unicidad se comprueba sobre la expresión normalizada.
+
+**Dependencias funcionales relevantes:**
+- `id_tipo_antecedente → nombre, descripcion, activo, fecha_creacion`.
+- `LOWER(BTRIM(nombre)) → id_tipo_antecedente` y, por transitividad, los demás atributos de la fila.
+
+**Justificación inicial:**
+- **1FN:** cada fila representa un tipo de antecedente y sus columnas contienen valores escalares; no se definen colecciones ni atributos multivaluados.
+- **2FN:** la PK es simple, por lo que no se producen dependencias parciales respecto a una clave compuesta.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. El nombre normalizado identifica el tipo completo y la descripción corresponde a ese tipo, no a otra entidad.
+
+**Reglas relacionadas:** el trigger `trg_identidad_tipo_antecedente` impide el borrado físico del catálogo y no permite cambiar el nombre cuando ya existen antecedentes asociados. Esta regla conserva la referencia histórica; la unicidad del nombre continúa estando garantizada por el índice funcional.
+
+### 3.10. ANTECEDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_antecedente` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_persona` | BIGINT | FK a PERSONA, NOT NULL |
+| `id_tipo_antecedente` | BIGINT | FK a TIPO_ANTECEDENTE, NOT NULL |
+| `descripcion` | TEXT | NOT NULL |
+| `estado` | VARCHAR(20) | NOT NULL, valor por defecto PENDIENTE; CHECK con PENDIENTE, VIGENTE y ANULADO |
+| `fecha_registro` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_modificacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+
+**Claves:**
+- PK: `id_antecedente`.
+- El SQL no declara claves alternativas ni índices UNIQUE adicionales para esta relación.
+- `id_persona` e `id_tipo_antecedente` son claves foráneas, pero no identifican por sí solas un antecedente: una misma persona puede tener varios registros y un mismo tipo puede aparecer en distintos antecedentes.
+
+**Dependencias funcionales relevantes:**
+- `id_antecedente → id_persona, id_tipo_antecedente, descripcion, estado, fecha_registro, fecha_modificacion, activo`.
+- No se puede afirmar a partir del SQL que `(id_persona, id_tipo_antecedente)` sea una clave: no existe una restricción que impida repetir ese par.
+
+**Justificación inicial:**
+- **1FN:** cada atributo almacena un valor por fila. La descripción es un texto narrativo único del antecedente; no se define como una lista de elementos ni como un conjunto de antecedentes.
+- **2FN:** la PK es simple y no se observan dependencias parciales.
+- **3FN:** no aparece una dependencia entre atributos no clave. La descripción y el estado pertenecen al antecedente concreto; los datos personales y la descripción del tipo se mantienen en sus tablas y se referencian mediante FK, evitando duplicarlos aquí.
+
+**Reglas relacionadas:** el CHECK limita el estado a tres códigos. El trigger `trg_validar_estado_antecedente` impide archivar un antecedente que siga en estado PENDIENTE y, al darlo de alta o reactivarlo, comprueba que la persona y el tipo de antecedente estén activos. Son reglas de integridad entre relaciones y de ciclo de vida; no añaden una clave candidata a ANTECEDENTE.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las siete relaciones revisadas tienen atributos definidos como tipos escalares de PostgreSQL.
-- Las siete tienen una clave primaria simple generada por identidad.
-- `ORGANIZACION.nombre` y `PERFIL.codigo` son claves candidatas alternativas declaradas directamente.
-- `UNIDAD_ORGANIZATIVA` tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
-- `USUARIO` tiene dos índices únicos sobre expresiones normalizadas, que se deben describir exactamente como tales.
-- Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE. No son restricciones `UNIQUE` convencionales, aunque sus reglas de no solapamiento impiden repetir la misma combinación de entidad y fecha de inicio.
-- No se declara en estas siete relaciones ningún atributo JSON, array ni colección.
+- Las diez relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las diez tienen una clave primaria simple.
+- ORGANIZACION, PERFIL, PERSONA y TIPO_ANTECEDENTE tienen identificadores alternativos únicos, aunque PERSONA y TIPO_ANTECEDENTE los implementan mediante expresiones normalizadas.
+- UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
+- USUARIO tiene dos índices únicos sobre expresiones normalizadas.
+- Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
+- ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Esto recoge la justificación inicial de 1FN, 2FN y 3FN para las relaciones 1–7. Las conclusiones siguen sujetas a la revisión cruzada de las dependencias funcionales del dominio y de las reglas de negocio antes de cerrar SAPO-031.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–10 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -260,7 +353,7 @@ Esto recoge la justificación inicial de 1FN, 2FN y 3FN para las relaciones 1–
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 8–24.
+1. Revisar atributos, claves y dependencias de las relaciones 11–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -268,4 +361,4 @@ Esto recoge la justificación inicial de 1FN, 2FN y 3FN para las relaciones 1–
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–7. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; deberán someterse a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–10. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
