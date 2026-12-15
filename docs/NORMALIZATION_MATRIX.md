@@ -28,13 +28,13 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 
 | Nº | Área | Relación | Revisión de atributos y claves |
 |---:|---|---|---|
-| 1 | Organización, unidades y acceso | `ORGANIZACION` | Iniciada |
-| 2 | Organización, unidades y acceso | `UNIDAD_ORGANIZATIVA` | Iniciada |
-| 3 | Organización, unidades y acceso | `PERFIL` | Iniciada |
-| 4 | Organización, unidades y acceso | `USUARIO` | Iniciada |
-| 5 | Organización, unidades y acceso | `HISTORIAL_PERTENENCIA_ORGANIZATIVA` | Pendiente |
-| 6 | Organización, unidades y acceso | `HISTORIAL_UNIDAD_USUARIO` | Pendiente |
-| 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Pendiente |
+| 1 | Organización, unidades y acceso | `ORGANIZACION` | Análisis inicial documentado |
+| 2 | Organización, unidades y acceso | `UNIDAD_ORGANIZATIVA` | Análisis inicial documentado |
+| 3 | Organización, unidades y acceso | `PERFIL` | Análisis inicial documentado |
+| 4 | Organización, unidades y acceso | `USUARIO` | Análisis inicial documentado |
+| 5 | Organización, unidades y acceso | `HISTORIAL_PERTENENCIA_ORGANIZATIVA` | Análisis inicial documentado |
+| 6 | Organización, unidades y acceso | `HISTORIAL_UNIDAD_USUARIO` | Análisis inicial documentado |
+| 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Análisis inicial documentado |
 | 8 | Personas y antecedentes | `PERSONA` | Pendiente |
 | 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Pendiente |
 | 10 | Personas y antecedentes | `ANTECEDENTE` | Pendiente |
@@ -156,6 +156,87 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Observación inicial de normalización:** los atributos están almacenados como valores escalares. La clave primaria es simple, por lo que no se aprecia dependencia parcial. Las claves alternativas se basan en expresiones funcionales; el análisis 3FN debe considerar esa normalización y comprobar que no haya atributos no clave que determinen otros atributos no clave.
 
+### 3.5. HISTORIAL_PERTENENCIA_ORGANIZATIVA
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_historial` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_usuario` | BIGINT | FK a USUARIO, NOT NULL |
+| `id_organizacion` | BIGINT | FK a ORGANIZACION, NOT NULL |
+| `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_fin` | TIMESTAMPTZ | NULL mientras la pertenencia sigue abierta |
+
+**Claves:**
+- PK declarada: `id_historial`.
+- Clave candidata temporal implícita: `(id_usuario, fecha_inicio)`. No está declarada como `UNIQUE` convencional, pero la exclusión `ex_pert_usuario_periodo` impide que dos periodos del mismo usuario se solapen. Como el CHECK exige que `fecha_fin` sea posterior a `fecha_inicio` cuando no es NULL, dos periodos del mismo usuario no pueden compartir el mismo instante de inicio.
+
+**Dependencias funcionales relevantes:**
+- `id_historial → id_usuario, id_organizacion, fecha_inicio, fecha_fin`.
+- `(id_usuario, fecha_inicio) → id_historial, id_organizacion, fecha_fin`, bajo las reglas temporales del SQL.
+
+**Justificación inicial:**
+- **1FN:** todos los campos son valores escalares; las fechas se almacenan como instantes y no como listas o grupos repetidos.
+- **2FN:** tomando la clave candidata compuesta `(id_usuario, fecha_inicio)`, la organización y la fecha de fin describen el periodo completo. No se aprecia que `id_organizacion` dependa solo del usuario, porque el historial permite que un usuario tenga pertenencias en organizaciones distintas en periodos diferentes. Tampoco `fecha_fin` depende solo del instante de inicio.
+- **3FN:** no se identifica un atributo no clave que determine otro atributo no clave. La organización se referencia por FK y no se duplica su nombre u otros datos descriptivos en el historial.
+
+**Reglas temporales relacionadas:** la exclusión GiST permite periodos consecutivos sin solapamiento porque el rango usa límite superior exclusivo `[)`. Los nuevos registros se crean abiertos; la fecha de inicio y la identidad del periodo son inmutables, y el periodo se cierra asignando una fecha final posterior. El cierre de una pertenencia exige cerrar antes sus adscripciones a unidad.
+
+### 3.6. HISTORIAL_UNIDAD_USUARIO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_historial_unidad` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_historial` | BIGINT | FK a HISTORIAL_PERTENENCIA_ORGANIZATIVA, NOT NULL |
+| `id_unidad` | BIGINT | FK a UNIDAD_ORGANIZATIVA, NOT NULL |
+| `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_fin` | TIMESTAMPTZ | NULL mientras la adscripción sigue abierta |
+
+**Claves:**
+- PK declarada: `id_historial_unidad`.
+- Clave candidata temporal implícita: `(id_historial, fecha_inicio)`, derivada de `ex_hist_unidad_periodo`, que impide solapamientos de adscripciones asociadas a un mismo periodo de pertenencia.
+
+**Dependencias funcionales relevantes:**
+- `id_historial_unidad → id_historial, id_unidad, fecha_inicio, fecha_fin`.
+- `(id_historial, fecha_inicio) → id_historial_unidad, id_unidad, fecha_fin`, bajo la exclusión temporal.
+
+**Justificación inicial:**
+- **1FN:** los cinco atributos son escalares y cada fila representa una adscripción a una unidad durante un intervalo.
+- **2FN:** con la clave candidata compuesta `(id_historial, fecha_inicio)`, `id_unidad` y `fecha_fin` dependen del periodo concreto. No se aprecia que la unidad dependa solo de `id_historial`, ya que una pertenencia puede comprender sucesivas adscripciones a unidades; tampoco que la fecha fin dependa solo de la fecha de inicio.
+- **3FN:** la tabla no almacena datos descriptivos de la unidad ni de la pertenencia organizativa. Los identifica mediante sus claves foráneas, evitando repetir en esta relación la organización, el usuario o el nombre de la unidad.
+
+**Reglas de integridad relacionadas:** el trigger `fn_validar_historial_unidad` comprueba que la unidad esté activa, pertenezca a la misma organización que la pertenencia y que el periodo de adscripción quede dentro del periodo organizativo. Esta validación entre tablas no introduce atributos descriptivos duplicados en la relación. La identidad y la fecha de inicio son inmutables, y las filas no se eliminan físicamente.
+
+### 3.7. HISTORIAL_PERFIL_USUARIO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_historial_perfil` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_usuario` | BIGINT | FK a USUARIO, NOT NULL |
+| `id_perfil` | BIGINT | FK a PERFIL, NOT NULL |
+| `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_fin` | TIMESTAMPTZ | NULL mientras la asignación sigue abierta |
+
+**Claves:**
+- PK declarada: `id_historial_perfil`.
+- Clave candidata temporal implícita: `(id_usuario, id_perfil, fecha_inicio)`, derivada de `ex_hist_perfil_periodo`. Un usuario puede tener perfiles diferentes simultáneamente y volver a recibir el mismo perfil en otro periodo, pero no puede solapar dos periodos del mismo perfil.
+
+**Dependencias funcionales relevantes:**
+- `id_historial_perfil → id_usuario, id_perfil, fecha_inicio, fecha_fin`.
+- `(id_usuario, id_perfil, fecha_inicio) → id_historial_perfil, fecha_fin`, bajo la exclusión temporal.
+
+**Justificación inicial:**
+- **1FN:** todos los atributos son escalares; cada fila describe una asignación de un perfil a un usuario durante un intervalo.
+- **2FN:** la fecha final depende de la asignación concreta, identificada por usuario, perfil y fecha de inicio. No depende únicamente del usuario ni únicamente del perfil, ya que cada uno puede aparecer en múltiples periodos.
+- **3FN:** no se almacenan aquí el código o la descripción del perfil ni los datos del usuario. Estos datos se obtienen mediante las claves foráneas, por lo que no se identifica una dependencia transitiva almacenada dentro de la tabla.
+
+**Reglas de integridad relacionadas:** el perfil debe existir y estar activo. Para los perfiles `AGENTE` y `SUPERVISOR`, el trigger comprueba que exista una pertenencia organizativa y una adscripción a unidad vigentes en la fecha de inicio del perfil. Esta es una regla de consistencia temporal entre relaciones, no una dependencia funcional adicional entre los atributos almacenados en esta tabla.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
@@ -178,7 +259,7 @@ Esto todavía no es la conclusión formal de 1FN, 2FN y 3FN de las cuatro tablas
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 5–24.
+1. Revisar atributos, claves y dependencias de las relaciones 8–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -186,4 +267,4 @@ Esto todavía no es la conclusión formal de 1FN, 2FN y 3FN de las cuatro tablas
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial de las cuatro primeras relaciones. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–7. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; deberán someterse a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
