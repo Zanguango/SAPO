@@ -240,20 +240,21 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las cuatro relaciones anteriores tienen atributos definidos como tipos escalares de PostgreSQL.
-- Las cuatro tienen clave primaria simple.
+- Las siete relaciones revisadas tienen atributos definidos como tipos escalares de PostgreSQL.
+- Las siete tienen una clave primaria simple generada por identidad.
 - `ORGANIZACION.nombre` y `PERFIL.codigo` son claves candidatas alternativas declaradas directamente.
 - `UNIDAD_ORGANIZATIVA` tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
 - `USUARIO` tiene dos índices únicos sobre expresiones normalizadas, que se deben describir exactamente como tales.
-- No se declara en estas cuatro relaciones ningún atributo JSON, array ni colección.
+- Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE. No son restricciones `UNIQUE` convencionales, aunque sus reglas de no solapamiento impiden repetir la misma combinación de entidad y fecha de inicio.
+- No se declara en estas siete relaciones ningún atributo JSON, array ni colección.
 
-Esto todavía no es la conclusión formal de 1FN, 2FN y 3FN de las cuatro tablas. Para cerrar cada tabla hay que comprobar las dependencias del dominio y las claves candidatas, no solo leer el DDL.
+Esto recoge la justificación inicial de 1FN, 2FN y 3FN para las relaciones 1–7. Las conclusiones siguen sujetas a la revisión cruzada de las dependencias funcionales del dominio y de las reglas de negocio antes de cerrar SAPO-031.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
 - En `AUDITORIA`, `valores_anteriores` y `valores_nuevos` son JSONB.
 - En `EJECUCION_PROCESO`, `resultado` es JSONB.
-- En las tablas de historial, las restricciones EXCLUDE regulan solapamientos temporales; no deben confundirse con claves candidatas UNIQUE.
+- En las tablas de historial, las restricciones EXCLUDE regulan solapamientos temporales. En las tres revisadas también implican combinaciones candidatas con la fecha de inicio, pero deben describirse como claves derivadas de reglas temporales, no como restricciones UNIQUE convencionales.
 - En `VINCULACION_PERSONA_INCIDENTE`, `ASIGNACION_INCIDENTE`, `AVISO_SEGUIMIENTO`, `ALERTA_TECNICA` y `CONFIGURACION_UMBRAL` hay índices únicos parciales o expresionales. Se debe distinguir la unicidad condicionada de una clave candidata de toda la relación.
 - Las restricciones CHECK, triggers y reglas temporales pueden reforzar integridad, pero no sustituyen el análisis de dependencias funcionales.
 
