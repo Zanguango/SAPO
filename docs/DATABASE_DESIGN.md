@@ -87,6 +87,9 @@ Las operaciones de la futura API deberán respetar estas reglas y no sustituirla
 
 ## 7. Relación con los requisitos de la asignatura
 
+La revisión formal del modelo se está desarrollando en [NORMALIZATION_MATRIX.md](NORMALIZATION_MATRIX.md), contrastando cada una de las 24 relaciones con el SQL canónico. La matriz registra atributos, claves candidatas, dependencias funcionales y justificación de 1FN, 2FN y 3FN. A 15/12/2026 se ha confirmado el inventario completo y se ha iniciado el análisis detallado de las cuatro primeras relaciones; todavía no se declara acreditada la normalización del modelo completo.
+
+
 | Requisito | Cómo lo aborda el diseño |
 |---|---|
 | Persistencia SQL | El modelo se implementa en PostgreSQL. |
