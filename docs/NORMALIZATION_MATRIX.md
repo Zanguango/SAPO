@@ -35,9 +35,9 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 5 | Organización, unidades y acceso | `HISTORIAL_PERTENENCIA_ORGANIZATIVA` | Análisis inicial documentado |
 | 6 | Organización, unidades y acceso | `HISTORIAL_UNIDAD_USUARIO` | Análisis inicial documentado |
 | 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Análisis inicial documentado |
-| 8 | Personas y antecedentes | `PERSONA` | Pendiente |
-| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Pendiente |
-| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Pendiente |
+| 8 | Personas y antecedentes | `PERSONA` | Análisis inicial documentado |
+| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Análisis inicial documentado |
+| 10 | Personas y antecedentes | `ANTECEDENTE` | Análisis inicial documentado |
 | 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Pendiente |
 | 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Pendiente |
 | 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Pendiente |
