@@ -75,7 +75,7 @@ La dedicación estimada es de 16 horas. Para repartirla sin cargar demasiado cad
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
 | Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 tablas. **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
-| Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** completar la identificación de atributos, claves primarias/candidatas y dependencias funcionales. |
+| Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** revisar atributos, claves primarias/candidatas y dependencias funcionales de `PERSONA`, `TIPO_ANTECEDENTE` y `ANTECEDENTE`. |
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
 | Viernes 18/12 | 1 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
