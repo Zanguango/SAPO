@@ -8,36 +8,37 @@
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
-Este registro se inicia antes de ejecutar el trabajo. Las horas y actividades de la columna «real» se completarán al terminar cada sesión; no se deben rellenar por anticipado ni deducir a partir de las estimaciones. Los fines de semana y el 25/12 quedan reservados para descanso.
+Este registro se actualiza al terminar cada sesión. Las horas reales se anotan como aproximaciones cuando no se ha llevado un cronometraje; no se deducen de las estimaciones. Los fines de semana y el 25/12 quedan reservados para descanso.
 
 ## 1. Sprint Backlog comprometido/propuesto
 
 | ID | Elemento | Estimación | Resultado al inicio |
 |---|---|---:|---|
-| SAPO-031 (#52) | Justificación formal 1FN–3FN para las 24 relaciones | 8 h | Pendiente |
+| SAPO-031 (#52) | Justificación formal 1FN–3FN para las 24 relaciones | 8 h | En curso |
 | SAPO-032 (#53) | Diseño de interfaces del 50 % y salidas de informes/estadística | 8 h | Pendiente |
-| **Total** | **2 historias** | **16 h** | **No iniciado** |
+| **Total** | **2 historias** | **16 h** | **Sprint iniciado** |
 
 La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la aprobación docente de la planificación se recibe después del inicio previsto, se actualizará el estado documental sin afirmar una aprobación anterior a la fecha real.
 
 ## 2. Calendario y registro diario
 
-| Fecha | Trabajo previsto | Estimación de la sesión | Tiempo real | Estado / evidencia | Incidencias |
+| Fecha | Trabajo previsto / realizado | Estimación de la sesión | Tiempo real | Estado / evidencia | Incidencias |
 |---|---|---:|---:|---|---|
-| 15/12/2026 | Contraste del inventario completo y análisis inicial de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Creación de la matriz. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Inventario y matriz versionados. | Sin incidencias; no se modificó PostgreSQL. |
-| 15/12/2026 | Adelanto del análisis de las tablas de historial (5–7), previsto inicialmente para el 16/12. | No previsto inicialmente | Pendiente de confirmar | Atributos, claves candidatas temporales, dependencias y reglas de integridad documentadas en NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
-| 16/12/2026 | #52 T2: revisar `PERSONA`, `TIPO_ANTECEDENTE` y `ANTECEDENTE` | 1 h 30 min | Pendiente de registrar | Pendiente |
-| 17/12/2026 | #52 T3: 1FN y atomicidad/JSONB | 1 h 30 min | Pendiente de registrar | Pendiente |
-| 18/12/2026 | Final de #52 T3 (0,5 h) y comienzo de #52 T4 (1 h) | 1 h 30 min | Pendiente de registrar | Pendiente |
-| 19–20/12/2026 | Descanso | — | — | No planificado |
-| 21/12/2026 | Final de #52 T4 (1 h) y #52 T5 (1 h) | 2 h | Pendiente de registrar | Pendiente |
-| 22/12/2026 | #53 T1 (1 h) y comienzo de #53 T2 (1 h) | 2 h | Pendiente de registrar | Pendiente |
-| 23/12/2026 | Final de #53 T2 (1 h) y comienzo de #53 T3 (1 h) | 2 h | Pendiente de registrar | Pendiente |
-| 24/12/2026 | Final de #53 T3 (1 h) y comienzo de #53 T4 (1 h) | 2 h | Pendiente de registrar | Pendiente |
-| 25/12/2026 | Descanso por Navidad | — | — | No planificado |
-| 26–27/12/2026 | Descanso | — | — | No planificado |
-| 28/12/2026 | Final de #53 T4 (1 h) y #53 T5 (1 h) | 2 h | Pendiente de registrar | Pendiente |
-| **Total** |  | **16 h** | **Por registrar** |  |
+| 15/12/2026 | Contraste del inventario y análisis inicial de las relaciones 1–4. Creación de la matriz. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Matriz inicial versionada y enlazada desde DATABASE_DESIGN.md. | Sin incidencias; no se modificó PostgreSQL. |
+| 15/12/2026 | Adelanto del análisis de las tablas de historial 5–7, previsto inicialmente para el 16/12. | No previsto inicialmente | 1 h (aprox. retrospectiva) | Atributos, claves candidatas temporales, dependencias y reglas de integridad incorporadas a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
+| 15/12/2026 | Adelanto de #52 T2 para las relaciones 8–10, previstas inicialmente para el 16/12. | 1 h 30 min previstas para el bloque del 16/12 | Pendiente de confirmar | Análisis inicial de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE incorporado a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
+| 16/12/2026 | #52 T2: continuar con TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13). | 1 h 30 min | Pendiente de registrar | Pendiente | — |
+| 17/12/2026 | #52 T3: revisar atomicidad/1FN y comenzar análisis específico de JSONB. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
+| 18/12/2026 | Continuar T3 (0,5 h) y comenzar T4 (1 h): dependencias y 2FN/3FN. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
+| 19–20/12/2026 | Descanso | — | — | No planificado | — |
+| 21/12/2026 | Final de T4 y T5: coherencia y actualización de DATABASE_DESIGN.md. | 2 h | Pendiente de registrar | Pendiente | — |
+| 22/12/2026 | #53 T1 y comienzo de T2: inventario de pantallas y navegación. | 2 h | Pendiente de registrar | Pendiente | — |
+| 23/12/2026 | Final de T2 y comienzo de T3: roles, campos, acciones y wireframes. | 2 h | Pendiente de registrar | Pendiente | — |
+| 24/12/2026 | Final de T3 y comienzo de T4: wireframes y salidas de informes/estadística. | 2 h | Pendiente de registrar | Pendiente | — |
+| 25/12/2026 | Descanso por Navidad | — | — | No planificado | — |
+| 26–27/12/2026 | Descanso | — | — | No planificado | — |
+| 28/12/2026 | Final de T4 y T5: salidas, revisión de coherencia y evidencias. | 2 h | Pendiente de registrar | Pendiente | — |
+| **Total planificado** |  | **16 h** | **2 h confirmadas aprox. + bloque adelantado pendiente de tiempo** |  |  |
 
 ## 3. Registro de ejecución
 
@@ -45,8 +46,9 @@ Añadir una entrada al finalizar cada sesión:
 
 | Fecha | Historia/tarea | Trabajo realizado | Tiempo real | Evidencia / commit | Incidencias |
 |---|---|---|---:|---|---|
-| 15/12/2026 | SAPO-031 (#52) | Contraste del inventario completo y análisis inicial de atributos, claves y dependencias de las relaciones 1–4. Creación de la matriz. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`, commit de la matriz inicial. | Sin incidencias; sin cambios en PostgreSQL. |
-| 15/12/2026 | SAPO-031 (#52), adelanto de las tareas previstas para el 16/12 | Análisis de atributos, claves candidatas implícitas y dependencias de las relaciones 5–7; revisión de restricciones temporales y triggers asociados. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, contraste con `SAPO_SCHEMA.sql`, commit 6780302. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52), T1/T2 parcial | Contraste del inventario y análisis inicial de atributos, claves y dependencias de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 5–7: claves candidatas temporales derivadas de EXCLUDE, dependencias y reglas de integridad. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `6780302` y revisiones posteriores. | Sin incidencias; sin cambios en PostgreSQL. |
+| 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 8–10: atributos, claves alternativas normalizadas, dependencias y reglas de integridad. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `a87080d`. | Sin incidencias; sin cambios en PostgreSQL. |
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | Pendiente |  |  |  |  |
@@ -60,7 +62,7 @@ Añadir una entrada al finalizar cada sesión:
 
 Registrar aquí cualquier diferencia respecto a la planificación: tareas que hayan requerido más o menos tiempo, dependencias, cambios aprobados, bloqueos y su impacto. Si se modifica el alcance, enlazar la issue o solicitud de cambio correspondiente.
 
-**Incidencias registradas a 15/12/2026:** no se han producido bloqueos y no se ha modificado la base de datos. El análisis adicional de las relaciones 5–7 se adelantó respecto al calendario inicial; su tiempo real queda pendiente de confirmar.
+**Incidencias registradas a 15/12/2026:** no se han producido bloqueos y no se ha modificado la base de datos. Se adelantó el análisis de las relaciones 5–7 y 8–10. Las primeras se estiman retrospectivamente en 1 hora adicional; el tiempo empleado en el bloque 8–10 queda pendiente de confirmar.
 
 ## 5. Validación y Definition of Done
 
