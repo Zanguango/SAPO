@@ -26,7 +26,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 |---|---|---:|---:|---|---|
 | 15/12/2026 | Contraste del inventario completo y análisis inicial de ORGANIZACION, UNIDAD_ORGANIZATIVA, PERFIL y USUARIO. Creación de la matriz. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Inventario y matriz versionados. | Sin incidencias; no se modificó PostgreSQL. |
 | 15/12/2026 | Adelanto del análisis de las tablas de historial (5–7), previsto inicialmente para el 16/12. | No previsto inicialmente | Pendiente de confirmar | Atributos, claves candidatas temporales, dependencias y reglas de integridad documentadas en NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
-| 16/12/2026 | Continuación de #52 T2 | 1 h 30 min | Pendiente de registrar | Pendiente |
+| 16/12/2026 | #52 T2: revisar `PERSONA`, `TIPO_ANTECEDENTE` y `ANTECEDENTE` | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 17/12/2026 | #52 T3: 1FN y atomicidad/JSONB | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 18/12/2026 | Final de #52 T3 (0,5 h) y comienzo de #52 T4 (1 h) | 1 h 30 min | Pendiente de registrar | Pendiente |
 | 19–20/12/2026 | Descanso | — | — | No planificado |
