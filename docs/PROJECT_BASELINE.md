@@ -278,36 +278,40 @@ Antes de cambiar cualquier documento, issue o componente:
 
 
 
-## 13. Calendario acordado y hoja de ruta hasta la entrega final (14/12/2026)
+## 13. Calendario acordado y hoja de ruta hasta la primera convocatoria (16/12/2026)
 
-La cadencia acordada tras Sprint 2 es de tres iteraciones consecutivas de 14 días naturales, con informes al finalizar cada sprint y entrega final el 03/02/2027. El responsable ha confirmado que el periodo Sprint 2 del tablero ya se ajustó a las fechas aprobadas.
+A raíz de una recomendación comunicada por el profesor, se añade un hito de entrega anticipada para el 14/01/2027. El objetivo es que el profesor pueda revisar una versión completa del informe y del proyecto con margen para mejorarla o corregirla antes de la primera convocatoria. Esta entrega anticipada no sustituye ni modifica la fecha oficial final del 03/02/2027.
 
-| Iteración | Inicio | Fin | Informe/entrega |
+| Iteración o hito | Inicio | Fin | Informe/entrega |
 |---|---|---|---|
 | Sprint 2 | 01/12/2026 | 14/12/2026 | 14/12/2026 |
 | Sprint 3 | 15/12/2026 | 28/12/2026 | 29/12/2026 |
 | Sprint 4 | 29/12/2026 | 11/01/2027 | 12/01/2027 |
-| Sprint 5 | 12/01/2027 | 25/01/2027 | 26/01/2027 |
-| Entrega final | — | — | 03/02/2027 |
+| Entrega anticipada para revisión | — | — | 14/01/2027 |
+| Sprint 5 | 12/01/2027 | 25/01/2027 | Cierre interno 26/01/2027 |
+| Consolidación de la entrega final | 26/01/2027 | 02/02/2027 | Paquete final preparado |
+| Primera convocatoria | — | — | 03/02/2027 |
 
-La distribución preliminar por dependencias se documenta en `docs/ROADMAP_SPRINTS_3_5.md`. La propuesta detallada del Sprint 3 se encuentra en `docs/SPRINT_3_PLAN.md` y compromete provisionalmente SAPO-031 (#52) y SAPO-032 (#53), con 8 h estimadas por historia (16 h en total). La propuesta está pendiente de aprobación; no debe reflejarse como aprobada en GitHub Projects ni en el informe hasta que corresponda.
+La hoja de ruta detallada y sus riesgos de capacidad se encuentran en `docs/ROADMAP_SPRINTS_3_5.md`. El Sprint 3 ya está en marcha y mantiene el alcance y las fechas aprobadas/propuestas de su planificación individual.
 
 ### 13.1. Asignación por iteración propuesta
 
 - **Sprint 3:** #52 SAPO-031 (normalización 1FN–3FN) y #53 SAPO-032 (interfaces y salidas).
-- **Sprint 4:** #4, #5, #6, #7, #8, #12, #13, #14, #15, #17 y #43; autenticación/permisos, personas, incidencias, organización y auditoría mínima.
-- **Sprint 5:** #16, #18, #19, #20, #41, #42, #47 y #49; ficha integrada, automatización, informes, estadística, pruebas y restauración aislada.
+- **Sprint 4:** prioridad a autenticación/permisos, circuito de personas e incidentes, datos generales de organización, automatización, dos informes, estadística y auditoría mínima. Historias candidatas: #4, #5, #6, #7, #8, #12, #13, #14, #15, #16, #17, #18, #19, #20, #41, #42 y #43. El conjunto es ambicioso y debe dimensionarse en horas antes de comprometerlo.
+- **Sprint 5:** #47 (pruebas), #49 (verificación de copia/restauración) y correcciones derivadas de la revisión anticipada. Completar cualquier requisito mínimo que haya quedado pendiente, si la capacidad lo permite, y preparar la versión revisada para la primera convocatoria.
+- **14/01/2027:** versión completa para revisión del profesor, con estado real de funcionalidades, pruebas, limitaciones y evidencias.
+- **03/02/2027:** fecha oficial de la primera convocatoria conforme al calendario conocido del proyecto; la entrega revisada debe estar preparada antes de esa fecha.
 
-La asignación de Sprint 4 y Sprint 5 es una hoja de ruta de trabajo, no un compromiso formal ni una estimación de esfuerzo. Cada Sprint Planning debe confirmar la capacidad, descomponer tareas técnicas y obtener la aprobación correspondiente. SAPO-010 permanece condicionada y no se programa salvo que el flujo lo justifique.
+La asignación de Sprint 4 y Sprint 5 es una hoja de ruta, no un compromiso formal ni una estimación de esfuerzo. Cada Sprint Planning debe confirmar capacidad, descomponer tareas técnicas y obtener la aprobación correspondiente. No presentar como completadas funciones que no estén implementadas y validadas. SAPO-010 permanece condicionada y no se programa salvo que el flujo lo justifique.
 
 ### 13.2. Controles de sincronización de GitHub Projects
 
 - Mantener Sprint 2 con periodo 01–14/12/2026 y las issues #2 y #51 en Finalizado.
-- Crear/mantener iteraciones consecutivas de Sprint 3 (15–28/12/2026), Sprint 4 (29/12/2026–11/01/2027) y Sprint 5 (12–25/01/2027).
-- El responsable confirma que #52 y #53 ya están asignadas a Sprint 3; la asignación en el tablero no equivale a aprobación docente de la planificación.
-- No asignar aún las historias de Sprint 4 y Sprint 5 hasta preparar y aprobar las planificaciones respectivas.
-- Verificar que las tarjetas reflejen el estado real y que no queden historias parcialmente ejecutadas abiertas al cambiar de sprint.
-
+- Mantener Sprint 3 (15–28/12/2026), Sprint 4 (29/12/2026–11/01/2027) y Sprint 5 (12–25/01/2027).
+- #52 y #53 siguen asignadas a Sprint 3; la asignación en el tablero no equivale por sí sola a aprobación docente.
+- No asignar definitivamente las historias de Sprint 4 y Sprint 5 hasta preparar y validar sus planificaciones.
+- No crear un Sprint 6 para la ventana 26/01–02/02: se reserva para consolidación y preparación de la primera convocatoria.
+- Mantener los estados alineados con los resultados y evidencias reales.
 
 
 ## 14. Documentación mínima por iteración (14/12/2026)
