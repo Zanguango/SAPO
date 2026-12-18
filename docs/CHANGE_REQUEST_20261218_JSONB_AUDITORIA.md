@@ -92,4 +92,4 @@ La validación se ha realizado en dos niveles:
 - **Base de desarrollo `sapo_db`:** sin modificar; mantiene 24 tablas y 187 columnas.
 - **Copia de ensayo `sapo_db_jsonb_prueba_20261218`:** migración local completada y verificada; conserva 25 tablas y 191 columnas. No se ha promovido a base activa.
 - **Base histórica `sapo_db_original_20261128`:** no utilizada ni modificada.
-- **SAPO-031:** el ensayo local de T6 está superado. La historia permanece abierta hasta completar la revisión final de normalización, dependencias y evidencias del conjunto de SAPO-031.
+- **SAPO-031:** revisión final de las 25 relaciones y 191 columnas, justificaciones 1FN–3FN, CI #36 y ensayo local en copia restaurada completados el 18/12/2026. La issue #52 se cierra internamente con sus criterios de aceptación satisfechos; no consta todavía una aprobación docente específica.
