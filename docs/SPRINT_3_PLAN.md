@@ -23,7 +23,7 @@ Al cierre se espera disponer de:
 - Una matriz documentada para las 25 relaciones del esquema canónico actualizado, con atributos, claves primarias/candidatas y dependencias funcionales relevantes.
 - Una justificación explícita de 1FN, 2FN y 3FN por relación, incluyendo AUDITORIA_CAMPO y las restricciones que limitan los valores JSONB a escalares.
 - Una migración versionada para convertir los snapshots de AUDITORIA a AUDITORIA_CAMPO y retirar EJECUCION_PROCESO.resultado, con pruebas positivas y negativas en bases temporales.
-- Un inventario de las pantallas previstas para el producto y una selección identificada que alcance, como mínimo, el 50 % modelado.
+- [Inventario de pantallas del producto](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %). Wireframes de las seleccionadas pendientes de T2/T3.
 - Wireframes/mockups de los flujos principales del incremento: autenticación y permisos, personas, incidencias, organización, seguimiento e informes/estadística.
 - Modelado de las salidas de los dos informes y de la estadística, incluyendo campos, filtros y relaciones con los datos persistidos.
 - Enlaces a los artefactos desde la documentación central, manteniendo docs/DATABASE_DESIGN.md como referencia única del modelo de datos.
@@ -73,17 +73,17 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 se adelantó y completó el 18/12/2026; sus 2 h se reflejan en esa jornada y se retiran de los bloques previstos para el 22 y 23/12. Esos dos días quedan dedicados a SAPO-032 con 2 h cada uno. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
+La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 y el inventario T1 de SAPO-032 se adelantaron al 18/12/2026; sus 2 h y 1 h estimadas, respectivamente, se reflejan en esa jornada y se retiran de los bloques previstos para el 22/12. Ese día queda 1 h para comenzar T2; el 23/12 conserva 2 h para completar T2 e iniciar T3. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
 | Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 tablas. **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
 | Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** revisar atributos, claves y dependencias funcionales de `TIPO_INCIDENTE`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE` (tablas 11–13). |
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
-| Viernes 18/12 | 3 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. |
+| Viernes 18/12 | 4 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. **#53 T1 (1 h, adelantada):** inventariar las vistas y fijar la selección del 50 % para modelado. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
 | Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 2 h | **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
+| Martes 22/12 | 1 h | **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones; T1 se completó anticipadamente el 18/12. |
 | Miércoles 23/12 | 2 h | **#53 T2 (1 h):** completar la definición de flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
 | Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
@@ -91,7 +91,7 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
-La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 se adelantó al 18/12/2026 y sus 2 h de ensayo local se han registrado en el worklog; por ello, las sesiones del 22 y 23/12 vuelven a 2 h y se concentran en SAPO-032. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
+La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 y el inventario T1 de SAPO-032 se adelantaron al 18/12/2026. Las 2 h del ensayo local están registradas; el tiempo real de T1 queda pendiente de confirmar. Por ello, el 22/12 queda 1 h para iniciar T2 y el 23/12 mantiene 2 h para completar T2 e iniciar T3. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
