@@ -96,6 +96,8 @@ El cierre global del Sprint 3, su informe de avance, vídeo y planificación sig
 ## 6. Documentación relacionada
 
 - [Planificación del Sprint 3](SPRINT_3_PLAN.md).
+- [Borrador interno del informe de cierre Sprint 3](SPRINT_3_CLOSURE_REPORT.md).
+- [Borrador del guion del vídeo de cierre Sprint 3](SPRINT_3_VIDEO_SCRIPT.md).
 - [Checklist de entregables por sprint](SPRINT_DELIVERABLES_CHECKLIST.md).
 - [Diseño de datos](DATABASE_DESIGN.md).
 - [Informe del ensayo local de normalización JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
