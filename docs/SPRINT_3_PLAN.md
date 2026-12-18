@@ -73,7 +73,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para la migración versionada y sus pruebas. Para repartirla sin cargar demasiado cada jornada, se organizan nueve sesiones de entre 1 h 30 min y 2 h. Los sábados y domingos quedan libres. También se deja libre el 25/12 por Navidad.
+La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para la migración versionada y sus pruebas. Se mantienen los días de descanso, pero las sesiones del 22 y 23/12 pasan a 3 horas para encajar T6 sin solapar historias. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
