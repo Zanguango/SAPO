@@ -1,0 +1,151 @@
+# Propuesta de planificación del Sprint 4 — S.A.P.O.
+
+> **Estado: BORRADOR INTERNO, pendiente de aprobación docente y de confirmar la disponibilidad del responsable.**  
+> Esta propuesta sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog ni asigna formalmente las historias en GitHub Projects.  
+> **Periodo previsto:** 29/12/2026–11/01/2027.  
+> **Entrega del informe:** 12/01/2027.  
+> **Hito de revisión anticipada:** 14/01/2027.  
+> **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.
+
+## 1. Objetivo del Sprint
+
+Entregar un primer flujo funcional de extremo a extremo para el prototipo: un usuario ficticio inicia sesión, el backend comprueba sus permisos, el usuario autorizado registra y localiza personas ficticias y puede registrar incidencias, asociarles personas y consultar el resultado.
+
+El incremento debe poder demostrarse con datos exclusivamente ficticios mediante una interfaz web mínima y la API REST. La prioridad es tener un circuito pequeño, integrado y probado; no intentar implementar en una sola iteración todos los módulos de la hoja de ruta.
+
+Este sprint continúa el orden de trabajo indicado por el profesor: diseñar antes de construir, desarrollar de forma incremental y revisar el incremento al finalizar. Al tratarse de Single Scrum, se descomponen las historias en tareas pequeñas y manejables y se ajusta el alcance a la capacidad individual.
+
+## 2. Estado técnico de partida y restricciones
+
+A 18/12/2026, el repositorio contiene:
+- Backend Node.js/Express con `GET /api/health` y `GET /api/health/database`; no existen todavía endpoints de negocio, middleware de autenticación, controladores ni repositorios de personas/incidencias.
+- `backend/package.json` solo incluye dotenv, Express y pg; no hay todavía mecanismo de autenticación ni batería de pruebas del backend.
+- `frontend/` solo contiene directorios `.gitkeep`; no existe todavía una interfaz web implementada.
+- `tests/unit/` y `tests/integration/` están vacíos.
+- La base activa de desarrollo `sapo_db` conserva 24 tablas/187 columnas. El SQL canónico actualizado tiene 25 tablas/191 columnas, pero la migración JSONB no se ha aplicado a la base activa.
+
+**Restricción de base de datos:** este Sprint 4 utilizará el esquema que actualmente existe en `sapo_db` para el circuito básico. No ejecutará el esquema canónico ni la migración JSONB sobre esa base. La actualización de `sapo_db` se planificará como tarea técnica independiente en Sprint 5, con backup, comprobaciones previas, copia restaurada y reversión. Las funcionalidades que dependan de `AUDITORIA_CAMPO` —en particular las transiciones auditadas y el proceso automático— no se comprometen en este sprint.
+
+La organización ficticia y los siete tipos de incidente existentes en los catálogos se reutilizan como datos de referencia. No se volverá a ejecutar la carga #51 en la base activa ni se fijarán manualmente valores de columnas identity.
+
+## 3. Sprint Backlog propuesto
+
+| ID | Historia | Resultado comprometido | Estimación |
+|---|---|---|---:|
+| #4 · SAPO-004 | Inicio de sesión | Autenticar usuarios ficticios con credenciales válidas, rechazar las inválidas y no almacenar contraseñas en texto plano. | 2 h |
+| #5 · SAPO-005 | Permisos por perfil | Proteger en backend las operaciones del circuito y diferenciar al menos ADMINISTRADOR y AGENTE. | 1,5 h |
+| #6 · SAPO-006 | Alta de persona | Registrar personas ficticias con validación y prevención de identificadores duplicados. | 1,5 h |
+| #7 · SAPO-007 | Consulta de personas | Listar y buscar por identificador, con campos permitidos y resultado vacío controlado. | 1 h |
+| #12 · SAPO-012 | Alta de incidencia | Crear incidencias con organización/tipo activos, ubicación opcional e inicio en REGISTRADO fijado por servidor/base. | 1,5 h |
+| #13 · SAPO-013 | Asociación de personas | Vincular personas activas a incidencias activas no terminales, con tipos permitidos y sin duplicados activos. | 1,5 h |
+| #14 · SAPO-014 | Consulta de incidencias | Listar y consultar incidencias por identificador, con errores controlados. | 1,5 h |
+| #16 · SAPO-016 | Ficha integrada | Mostrar datos principales de la incidencia y sus personas vinculadas; representar correctamente que no existan personas. | 1 h |
+| | **Subtotal de historias** | | **11,5 h** |
+
+### Tareas técnicas del Sprint Backlog
+
+| Tarea | Trabajo | Estimación |
+|---|---|---:|
+| T1 | Preparar credenciales de prueba exclusivamente ficticias, asignación de perfiles mediante `HISTORIAL_PERFIL_USUARIO`, configuración segura por variables de entorno y estrategia de autenticación. | 1 h |
+| T2 | Crear la interfaz web mínima en HTML/CSS/JavaScript para login, alta/búsqueda de personas y alta/consulta de incidencias; consumir exclusivamente la API. | 2 h |
+| T3 | Añadir pruebas unitarias/de integración del flujo comprometido, errores y permisos; documentar datos de prueba y ejecución reproducible. | 1,5 h |
+| | **Subtotal de tareas técnicas** | **4,5 h** |
+
+<text>**Esfuerzo total propuesto: 16 horas.**</text>
+
+Las estimaciones son iniciales y deben revisarse si el primer contacto con el código o con la base activa revela una dependencia no prevista. Las pruebas básicas de cada historia forman parte de su aceptación; T3 cubre la comprobación transversal del flujo integrado, no sustituye las pruebas propias de cada historia.
+
+## 4. Orden de dependencias
+
+1. **Autenticación y permisos (#4–#5):** crear el mecanismo de identidad y el middleware de protección. Las verificaciones de permiso se realizarán en el servidor; ocultar botones en la interfaz no cuenta como autorización.
+2. **Personas (#6–#7):** alta y consulta/listado para que existan registros que puedan vincularse.
+3. **Incidencias (#12):** alta usando catálogos existentes y estado inicial REGISTRADO fijado en servidor/base de datos.
+4. **Vinculación (#13):** asociar personas previamente creadas a incidencias existentes, respetando actividad, estado y unicidad.
+5. **Consulta y ficha (#14–#16):** recuperar el listado, detalle y personas vinculadas desde datos persistidos.
+6. **Interfaz y pruebas transversales (T2–T3):** integrar las operaciones anteriores y recorrer el flujo completo.
+
+### Condiciones técnicas de seguridad
+
+- La contraseña se almacenará exclusivamente como hash derivado con un mecanismo adecuado; no se guardarán secretos ni credenciales de prueba en el repositorio.
+- El mecanismo de sesión/token tendrá caducidad y validación en servidor, con secretos fuera del código y del control de versiones.
+- Los perfiles de prueba serán ADMINISTRADOR y AGENTE, siguiendo la propuesta de diseño; SUPERVISOR se conserva en el modelo global, pero no se implementa en este incremento.
+- Se utilizarán consultas parametrizadas y validación de entradas en el servidor.
+- Las respuestas no expondrán trazas, consultas, credenciales ni datos de configuración.
+- Los datos de personas/incidencias serán ficticios. La interfaz no se conectará directamente a PostgreSQL.
+
+## 5. Fuera del Sprint 4
+
+No se comprometen en esta iteración:
+- #8 · Modificar datos de persona.
+- #15 · Cambiar estado de incidencia y registrar el evento de auditoría correspondiente.
+- #17 · CRUD mínimo de datos generales de organización.
+- #18–#19 · Detección automática de pendientes y creación de avisos.
+- #20–#21 · Dos reportes.
+- #22 · Estadística agregada.
+- #23 · Auditoría mínima transversal de todas las operaciones.
+- #27 · Campaña completa de pruebas funcionales e integración de todo el incremento.
+- #29 · Prueba final de backup/restauración exigida por el alcance.
+
+Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser Futuro. Se proponen para Sprint 5, previa estimación y ajuste de capacidad. Sprint 5 tendrá que reservar primero el cambio controlado de la base activa a `AUDITORIA_CAMPO`, antes de implementar las transiciones auditadas y el proceso automático. No se planificará esa migración como una operación directa sin copia restaurada y comprobaciones.
+
+## 6. Calendario de trabajo propuesto
+
+Se reservan ocho jornadas de aproximadamente dos horas. No se planifican sesiones el 01/01 (Año Nuevo), el 06/01 (Reyes), fines de semana ni se presupone disponibilidad fuera de estas jornadas.
+
+| Fecha | Dedicación | Trabajo previsto |
+|---|---:|---|
+| Martes 29/12/2026 | 2 h | T1 (1 h) y comienzo de #4 (1 h). |
+| Miércoles 30/12/2026 | 2 h | Completar #4 y comenzar #5. |
+| Jueves 31/12/2026 | 2 h | Completar #5 y comenzar #6. |
+| Lunes 04/01/2027 | 2 h | Completar #6 y realizar #7. |
+| Martes 05/01/2027 | 2 h | #12: alta de incidencia y validaciones. |
+| Jueves 07/01/2027 | 2 h | #13: asociación de personas a incidencias. |
+| Viernes 08/01/2027 | 2 h | #14 y comienzo de #16: listado, consulta y ficha. |
+| Lunes 11/01/2027 | 2 h | Terminar #16, T2/T3, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
+| **Total** | **16 h** | |
+
+La distribución diaria es orientativa; el worklog registrará lo efectivamente realizado, no lo que se había previsto. Si una historia no cumple todos sus criterios, no se marcará como completada y se revisará el alcance antes de comprometerla.
+
+## 7. Definition of Done propuesta
+
+- Cada historia seleccionada cumple todos sus criterios de aceptación y se enlaza a su evidencia.
+- La autenticación y autorización se verifican en backend con dos perfiles ficticios, incluyendo al menos una petición no autorizada.
+- Las altas y consultas de personas/incidencias persisten en PostgreSQL y respetan claves, restricciones y reglas de negocio.
+- La asociación se recupera en la ficha/listado y no permite relaciones activas duplicadas.
+- La interfaz consume la API y permite ejecutar el flujo sin acceder directamente a la base de datos.
+- Se prueban, como mínimo, entradas inválidas, identificadores inexistentes, duplicados y permisos insuficientes.
+- La configuración y los pasos de ejecución están documentados; no se versionan secretos ni credenciales.
+- Se muestran solo datos ficticios.
+- El incremento se demuestra y revisa antes de la entrega del informe de Sprint 4.
+
+## 8. Riesgos y mitigaciones
+
+| Riesgo | Impacto | Mitigación |
+|---|---|---|
+| El backend parte solo de endpoints técnicos y no existe frontend implementado. | Alto | Mantener una interfaz mínima sin frameworks ni componentes innecesarios; priorizar un recorrido completo sobre el acabado visual. |
+| Autenticación/perfiles dependen de USUARIO, PERFIL e HISTORIAL_PERFIL_USUARIO. | Alto | Validar primero el esquema de la base activa y preparar dos cuentas ficticias; no asumir que los catálogos implican usuarios ya creados. |
+| Las horas son limitadas para ocho historias y una interfaz. | Alto | Mantener 16 h como capacidad máxima propuesta; recortar primero acabado visual, no las validaciones de seguridad ni los criterios de aceptación. |
+| El SQL canónico y la base activa tienen versiones distintas. | Medio/alto | No migrar en este sprint; usar solo las estructuras compatibles con `sapo_db` y reservar una migración controlada para Sprint 5. |
+| El flujo principal puede revelar defectos de modelo o integridad. | Medio | Utilizar datos ficticios de prueba y registrar cualquier cambio de esquema por separado, con justificación y pruebas. |
+
+## 9. Preparación de la revisión anticipada del 14/01/2027
+
+El incremento de Sprint 4 debe quedar disponible y estable para la revisión anticipada del 14/01. El informe de cierre de Sprint 4, previsto para el 12/01, documentará el resultado real, las historias terminadas, las pendientes y los problemas encontrados. Entre el 12 y el 14/01 no se presentarán como terminadas funcionalidades de Sprint 5 que todavía no estén implementadas.
+
+La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una razón para cerrar historias incompletas.
+
+## 10. Enlaces y referencias
+
+- [GitHub Projects](https://github.com/users/Zanguango/projects/1)
+- [Repositorio](https://github.com/Zanguango/SAPO)
+- [Product Backlog](PRODUCT_BACKLOG.md)
+- [Project Baseline](PROJECT_BASELINE.md)
+- [Arquitectura](ARCHITECTURE.md)
+- [Diseño de datos](DATABASE_DESIGN.md)
+- [Flujos y campos de interfaces](UI_FLOWS_AND_FIELDS.md)
+- [Wireframes](UI_WIREFRAMES.md)
+- Issues: [#4](https://github.com/Zanguango/SAPO/issues/4), [#5](https://github.com/Zanguango/SAPO/issues/5), [#6](https://github.com/Zanguango/SAPO/issues/6), [#7](https://github.com/Zanguango/SAPO/issues/7), [#12](https://github.com/Zanguango/SAPO/issues/12), [#13](https://github.com/Zanguango/SAPO/issues/13), [#14](https://github.com/Zanguango/SAPO/issues/14), [#16](https://github.com/Zanguango/SAPO/issues/16).
+
+**Límite del prototipo:** datos exclusivamente ficticios, sin conexión con sistemas reales ni despliegue en producción.
+
+**Criterio de estado:** este documento es una propuesta para revisión y aprobación. Las historias no se asignarán formalmente a Sprint 4 ni se marcarán como comprometidas en GitHub Projects hasta validar la capacidad y obtener la aprobación que corresponda.
