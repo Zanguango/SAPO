@@ -10,6 +10,7 @@
 | Informe | 03 — borrador |
 | Iteración | Sprint 3 |
 | Periodo inicialmente aprobado | 15/12/2026–28/12/2026 |
+| Periodo operativo revisado | 15/12/2026–19/12/2026 |
 | Cierre/entrega revisados | 19/12/2026 |
 | Proyecto | S.A.P.O. — Sistema Avanzado Policial Operativo |
 | Asignatura | Proyecto de Ingeniería de Software (47GIIN) — VIU |
