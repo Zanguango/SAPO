@@ -121,9 +121,11 @@ El cierre interno de las issues #52 y #53 no equivale a aceptación ni calificac
 
 ## 7. Próxima iteración
 
-La hoja de ruta sitúa Sprint 4 entre el 29/12/2026 y el 11/01/2027. Su objetivo candidato es construir el incremento funcional mínimo: autenticación y permisos, circuito de personas e incidencias, datos generales de organización, proceso automatizado, dos informes, estadística y auditoría mínima.
+La hoja de ruta sitúa Sprint 4 entre el 29/12/2026 y el 11/01/2027. Tras contrastar el estado real del repositorio y la capacidad del trabajo individual, se ha preparado una propuesta de 16 h centrada en un primer flujo funcional de extremo a extremo: autenticación y permisos, alta/consulta de personas, alta de incidencias, asociación de personas y consulta/ficha integrada. El detalle se encuentra en [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md).
 
-La selección de historias que aparece en `ROADMAP_SPRINTS_3_5.md` es una propuesta amplia, no un compromiso aprobado. Antes de comprometer Sprint 4 será necesario estimar las horas de cada historia y tarea técnica, ordenar dependencias y ajustar el alcance a la capacidad individual. La planificación detallada se incorporará en el PDF final del Sprint 3 a partir de una página nueva, conforme a las indicaciones de VIU.
+La propuesta incluye ocho historias (#4, #5, #6, #7, #12, #13, #14 y #16) y tareas técnicas acotadas para cuentas ficticias, interfaz mínima y pruebas. Quedan fuera de este sprint #8, #15, #17–#23, #27 y #29, que se reservan como candidatos para Sprint 5. La migración JSONB a la base activa se planifica como cambio controlado previo a las historias que dependen de AUDITORIA_CAMPO; no se ejecutará dentro del Sprint 4.
+
+La propuesta de Sprint 4 está en borrador y pendiente de aprobación. No debe asignarse formalmente a GitHub Projects ni presentarse como planificación aprobada hasta cerrar la capacidad y obtener la aprobación que corresponda. En el PDF final de Sprint 3 se incorporará esta planificación detallada en una página nueva, conforme a las indicaciones de VIU.
 
 ## 8. Enlaces
 
@@ -140,8 +142,9 @@ La selección de historias que aparece en `ROADMAP_SPRINTS_3_5.md` es una propue
 
 - [ ] Registrar el tiempo y los resultados de las sesiones del 21, 22, 23, 24 y 28/12, solo después de ejecutarlas.
 - [ ] Confirmar que no hay cambios de alcance o incidencias nuevas desde 18/12.
-- [ ] Preparar y revisar la planificación detallada de Sprint 4, con estimaciones y capacidad real.
-- [ ] Incorporar esa planificación en el mismo PDF, comenzando en una página nueva.
+- [x] Preparar un borrador de planificación de Sprint 4, con ocho historias candidatas, tareas técnicas y estimación inicial de 16 h: [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md).
+- [ ] Revisar disponibilidad/capacidad y aprobación de Sprint 4 antes de asignar historias en GitHub Projects.
+- [ ] Incorporar la planificación aprobada en el mismo PDF, comenzando en una página nueva.
 - [ ] Preparar y grabar el vídeo de cierre, con duración no superior a cinco minutos, enlazándolo en el PDF.
 - [ ] Revisar el formato VIU, carátula, índice, numeración, enlaces y legibilidad.
 - [ ] No incluir la declaración de uso de IA en este informe de sprint; se reservará para la memoria final, conforme a la decisión del responsable del proyecto.
