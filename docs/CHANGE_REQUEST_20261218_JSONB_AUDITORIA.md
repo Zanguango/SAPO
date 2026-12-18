@@ -72,18 +72,16 @@ La función común de inmutabilidad se reutiliza; no se añade una función PL/p
 
 ## 6. Validación y límites de aplicación
 
-Procedimiento para el ensayo local: [Runbook de ensayo en copia restaurada](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
+Resultados del ensayo local: [Informe del ensayo en copia restaurada](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
 
 
-La validación prevista cubre:
-- creación limpia del esquema actualizado en PostgreSQL 18.7;
-- pruebas estructurales y de integridad;
-- migración de snapshots escalares, incluyendo JSON null y campos presentes solo en uno de los lados;
-- rechazo de objetos/arrays anidados;
-- rechazo de resultados de ejecución no nulos;
-- comprobación de que una migración rechazada no deja cambios parciales.
+La validación se ha realizado en dos niveles:
 
-**La migración no se ha ejecutado sobre `sapo_db` ni sobre `sapo_db_original_20261128`.** Solo se aplicará después de que CI finalice correctamente y se haya ensayado en una copia restaurada, con backup, diagnóstico de compatibilidad y comparación posterior de recuentos/catálogos.
+**CI [#36](https://github.com/Zanguango/SAPO/actions/runs/50314667182):** creación limpia del esquema actualizado en PostgreSQL 18.7, batería de integridad, migración positiva de snapshots escalares (incluidos JSON null y lados ausentes), rechazo de objetos/arrays anidados y de resultados de ejecución no nulos, y comprobación de que las migraciones rechazadas no dejan cambios parciales.
+
+**Ensayo local del 18/12/2026:** backup Custom de `sapo_db` (168 KB), restauración en `sapo_db_jsonb_prueba_20261218`, diagnóstico previo con 12/12 reglas sin violaciones, migración con `COMMIT`, auditoría estructural, batería funcional con `ROLLBACK` y comparación de los recuentos de las 24 tablas compartidas y los 20 registros de catálogo. Los resultados detallados constan en [el informe del ensayo local](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
+
+**Límite del ensayo local:** `AUDITORIA` estaba vacía en `sapo_db`, por lo que no había snapshots locales reales que convertir; la preservación exacta de los valores se comprobó mediante las fixtures de CI. La base de desarrollo `sapo_db` permanece en 24 tablas/187 columnas y no recibió la migración. La copia temporal migrada no se ha promovido ni renombrado como base activa.
 
 ## 7. Aprobación y estado
 
@@ -91,5 +89,7 @@ La validación prevista cubre:
 - **Profesor:** no consta todavía una aprobación docente específica de este cambio.
 - **SQL canónico y migración:** preparados y versionados.
 - **CI:** validación satisfactoria en [GitHub Actions #36](https://github.com/Zanguango/SAPO/actions/runs/50314667182); todos los pasos del job PostgreSQL 18.7 finalizaron correctamente, incluida la comprobación exacta de los valores migrados.
-- **Base activa:** sin modificar.
-- **SAPO-031:** permanece abierta hasta probar la migración sobre una copia restaurada real de sapo_db y completar la revisión final de dependencias. La CI valida la fixture, no los datos locales.
+- **Base de desarrollo `sapo_db`:** sin modificar; mantiene 24 tablas y 187 columnas.
+- **Copia de ensayo `sapo_db_jsonb_prueba_20261218`:** migración local completada y verificada; conserva 25 tablas y 191 columnas. No se ha promovido a base activa.
+- **Base histórica `sapo_db_original_20261128`:** no utilizada ni modificada.
+- **SAPO-031:** el ensayo local de T6 está superado. La historia permanece abierta hasta completar la revisión final de normalización, dependencias y evidencias del conjunto de SAPO-031.
