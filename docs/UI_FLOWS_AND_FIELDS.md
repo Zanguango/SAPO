@@ -324,4 +324,4 @@ flowchart TD
 
 ---
 
-**Estado a 18/12/2026:** T2 documentada como propuesta de diseño; la selección ADMINISTRADOR/AGENTE queda sujeta a confirmación al implementar SAPO-005. T3 y T4 también disponen de borradores versionados en UI_WIREFRAMES.md y UI_REPORT_OUTPUTS.md. La revisión cruzada de T5 ha comprobado su coherencia con el alcance, el Product Backlog, la arquitectura y el modelo de datos. Las decisiones de permisos siguen siendo una propuesta de diseño, no una funcionalidad implementada.
+**Estado a 18/12/2026:** T2–T5 completadas como diseño. La navegación, los perfiles propuestos ADMINISTRADOR/AGENTE, los campos, las acciones y las validaciones de las 14 vistas están documentados y contrastados con Product Backlog, línea base, arquitectura y SQL canónico. La revisión final incorporó los ajustes de S07 (búsqueda por identificador), S09 (asociación contextual), S11 (reutilización del formulario en alta/edición) y S26–S28 (subtotales, detalle de personas/seguimiento y porcentajes). La selección ADMINISTRADOR/AGENTE sigue siendo una propuesta de diseño pendiente de confirmar al implementar SAPO-005; no se presenta como autorización implementada.
