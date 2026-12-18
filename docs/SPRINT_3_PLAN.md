@@ -4,8 +4,8 @@
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Responsable:** Ignacio Teruel Cuartero  
-**Periodo aprobado:** 15/12/2026–28/12/2026 (14 días naturales)  
-**Entrega del informe de cierre:** 29/12/2026  
+**Periodo inicialmente aprobado:** 15/12/2026–28/12/2026 (14 días naturales). **Cierre anticipado revisado:** 19/12/2026, por decisión del responsable el 18/12 para entregar el Informe 03 al día siguiente e iniciar Sprint 4 el 20/12. No consta aprobación docente específica de este adelanto.  
+**Entrega del informe de cierre:** 19/12/2026  
 **Esfuerzo revisado:** 18 horas (16 h de planificación original aprobada + 2 h incorporadas mediante T6)  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
@@ -73,7 +73,7 @@ La actualización del esquema está justificada por SAPO-031, SAPO-018 y SAPO-01
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada vigente es de 18 horas: 10 h para SAPO-031 (incluye T6) y 8 h para SAPO-032. Las dos historias se completaron documentalmente y se cerraron internamente el 18/12/2026. La dedicación real registrada a esa fecha es de al menos 14 h aproximadas: 8 h aproximadas para SAPO-031, 6 h como mínimo conjunto para SAPO-032; la revisión cruzada final de SAPO-031 no añade horas al total por no disponer de cronometraje independiente. Las jornadas del 21–24/12 y el 28/12 se destinan al cierre global del sprint: consolidar evidencias, preparar el informe de avance 03, elaborar el guion y las capturas del vídeo, revisar el paquete de entrega y preparar la planificación siguiente. No se imputará tiempo adicional sin confirmación del responsable. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
+La dedicación estimada por historias es de 18 horas: 10 h para SAPO-031 (incluye T6) y 8 h para SAPO-032. Las dos historias se completaron documentalmente y se cerraron internamente el 18/12/2026. La dedicación real registrada a esa fecha es de al menos 14 h aproximadas: unas 8 h para SAPO-031 y un mínimo conjunto de 6 h para SAPO-032; la revisión cruzada final no añade tiempo sin cronometraje independiente. A petición del responsable, el cierre del sprint se adelanta al 19/12 para entregar el Informe 03 y comenzar Sprint 4 el 20/12. La sesión de entrega del día 19 se registrará con su tiempo real una vez finalizada; no se imputan por adelantado las sesiones que figuraban entre el 21 y el 28/12 en la planificación original.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
@@ -81,17 +81,10 @@ La dedicación estimada vigente es de 18 horas: 10 h para SAPO-031 (incluye T6) 
 | Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** revisar atributos, claves y dependencias funcionales de `TIPO_INCIDENTE`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE` (tablas 11–13). |
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
 | Viernes 18/12 | 4 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. **#53 T1 (1 h, adelantada):** inventariar las vistas y fijar la selección del 50 % para modelado. |
-| Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
-| Lunes 21/12 | 2 h | Consolidar evidencias de SAPO-031 y SAPO-032 en el registro del sprint; revisar la checklist de entregables y preparar la estructura del informe de avance 03. |
-| Martes 22/12 | 1 h | Preparar el guion y la selección de capturas para el vídeo de cierre del Sprint 3, distinguiendo diseño documentado de funcionalidades implementadas. |
-| Miércoles 23/12 | 2 h | Redactar el informe de avance 03: avances, decisiones, limitaciones, evidencias y trabajo previsto para la siguiente iteración. |
-| Jueves 24/12 | 2 h | Completar el borrador del informe, revisar enlaces del repositorio y preparar la propuesta de planificación del Sprint 4; dejar el 25/12 libre. |
-| Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
-| Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
-| Lunes 28/12 | 2 h | Cierre global del Sprint 3: revisar criterios y evidencias, terminar informe y vídeo, consolidar la planificación siguiente y preparar la entrega del 29/12. |
-| **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
+| Sábado 19/12 | A registrar | Revisión final y entrega del Informe 03; comprobar el enlace del vídeo y cerrar el worklog. El tiempo se registrará al terminar la sesión. |
+| **Estimación por historias** | **18 h** | **SAPO-031: 10 h · SAPO-032: 8 h. El tiempo real aproximado registrado al 18/12 es de al menos 14 h.** |
 
-La distribución por día mantiene el periodo del sprint y las 18 h estimadas, sin confundirlas con el tiempo real. El T6 de SAPO-031 y las tareas T1–T5 de SAPO-032 se adelantaron y documentaron el 18/12/2026. Las dos historias están cerradas internamente con sus evidencias; no quedan tareas de normalización ni de diseño de interfaces pendientes dentro de SAPO-031/032. El trabajo restante del sprint se limita a consolidar el informe, el vídeo, la planificación de la siguiente iteración y las evidencias de cierre. La evaluación docente del incremento y la aprobación específica de la reestimación de 2 h no se presuponen.
+Las actividades de SAPO-031 y SAPO-032 se completaron documentalmente y las dos historias se cerraron internamente el 18/12/2026. El cierre administrativo del sprint y la entrega del Informe 03 se adelantan al 19/12/2026. La estimación de 18 h corresponde a las dos historias (10 h + 8 h), no al tiempo efectivamente imputado. El trabajo que figuraba en el calendario del 21 al 28/12 se cancela como parte de Sprint 3; Sprint 4 comienza el 20/12/2026. La evaluación docente del incremento y la aprobación específica de la reestimación de 2 h no se presuponen.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
@@ -107,7 +100,7 @@ La distribución por día mantiene el periodo del sprint y las 18 h estimadas, s
 
 - La revisión cruzada de las 25 relaciones y sus dependencias funcionales se completó el 18/12/2026 y quedó documentada en la matriz. Si un cambio posterior del esquema o de las reglas de dominio afecta a atributos o dependencias, se revisarán las fichas afectadas; no se presupone que la matriz permanezca inmutable.
 - La migración JSONB ha superado CI y el ensayo local en copia restaurada. Su eventual aplicación a `sapo_db` requiere un cambio separado; no forma parte de este ensayo.
-- El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 18 horas estimadas se distribuyen en las jornadas planificadas entre el 15 y el 28/12.
+- El periodo operativo revisado de Sprint 3 es 15–19/12/2026. El plan original de 14 días se acorta por decisión del responsable para entregar el informe el día 19 e iniciar la siguiente iteración el 20; no consta aprobación docente específica de este cambio de calendario.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
 ## 8. Enlaces
