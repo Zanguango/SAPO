@@ -101,13 +101,14 @@ S06 no se selecciona porque la consulta de antecedentes es condicional. S13–S2
 - S25 no se confunde con la auditoría mínima: SAPO-023 exige registrar eventos relevantes; la consulta del histórico completo está clasificada como futura en SAPO-024.
 - Las pantallas de administración de catálogos, unidades, usuarios, perfiles y módulos auxiliares se mantienen fuera del alcance implementable del incremento.
 
-## 7. Próximos artefactos
+## 7. Artefactos y revisión
 
-- `docs/SPRINT_3_PLAN.md`: planificación de T1–T5 de SAPO-032.
-- `docs/SPRINT_3_WORKLOG.md`: registro de ejecución y tiempo real.
-- Los wireframes se incorporarán como artefactos versionados y enlazados desde este inventario cuando finalice T3.
-- Los modelos de salida de S26, S27 y S28 se documentarán en T4, con filtros, columnas, agrupaciones, detalle y totales.
+- [Definición de flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md).
+- [Wireframes de baja fidelidad de las 14 vistas seleccionadas](UI_WIREFRAMES.md).
+- [Diseño de salidas de reportes y estadística](UI_REPORT_OUTPUTS.md).
+- El registro horario y las decisiones de Sprint 3 se mantienen en [SPRINT_3_WORKLOG.md](SPRINT_3_WORKLOG.md).
 
+La revisión cruzada de T5 comprobó que la selección de pantallas se corresponde con el Product Backlog y la línea base, que las funciones mostradas están dentro del incremento y que los módulos futuros o condicionados permanecen identificados como tales.
 ---
 
-**Estado a 18/12/2026:** T1 — inventario completo y selección de cobertura — documentado. La cobertura de modelado es del 50,0 % como objetivo seleccionado. La definición de navegación, roles, campos, acciones y validaciones está en [UI_FLOWS_AND_FIELDS.md](UI_FLOWS_AND_FIELDS.md); los 14 wireframes de baja fidelidad están en [UI_WIREFRAMES.md](UI_WIREFRAMES.md).
+**Estado a 18/12/2026:** T1 completada. Se inventariaron 28 vistas y se seleccionaron 14 para modelado (50,0 %). T2–T4 tienen artefactos versionados; la revisión cruzada T5 comprobó su coherencia con el backlog, la línea base, la arquitectura y el modelo de datos. Ninguna de estas vistas se considera implementada por el hecho de estar modelada.
