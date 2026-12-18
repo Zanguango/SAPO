@@ -328,6 +328,19 @@ El esquema ya dispone de:
 
 Estas capacidades de persistencia no implementan por sí solas el scheduler: la planificación periódica, la consulta del último cambio de estado, la creación idempotente del aviso y el cierre del registro de ejecución corresponden al backend.
 
+### Propuesta de normalización de JSONB — SAPO-031 (18/12/2026)
+
+La matriz de normalización identifica que los snapshots JSONB de `AUDITORIA` contienen varios campos dentro de un objeto y que el proceso necesita consultar el campo `estado` de forma independiente. También identifica que `EJECUCION_PROCESO.resultado` no tiene un contrato de estructura definido.
+
+La revisión del repositorio confirma que la API implementada hasta ahora solo expone las rutas de salud y conexión con PostgreSQL; todavía no existen controladores ni rutas funcionales que consuman esos campos. Por ello, es preferible resolver la estructura antes de implementar los módulos de auditoría y ejecución.
+
+**Propuesta de diseño (pendiente de control de cambios):**
+
+1. Retirar `valores_anteriores` y `valores_nuevos` de `AUDITORIA` y añadir la relación hija `AUDITORIA_CAMPO`, con una fila por campo modificado: `id_auditoria_campo` (PK), `id_auditoria` (FK), `nombre_campo`, `valor_anterior` y `valor_nuevo` como valores escalares de texto, más `UNIQUE (id_auditoria, nombre_campo)`. Los eventos de `STATE_CHANGE` conservarán el campo `estado` y sus valores anterior/nuevo. La consulta del proceso unirá AUDITORIA con AUDITORIA_CAMPO, en vez de leer una propiedad JSON.
+2. Retirar `EJECUCION_PROCESO.resultado` del alcance actual. SAPO-019 exige registrar la ejecución, el estado y el identificador idempotente, no conservar un documento dinámico de resultados. La tabla ya dispone de los campos necesarios para ese registro y del detalle de error. Cualquier métrica adicional deberá definirse con atributos escalares o una relación específica cuando exista un requisito concreto.
+
+La propuesta evita mantener objetos JSONB compuestos dentro de una columna y no introduce una tabla genérica de resultados sin necesidad funcional. **No se ha aplicado al SQL canónico ni a la base activa.** Para adoptarla se requiere una migración versionada que preserve los snapshots existentes, adaptación del contrato técnico de SAPO-018, actualización de pruebas y validación en una copia aislada. Hasta completar esos pasos, la 1FN de AUDITORIA y EJECUCION_PROCESO no se considera acreditada y SAPO-031 sigue abierta.
+
 ## 11. Evolución del modelo
 
 Este esquema constituye la base de datos de partida del proyecto. Las nuevas necesidades funcionales y las correcciones que puedan surgir durante los siguientes sprints se tramitarán mediante el procedimiento de control de cambios de la asignatura. Cualquier ampliación o modificación del esquema deberá relacionarse con un requisito, una historia o una incidencia concreta.
