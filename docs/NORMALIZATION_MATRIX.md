@@ -48,9 +48,9 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Análisis inicial documentado |
 | 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Análisis inicial documentado |
 | 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Análisis inicial documentado |
-| 20 | Operación y trazabilidad | `AUDITORIA` | Pendiente |
-| 21 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Pendiente |
-| 22 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Pendiente |
+| 20 | Operación y trazabilidad | `AUDITORIA` | Análisis inicial documentado; 1FN condicionada por JSONB |
+| 21 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Análisis inicial documentado; 1FN condicionada por JSONB |
+| 22 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
 | 23 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Pendiente |
 | 24 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Pendiente |
 
@@ -615,11 +615,118 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** un aviso nuevo debe comenzar activo, en estado `PENDIENTE` y sin responsable ni fecha de gestión, asociado a un incidente activo. El trigger `trg_validar_aviso_seguimiento` hace inmutables el incidente, el origen, la clave de deduplicación y la fecha de creación; impide el borrado físico y limita las transiciones a `PENDIENTE → EN_GESTION/CANCELADO` y `EN_GESTION → GESTIONADO/CANCELADO`. Al iniciar la gestión exige un usuario activo y genera la fecha. Solo se archivan avisos terminales (`GESTIONADO` o `CANCELADO`), sin alterar sus demás datos; un aviso archivado solo puede reactivarse conservando la información y si el incidente continúa activo. Estas reglas preservan trazabilidad, mientras que la unicidad de la clave de deduplicación evita duplicar avisos automáticos.
 
+### 3.20. AUDITORIA
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_auditoria` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_usuario` | BIGINT | FK a USUARIO, NULL permitido; depende del origen |
+| `id_organizacion_contexto` | BIGINT | FK a ORGANIZACION, NULL permitido |
+| `origen` | VARCHAR(20) | NOT NULL; CHECK: USUARIO o SISTEMA |
+| `entidad` | VARCHAR(80) | NULL permitido |
+| `id_registro` | BIGINT | NULL permitido; debe aparecer junto a entidad o ambos ser NULL |
+| `accion` | VARCHAR(40) | NOT NULL; CHECK con el catálogo de acciones permitido |
+| `valores_anteriores` | JSONB | NULL permitido; si existe, debe ser un objeto JSON |
+| `valores_nuevos` | JSONB | NULL permitido; si existe, debe ser un objeto JSON |
+| `detalle` | TEXT | NULL permitido |
+| `fecha_evento` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_auditoria`.
+- El SQL no declara claves candidatas alternativas ni índices UNIQUE.
+- Las FK de usuario y organización, y los índices de consulta por usuario, entidad/registro, fecha y organización/fecha, no identifican un evento de auditoría.
+
+**Dependencias funcionales relevantes:**
+- `id_auditoria → id_usuario, id_organizacion_contexto, origen, entidad, id_registro, accion, valores_anteriores, valores_nuevos, detalle, fecha_evento`.
+- Las restricciones CHECK relacionan la nulabilidad de `id_usuario` con `origen`, y la de `entidad` con `id_registro`; no hacen que esos atributos identifiquen de forma única una fila.
+
+**Justificación inicial:**
+- **1FN:** los identificadores, códigos, marcas temporales y detalle son valores escalares. Sin embargo, `valores_anteriores` y `valores_nuevos` son objetos JSONB con pares clave/valor internos, y el diseño consulta individualmente la clave `estado` para analizar cambios. Por ello, no se afirma que esos dos atributos sean atómicos en sentido relacional estricto. Su tratamiento queda sujeto al análisis específico del apartado 5.1; la restricción actual solo exige un objeto JSON de nivel superior.
+- **2FN:** la única clave candidata identificada es la PK simple `id_auditoria`; no se aprecian dependencias parciales respecto a una clave compuesta.
+- **3FN:** con las dependencias derivables del DDL, no se identifica una dependencia funcional entre atributos no clave que determine otros atributos descriptivos. Los datos del usuario y de la organización se mantienen referenciados por FK, sin duplicar sus descripciones en el evento. La conclusión de normalización completa queda condicionada por el tratamiento de los snapshots JSONB.
+
+**Reglas relacionadas:** el trigger `trg_proteger_auditoria` impide actualizar o eliminar físicamente los eventos, conservándolos como registros inmutables. La restricción `ck_auditoria_snapshots_objeto` comprueba el tipo JSON de nivel superior, pero no limita las claves internas ni garantiza que cada valor interno sea escalar. Además, el SQL no genera automáticamente las inserciones de auditoría: el registro explícito de los eventos corresponde al backend, según la decisión documentada en `DATABASE_DESIGN.md`.
+
+### 3.21. EJECUCION_PROCESO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_ejecucion` | BIGINT IDENTITY | PK, NOT NULL |
+| `codigo_proceso` | VARCHAR(100) | NOT NULL; CHECK: no vacío ni compuesto solo por espacios |
+| `identificador_ejecucion` | VARCHAR(150) | NULL permitido; si existe, no puede estar vacío |
+| `estado` | VARCHAR(20) | NOT NULL; CHECK: EN_EJECUCION, COMPLETADA o FALLIDA |
+| `numero_intento` | INTEGER | NOT NULL, por defecto 1; CHECK: mayor o igual que 1 |
+| `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_fin` | TIMESTAMPTZ | NULL mientras está en curso; obligatoria al finalizar |
+| `resultado` | JSONB | NULL permitido; el DDL no fija estructura ni tipo JSON interno |
+| `detalle_error` | TEXT | NULL permitido salvo cuando el estado es FALLIDA |
+
+**Claves:**
+- PK: `id_ejecucion`.
+- Índice único parcial `uq_ejecucion_idempotencia` sobre `(codigo_proceso, identificador_ejecucion)`, aplicable únicamente cuando `identificador_ejecucion IS NOT NULL`.
+- La pareja código-identificador permite evitar duplicados de una misma ejecución lógica cuando se facilita el identificador, pero no es clave candidata global: existen ejecuciones sin identificador y el índice parcial no cubre esas filas.
+- Los índices sobre proceso/fecha y estado son no únicos.
+
+**Dependencias funcionales relevantes:**
+- `id_ejecucion → codigo_proceso, identificador_ejecucion, estado, numero_intento, fecha_inicio, fecha_fin, resultado, detalle_error`.
+- `(codigo_proceso, identificador_ejecucion)` identifica de forma única las filas que tienen identificador no nulo; esta dependencia se limita a ese subconjunto y no se extiende a todas las ejecuciones.
+
+**Justificación inicial:**
+- **1FN:** los códigos, estados, intentos, fechas y detalle de error son atributos escalares. No obstante, `resultado` es JSONB y el esquema no impone que sea un escalar, un objeto con claves cerradas ni una estructura concreta. No se puede acreditar su atomicidad con el DDL actual. El análisis y las alternativas quedan desarrollados en el apartado 5.1; no se considera resuelta la 1FN de esta relación.
+- **2FN:** la única clave candidata global identificada es la PK simple `id_ejecucion`. La pareja de idempotencia es una unicidad condicionada y no se toma como clave candidata de la relación completa.
+- **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia de fecha final y detalle de error, pero no determinan los valores concretos de esas columnas para las distintas ejecuciones. La conclusión final queda condicionada por la decisión sobre `resultado` JSONB.
+
+**Reglas relacionadas:** el trigger `trg_validar_ejecucion_proceso` impide el borrado físico y hace inmutables el código, identificador, número de intento y fecha de inicio. Toda ejecución nueva comienza en `EN_EJECUCION` y sin fecha final; solo puede pasar a `COMPLETADA` o `FALLIDA`, y el trigger establece automáticamente `fecha_fin`. Una ejecución finalizada es inmutable. El CHECK exige un detalle de error no vacío para ejecuciones fallidas. Estas reglas controlan el ciclo de vida, pero no añaden claves candidatas diferentes de la unicidad parcial de idempotencia.
+
+### 3.22. ALERTA_TECNICA
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_alerta` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_usuario_responsable` | BIGINT | FK a USUARIO, NULL permitido |
+| `id_alerta_anterior` | BIGINT | FK autorreferente a ALERTA_TECNICA, NULL permitido |
+| `codigo` | VARCHAR(100) | NOT NULL, no vacío según CHECK |
+| `origen` | VARCHAR(100) | NOT NULL, no vacío según CHECK |
+| `recurso` | VARCHAR(200) | NULL permitido |
+| `severidad` | VARCHAR(20) | NOT NULL; CHECK: INFO, WARNING, ERROR o CRITICAL |
+| `estado` | VARCHAR(20) | NOT NULL, por defecto NUEVA; CHECK con cuatro estados |
+| `descripcion` | TEXT | NOT NULL y no vacía |
+| `observacion_final` | TEXT | NULL permitido; si existe, no puede estar vacía |
+| `numero_ocurrencias` | INTEGER | NOT NULL, por defecto 1; CHECK: mayor o igual que 1 |
+| `primera_ocurrencia` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `ultima_ocurrencia` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_resolucion` | TIMESTAMPTZ | NULL hasta resolver |
+| `fecha_cierre` | TIMESTAMPTZ | NULL hasta cerrar |
+
+**Claves:**
+- PK: `id_alerta`.
+- No existe una clave candidata alternativa global para todos los estados.
+- El índice único parcial `uq_alerta_abierta_deduplicacion` se aplica a la expresión `(codigo, origen, COALESCE(recurso, ''))` solo cuando `estado IN ('NUEVA', 'EN_REVISION')`. Evita alertas abiertas duplicadas por ese conjunto de valores y trata `recurso NULL` como cadena vacía para la comparación.
+- La expresión única solo identifica una alerta dentro del subconjunto abierto. Al pasar a `RESUELTA` o `CERRADA`, la fila deja de estar incluida en el índice; por tanto, no es una clave candidata global ni identifica alertas de todos los estados.
+- Las FK de responsable y alerta anterior no son únicas.
+
+**Dependencias funcionales relevantes:**
+- `id_alerta → id_usuario_responsable, id_alerta_anterior, codigo, origen, recurso, severidad, estado, descripcion, observacion_final, numero_ocurrencias, primera_ocurrencia, ultima_ocurrencia, fecha_resolucion, fecha_cierre`.
+- `(codigo, origen, COALESCE(recurso, ''))` determina una fila únicamente para las alertas cuyo estado es `NUEVA` o `EN_REVISION`. No se extiende al conjunto completo de alertas históricas.
+
+**Justificación inicial:**
+- **1FN:** cada columna almacena un valor individual: códigos, nivel de severidad, estado, contador, textos y fechas. No se definen colecciones ni atributos JSON en esta relación.
+- **2FN:** la clave candidata global identificada, `id_alerta`, es simple. La expresión compuesta del índice parcial solo es única dentro del subconjunto abierto y no se usa como clave candidata de toda la relación.
+- **3FN:** no se identifica una dependencia funcional global entre atributos no clave. El estado condiciona la obligatoriedad y cronología de determinadas fechas y de la observación final, pero no determina los valores concretos de esas fechas ni de los demás atributos. Los datos del usuario responsable y de la alerta anterior se referencian mediante FK, sin duplicar sus datos descriptivos.
+
+**Reglas relacionadas:** el trigger `fn_validar_alerta_tecnica` impide el borrado físico. Una alerta nueva comienza en estado `NUEVA` y sin fechas de resolución o cierre; si se asigna responsable, debe estar activo. La identidad (código, origen, recurso, alerta anterior y primera ocurrencia) es inmutable; una alerta cerrada no puede modificarse. El contador y la última ocurrencia no pueden retroceder y el responsable no puede sustituirse ni retirarse. Las transiciones permitidas son `NUEVA → EN_REVISION/RESUELTA`, `EN_REVISION → RESUELTA` y `RESUELTA → CERRADA`. Resolver exige registrar una acción correctiva y una verificación; cerrar exige resolución previa y observación final. Estas reglas sostienen la trazabilidad; el índice parcial deduplica únicamente alertas abiertas.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las diecinueve relaciones analizadas tienen atributos definidos como valores escalares en el DDL; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las diecinueve tienen una clave primaria simple.
+- Las veintidós relaciones analizadas tienen atributos definidos como valores escalares en el DDL, salvo las columnas JSONB de AUDITORIA y EJECUCION_PROCESO que se mantienen como excepciones pendientes de resolver; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las veintidós tienen una clave primaria simple.
 - ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION las implementan mediante expresiones normalizadas.
 - ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
@@ -629,10 +736,12 @@ Con la inspección inicial del SQL:
 - INCIDENTE y DOCUMENTO_ASOCIADO no declaran claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
 - ASIGNACION_INCIDENTE contiene dos índices únicos parciales para asignaciones activas de usuario o unidad; no son claves candidatas globales.
 - AVISO_SEGUIMIENTO tiene una clave de deduplicación única para el subconjunto de avisos automáticos, pero no una clave alternativa global para toda la relación.
+- EJECUCION_PROCESO tiene una clave de idempotencia compuesta única solo cuando se informa `identificador_ejecucion`; no es global para las filas sin identificador.
+- ALERTA_TECNICA tiene un índice único parcial sobre una expresión para alertas abiertas (`NUEVA` o `EN_REVISION`); no es clave candidata global.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–19 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–22 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -675,7 +784,7 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 20–24.
+1. Revisar atributos, claves y dependencias de las relaciones 23–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -683,4 +792,4 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–19. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–22. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
