@@ -20,23 +20,23 @@ La estructura implementada en el script de referencia contiene:
 
 | Elemento | Cantidad |
 |---|---:|
-| Tablas | 24 |
-| Claves foráneas | 31 |
+| Tablas | 25 |
+| Claves foráneas | 32 |
 | Índices | 38 |
-| Triggers | 48 |
+| Triggers | 49 |
 | Sentencias `CREATE OR REPLACE FUNCTION` | 41 |
 | Nombres de función distintos en el script | 37 |
 
 La base separa los datos principales, los catálogos, las relaciones entre entidades y los elementos de trazabilidad. Los identificadores se generan en la base de datos mediante `GENERATED ALWAYS AS IDENTITY` y las relaciones se protegen mediante claves y restricciones.
 
-### Inventario de las 24 tablas
+### Inventario de las 25 tablas
 
 | Área | Tablas |
 |---|---|
 | Organización, unidades y acceso | `ORGANIZACION`, `UNIDAD_ORGANIZATIVA`, `PERFIL`, `USUARIO`, `HISTORIAL_PERTENENCIA_ORGANIZATIVA`, `HISTORIAL_UNIDAD_USUARIO`, `HISTORIAL_PERFIL_USUARIO` |
 | Personas y antecedentes | `PERSONA`, `TIPO_ANTECEDENTE`, `ANTECEDENTE` |
 | Incidentes y catálogos | `TIPO_INCIDENTE`, `ESTADO_INCIDENTE`, `TRANSICION_ESTADO_INCIDENTE`, `UBICACION`, `INCIDENTE`, `VINCULACION_PERSONA_INCIDENTE` |
-| Operación y trazabilidad | `ASIGNACION_INCIDENTE`, `DOCUMENTO_ASOCIADO`, `AVISO_SEGUIMIENTO`, `AUDITORIA` |
+| Operación y trazabilidad | `ASIGNACION_INCIDENTE`, `DOCUMENTO_ASOCIADO`, `AVISO_SEGUIMIENTO`, `AUDITORIA`, `AUDITORIA_CAMPO` |
 | Procesos y alertas técnicas | `EJECUCION_PROCESO`, `ALERTA_TECNICA`, `ACTUACION_ALERTA`, `CONFIGURACION_UMBRAL` |
 
 ## 3. Entidades principales del circuito
@@ -87,7 +87,7 @@ Las operaciones de la futura API deberán respetar estas reglas y no sustituirla
 
 ## 7. Relación con los requisitos de la asignatura
 
-La revisión formal del modelo se desarrolla en [NORMALIZATION_MATRIX.md](NORMALIZATION_MATRIX.md), contrastando las 24 relaciones con el SQL canónico. A 18/12/2026 se ha completado una primera pasada por relación que registra atributos, claves candidatas, dependencias funcionales y justificación inicial de 1FN, 2FN y 3FN. En AUDITORIA y EJECUCION_PROCESO la 1FN sigue condicionada por el tratamiento de JSONB. Quedan pendientes la revisión cruzada definitiva y la decisión sobre esos campos; por tanto, todavía no se declara acreditada la normalización completa.
+La revisión formal del modelo se desarrolla en [NORMALIZATION_MATRIX.md](NORMALIZATION_MATRIX.md), contrastando las 25 relaciones con el SQL canónico. La primera pasada documentó atributos, claves candidatas, dependencias funcionales y justificación de 1FN, 2FN y 3FN por relación. En la actualización del esquema del 18/12/2026 se añadió `AUDITORIA_CAMPO` y se retiraron los snapshots JSONB compuestos de `AUDITORIA` y el atributo `EJECUCION_PROCESO.resultado`. Los valores JSONB restantes están limitados a escalares por CHECK. La revisión de normalización está documentada; su validación automatizada queda vinculada a la ejecución de GitHub Actions y a la migración en una copia restaurada.
 
 
 | Requisito | Cómo lo aborda el diseño |
@@ -102,7 +102,7 @@ La revisión formal del modelo se desarrolla en [NORMALIZATION_MATRIX.md](NORMAL
 
 El SQL contiene cuatro redefiniciones de función mediante `CREATE OR REPLACE`: `fn_proteger_historial_organizativo`, `fn_validar_aviso_seguimiento`, `fn_validar_alerta_tecnica` y `fn_proteger_version_umbral`. Tras incorporar la función común de bloqueo del borrado físico, el esquema canónico contiene 41 sentencias de definición y 37 nombres de función distintos.
 
-El requisito de normalización no se da por acreditado solo por contar tablas y relaciones. Sigue pendiente la justificación final de 1FN, 2FN y 3FN para las 24 tablas. En el análisis inicial de JSONB (18/12/2026), se ha comprobado que los snapshots de `AUDITORIA` son objetos con pares clave/valor y que el diseño consulta internamente la clave `estado`; por ello no se consideran automáticamente atómicos en sentido estricto. En `EJECUCION_PROCESO`, `resultado` no tiene una estructura validada y tampoco puede acreditarse su atomicidad con el DDL actual. La matriz recoge las alternativas de normalización o excepción semiestructurada; no se ha modificado el SQL ni se declara cerrada 1FN para esas relaciones. La tarea está registrada como [SAPO-031](https://github.com/Zanguango/SAPO/issues/52).
+El requisito de normalización no se da por acreditado solo por contar tablas y relaciones. El SQL canónico actual contiene 25 relaciones y la matriz justifica 1FN, 2FN y 3FN para todas ellas. Los snapshots JSONB de `AUDITORIA` se sustituyeron por `AUDITORIA_CAMPO`, una fila por campo modificado, con valores JSONB escalares y restricciones que rechazan objetos y arrays. `EJECUCION_PROCESO.resultado` se retiró porque no forma parte de los criterios de SAPO-019. La migración versionada preserva los valores escalares y aborta si encuentra datos compuestos o resultados no nulos. La ejecución de CI y la validación en una copia restaurada constituyen las evidencias pendientes antes de cerrar SAPO-031.
 
 El modelo de datos no implica que la API, la interfaz, los CRUD, los informes, las estadísticas o el proceso automatizado estén ya implementados. La propuesta aprobada compromete un incremento mínimo que incluye el circuito personas–incidentes, autenticación/permisos, CRUD básico de datos generales de organización, automatización de seguimiento, dos reportes y una estadística. Su desarrollo se distribuye entre sprints posteriores al Sprint 1. El detalle del alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md) y en el [Product Backlog](PRODUCT_BACKLOG.md).
 
@@ -305,7 +305,7 @@ Estas reglas pertenecen al modelo global de datos. Su aceptación no amplía por
 
 ### Estado de la reconciliación
 
-Las cuatro diferencias de comportamiento identificadas en el primer contraste ya se han incorporado al esquema canónico. Además, se ha adoptado una política coherente de conservación histórica que bloquea el borrado físico de organización, usuario, persona, incidente, antecedente y ubicación mediante una función común y seis triggers adicionales. El esquema canónico contiene 24 tablas, 31 claves foráneas, 38 índices, 48 triggers, 41 sentencias de definición y 37 nombres de función distintos.
+Las diferencias de comportamiento identificadas en el primer contraste se han incorporado al esquema canónico. Además, se ha adoptado una política de conservación histórica que bloquea el borrado físico de organización, usuario, persona, incidente, antecedente y ubicación mediante una función común. La revisión de normalización añade `AUDITORIA_CAMPO` y un trigger de inmutabilidad que reutiliza esa función. El esquema canónico actualizado contiene 25 tablas, 32 claves foráneas, 38 índices explícitos, 53 restricciones CHECK, 49 triggers, 41 sentencias de definición y 37 nombres de función distintos.
 
 El esquema canónico se ha creado desde cero en PostgreSQL 18.7 mediante GitHub Actions y ha superado la batería reproducible [`database/tests/TEST_REGLAS_INTEGRIDAD.sql`](../database/tests/TEST_REGLAS_INTEGRIDAD.sql), documentada en [`database/tests/README.md`](../database/tests/README.md). La ejecución [#6](https://github.com/Zanguango/SAPO/actions/runs/45885898980) terminó con éxito: el flujo usó la ruta definitiva `database/schema/SAPO_SCHEMA.sql`, instaló el esquema y todas las pruebas finalizaron con el aviso esperado y `ROLLBACK`. Esta validación cubre la creación limpia y los casos automatizados, no todos los caminos posibles del backend ni la equivalencia exacta con la instancia histórica. Posteriormente, la tarea técnica [#56](https://github.com/Zanguango/SAPO/issues/56) documentó el contraste con la instancia original y el ensayo satisfactorio de migración incremental en una copia restaurada. Esa copia fue promovida a base activa `sapo_db`; la instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.
 
@@ -317,29 +317,42 @@ El script incluye tres bloques de inserción: los perfiles base, los estados de 
 
 ### Auditoría y temporización del proceso automático
 
-La tabla `AUDITORIA` almacena usuario/origen, entidad, identificador del registro, acción, valores anteriores/nuevos en JSONB y `fecha_evento`. El trigger definido para esta tabla protege la inmutabilidad de eventos ya insertados frente a `UPDATE` y `DELETE`; el SQL no crea automáticamente eventos de auditoría ni contiene sentencias `INSERT INTO AUDITORIA`. Por tanto, el backend debe registrar explícitamente las acciones relevantes.
+La cabecera de auditoría se almacena en `AUDITORIA` y cada campo modificado se guarda como una fila en `AUDITORIA_CAMPO`. La cabecera conserva usuario/origen, entidad, identificador del registro, acción y `fecha_evento`; el detalle conserva `nombre_campo`, indicadores de presencia y los valores anterior/nuevo como JSONB escalar. Los CHECK rechazan objetos y arrays, y el trigger `trg_proteger_auditoria_campo` impide actualizar o eliminar el detalle.
 
-Para que SAPO-018 y SAPO-019 determinen cuánto tiempo lleva una incidencia en estado `PENDIENTE`, el backend debe insertar un evento `STATE_CHANGE` cada vez que cambia su estado, dentro de la misma transacción que actualiza `INCIDENTE`. El evento debe identificar `entidad='INCIDENTE'` e `id_registro`. Se acuerda usar la clave JSON `estado` en ambos snapshots: `valores_anteriores = {"estado":"EN_GESTION"}` y `valores_nuevos = {"estado":"PENDIENTE"}` (los códigos concretos dependerán del estado de origen). El campo `fecha_evento` será la marca temporal. La consulta del proceso tomará el último evento cuyo `valores_nuevos ->> 'estado'` sea `PENDIENTE`, siempre que el estado actual de la incidencia siga siendo pendiente. No debe utilizar `fecha_modificacion` general como sustituto, porque puede cambiar por otras ediciones.
+El SQL no crea automáticamente eventos de auditoría. El backend debe insertar explícitamente la cabecera y sus líneas de detalle en la misma transacción que la operación auditada, excluyendo contraseñas, tokens, secretos y datos sensibles innecesarios. Para un cambio de estado se inserta una línea con `nombre_campo='estado'`, `anterior_presente=TRUE`, el valor anterior, `nuevo_presente=TRUE` y el nuevo valor.
 
-El esquema ya dispone de:
-- `CONFIGURACION_UMBRAL` para almacenar los valores/versiones de umbral;
-- `AVISO_SEGUIMIENTO.clave_deduplicacion` con índice único parcial para impedir avisos duplicados;
-- `EJECUCION_PROCESO.identificador_ejecucion` con índice único parcial para evitar duplicar la misma ejecución.
+Para que SAPO-018 y SAPO-019 determinen cuánto tiempo lleva una incidencia en estado `PENDIENTE`, cada cambio de estado debe insertar un evento `STATE_CHANGE` con `entidad='INCIDENTE'` e `id_registro`. La consulta del proceso obtiene el último evento cuyo detalle tenga `nombre_campo='estado'`, `nuevo_presente=TRUE` y `valor_nuevo=to_jsonb('PENDIENTE'::TEXT)`, siempre que la incidencia continúe en ese estado. La marca temporal es `AUDITORIA.fecha_evento`; no debe utilizarse `fecha_modificacion` general, porque puede cambiar por otras ediciones.
+
+Consulta orientativa:
+
+```sql
+SELECT a.fecha_evento
+FROM AUDITORIA AS a
+JOIN AUDITORIA_CAMPO AS ac
+  ON ac.id_auditoria = a.id_auditoria
+WHERE a.entidad = 'INCIDENTE'
+  AND a.id_registro = $1
+  AND a.accion = 'STATE_CHANGE'
+  AND ac.nombre_campo = 'estado'
+  AND ac.nuevo_presente = TRUE
+  AND ac.valor_nuevo = to_jsonb('PENDIENTE'::TEXT)
+ORDER BY a.fecha_evento DESC
+LIMIT 1;
+```
+
+El esquema dispone de `CONFIGURACION_UMBRAL` para los valores/versiones de umbral, `AVISO_SEGUIMIENTO.clave_deduplicacion` para impedir avisos duplicados y `EJECUCION_PROCESO.identificador_ejecucion` para evitar repetir la misma ejecución lógica. La tabla de ejecución ya no almacena `resultado JSONB`: los criterios de SAPO-019 solo requieren el registro de ejecución, identificador, estado, fechas y detalle de error.
 
 Estas capacidades de persistencia no implementan por sí solas el scheduler: la planificación periódica, la consulta del último cambio de estado, la creación idempotente del aviso y el cierre del registro de ejecución corresponden al backend.
 
-### Propuesta de normalización de JSONB — SAPO-031 (18/12/2026)
+### Normalización relacional aplicada a JSONB — SAPO-031 (18/12/2026)
 
-La matriz de normalización identifica que los snapshots JSONB de `AUDITORIA` contienen varios campos dentro de un objeto y que el proceso necesita consultar el campo `estado` de forma independiente. También identifica que `EJECUCION_PROCESO.resultado` no tiene un contrato de estructura definido.
+El SQL canónico actualizado añade `AUDITORIA_CAMPO` como tabla hija de `AUDITORIA`, con una fila por campo modificado y clave alternativa `(id_auditoria, nombre_campo)`. Los campos `valor_anterior` y `valor_nuevo` conservan JSONB para preservar los tipos de los datos, pero sus restricciones permiten únicamente escalares JSON y rechazan objetos y arrays. Los indicadores `anterior_presente` y `nuevo_presente` distinguen el valor JSON null de un lado ausente.
 
-La revisión del repositorio confirma que la API implementada hasta ahora solo expone las rutas de salud y conexión con PostgreSQL; todavía no existen controladores ni rutas funcionales que consuman esos campos. Por ello, es preferible resolver la estructura antes de implementar los módulos de auditoría y ejecución.
+Se ha retirado `EJECUCION_PROCESO.resultado` porque SAPO-019 no define un resultado dinámico que deba persistirse. Si se necesita almacenar métricas en una evolución futura, se definirán atributos escalares o relaciones específicas mediante un requisito concreto.
 
-**Propuesta de diseño (pendiente de control de cambios):**
+La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql` comprueba el esquema de origen, traslada los pares de cada snapshot a filas hijas, verifica el recuento y solo después elimina las columnas antiguas. Aborta si encuentra objetos/arrays anidados, claves vacías o resultados no nulos en ejecuciones. Todo el cambio es transaccional. La batería de CI incluye casos positivos y pruebas de rechazo que verifican que un fallo no deja cambios parciales.
 
-1. Retirar `valores_anteriores` y `valores_nuevos` de `AUDITORIA` y añadir la relación hija `AUDITORIA_CAMPO`, con una fila por campo modificado: `id_auditoria_campo` (PK), `id_auditoria` (FK), `nombre_campo`, `valor_anterior` y `valor_nuevo` como texto escalar, e indicadores booleanos `anterior_presente` y `nuevo_presente` para distinguir el SQL NULL de la ausencia de valor. Se impondrá `UNIQUE (id_auditoria, nombre_campo)`. Los valores se serializarán con formato estable e independiente de la configuración regional. Los eventos `STATE_CHANGE` conservarán el campo `estado` y sus valores anterior/nuevo; la consulta del proceso unirá AUDITORIA con AUDITORIA_CAMPO y filtrará `nuevo_presente=TRUE` y `valor_nuevo='PENDIENTE'`, en vez de leer una propiedad JSON.
-2. Retirar `EJECUCION_PROCESO.resultado` del alcance actual. SAPO-019 exige registrar la ejecución, el estado y el identificador idempotente, no conservar un documento dinámico de resultados. La tabla ya dispone de los campos necesarios para ese registro y del detalle de error. Cualquier métrica adicional deberá definirse con atributos escalares o una relación específica cuando exista un requisito concreto.
-
-La propuesta evita mantener objetos JSONB compuestos dentro de una columna y no introduce una tabla genérica de resultados sin necesidad funcional. **No se ha aplicado al SQL canónico ni a la base activa.** Para adoptarla se requiere una migración versionada que preserve los snapshots existentes, adaptación del contrato técnico de SAPO-018, actualización de pruebas y validación en una copia aislada. Hasta completar esos pasos, la 1FN de AUDITORIA y EJECUCION_PROCESO no se considera acreditada y SAPO-031 sigue abierta.
+**Estado:** el SQL canónico, la migración y las pruebas están versionados. No se ha ejecutado la migración sobre `sapo_db` ni sobre la instancia histórica. La migración debe validarse en CI y posteriormente en una copia restaurada, con backup y comprobación de compatibilidad antes de considerar cualquier aplicación a la base activa.
 
 ## 11. Evolución del modelo
 
