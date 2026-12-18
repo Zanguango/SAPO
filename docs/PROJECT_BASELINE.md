@@ -354,6 +354,22 @@ Esta sección complementa, sin reescribir, los estados históricos fechados en l
 
 El Sprint 3 priorizó diseño y normalización; no incorporó CRUD ni funcionalidades de negocio nuevas. A 18/12/2026 siguen pendientes de implementación y validación funcional los CRUD de personas/incidencias/organización, autenticación/autorización, scheduler, informes, estadística, auditoría mínima y frontend, de acuerdo con su planificación posterior.
 
-El cierre global del Sprint 3 está previsto para el 28/12/2026 y la entrega del informe/vídeo para el 29/12/2026. El PDF debe integrar la planificación detallada del siguiente sprint en una página nueva, incorporar la validación y DoD, el avance global explicado y un vídeo de máximo cinco minutos. La declaración de uso de IA se reservará para la memoria final, siguiendo la guía VIU; no se incorporará de forma automática a los informes de cada sprint. Se describirá el uso como apoyo complementario en términos proporcionados, junto con la supervisión del estudiante y la naturaleza de los datos utilizados.
+El cierre operativo del Sprint 3 se ha adelantado al 19/12/2026 y la entrega del Informe 03 está prevista para ese día. Sprint 4 comienza el 20/12/2026 y termina el 02/01/2027; Sprint 5 se sitúa del 03/01/2027 al 16/01/2027, con revisión anticipada el 14/01. El PDF debe integrar la planificación detallada del siguiente sprint en una página nueva, incorporar la validación y DoD, el avance global explicado y un vídeo de máximo cinco minutos. La declaración de uso de IA se reservará para la memoria final, siguiendo la guía VIU; no se incorporará de forma automática a los informes de cada sprint. Se describirá el uso como apoyo complementario en términos proporcionados, junto con la supervisión del estudiante y la naturaleza de los datos utilizados.
 
 Sprint 4 y Sprint 5 continúan como hoja de ruta, no como compromiso ni estimación aprobada. Sus planificaciones deben dimensionar capacidad e incluir tareas técnicas recurrentes antes de comprometer historias.
+
+## 16. Reajuste de calendario decidido el 18/12/2026
+
+Esta sección establece las fechas operativas revisadas y complementa el calendario originalmente recogido en el apartado 13. No reescribe el hecho histórico de que el profesor aprobó la planificación inicial de Sprint 3 para el periodo 15–28/12/2026.
+
+A petición del responsable, el Informe 03 se entrega el 19/12/2026 y Sprint 3 se cierra anticipadamente en esa fecha. Este acortamiento del periodo se decide el 18/12 para adelantar el comienzo de la nueva iteración al 20/12; no consta aprobación docente específica del cambio de calendario. La propuesta de Sprint 4 sigue pendiente de aprobación docente.
+
+| Iteración o hito | Inicio revisado | Fin revisado | Entrega / resultado |
+|---|---|---|---|
+| Sprint 3 | 15/12/2026 | 19/12/2026 | Informe 03: 19/12/2026 |
+| Sprint 4 | 20/12/2026 | 02/01/2027 | Informe de cierre previsto: 02/01/2027 |
+| Sprint 5 | 03/01/2027 | 16/01/2027 | Informe de cierre previsto: 17/01/2027; revisión anticipada: 14/01/2027 |
+| Consolidación final | 18/01/2027 | 02/02/2027 | Paquete final para convocatoria |
+| Primera convocatoria | — | — | 03/02/2027 |
+
+La revisión anticipada del 14/01 se mantiene dentro del Sprint 5. El periodo originalmente aprobado de Sprint 3 (15–28/12) queda registrado como antecedente y no debe confundirse con el periodo operativo revisado. Las fechas de GitHub Projects requieren actualización independiente; la modificación de esta documentación no cambia automáticamente el campo Iteration del tablero.
