@@ -88,6 +88,8 @@ La planificación original de Sprint 3 (16 h: SAPO-031 8 h y SAPO-032 8 h) fue a
 - [SAPO-031 (#52)](https://github.com/Zanguango/SAPO/issues/52): cerrada internamente. Matriz de 25 relaciones/191 columnas, justificación de 1FN–3FN por relación, migración JSONB versionada, CI #36 y ensayo local en copia restaurada. [Matriz de normalización](docs/NORMALIZATION_MATRIX.md) · [Informe de ensayo local](docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md).
 - [SAPO-032 (#53)](https://github.com/Zanguango/SAPO/issues/53): cerrada internamente. 28 vistas inventariadas, 14 modeladas (50,0 %), flujos, 14 wireframes y salidas de dos informes y una estadística. [Inventario](docs/UI_SCREEN_INVENTORY.md) · [Wireframes](docs/UI_WIREFRAMES.md) · [Salidas](docs/UI_REPORT_OUTPUTS.md).
 
+**Preparación del cierre del Sprint 3:** [borrador interno del informe 03](docs/SPRINT_3_CLOSURE_REPORT.md) y [borrador del guion del vídeo](docs/SPRINT_3_VIDEO_SCRIPT.md). Ambos se completarán tras las actividades restantes y antes de la entrega prevista del 29/12/2026.
+
 El cierre interno de ambas historias no equivale a calificación ni aprobación docente del incremento; la valoración está pendiente del cierre del Sprint 3.
 
 ### Avance del Product Backlog
