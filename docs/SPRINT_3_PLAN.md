@@ -6,7 +6,7 @@
 **Responsable:** Ignacio Teruel Cuartero  
 **Periodo propuesto:** 15/12/2026–28/12/2026 (14 días naturales)  
 **Entrega del informe de cierre:** 29/12/2026  
-**Esfuerzo estimado:** 16 horas  
+**Esfuerzo estimado revisado:** 18 horas  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -20,9 +20,9 @@ Se prioriza este trabajo antes de ampliar la implementación funcional para resp
 
 Al cierre se espera disponer de:
 
-- Una matriz documentada para las 24 relaciones del modelo, con atributos, claves primarias/candidatas y dependencias funcionales relevantes.
-- Una justificación explícita de 1FN, 2FN y 3FN por relación, o una lista de excepciones con su tratamiento propuesto.
-- Un análisis específico de los campos JSONB de AUDITORIA y EJECUCION_PROCESO respecto a la atomicidad de 1FN.
+- Una matriz documentada para las 25 relaciones del esquema canónico actualizado, con atributos, claves primarias/candidatas y dependencias funcionales relevantes.
+- Una justificación explícita de 1FN, 2FN y 3FN por relación, incluyendo AUDITORIA_CAMPO y las restricciones que limitan los valores JSONB a escalares.
+- Una migración versionada para convertir los snapshots de AUDITORIA a AUDITORIA_CAMPO y retirar EJECUCION_PROCESO.resultado, con pruebas positivas y negativas en bases temporales.
 - Un inventario de las pantallas previstas para el producto y una selección identificada que alcance, como mínimo, el 50 % modelado.
 - Wireframes/mockups de los flujos principales del incremento: autenticación y permisos, personas, incidencias, organización, seguimiento e informes/estadística.
 - Modelado de las salidas de los dos informes y de la estadística, incluyendo campos, filtros y relaciones con los datos persistidos.
@@ -32,9 +32,9 @@ Al cierre se espera disponer de:
 
 | ID | Elemento | Tipo | Estimación |
 |---|---|---|---:|
-| SAPO-031 (#52) | Justificar la normalización del modelo completo en 1FN, 2FN y 3FN | Historia de usuario | 8 h |
+| SAPO-031 (#52) | Justificar la normalización del modelo completo en 1FN, 2FN y 3FN, incluido el cambio controlado de JSONB | Historia de usuario | 10 h |
 | SAPO-032 (#53) | Modelar las interfaces del 50 % del producto y las salidas | Historia de usuario | 8 h |
-| **Total** | **2 historias** |  | **16 h** |
+| **Total** | **2 historias** |  | **18 h** |
 
 Las dos historias pertenecen al Product Backlog. Las descomposiciones siguientes son tareas técnicas del Sprint Backlog y no deben añadirse como elementos al Product Backlog.
 
@@ -44,16 +44,17 @@ Las dos historias pertenecen al Product Backlog. Las descomposiciones siguientes
 
 | Tarea | Trabajo | Estimación |
 |---|---|---:|
-| T1 | Contrastar el esquema SQL canónico y el inventario de las 24 tablas con docs/DATABASE_DESIGN.md. | 1 h |
+| T1 | Contrastar el esquema SQL canónico y el inventario de las 25 tablas con docs/DATABASE_DESIGN.md. | 1 h |
 | T2 | Identificar atributos, claves primarias/candidatas y dependencias funcionales por relación. | 2 h |
-| T3 | Justificar 1FN, incluida la atomicidad de atributos y el análisis explícito de JSONB en AUDITORIA y EJECUCION_PROCESO. | 2 h |
+| T3 | Justificar 1FN y atomicidad: una fila por campo en AUDITORIA_CAMPO y valores JSONB escalares; retirar resultado JSONB de EJECUCION_PROCESO. | 2 h |
 | T4 | Justificar 2FN y 3FN por relación; identificar dependencias parciales/transitivas o excepciones. | 2 h |
 | T5 | Revisar la coherencia entre matriz, modelo SQL y decisiones de diseño; incorporar conclusiones en docs/DATABASE_DESIGN.md. | 1 h |
-| **Total** |  | **8 h** |
+| T6 | Preparar la migración versionada de normalización JSONB, fixtures y pruebas positivas/negativas; validar en una base temporal de CI y documentar el resultado. | 2 h |
+| **Total** |  | **10 h** |
 
-**Criterios de aceptación:** están analizadas las 24 relaciones; se identifican atributos, claves y dependencias relevantes; se justifica cada forma normal o se explican las excepciones; el análisis JSONB no se omite; la documentación queda enlazada desde el diseño de datos.
+**Criterios de aceptación:** están analizadas las 25 relaciones del esquema canónico; se identifican atributos, claves y dependencias relevantes; se justifica cada forma normal; los valores JSONB de AUDITORIA_CAMPO son escalares; EJECUCION_PROCESO no contiene resultado JSONB; la migración y sus pruebas quedan versionadas y validadas en bases temporales; la documentación queda enlazada desde el diseño de datos.
 
-No se modificará el esquema SQL solo para que la documentación parezca normalizada. Cualquier cambio de modelo requerirá justificación, historia/requisito, migración versionada y validación.
+La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO-019, y documentada en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. No se aplicará a sapo_db hasta completar CI y probar la migración en una copia restaurada.
 
 ### SAPO-032 (#53) — Interfaces y salidas (8 h)
 
@@ -68,9 +69,11 @@ No se modificará el esquema SQL solo para que la documentación parezca normali
 
 **Criterios de aceptación:** existe un inventario completo; el 50 % modelado queda identificado y es comprobable; se representan los flujos principales seleccionados; los dos informes y la estadística tienen salidas definidas; los diseños son coherentes con las historias, permisos y modelo de datos.
 
+**Revisión de alcance (18/12/2026):** se amplía la estimación de SAPO-031 de 8 a 10 horas y la del Sprint 3 de 16 a 18 horas al incorporar T6 (migración versionada y pruebas). La modificación se justifica en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. Las horas reales de T6 quedan pendientes de registrar; no se imputan por el mero hecho de preparar los ficheros.
+
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada es de 16 horas. Para repartirla sin cargar demasiado cada jornada, se organizan nueve sesiones de entre 1 h 30 min y 2 h. Los sábados y domingos quedan libres. También se deja libre el 25/12 por Navidad.
+La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para la migración versionada y sus pruebas. Para repartirla sin cargar demasiado cada jornada, se organizan nueve sesiones de entre 1 h 30 min y 2 h. Los sábados y domingos quedan libres. También se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
@@ -80,13 +83,13 @@ La dedicación estimada es de 16 horas. Para repartirla sin cargar demasiado cad
 | Viernes 18/12 | 1 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
 | Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 2 h | **#53 T1 (1 h):** inventariar todas las pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
-| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** completar la definición de los flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
+| Martes 22/12 | 3 h | **#52 T6 (2 h):** preparar y validar la migración versionada de JSONB en base temporal. **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. |
+| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** definir navegación, roles, campos, acciones y validaciones. **#53 T3 (1 h):** comenzar wireframes/mockups. |
 | Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
 | Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
-| Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
-| **Total** | **16 h** | **#52: 8 h · #53: 8 h** |
+| Lunes 28/12 | 3 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. **#52 T6 (1 h, si fuese necesario):** cerrar incidencias de CI o evidencias de migración sin aplicar cambios a la base activa. |
+| **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
 La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
 
@@ -102,8 +105,8 @@ La distribución por día es orientativa dentro de cada bloque, pero se mantiene
 
 ## 7. Riesgos y límites
 
-- La revisión de 24 tablas y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
-- El análisis JSONB puede concluir que algún atributo requiere descomposición o una justificación de diseño específica; cualquier cambio debe pasar por control de cambios.
+- La revisión de 25 relaciones y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
+- La migración JSONB debe superar los escenarios de éxito y rechazo antes de plantear su ejecución sobre una copia restaurada.
 - El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 16 horas se concentran en nueve jornadas entre el 15 y el 28/12.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
