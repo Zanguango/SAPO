@@ -28,7 +28,7 @@ La distribución es una hoja de ruta de trabajo, no sustituye la aprobación de 
 | Iteración | Historias propuestas | Foco |
 |---|---|---|
 | Sprint 3 | #52 SAPO-031; #53 SAPO-032 | Cerrar el diseño previo a la construcción: normalización 1FN–3FN e interfaces/salidas. |
-| Sprint 4 | Propuesta inicial de 18/12: #4 SAPO-004; #5 SAPO-005; #6 SAPO-006; #7 SAPO-007; #12 SAPO-012; #13 SAPO-013; #14 SAPO-014; #16 SAPO-016 | Primer flujo funcional vertical: autenticación/permisos, alta y consulta de personas, alta de incidencias, vinculación y consulta/ficha integrada. 16 h propuestas; ver `SPRINT_4_PLAN.md`. Pendiente de aprobación. |
+| Sprint 4 | Propuesta inicial de 18/12: #4 SAPO-004; #5 SAPO-005; #6 SAPO-006; #7 SAPO-007; #12 SAPO-012; #13 SAPO-013; #14 SAPO-014; #16 SAPO-016 | Primer flujo funcional vertical: autenticación/permisos, alta y consulta de personas, alta de incidencias, vinculación y consulta/ficha integrada. 16 h planificadas para comunicar en el Informe 03; ver `SPRINT_4_PLAN.md`. Sincronizar fechas y asignaciones en GitHub Projects. |
 | Sprint 5 | Candidatas: #8 SAPO-008; #15 SAPO-015; #17 SAPO-017; #18 SAPO-018; #19 SAPO-019; #20 SAPO-020; #41 SAPO-021; #42 SAPO-022; #43 SAPO-023; #47 SAPO-027; #49 SAPO-029 | Completar actualización de personas, transiciones auditadas, organización, automatización, reportes, estadística, auditoría mínima y validación/restauración. Requiere estimación de capacidad y planificación propia; no es compromiso aún. |
 
 SAPO-010 (consulta de antecedentes) sigue siendo de alcance condicionado y no se programa salvo que el flujo implementado demuestre que es necesaria. Las historias Futuro no se trasladan a estos sprints.
