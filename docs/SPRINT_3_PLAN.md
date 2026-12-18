@@ -24,7 +24,7 @@ Al cierre se espera disponer de:
 - Una justificación explícita de 1FN, 2FN y 3FN por relación, incluyendo AUDITORIA_CAMPO y las restricciones que limitan los valores JSONB a escalares.
 - Una migración versionada para convertir los snapshots de AUDITORIA a AUDITORIA_CAMPO y retirar EJECUCION_PROCESO.resultado, con pruebas positivas y negativas en bases temporales.
 - [Inventario de pantallas del producto](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %). Wireframes de las seleccionadas pendientes de T2/T3.
-- [Inventario de pantallas](UI_SCREEN_INVENTORY.md) y [definición de flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md).
+- [Inventario de pantallas](UI_SCREEN_INVENTORY.md) y [definición de flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md). Los [wireframes de baja fidelidad](UI_WIREFRAMES.md) cubren las 14 vistas seleccionadas.
 - Wireframes/mockups de los flujos principales del incremento: autenticación y permisos, personas, incidencias, organización, seguimiento e informes/estadística.
 - Modelado de las salidas de los dos informes y de la estadística, incluyendo campos, filtros y relaciones con los datos persistidos.
 - Enlaces a los artefactos desde la documentación central, manteniendo docs/DATABASE_DESIGN.md como referencia única del modelo de datos.
@@ -63,7 +63,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 |---|---|---:|
 | T1 | Inventariar pantallas del producto completo y señalar de forma verificable cuáles componen al menos el 50 %. | 1 h |
 | T2 | Definir navegación, perfiles de prueba, campos, acciones y validaciones de las vistas seleccionadas; documentar la matriz de permisos. | 2 h |
-| T3 | Elaborar wireframes de las 14 vistas seleccionadas a partir de los flujos y campos documentados. | 2 h |
+| T3 | Elaborar y revisar wireframes de baja fidelidad de las 14 vistas seleccionadas a partir de los flujos y campos documentados. | 2 h |
 | T4 | Modelar las salidas de los dos informes y la estadística: filtros, columnas, agrupaciones, detalle y totales. | 2 h |
 | T5 | Contrastar los artefactos con Product Backlog, modelo de datos y arquitectura; enlazarlos desde la documentación. | 1 h |
 | **Total** |  | **8 h** |
