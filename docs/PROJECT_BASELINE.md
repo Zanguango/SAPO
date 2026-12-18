@@ -284,7 +284,9 @@ Antes de cambiar cualquier documento, issue o componente:
 
 
 
-## 13. Calendario acordado y hoja de ruta hasta la primera convocatoria (16/12/2026)
+## 13. Calendario acordado y hoja de ruta hasta la primera convocatoria — versión del 16/12/2026 (histórica; reajustada en §16)
+
+El calendario de esta sección refleja la planificación que constaba el 16/12/2026. Sus fechas operativas fueron reajustadas el 18/12/2026 y el estado vigente queda recogido en el apartado 16.
 
 A raíz de una recomendación comunicada por el profesor, se añade un hito de entrega anticipada para el 14/01/2027. El objetivo es que el profesor pueda revisar una versión completa del informe y del proyecto con margen para mejorarla o corregirla antes de la primera convocatoria. Esta entrega anticipada no sustituye ni modifica la fecha oficial final del 03/02/2027.
 
