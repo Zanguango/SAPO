@@ -30,7 +30,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Verificación de copia restaurada (solo lectura)](database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql)
 - [Informe técnico del ensayo de migración incremental](docs/MIGRACION_CONTROLADA_SAPO_DB.md)
 - [Diseño de la base de datos — referencia documental única](docs/DATABASE_DESIGN.md)
-- [Matriz de normalización 1FN–3FN (en elaboración)](docs/NORMALIZATION_MATRIX.md)
+- [Matriz de normalización 1FN–3FN (primera pasada de las 24 relaciones; revisión cruzada y JSONB pendientes)](docs/NORMALIZATION_MATRIX.md)
 - [Checklist de seguridad y privacidad](docs/SECURITY_CHECKLIST.md)
 - [Tablero GitHub Projects](https://github.com/users/Zanguango/projects/1)
 
