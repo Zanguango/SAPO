@@ -64,7 +64,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 | T1 | Inventariar pantallas del producto completo y señalar de forma verificable cuáles componen al menos el 50 %. | 1 h |
 | T2 | Definir navegación, perfiles de prueba, campos, acciones y validaciones de las vistas seleccionadas; documentar la matriz de permisos. | 2 h |
 | T3 | Elaborar y revisar wireframes de baja fidelidad de las 14 vistas seleccionadas a partir de los flujos y campos documentados. | 2 h |
-| T4 | Modelar las salidas de los dos informes y la estadística: filtros, columnas, agrupaciones, detalle y totales. | 2 h |
+| T4 | Documentar filtros, fuentes, columnas, agrupaciones, detalle, totales y reglas de cálculo de los dos reportes y la estadística. | 2 h |
 | T5 | Contrastar los artefactos con Product Backlog, modelo de datos y arquitectura; enlazarlos desde la documentación. | 1 h |
 | **Total** |  | **8 h** |
 
@@ -119,6 +119,7 @@ La distribución por día es orientativa dentro de cada bloque, pero se mantiene
 - [Diseño de datos](https://github.com/Zanguango/SAPO/blob/main/docs/DATABASE_DESIGN.md)
 - [Inventario de pantallas](https://github.com/Zanguango/SAPO/blob/main/docs/UI_SCREEN_INVENTORY.md)
 - [Flujos y definición de interfaces](https://github.com/Zanguango/SAPO/blob/main/docs/UI_FLOWS_AND_FIELDS.md)
+- [Salidas de reportes y estadística](https://github.com/Zanguango/SAPO/blob/main/docs/UI_REPORT_OUTPUTS.md)
 - [SAPO-031 (#52)](https://github.com/Zanguango/SAPO/issues/52)
 - [SAPO-032 (#53)](https://github.com/Zanguango/SAPO/issues/53)
 
