@@ -85,7 +85,7 @@ La persona responsable debe mantener en el tablero:
 - Sprint 3: 15–28/12/2026.
 - Sprint 4: 29/12/2026–11/01/2027.
 - Sprint 5: 12–25/01/2027.
-- #52 y #53 asignadas a Sprint 3, conforme a la planificación actualmente propuesta.
+- #52 y #53 corresponden al Sprint 3; ambas issues se cerraron internamente el 18/12/2026 tras completar sus criterios y evidencias. La valoración docente del incremento sigue pendiente.
 - Las historias de Sprint 4 y Sprint 5 se asignarán formalmente tras preparar y validar sus planificaciones; el mapa de esta hoja de ruta no sustituye esa decisión.
 - #2 y #51 en Sprint 2, ambas en Finalizado.
 - Estados alineados con los resultados reales y las evidencias de cada historia/tarea.
@@ -93,3 +93,9 @@ La persona responsable debe mantener en el tablero:
 No es necesario crear una iteración adicional para los días 26/01–02/02: ese periodo queda como ventana de consolidación y preparación de la convocatoria, no como un Sprint 6.
 
 La visibilidad pública del repositorio y del tablero fue confirmada por el responsable del proyecto; debe mantenerse durante la asignatura para permitir el acceso del profesor.
+
+## 8. Actualización del estado del Sprint 3 — 18/12/2026
+
+La planificación original del Sprint 3, por 16 h (SAPO-031: 8 h; SAPO-032: 8 h), recibió aprobación docente el 16/12/2026. El 18/12/2026 se incorporó T6 a SAPO-031 y se reestimó el sprint a 18 h (SAPO-031: 10 h; SAPO-032: 8 h), mediante un cambio aprobado internamente por el responsable y documentado en `CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md`. No consta una aprobación docente específica del incremento de 2 h.
+
+A 18/12/2026, SAPO-031 (#52) y SAPO-032 (#53) están cerradas internamente con evidencias versionadas. Este estado no equivale a calificación o aceptación docente del incremento. El periodo 21–28/12 se reserva para consolidar el worklog, preparar el informe de Sprint 3, guion y vídeo de máximo cinco minutos, y preparar la planificación siguiente. Sprint 4 y Sprint 5 siguen siendo una hoja de ruta: sus historias no están comprometidas ni estimadas hasta sus respectivas planificaciones.
