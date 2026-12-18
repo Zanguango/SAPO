@@ -226,6 +226,47 @@ BEGIN
             'Migración abortada: se esperaban % líneas de auditoría y se han creado %.',
             v_expected, v_actual;
     END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM AUDITORIA AS a
+        CROSS JOIN LATERAL (
+            SELECT old_keys.nombre_campo
+            FROM jsonb_object_keys(
+                COALESCE(a.valores_anteriores, '{}'::JSONB)
+            ) AS old_keys(nombre_campo)
+
+            UNION
+
+            SELECT new_keys.nombre_campo
+            FROM jsonb_object_keys(
+                COALESCE(a.valores_nuevos, '{}'::JSONB)
+            ) AS new_keys(nombre_campo)
+        ) AS field_names
+        LEFT JOIN AUDITORIA_CAMPO AS ac
+          ON ac.id_auditoria = a.id_auditoria
+         AND ac.nombre_campo = field_names.nombre_campo
+        WHERE ac.id_auditoria_campo IS NULL
+           OR ac.anterior_presente IS DISTINCT FROM
+                (a.valores_anteriores ? field_names.nombre_campo)
+           OR ac.valor_anterior IS DISTINCT FROM
+                CASE
+                    WHEN a.valores_anteriores ? field_names.nombre_campo
+                    THEN a.valores_anteriores -> field_names.nombre_campo
+                    ELSE NULL::JSONB
+                END
+           OR ac.nuevo_presente IS DISTINCT FROM
+                (a.valores_nuevos ? field_names.nombre_campo)
+           OR ac.valor_nuevo IS DISTINCT FROM
+                CASE
+                    WHEN a.valores_nuevos ? field_names.nombre_campo
+                    THEN a.valores_nuevos -> field_names.nombre_campo
+                    ELSE NULL::JSONB
+                END
+    ) THEN
+        RAISE EXCEPTION
+            'Migración abortada: uno o más valores de AUDITORIA_CAMPO no coinciden exactamente con sus snapshots de origen.';
+    END IF;
 END;
 $verify$;
 
