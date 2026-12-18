@@ -53,7 +53,7 @@ Añadir una entrada al finalizar cada sesión:
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | SAPO-031 (#52), T2 (reprogramada) | Análisis inicial de las relaciones 11–13: atributos, claves candidatas, dependencias funcionales, formas normales y reglas de integridad; contraste con SQL canónico. | Incluido en la sesión conjunta de 1 h 30 min (sin desglose por tarea) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commit `9246391` y `24f17f0`. | Sin modificaciones de la base de datos. |
 | 18/12/2026 | SAPO-031 (#52), T3 (inicio) | Revisión inicial de atomicidad de `AUDITORIA.valores_anteriores`, `AUDITORIA.valores_nuevos` y `EJECUCION_PROCESO.resultado`; identificación de límites del DDL y alternativas de tratamiento. | Incluido en la sesión conjunta de 1 h 30 min (sin desglose por tarea) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commits `3378246` y `c360a16`. | Se deja decisión pendiente; no se modifica el SQL. |
-| 18/12/2026 | Pendiente |  |  |  |  |
+| 18/12/2026 | SAPO-031 (#52), T2 (continuación) | Análisis inicial de UBICACION, INCIDENTE y VINCULACION_PERSONA_INCIDENTE (tablas 14–16): atributos, claves, dependencias, formas normales e índices parciales. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commit `b4bfda4`. | Sin modificaciones de la base de datos. |
 | 21/12/2026 | Pendiente |  |  |  |  |
 | 22/12/2026 | Pendiente |  |  |  |  |
 | 23/12/2026 | Pendiente |  |  |  |  |
@@ -64,7 +64,7 @@ Añadir una entrada al finalizar cada sesión:
 
 Registrar aquí cualquier diferencia respecto a la planificación: tareas que hayan requerido más o menos tiempo, dependencias, cambios aprobados, bloqueos y su impacto. Si se modifica el alcance, enlazar la issue o solicitud de cambio correspondiente.
 
-**Incidencias registradas a 18/12/2026:** no se han producido bloqueos ni se ha modificado la base de datos. Se adelantó el análisis de las relaciones 5–7 y 8–10 y, posteriormente, se completó el análisis inicial de las relaciones 11–13 el 18/12. La dedicación de este último bloque queda pendiente de confirmar; no se suma al total de horas confirmadas hasta disponer del dato.
+**Incidencias registradas a 18/12/2026:** no se han producido bloqueos ni se ha modificado la base de datos. Se adelantó el análisis de las relaciones 5–7 y 8–10. El 18/12 se completó el análisis inicial de las relaciones 11–13 y se inició la revisión JSONB, con 1 h 30 min retrospectivas aproximadas para esa sesión conjunta. En una sesión posterior del mismo día se documentaron las relaciones 14–16; su dedicación queda pendiente de confirmar y no se suma al total hasta disponer del dato.
 
 ## 5. Validación y Definition of Done
 
