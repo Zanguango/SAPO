@@ -27,7 +27,7 @@ El objetivo del Sprint 3 ha sido completar dos entregables de diseño exigidos p
 
 A 18/12/2026, las dos historias comprometidas —SAPO-031 (#52) y SAPO-032 (#53)— tienen sus criterios de aceptación internos satisfechos, evidencias versionadas y las issues cerradas internamente. SAPO-031 incluye además una migración JSONB versionada, validación automatizada en CI y un ensayo local sobre copia restaurada. SAPO-032 dispone del inventario de pantallas, flujos, permisos propuestos, campos y validaciones, 14 wireframes y el diseño de las salidas.
 
-El cierre de las issues es una decisión de gestión interna del proyecto y no equivale a aprobación o calificación docente. A petición del responsable, el calendario operativo se acorta y el Sprint 3 se cierra el 19/12/2026 para entregar el informe y comenzar Sprint 4 el 20/12. El periodo original aprobado por el profesor era 15–28/12; no consta aprobación docente específica de este adelanto de calendario.
+El cierre de las issues es una decisión de gestión interna del proyecto y no equivale a aprobación o calificación docente. El calendario se acorta de forma excepcional porque el trabajo se concentró intensivamente durante los primeros días y permitió completar antes de lo previsto las dos historias comprometidas. Para aprovechar ese adelanto y comenzar antes el siguiente incremento, el responsable fija el cierre operativo y la entrega del Informe 03 el 19/12/2026, con inicio de Sprint 4 el 20/12. El periodo original aprobado por el profesor era 15–28/12 (14 días); el periodo operativo resultante es de 5 días naturales. No consta aprobación docente específica de este adelanto.
 
 La planificación original, de 16 h, fue aprobada por el profesor el 16/12/2026. El 18/12 se añadió T6 a SAPO-031 y se reestimó el sprint a 18 h (10 h + 8 h), con aprobación interna del responsable; no consta aprobación docente específica del incremento de 2 h. El worklog registra al menos 14 h aproximadas, sin presentar estimaciones como tiempo real ni inventar desglose de las sesiones conjuntas.
 
@@ -151,6 +151,6 @@ La propuesta de Sprint 4 está en borrador, con inicio previsto el 20/12/2026, y
 - [ ] No incluir la declaración de uso de IA en este informe de sprint; se reservará para la memoria final, conforme a la decisión del responsable del proyecto.
 - [ ] Registrar la entrega y, cuando exista, la evaluación docente.
 
-**Cambio de calendario:** el periodo originalmente aprobado era 15–28/12/2026; el responsable adelanta el cierre operativo al 19/12 para iniciar Sprint 4 el 20/12. No consta aprobación docente específica del adelanto.
+**Justificación del cierre anticipado:** el trabajo se concentró intensivamente entre el 15 y el 18/12, lo que permitió completar SAPO-031 y SAPO-032 antes de lo previsto. Se decidió aprovechar ese adelanto para entregar el Informe 03 el 19/12 e iniciar Sprint 4 el 20/12. El periodo originalmente aprobado era 15–28/12/2026 (14 días); el periodo operativo revisado es de 5 días naturales. Se trata de una circunstancia excepcional, no de una pauta habitual, y no consta aprobación docente específica del cambio.
 
 **Criterio de veracidad:** este archivo es un borrador de trabajo al 18/12/2026. No debe presentarse como informe final del sprint hasta cerrar y comprobar todos los puntos pendientes.
