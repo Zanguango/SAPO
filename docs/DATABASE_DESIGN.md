@@ -156,7 +156,7 @@ El modelo relacional evolucionó desde una definición anterior hacia una revisi
 - Protección de los documentos archivados frente a modificaciones.
 - Ampliación de la validación de las ejecuciones de proceso para que también se compruebe su alta (`INSERT`).
 
-La versión SQL revisada se conserva como [esquema canónico validado](../database/schema/SAPO_SCHEMA.sql). Su inventario validado contiene 24 tablas, 31 claves foráneas, 38 índices declarados mediante `CREATE INDEX`, 48 triggers y 41 sentencias `CREATE OR REPLACE FUNCTION`, que corresponden a 37 nombres de función distintos porque cuatro se redefinen.
+La versión SQL revisada se conserva como [esquema canónico versionado](../database/schema/SAPO_SCHEMA.sql). Tras el cambio controlado del 18/12/2026, su inventario contiene 25 tablas, 32 claves foráneas, 38 índices explícitos, 53 restricciones CHECK, 49 triggers y 41 sentencias `CREATE OR REPLACE FUNCTION`, que corresponden a 37 nombres de función distintos.
 
 ### Resultado del primer contraste con `sapo_db` (26/11/2026)
 
@@ -296,7 +296,7 @@ Las diferencias de comportamiento detectadas en la instancia local se consideran
 - Las fechas obligatorias de una alerta dependen de su estado: `NUEVA` y `EN_REVISION` no tienen fechas de resolución/cierre; `RESUELTA` tiene fecha de resolución y aún no de cierre; `CERRADA` tiene ambas.
 - Una alerta resuelta solo admite el cierre formal y la observación final; no puede seguir cambiando su descripción, severidad, responsable ni contador de ocurrencias. La observación final solo se registra en el cierre.
 - La fecha de gestión de un aviso no puede ser anterior a su creación. Las claves de deduplicación automáticas deben tener contenido no vacío y seguir siendo únicas.
-- Los snapshots JSONB de auditoría, cuando existan, deben ser objetos JSON, coherentes con el uso de pares clave/valor para representar los campos modificados.
+- El detalle de auditoría se almacena en AUDITORIA_CAMPO, una fila por campo modificado. Los valores JSONB de cada línea son escalares; objetos y arrays se rechazan. La presencia se distingue mediante anterior_presente/nuevo_presente.
 - Una persona archivada es inmutable; el cambio a estado archivado no puede combinarse con modificaciones de sus datos. Se permite la reactivación controlada cambiando únicamente `activo` y conservando todos los datos.
 - Organización, usuario, persona, incidente, antecedente y ubicación se conservan mediante archivo lógico: el SQL impide su borrado físico. Las tablas de historial, catálogos protegidos, vinculaciones, asignaciones, documentos, avisos, ejecuciones, actuaciones y auditoría también cuentan con sus propias protecciones contra eliminación física.
 - Un incidente o documento no puede combinar el archivo con cambios de sus datos operativos o contenido.
