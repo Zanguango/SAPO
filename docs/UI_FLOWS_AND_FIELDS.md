@@ -317,9 +317,9 @@ flowchart TD
 
 - [Inventario de pantallas](UI_SCREEN_INVENTORY.md): 28 vistas totales y 14 seleccionadas para modelado.
 - T2 concreta el flujo, los perfiles, los campos, las acciones y las validaciones que deben reflejar los wireframes.
-- T3 elaborará los wireframes de S01–S05, S07–S12 y S26–S28.
-- T4 documentará el formato de salida de S26, S27 y S28 con filtros, columnas, agrupaciones, detalle y totales.
+- Los wireframes de baja fidelidad de S01–S05, S07–S12 y S26–S28 están en [UI_WIREFRAMES.md](UI_WIREFRAMES.md).
+- El formato de salida de S26, S27 y S28 está definido en [UI_REPORT_OUTPUTS.md](UI_REPORT_OUTPUTS.md), con filtros, columnas, agrupaciones, detalle y totales.
 
 ---
 
-**Estado a 18/12/2026:** T2 documentada como propuesta de diseño. Las decisiones de roles y permisos quedan sujetas a revisión al descomponer SAPO-005. Los wireframes y las salidas detalladas quedan pendientes de T3 y T4.
+**Estado a 18/12/2026:** T2 documentada como propuesta de diseño; la selección ADMINISTRADOR/AGENTE queda sujeta a confirmación al implementar SAPO-005. T3 y T4 también disponen de borradores versionados en UI_WIREFRAMES.md y UI_REPORT_OUTPUTS.md. La revisión cruzada de T5 ha comprobado su coherencia con el alcance, el Product Backlog, la arquitectura y el modelo de datos. Las decisiones de permisos siguen siendo una propuesta de diseño, no una funcionalidad implementada.
