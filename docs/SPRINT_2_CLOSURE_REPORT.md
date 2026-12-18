@@ -87,3 +87,13 @@ La propuesta está pendiente de aprobación docente. El detalle se encuentra en 
 - [Vídeo de cierre del Sprint 2](https://youtu.be/IDmnbNqbtD4).
 
 **PDF de entrega:** informe de avance y cierre Sprint 2 con planificación propuesta del Sprint 3, preparado en el formato de Trabajo Práctico VIU y con la planificación en página nueva.
+
+## 10. Actualización posterior de la planificación del Sprint 3 — 16–18/12/2026
+
+Esta nota complementa el estado de la siguiente iteración que constaba en el informe presentado el 14/12/2026; no modifica retrospectivamente su contenido ni la evidencia de la entrega.
+
+- El artefacto «Cierre de Sprint 2 + planificación de Sprint 3» recibió evaluación **APROBADO** el 16/12/2026. La planificación original de Sprint 3 era de 16 h: SAPO-031 (8 h) y SAPO-032 (8 h).
+- El 18/12/2026 se incorporó T6 a SAPO-031 para la migración versionada de normalización JSONB, fixtures y pruebas, y se reestimó el sprint a 18 h (SAPO-031 10 h; SAPO-032 8 h). El cambio fue aprobado internamente y documentado en la solicitud de cambio. No consta aprobación docente específica del incremento de 2 h.
+- El resultado de #52 y #53 se documenta en el worklog del Sprint 3; ambas issues se cerraron internamente el 18/12/2026 con evidencias. La evaluación docente del incremento se mantiene pendiente del cierre del Sprint 3.
+
+Véanse [la planificación actualizada del Sprint 3](SPRINT_3_PLAN.md), [el worklog](SPRINT_3_WORKLOG.md) y [la solicitud de cambio JSONB](CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md).
