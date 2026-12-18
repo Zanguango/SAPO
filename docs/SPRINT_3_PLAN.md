@@ -1,12 +1,12 @@
-# Planificación propuesta del Sprint 3 — S.A.P.O.
+# Planificación del Sprint 3 — S.A.P.O.
 
-**Estado:** propuesta preparada para presentar al profesor; pendiente de aprobación.  
+**Estado:** planificación original de 16 h aprobada por el profesor el 16/12/2026. Reestimación a 18 h el 18/12/2026 por incorporación de T6, aprobada internamente por el responsable del proyecto; no consta aprobación docente específica del incremento de 2 h.  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Responsable:** Ignacio Teruel Cuartero  
-**Periodo propuesto:** 15/12/2026–28/12/2026 (14 días naturales)  
+**Periodo aprobado:** 15/12/2026–28/12/2026 (14 días naturales)  
 **Entrega del informe de cierre:** 29/12/2026  
-**Esfuerzo estimado revisado:** 18 horas  
+**Esfuerzo revisado:** 18 horas (16 h de planificación original aprobada + 2 h incorporadas mediante T6)  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -54,7 +54,7 @@ Las dos historias pertenecen al Product Backlog. Las descomposiciones siguientes
 
 **Criterios de aceptación:** están analizadas las 25 relaciones del esquema canónico; se identifican atributos, claves y dependencias relevantes; se justifica cada forma normal; los valores JSONB de AUDITORIA_CAMPO son escalares; EJECUCION_PROCESO no contiene resultado JSONB; la migración y sus pruebas quedan versionadas y validadas en bases temporales; la documentación queda enlazada desde el diseño de datos.
 
-La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO-019, y documentada en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. No se aplicará a sapo_db hasta completar CI y probar la migración en una copia restaurada.
+La actualización del esquema está justificada por SAPO-031, SAPO-018 y SAPO-019 y documentada en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. A 18/12/2026, CI #36 y el ensayo en copia restaurada han terminado satisfactoriamente. La migración no se aplica a `sapo_db` ni a la base histórica dentro de este sprint; cualquier sustitución de la base activa requiere un cambio separado, con backup, verificaciones y reversión.
 
 ### SAPO-032 (#53) — Interfaces y salidas (8 h)
 
@@ -73,7 +73,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 y las tareas T1–T5 de SAPO-032 se adelantaron en forma de artefactos y revisión documental al 18/12/2026. Se registra una dedicación retrospectiva conjunta de al menos 6 h para SAPO-032 T1–T5, sin desglose artificial entre tareas. Las correcciones visuales adicionales de los días 22–24/12 se anotarán como nuevas sesiones y no se duplicará el tiempo ya registrado. Las sesiones del 22, 23 y 24/12 se reservan para la revisión final de los diseños, posibles ajustes y comprobación de los casos vacíos/errores/permisos; el 28/12 se destina a la consolidación de evidencias y preparación del cierre. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
+La dedicación estimada vigente es de 18 horas: 10 h para SAPO-031 (incluye T6) y 8 h para SAPO-032. Las dos historias se completaron documentalmente y se cerraron internamente el 18/12/2026. La dedicación real registrada a esa fecha es de al menos 14 h aproximadas: 8 h aproximadas para SAPO-031, 6 h como mínimo conjunto para SAPO-032; la revisión cruzada final de SAPO-031 no añade horas al total por no disponer de cronometraje independiente. Las jornadas del 21–24/12 y el 28/12 se destinan al cierre global del sprint: consolidar evidencias, preparar el informe de avance 03, elaborar el guion y las capturas del vídeo, revisar el paquete de entrega y preparar la planificación siguiente. No se imputará tiempo adicional sin confirmación del responsable. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
@@ -91,7 +91,7 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Lunes 28/12 | 2 h | Cierre global del Sprint 3: revisar criterios y evidencias, terminar informe y vídeo, consolidar la planificación siguiente y preparar la entrega del 29/12. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
-La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 de SAPO-031 y las tareas T1–T4 de SAPO-032 se adelantaron y documentaron el 18/12/2026. El T5 de SAPO-032 se utilizó para la revisión cruzada de los artefactos y sus enlaces. La dedicación real de SAPO-032 T1–T5 se registra como un mínimo conjunto de 6 h aproximadas, sin reparto artificial por tarea. La revisión de alineación de los wireframes se ha incorporado como ajuste de calidad; cualquier sesión adicional de corrección se registrará aparte. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios.
+La distribución por día mantiene el periodo del sprint y las 18 h estimadas, sin confundirlas con el tiempo real. El T6 de SAPO-031 y las tareas T1–T5 de SAPO-032 se adelantaron y documentaron el 18/12/2026. Las dos historias están cerradas internamente con sus evidencias; no quedan tareas de normalización ni de diseño de interfaces pendientes dentro de SAPO-031/032. El trabajo restante del sprint se limita a consolidar el informe, el vídeo, la planificación de la siguiente iteración y las evidencias de cierre. La evaluación docente del incremento y la aprobación específica de la reestimación de 2 h no se presuponen.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
@@ -107,7 +107,7 @@ La distribución por día es orientativa dentro de cada bloque, pero se mantiene
 
 - La revisión de 25 relaciones y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
 - La migración JSONB ha superado CI y el ensayo local en copia restaurada. Su eventual aplicación a `sapo_db` requiere un cambio separado; no forma parte de este ensayo.
-- El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 16 horas se concentran en nueve jornadas entre el 15 y el 28/12.
+- El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 18 horas estimadas se distribuyen en las jornadas planificadas entre el 15 y el 28/12.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
 ## 8. Enlaces
