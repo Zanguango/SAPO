@@ -364,7 +364,7 @@ Sprint 4 y Sprint 5 continúan como hoja de ruta, no como compromiso ni estimaci
 
 Esta sección establece las fechas operativas revisadas y complementa el calendario originalmente recogido en el apartado 13. No reescribe el hecho histórico de que el profesor aprobó la planificación inicial de Sprint 3 para el periodo 15–28/12/2026.
 
-A petición del responsable, el Informe 03 se entrega el 19/12/2026 y Sprint 3 se cierra anticipadamente en esa fecha. Este acortamiento del periodo se decide el 18/12 para adelantar el comienzo de la nueva iteración al 20/12; no consta aprobación docente específica del cambio de calendario. La propuesta de Sprint 4 sigue pendiente de aprobación docente.
+El trabajo de Sprint 3 se concentró intensivamente entre el 15 y el 18/12 y permitió completar anticipadamente SAPO-031 y SAPO-032. Para aprovechar ese adelanto y comenzar antes el siguiente incremento, el responsable decide entregar el Informe 03 el 19/12/2026 y cerrar operativamente Sprint 3 en esa fecha, iniciando Sprint 4 el 20/12. El periodo original aprobado era 15–28/12/2026 (14 días); el periodo efectivo es de 5 días naturales. Se trata de una excepción puntual, no de una pauta recurrente; no consta aprobación docente específica de este cambio. La propuesta de Sprint 4 sigue pendiente de aprobación docente.
 
 | Iteración o hito | Inicio revisado | Fin revisado | Entrega / resultado |
 |---|---|---|---|
