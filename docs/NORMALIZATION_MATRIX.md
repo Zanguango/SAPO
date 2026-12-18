@@ -42,9 +42,9 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Pendiente |
 | 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Pendiente |
 | 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Pendiente |
-| 14 | Incidentes y catálogos | `UBICACION` | Pendiente |
-| 15 | Incidentes y catálogos | `INCIDENTE` | Pendiente |
-| 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Pendiente |
+| 14 | Incidentes y catálogos | `UBICACION` | Análisis inicial documentado |
+| 15 | Incidentes y catálogos | `INCIDENTE` | Análisis inicial documentado |
+| 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Análisis inicial documentado |
 | 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Pendiente |
 | 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Pendiente |
 | 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Pendiente |
@@ -416,20 +416,120 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `trg_validar_transicion_catalogo` impide el borrado físico y hace inmutables el origen y el destino una vez creada la transición. Cuando la transición está activa, exige que el estado de origen exista, esté activo y no sea terminal, y que el destino esté activo. Estas validaciones entre tablas no modifican las claves candidatas de la relación. El SQL incluye inicialmente cinco transiciones permitidas; esos registros ilustran el catálogo, pero no constituyen una restricción de unicidad distinta de la pareja origen-destino.
 
+### 3.14. UBICACION
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_ubicacion` | BIGINT IDENTITY | PK, NOT NULL |
+| `nombre` | VARCHAR(150) | NOT NULL |
+| `descripcion` | TEXT | NULL permitido |
+| `direccion_simulada` | VARCHAR(250) | NULL permitido |
+| `municipio` | VARCHAR(120) | NULL permitido |
+| `provincia` | VARCHAR(120) | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_ubicacion`.
+- Clave candidata funcional: `LOWER(BTRIM(nombre))`, por el índice único `uq_ubicacion_nombre_normalizado`. La unicidad se aplica al nombre una vez eliminados los espacios laterales y convertidas las letras a minúsculas.
+- El SQL no incluye un CHECK que prohíba un nombre vacío o compuesto solo por espacios. El índice impide repetir el resultado normalizado, pero no sustituye una validación de contenido.
+
+**Dependencias funcionales relevantes:**
+- `id_ubicacion → nombre, descripcion, direccion_simulada, municipio, provincia, activo, fecha_creacion`.
+- `LOWER(BTRIM(nombre)) → id_ubicacion` y, por transitividad, los demás atributos de la fila.
+
+**Justificación inicial:**
+- **1FN:** cada columna almacena un valor por fila. Nombre, descripción, dirección simulada, municipio y provincia son campos simples; el esquema no define listas de direcciones ni varios municipios/provincias dentro de una misma columna.
+- **2FN:** la PK y la clave candidata funcional alternativa se basan en un único identificador o expresión de nombre; no se identifica una clave candidata compuesta con dependencias parciales.
+- **3FN:** no se deriva del SQL una dependencia entre atributos descriptivos no clave. Municipio y provincia se almacenan como datos de la ubicación, pero el DDL no establece una regla funcional por la que uno determine al otro. La tabla que referencia la ubicación conserva solo `id_ubicacion`, sin duplicar esos datos.
+
+**Reglas relacionadas:** el SQL bloquea el borrado físico de ubicaciones mediante `trg_bloquear_delete_ubicacion`. La ubicación puede quedar archivada mediante `activo`; las validaciones de alta, cambio y reactivación de incidentes exigen que la ubicación seleccionada esté activa. Estas reglas preservan referencias y ciclo de vida, pero no añaden claves candidatas.
+
+### 3.15. INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_incidente` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_organizacion` | BIGINT | FK a ORGANIZACION, NOT NULL |
+| `id_tipo_incidente` | BIGINT | FK a TIPO_INCIDENTE, NOT NULL |
+| `id_estado_incidente` | BIGINT | FK a ESTADO_INCIDENTE, NOT NULL |
+| `id_ubicacion` | BIGINT | FK a UBICACION, NULL permitido |
+| `titulo` | VARCHAR(200) | NOT NULL |
+| `descripcion` | TEXT | NOT NULL |
+| `fecha_incidente` | TIMESTAMPTZ | NOT NULL |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_modificacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_incidente`.
+- El SQL no declara claves candidatas alternativas ni índices UNIQUE sobre los atributos de esta tabla.
+- Los índices sobre `id_organizacion`, `id_estado_incidente`, `fecha_incidente` e `id_tipo_incidente` son índices no únicos para consulta. Ninguno convierte por sí solo esos atributos en claves.
+- Las cuatro FK identifican relaciones con otras entidades, pero no son únicas: una organización, un tipo, un estado o una ubicación pueden estar asociados a muchos incidentes.
+
+**Dependencias funcionales relevantes:**
+- `id_incidente → id_organizacion, id_tipo_incidente, id_estado_incidente, id_ubicacion, titulo, descripcion, fecha_incidente, activo, fecha_creacion, fecha_modificacion`.
+- No se puede afirmar a partir del SQL que el título, la fecha del incidente o alguna combinación de FK identifique de forma única una incidencia.
+
+**Justificación inicial:**
+- **1FN:** los atributos almacenan valores escalares. Las relaciones con organización, tipo, estado y ubicación se representan mediante identificadores; título y descripción se guardan como campos de texto y no como colecciones de valores.
+- **2FN:** la única clave candidata identificada es la PK simple `id_incidente`; no puede haber dependencias parciales respecto a una clave compuesta.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos descriptivos de la organización, el tipo, el estado y la ubicación no se copian en INCIDENTE, sino que se obtienen mediante las FK. Con las dependencias derivables del DDL, los atributos restantes dependen de la clave del incidente.
+
+**Reglas relacionadas:** el trigger de alta asigna en servidor el estado inicial `REGISTRADO` y exige que la organización y el tipo estén activos; si se indica una ubicación, también debe estar activa. La organización propietaria es inmutable. El cambio de ubicación y de tipo se valida frente al estado de actividad de las entidades referenciadas. El archivado impide combinar la baja lógica con cambios operativos y exige que no existan avisos pendientes ni asignaciones activas; la reactivación comprueba que organización, tipo y ubicación sigan activos y que el estado no sea terminal. Los incidentes no se eliminan físicamente. Estas reglas de integridad no introducen claves candidatas adicionales ni dependencias entre atributos descriptivos de la misma relación.
+
+### 3.16. VINCULACION_PERSONA_INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_vinculacion` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_persona` | BIGINT | FK a PERSONA, NOT NULL |
+| `id_incidente` | BIGINT | FK a INCIDENTE, NOT NULL |
+| `tipo_vinculacion` | VARCHAR(40) | NOT NULL; CHECK con los códigos permitidos |
+| `descripcion` | TEXT | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_modificacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_vinculacion`.
+- El SQL no declara una clave candidata alternativa que sea única en todas las filas.
+- El índice único parcial `uq_vinculacion_activa` se aplica a `(id_persona, id_incidente, tipo_vinculacion)` únicamente cuando `activo = TRUE`. Impide tener dos vinculaciones vigentes iguales, pero permite que existan vinculaciones archivadas con la misma terna y que una terna archivada vuelva a registrarse como activa.
+- Por tanto, esa terna es una combinación única condicionada para el subconjunto de filas activas, no una clave candidata global de la relación completa. La condición parcial debe mantenerse explícita al describir la restricción.
+
+**Dependencias funcionales relevantes:**
+- `id_vinculacion → id_persona, id_incidente, tipo_vinculacion, descripcion, activo, fecha_creacion, fecha_modificacion`.
+- El índice parcial no permite afirmar sin condición que `(id_persona, id_incidente, tipo_vinculacion)` determine el resto de atributos en toda la tabla; esa unicidad solo está garantizada para las filas con `activo = TRUE`.
+
+**Justificación inicial:**
+- **1FN:** cada fila representa una vinculación concreta entre una persona y un incidente. Los identificadores, el código de tipo, la descripción y las marcas temporales se almacenan como valores individuales; el CHECK limita el tipo a uno de los códigos previstos.
+- **2FN:** la clave candidata global identificada, `id_vinculacion`, es simple, por lo que no se aprecian dependencias parciales. El índice compuesto parcial no se trata como clave candidata de toda la relación y, por tanto, no se usa para afirmar una dependencia funcional global.
+- **3FN:** no se identifica una dependencia entre atributos no clave. Los datos personales y los datos propios del incidente no se duplican en esta relación, sino que se recuperan mediante `id_persona` e `id_incidente`. La descripción corresponde a la vinculación concreta.
+
+**Reglas relacionadas:** el trigger `fn_validar_vinculacion_persona_incidente` prohíbe el borrado físico y hace inmutables la persona, el incidente, el tipo de vinculación y la fecha de creación una vez dada de alta. Para crear o reactivar una fila, exige que la persona esté activa y que el incidente esté activo y no se encuentre en un estado terminal. El archivado se representa mediante `activo = FALSE`, lo que permite conservar el histórico y explica el carácter parcial del índice único. Estas reglas no añaden una clave candidata global.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las trece relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las trece tienen una clave primaria simple.
-- ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE y TIPO_INCIDENTE tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE y TIPO_INCIDENTE las implementan mediante expresiones normalizadas.
+- Las dieciséis relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las dieciséis tienen una clave primaria simple.
+- ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION las implementan mediante expresiones normalizadas.
 - ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
 - USUARIO tiene dos índices únicos sobre expresiones normalizadas.
 - TRANSICION_ESTADO_INCIDENTE tiene la clave candidata alternativa compuesta `(id_estado_origen, id_estado_destino)`.
+- VINCULACION_PERSONA_INCIDENTE tiene un índice único parcial sobre `(id_persona, id_incidente, tipo_vinculacion)` para filas activas; no es una clave candidata global de toda la tabla.
+- INCIDENTE no declara claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–13 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–16 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -472,7 +572,7 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 14–24.
+1. Revisar atributos, claves y dependencias de las relaciones 17–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -480,4 +580,4 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–13. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–16. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
