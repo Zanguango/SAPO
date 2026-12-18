@@ -2,9 +2,9 @@
 
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
-**Periodo:** 15/12/2026–28/12/2026  
-**Cierre previsto:** 28/12/2026  
-**Informe y vídeo:** 29/12/2026  
+**Periodo inicialmente aprobado:** 15/12/2026–28/12/2026. **Periodo operativo revisado:** 15/12/2026–19/12/2026  
+**Cierre anticipado revisado:** 19/12/2026  
+**Informe 03:** 19/12/2026. **Vídeo:** enlace pendiente de confirmación/publicación antes de la entrega.  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -37,7 +37,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 18/12/2026 | SAPO-032 (#53), T3 adelantada: wireframes de baja fidelidad | 2 h estimadas en la planificación | No desglosado; véase registro conjunto T1–T5 | [UI_WIREFRAMES.md](UI_WIREFRAMES.md): 14 vistas representadas con el marco de navegación y sus controles principales. | Revisión visual y de contenido completada: alineación de los 15 bloques y ajustes de S07, S09, S11, S26, S27 y S28; véase el registro conjunto T1–T5. |
 | 18/12/2026 | SAPO-032 (#53), T4 adelantada: definición de salidas de reportes y estadística | 2 h estimadas en la planificación | No desglosado; véase registro conjunto T1–T5 | [UI_REPORT_OUTPUTS.md](UI_REPORT_OUTPUTS.md): filtros, fuentes, columnas, agrupaciones, detalle, totales, fórmulas y reglas de validación de S26, S27 y S28. | Salidas contrastadas con los wireframes; las pruebas de resultados quedan para la implementación. |
 | 18/12/2026 | SAPO-032 (#53), T5 adelantada: revisión de coherencia de los artefactos | 1 h estimada en la planificación | No desglosado; véase registro conjunto T1–T5 | Contraste de UI_SCREEN_INVENTORY.md, UI_FLOWS_AND_FIELDS.md, UI_WIREFRAMES.md y UI_REPORT_OUTPUTS.md con Product Backlog, PROJECT_BASELINE, ARCHITECTURE, DATABASE_DESIGN y SQL canónico. | Sin ampliaciones de alcance; revisión cruzada y correcciones de coherencia completadas. La decisión de perfiles permanece como propuesta para SAPO-005. |
-| 19–20/12/2026 | Descanso | — | — | No planificado | — |
+| Sábado 19/12/2026 | Revisión final y entrega del Informe 03; cierre administrativo de Sprint 3. | A registrar tras la sesión | Pendiente de registrar | `SPRINT_3_CLOSURE_REPORT.md`, PDF de entrega y enlace del vídeo si está disponible. | No se anticipa el tiempo real. Sprint 4 comienza el 20/12/2026. |
 | 21/12/2026 | Consolidar evidencias de SAPO-031 y SAPO-032 y preparar la estructura del informe de avance 03. | 2 h | Pendiente de registrar | Matriz, DATABASE_DESIGN.md, informe del ensayo JSONB y cuatro artefactos UI. | Historias cerradas internamente; queda el cierre global del sprint y su evaluación docente. |
 | 22/12/2026 | Preparar guion y capturas para el vídeo de cierre del Sprint 3. | 1 h | Pendiente de registrar | Guion, repositorio y evidencias de las historias cerradas. | Distinguir diseños documentados de funcionalidades implementadas. |
 | 23/12/2026 | Redactar el informe de avance 03. | 2 h | Pendiente de registrar | Informe de cierre: avances, dificultades, decisiones, evidencias y siguiente iteración. | Mantener separada la validación interna de la evaluación del profesor. |
@@ -71,17 +71,17 @@ Añadir una entrada al finalizar cada sesión:
 | 18/12/2026 | SAPO-032 (#53), T1–T5 (sesión conjunta) | Trabajo conjunto de inventario de las 28 vistas y selección de 14 (50,0 %), definición de navegación/permisos/campos/validaciones, elaboración de 14 wireframes, diseño de las salidas de S26–S28 y revisión cruzada con backlog, arquitectura y modelo de datos. | Al menos 6 h (aprox. retrospectiva; dedicación declarada por el responsable, sin desglose artificial) | [UI_SCREEN_INVENTORY.md](UI_SCREEN_INVENTORY.md), [UI_FLOWS_AND_FIELDS.md](UI_FLOWS_AND_FIELDS.md), [UI_WIREFRAMES.md](UI_WIREFRAMES.md), [UI_REPORT_OUTPUTS.md](UI_REPORT_OUTPUTS.md); wireframes corregidos y completados en commit `5f1841f`; flujos sincronizados con los ajustes en `8351612`. | Las cinco tareas se registran como una sesión conjunta para evitar inventar un reparto. La revisión de contenido añadió búsqueda por identificador, asociación contextual, modos alta/edición y los detalles/subtotales de reportes y estadística; no se imputan horas adicionales sin confirmación del responsable. La issue #53 se cerró el 18/12/2026 con los cinco criterios internos satisfechos y enlaces de evidencia; la evaluación docente de cierre de Sprint 3 permanece pendiente. |
 | 18/12/2026 | SAPO-031 (#52), T2/T4 (revisión documental) | Comprobación de inventario y secciones 1–24, corrección de las justificaciones 1FN–3FN de las primeras cuatro relaciones, contraste de índices UNIQUE y restricciones EXCLUDE, y actualización de README/DATABASE_DESIGN. | Incluido en la segunda sesión conjunta de 1 h 30 min (sin desglose por tarea) | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`, `README.md`; commits `6553920`, `9e7a039` y posteriores. | Primera pasada documental completada en esta sesión; la revisión final posterior comprobó las 25 relaciones y la decisión JSONB quedó implementada mediante T6. |
 | 18/12/2026 | SAPO-031 (#52), T2–T5 (revisión cruzada final) | Contraste independiente de las 25 relaciones y 191 columnas de NORMALIZATION_MATRIX.md con database/schema/SAPO_SCHEMA.sql; comprobación de las 25 justificaciones 1FN/2FN/3FN, claves candidatas, unicidades parciales y claves temporales; revisión de las evidencias de migración y CI. | No imputado: sin cronometraje independiente; no se añade al total real | SQL canónico SHA `2210ea078d52ca7d24df34a36fede4ec85d4bcb1`; matriz 25/25 y 191/191; CI #36, job PostgreSQL 18.7 con todos los pasos en success; [informe de ensayo local](MIGRACION_NORMALIZACION_JSONB_COPIA.md). | Revisión documental final completada. `sapo_db` y la base histórica permanecen sin modificar. `AUDITORIA` estaba vacía en origen; la conservación exacta de snapshots se acredita mediante fixtures de CI. Cierre interno de #52; valoración docente pendiente. |
-| 21/12/2026 | Pendiente |  |  |  |  |
-| 22/12/2026 | Pendiente |  |  |  |  |
-| 23/12/2026 | Pendiente |  |  |  |  |
-| 24/12/2026 | Pendiente |  |  |  |  |
-| 28/12/2026 | Pendiente |  |  |  |  |
+| 19/12/2026 | Cierre/entrega Sprint 3 | Revisión final y entrega del Informe 03; comprobar el enlace del vídeo. | A registrar tras la sesión | Pendiente | Registrar solo lo efectivamente realizado. |
 
 ## 4. Desviaciones, decisiones y problemas
 
 Registrar aquí cualquier diferencia respecto a la planificación: tareas que hayan requerido más o menos tiempo, dependencias, cambios aprobados, bloqueos y su impacto. Si se modifica el alcance, enlazar la issue o solicitud de cambio correspondiente.
 
 **Incidencias y decisiones registradas a 18/12/2026:** SAPO-031 y SAPO-032 se completaron documentalmente y sus issues #52 y #53 se cerraron con los criterios internos satisfechos; la evaluación docente del cierre de Sprint 3 sigue pendiente. Para SAPO-031, la revisión final comprobó 25/25 relaciones y 191/191 columnas frente al SQL canónico (SHA `2210ea078d52ca7d24df34a36fede4ec85d4bcb1`), con justificaciones separadas de 1FN, 2FN y 3FN para las 25 fichas. Se identificaron correctamente claves candidatas globales, claves compuestas, restricciones EXCLUDE y unicidades parciales condicionadas. La migración JSONB está versionada y CI #36 terminó con éxito en PostgreSQL 18.7: creación del esquema, batería de integridad, migración positiva, conservación exacta de valores (incluidos JSON null y lados ausentes), rechazo de objetos/arrays anidados, rechazo de resultados no nulos y comprobación de rollback sin cambios parciales. El ensayo local se realizó durante 2 h aproximadas sobre la copia restaurada `sapo_db_jsonb_prueba_20261218`: diagnóstico previo 12/12 OK, migración con `COMMIT`, auditoría estructural, batería funcional con `ROLLBACK` y comparación de las 24 tablas compartidas y 20 registros de catálogo. La tabla `AUDITORIA` estaba vacía en el origen, por lo que la conversión de snapshots reales locales no se ejercitó; la conservación exacta se probó con fixtures en CI. `sapo_db` mantiene 24 tablas/187 columnas y la instancia histórica no se modificó; la copia migrada no se ha promovido a base activa. Para SAPO-032 se mantienen 28 vistas inventariadas, 14 seleccionadas (50,0 %), 14 wireframes y salidas de S26–S28. La dedicación retrospectiva de SAPO-032 T1–T5 sigue siendo un mínimo conjunto de 6 h. El total registrado del Sprint 3 permanece en al menos 14 h aproximadas; la revisión cruzada final de SAPO-031 no añade horas por no disponer de cronometraje independiente.
+
+
+
+**Cambio de calendario — 18/12/2026:** a petición del responsable, Sprint 3 se cierra anticipadamente el 19/12/2026 para entregar el Informe 03 e iniciar Sprint 4 el 20/12/2026. El periodo originalmente aprobado por el profesor era 15–28/12/2026; no consta aprobación docente específica del adelanto. Las sesiones previstas entre el 21 y el 28/12 se cancelan como actividades de Sprint 3 y no se imputan. La dedicación de la sesión de entrega del 19/12 se registrará solo después de realizarla.
 
 ## 5. Validación y Definition of Done
 
@@ -91,7 +91,7 @@ Registrar aquí cualquier diferencia respecto a la planificación: tareas que ha
 - [x] Los artefactos de ambas historias están versionados y enlazados desde la documentación del proyecto.
 - [x] Se conserva la separación entre el esquema canónico actualizado y `sapo_db`: la migración JSONB no se ha aplicado a la base de desarrollo ni a la histórica.
 
-El cierre global del Sprint 3, su informe de avance, vídeo y planificación siguiente se consolidarán en la fecha prevista del sprint. No se atribuye aprobación docente hasta que conste la evaluación.
+El cierre administrativo y la entrega del Informe 03 se adelantan al 19/12/2026. El periodo 21–28/12 deja de formar parte de Sprint 3; el nuevo Sprint 4 comienza el 20/12/2026. No se atribuye aprobación docente al adelanto de calendario ni al incremento de 2 h.
 
 ## 6. Documentación relacionada
 
