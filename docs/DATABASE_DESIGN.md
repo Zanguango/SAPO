@@ -353,7 +353,7 @@ Se ha retirado `EJECUCION_PROCESO.resultado` porque SAPO-019 no define un result
 
 La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql` comprueba el esquema de origen, traslada los pares de cada snapshot a filas hijas, verifica el recuento y solo después elimina las columnas antiguas. Aborta si encuentra objetos/arrays anidados, claves vacías o resultados no nulos en ejecuciones. Todo el cambio es transaccional. La batería de CI incluye casos positivos y pruebas de rechazo que verifican que un fallo no deja cambios parciales.
 
-**Estado:** el SQL canónico, la migración y las pruebas están versionados. No se ha ejecutado la migración sobre `sapo_db` ni sobre la instancia histórica. La migración debe validarse en CI y posteriormente en una copia restaurada, con backup y comprobación de compatibilidad antes de considerar cualquier aplicación a la base activa.
+**Estado:** el SQL canónico, la migración y las pruebas están versionados. GitHub Actions [#33](https://github.com/Zanguango/SAPO/actions/runs/50313002695) ha validado la creación del esquema, la batería de integridad, la migración sobre una fixture antigua, la conservación de valores y los escenarios de rechazo. No se ha ejecutado la migración sobre `sapo_db` ni sobre la instancia histórica. Queda probarla en una copia restaurada real, con backup, diagnóstico de compatibilidad y comparación de catálogos antes de considerar cualquier aplicación a la base activa.
 
 ## 11. Evolución del modelo
 
