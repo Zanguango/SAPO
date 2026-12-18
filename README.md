@@ -90,6 +90,8 @@ La planificación original de Sprint 3 (16 h: SAPO-031 8 h y SAPO-032 8 h) fue a
 
 **Preparación del cierre del Sprint 3:** [borrador interno del informe 03](docs/SPRINT_3_CLOSURE_REPORT.md) y [borrador del guion del vídeo](docs/SPRINT_3_VIDEO_SCRIPT.md). Ambos se completarán tras las actividades restantes y antes de la entrega prevista del 29/12/2026.
 
+**Propuesta de Sprint 4 (pendiente de aprobación):** [SPRINT_4_PLAN.md](docs/SPRINT_4_PLAN.md), 16 h y ocho historias para implementar el primer flujo funcional de extremo a extremo.
+
 El cierre interno de ambas historias no equivale a calificación ni aprobación docente del incremento; la valoración está pendiente del cierre del Sprint 3.
 
 ### Avance del Product Backlog
