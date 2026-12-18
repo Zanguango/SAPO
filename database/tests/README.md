@@ -8,12 +8,12 @@ La ejecución se considera correcta cuando aparece el aviso `OK: todas las prueb
 
 ## Qué comprueba
 
-La batería verifica el inventario base actualizado (24 tablas, 31 claves foráneas, 38 índices explícitos, 48 triggers y 37 nombres de funciones propias) y reglas críticas de:
+La batería verifica el inventario canónico actualizado (25 tablas, 32 claves foráneas, 38 índices explícitos, 53 restricciones CHECK, 49 triggers y 37 nombres de funciones propias) y reglas críticas de:
 
 - Alertas técnicas: evidencia previa a resolución, append-only de actuaciones, cierre con observación, cronología y bloqueo de borrado físico.
 - Avisos: clave de deduplicación no vacía y única, archivo únicamente desde estado terminal y reactivación sin alterar el histórico.
 - Ejecuciones: fecha de fin automática, inmutabilidad tras finalizar y detalle obligatorio si la ejecución falla.
-- Auditoría: snapshots JSONB con estructura de objeto.
+- Auditoría: una cabecera por evento y una fila por campo en AUDITORIA_CAMPO; los valores JSONB deben ser escalares, con distinción entre JSON null y lado ausente.
 
 Las pruebas positivas y negativas se ejecutan dentro de una transacción y terminan con `ROLLBACK`. No dejan registros de prueba persistentes, aunque los valores de secuencias de identidad pueden avanzar.
 
@@ -21,6 +21,17 @@ Las pruebas positivas y negativas se ejecutan dentro de una transacción y termi
 - Personas: rechazo de modificaciones después del archivo y restauración permitida solo mediante el cambio de `activo`, sin alterar sus datos.
 - Archivo lógico: rechazo del borrado físico de organización, usuario, persona, incidente, antecedente y ubicación.
 - Concurrencia: comprobación de que el SQL utiliza bloqueos de fila apropiados al validar catálogos y transiciones.
+
+## Pruebas de migración de normalización JSONB
+
+El workflow de CI crea bases temporales independientes para validar:
+
+- La migración de snapshots escalares a AUDITORIA_CAMPO, preservando los valores, los campos que solo aparecen en uno de los lados y JSON null.
+- El rechazo de snapshots con objetos/arrays anidados o claves vacías.
+- El rechazo de ejecuciones con resultado no nulo, para evitar retirar datos sin una decisión explícita.
+- Que las migraciones rechazadas no dejan cambios parciales en el esquema.
+
+La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql` es transaccional y debe ejecutarse únicamente sobre una copia restaurada y verificada. No se debe ejecutar directamente sobre `sapo_db` ni sobre `sapo_db_original_20261128`. La prueba de CI utiliza una fixture ficticia, no datos de la instancia local.
 
 ## Límites
 
