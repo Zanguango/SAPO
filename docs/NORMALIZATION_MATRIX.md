@@ -72,7 +72,7 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 
 **Claves:**
 - PK: `id_organizacion`.
-- Clave candidata alternativa: `nombre`, por la restricción UNIQUE y NOT NULL.
+- Clave candidata alternativa: `nombre`, por la restricción `uq_organizacion_nombre` (UNIQUE y NOT NULL).
 
 **Dependencias funcionales relevantes:**
 - `id_organizacion → nombre, descripcion, activo, fecha_creacion`.
@@ -98,10 +98,10 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 
 **Claves:**
 - PK: `id_unidad`.
-- Clave candidata alternativa: `(id_organizacion, nombre)`, por la restricción UNIQUE.
-- El SQL también declara UNIQUE `(id_unidad, id_organizacion)`. No es una clave candidata mínima porque `id_unidad` ya identifica por sí sola cada fila; se conserva como restricción de unicidad compuesta para las referencias que la necesiten.
+- Clave candidata alternativa: `(id_organizacion, nombre)`, por la restricción `uq_unidad_nombre_organizacion` (UNIQUE).
+- El SQL también declara `uq_unidad_id_organizacion` (UNIQUE sobre `(id_unidad, id_organizacion)`). No es una clave candidata mínima porque `id_unidad` ya identifica por sí sola cada fila; se conserva como restricción de unicidad compuesta para las referencias que la necesiten.
 
-**Dependencia funcional relevante:**
+**Dependencias funcionales relevantes:**
 - `id_unidad → id_organizacion, nombre, descripcion, activo, fecha_creacion`.
 - `(id_organizacion, nombre) → id_unidad, descripcion, activo, fecha_creacion`.
 
