@@ -166,7 +166,9 @@ flowchart TD
 
 **Campos mostrados:** identificador, título, fecha del incidente, tipo y estado actual.
 
-**Acciones:** abrir ficha S09, iniciar registro desde S08.
+**Entrada de consulta:** identificador de incidencia.
+
+**Acciones:** buscar, limpiar búsqueda, abrir ficha S09, iniciar registro desde S08.
 
 **Validaciones y comportamiento:**
 - Se muestran incidencias disponibles para el usuario autenticado.
@@ -261,7 +263,7 @@ flowchart TD
 
 **Filtros:** fecha inicial, fecha final y uno o varios estados.
 
-**Salida:** tabla de incidencias que cumplen los filtros, con identificador, título, fecha, tipo y estado; resumen de total de resultados.
+**Salida:** tabla de incidencias que cumplen los filtros, con identificador, título, fecha, tipo, estado y acción para abrir S09; resumen del total y subtotales por estado.
 
 **Acciones:** ejecutar consulta, limpiar filtros, abrir ficha S09 cuando el usuario esté autorizado.
 
@@ -277,7 +279,7 @@ flowchart TD
 
 **Filtros básicos:** periodo y tipo de incidente (uno o varios, según la consulta).
 
-**Salida:** grupos por tipo de incidente, total por grupo y listado resumido de incidencias pertenecientes al grupo.
+**Salida:** grupos por tipo de incidente, total por grupo y detalle de incidencias; al desplegar el detalle se muestran las personas vinculadas y el seguimiento permitido, sin multiplicar el conteo.
 
 **Acciones:** ejecutar consulta, desplegar/consultar detalle, abrir ficha S09.
 
@@ -293,7 +295,7 @@ flowchart TD
 
 **Filtros:** periodo y agrupación por tipo o estado.
 
-**Salida:** conteo agregado de incidencias por cada valor del grupo seleccionado y total general. Puede representarse como tabla y gráfico sencillo.
+**Salida:** conteo agregado y porcentaje del total por cada valor del grupo seleccionado (tipo o estado), más total general. Puede representarse como tabla y gráfico sencillo con los mismos conteos.
 
 **Acciones:** actualizar la consulta, cambiar agrupación, limpiar periodo.
 
