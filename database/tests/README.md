@@ -31,7 +31,7 @@ El workflow de CI crea bases temporales independientes para validar:
 - El rechazo de ejecuciones con resultado no nulo, para evitar retirar datos sin una decisión explícita.
 - Que las migraciones rechazadas no dejan cambios parciales en el esquema.
 
-La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql` es transaccional y, además de verificar el recuento, compara exactamente los indicadores de presencia y los valores anterior/nuevo de cada campo contra los snapshots de origen. Debe ejecutarse únicamente sobre una copia restaurada y verificada. No se debe ejecutar directamente sobre `sapo_db` ni sobre `sapo_db_original_20261128`. La prueba de CI utiliza una fixture ficticia, no datos de la instancia local. La ejecución [GitHub Actions #35](https://github.com/Zanguango/SAPO/actions/runs/50314317319) finalizó con éxito en todos los pasos, incluida esa verificación exacta.
+La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql` es transaccional y, además de verificar el recuento, compara exactamente los indicadores de presencia y los valores anterior/nuevo de cada campo contra los snapshots de origen. Debe ejecutarse únicamente sobre una copia restaurada y verificada. No se debe ejecutar directamente sobre `sapo_db` ni sobre `sapo_db_original_20261128`. La prueba de CI utiliza una fixture ficticia, no datos de la instancia local. La ejecución [GitHub Actions #36](https://github.com/Zanguango/SAPO/actions/runs/50314667182) finalizó con éxito en todos los pasos, incluida esa verificación exacta.
 
 ## Límites
 
