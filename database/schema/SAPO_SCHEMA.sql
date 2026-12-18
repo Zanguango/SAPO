@@ -733,9 +733,6 @@ CREATE TABLE AUDITORIA (
 
     accion VARCHAR(40) NOT NULL,
 
-    valores_anteriores JSONB,
-    valores_nuevos JSONB,
-
     detalle TEXT,
     fecha_evento TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -759,13 +756,6 @@ CREATE TABLE AUDITORIA (
             (entidad IS NULL AND id_registro IS NULL)
             OR
             (entidad IS NOT NULL AND id_registro IS NOT NULL)
-        ),
-
-    CONSTRAINT ck_auditoria_snapshots_objeto
-        CHECK (
-            (valores_anteriores IS NULL OR jsonb_typeof(valores_anteriores) = 'object')
-            AND
-            (valores_nuevos IS NULL OR jsonb_typeof(valores_nuevos) = 'object')
         ),
 
     CONSTRAINT ck_auditoria_accion
@@ -798,6 +788,49 @@ CREATE TABLE AUDITORIA (
         )
 );
 
+CREATE TABLE AUDITORIA_CAMPO (
+    id_auditoria_campo BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_auditoria BIGINT NOT NULL,
+    nombre_campo TEXT NOT NULL,
+
+    anterior_presente BOOLEAN NOT NULL DEFAULT FALSE,
+    valor_anterior JSONB,
+
+    nuevo_presente BOOLEAN NOT NULL DEFAULT FALSE,
+    valor_nuevo JSONB,
+
+    CONSTRAINT fk_auditoria_campo_evento
+        FOREIGN KEY (id_auditoria)
+        REFERENCES AUDITORIA(id_auditoria),
+
+    CONSTRAINT uq_auditoria_campo_evento_nombre
+        UNIQUE (id_auditoria, nombre_campo),
+
+    CONSTRAINT ck_auditoria_campo_nombre
+        CHECK (BTRIM(nombre_campo) <> ''),
+
+    CONSTRAINT ck_auditoria_campo_lado_presente
+        CHECK (anterior_presente = TRUE OR nuevo_presente = TRUE),
+
+    CONSTRAINT ck_auditoria_campo_valor_anterior
+        CHECK (
+            (anterior_presente = TRUE
+                AND valor_anterior IS NOT NULL
+                AND jsonb_typeof(valor_anterior) NOT IN ('object', 'array'))
+            OR
+            (anterior_presente = FALSE AND valor_anterior IS NULL)
+        ),
+
+    CONSTRAINT ck_auditoria_campo_valor_nuevo
+        CHECK (
+            (nuevo_presente = TRUE
+                AND valor_nuevo IS NOT NULL
+                AND jsonb_typeof(valor_nuevo) NOT IN ('object', 'array'))
+            OR
+            (nuevo_presente = FALSE AND valor_nuevo IS NULL)
+        )
+);
+
 CREATE INDEX idx_auditoria_usuario_fecha
 ON AUDITORIA (id_usuario, fecha_evento);
 
@@ -812,7 +845,7 @@ ON AUDITORIA (id_organizacion_contexto, fecha_evento);
 
 
 -- =========================================================
--- 21. EJECUCION_PROCESO
+-- 22. EJECUCION_PROCESO
 -- =========================================================
 
 CREATE TABLE EJECUCION_PROCESO (
@@ -827,7 +860,6 @@ CREATE TABLE EJECUCION_PROCESO (
     fecha_inicio TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fecha_fin TIMESTAMPTZ,
 
-    resultado JSONB,
     detalle_error TEXT,
 
     CONSTRAINT ck_ejecucion_estado
@@ -883,7 +915,7 @@ CREATE INDEX idx_ejecucion_estado
 ON EJECUCION_PROCESO (estado);
 
 -- =========================================================
--- 22. ALERTA_TECNICA
+-- 23. ALERTA_TECNICA
 -- =========================================================
 
 CREATE TABLE ALERTA_TECNICA (
@@ -1015,7 +1047,7 @@ CREATE INDEX idx_alerta_fecha
 ON ALERTA_TECNICA (primera_ocurrencia DESC);
 
 -- =========================================================
--- 23. ACTUACION_ALERTA
+-- 24. ACTUACION_ALERTA
 -- =========================================================
 
 CREATE TABLE ACTUACION_ALERTA (
@@ -1059,7 +1091,7 @@ ON ACTUACION_ALERTA (id_alerta, fecha_actuacion);
 
 
 -- =========================================================
--- 24. CONFIGURACION_UMBRAL
+-- 25. CONFIGURACION_UMBRAL
 -- =========================================================
 
 CREATE TABLE CONFIGURACION_UMBRAL (
@@ -1773,6 +1805,11 @@ $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trg_proteger_auditoria
 BEFORE UPDATE OR DELETE ON AUDITORIA
+FOR EACH ROW
+EXECUTE FUNCTION fn_proteger_registro_inmutable();
+
+CREATE TRIGGER trg_proteger_auditoria_campo
+BEFORE UPDATE OR DELETE ON AUDITORIA_CAMPO
 FOR EACH ROW
 EXECUTE FUNCTION fn_proteger_registro_inmutable();
 
