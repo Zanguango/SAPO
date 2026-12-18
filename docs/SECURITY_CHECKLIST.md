@@ -13,6 +13,8 @@
 - [x] La implementación práctica exige como mínimo dos perfiles de prueba con permisos diferenciados; la selección concreta de esos dos perfiles se fijará al planificar SAPO-005.
 - [x] La arquitectura prevé autenticación en el backend.
 - [x] La autorización se comprobará en el servidor para cada operación protegida.
+
+**Propuesta de perfiles para el modelado de interfaces (T2, 18/12/2026):** utilizar `ADMINISTRADOR` y `AGENTE` como los dos perfiles de prueba con permisos diferenciados. `SUPERVISOR` se conserva en el modelo global, pero no se selecciona para el mínimo de la interfaz. Esta propuesta está documentada en `docs/UI_FLOWS_AND_FIELDS.md`; no significa que la autenticación o la autorización estén implementadas ni sustituye la decisión de implementación de SAPO-005.
 - [ ] Implementar el almacenamiento seguro de contraseñas mediante hash adecuado cuando se construya el backend.
 - [ ] Implementar comprobaciones de autenticación, expiración y revocación de sesión según el mecanismo seleccionado.
 
