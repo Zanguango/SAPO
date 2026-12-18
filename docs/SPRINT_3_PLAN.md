@@ -23,7 +23,7 @@ Al cierre se espera disponer de:
 - Una matriz documentada para las 25 relaciones del esquema canónico actualizado, con atributos, claves primarias/candidatas y dependencias funcionales relevantes.
 - Una justificación explícita de 1FN, 2FN y 3FN por relación, incluyendo AUDITORIA_CAMPO y las restricciones que limitan los valores JSONB a escalares.
 - Una migración versionada para convertir los snapshots de AUDITORIA a AUDITORIA_CAMPO y retirar EJECUCION_PROCESO.resultado, con pruebas positivas y negativas en bases temporales.
-- [Inventario de pantallas del producto](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %). Wireframes de las seleccionadas pendientes de T2/T3.
+- [Inventario de pantallas](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %); [flujos y definición de campos](UI_FLOWS_AND_FIELDS.md); [wireframes de baja fidelidad](UI_WIREFRAMES.md); y [salidas de reportes y estadística](UI_REPORT_OUTPUTS.md). Los cuatro artefactos se han preparado; T5 registra la revisión cruzada.
 - [Inventario de pantallas](UI_SCREEN_INVENTORY.md) y [definición de flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md). Los [wireframes de baja fidelidad](UI_WIREFRAMES.md) cubren las 14 vistas seleccionadas.
 - Wireframes/mockups de los flujos principales del incremento: autenticación y permisos, personas, incidencias, organización, seguimiento e informes/estadística.
 - Modelado de las salidas de los dos informes y de la estadística, incluyendo campos, filtros y relaciones con los datos persistidos.
@@ -92,15 +92,15 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
-La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 y el inventario T1 de SAPO-032 se adelantaron al 18/12/2026. Las 2 h del ensayo local están registradas; el tiempo real de T1 queda pendiente de confirmar. Por ello, el 22/12 queda 1 h para iniciar T2 y el 23/12 mantiene 2 h para completar T2 e iniciar T3. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
+La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 de SAPO-031 y las tareas T1–T4 de SAPO-032 se adelantaron y documentaron el 18/12/2026. El T5 de SAPO-032 se utilizó para la revisión cruzada de los artefactos y sus enlaces. Los tiempos reales de T1–T5 quedan pendientes de confirmación y no se suman al acumulado hasta que se disponga de esa cifra. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
 ## 6. Validación y Definition of Done
 
 - La normalización se revisará contra el SQL canónico y las 24 relaciones reales; no se aceptará un análisis basado solo en el número de tablas o claves.
-- La cobertura del 50 % se comprobará comparando el inventario total de pantallas con las pantallas efectivamente modeladas.
-- Los diseños de informes y estadística se contrastarán con las historias SAPO-020, SAPO-021 y SAPO-022.
+- La cobertura se calcula mediante el inventario de 28 vistas y las 14 seleccionadas para modelado (50,0 %); los wireframes correspondientes están versionados.
+- Las salidas de reportes y estadística están contrastadas con SAPO-020, SAPO-021 y SAPO-022; su ejecución y validación con datos de prueba quedan para la fase de implementación.
 - Cada artefacto tendrá ubicación versionada, versión/fecha y enlace desde la documentación principal.
 - Las issues solo se cerrarán cuando los criterios estén satisfechos y las evidencias estén incorporadas.
 
