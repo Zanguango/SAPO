@@ -439,6 +439,37 @@ Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–13 son iniciales y se b
 - En `VINCULACION_PERSONA_INCIDENTE`, `ASIGNACION_INCIDENTE`, `AVISO_SEGUIMIENTO`, `ALERTA_TECNICA` y `CONFIGURACION_UMBRAL` hay índices únicos parciales o expresionales. Se debe distinguir la unicidad condicionada de una clave candidata de toda la relación.
 - Las restricciones CHECK, triggers y reglas temporales pueden reforzar integridad, pero no sustituyen el análisis de dependencias funcionales.
 
+
+
+### 5.1. Análisis inicial de atomicidad de los campos JSONB
+
+El hecho de que PostgreSQL almacene un documento JSONB como un único valor de columna no demuestra, por sí solo, que ese atributo sea atómico desde el punto de vista semántico de la primera forma normal. Hay que comprobar qué representa el documento y si sus componentes internos tienen significado propio para el sistema.
+
+**AUDITORIA.valores_anteriores y AUDITORIA.valores_nuevos**
+
+- Ambos atributos son anulables y de tipo JSONB.
+- La restricción `ck_auditoria_snapshots_objeto` exige que, cuando no sean NULL, el valor de nivel superior sea un objeto JSON.
+- El diseño funcional prevé que cada snapshot contenga pares clave/valor de los campos afectados por una operación. Además, para los cambios de estado de una incidencia se ha definido la clave `estado` y la consulta de `valores_nuevos ->> 'estado'` para localizar el último cambio a `PENDIENTE`.
+- Por tanto, estos documentos no se utilizan únicamente como un bloque opaco: contienen atributos internos con significado funcional y uno de ellos ya se consulta individualmente. El objeto puede representar varios valores de atributos dentro de una sola columna.
+- La restricción actual solo valida que el nivel superior sea un objeto. No impide que sus propiedades contengan a su vez arrays u otros objetos, ni define un conjunto cerrado de claves o tipos escalares.
+
+**Valoración inicial:** bajo una interpretación estricta de 1FN, los snapshots son estructuras compuestas y no puede afirmarse que `valores_anteriores` y `valores_nuevos` sean atómicos por el mero hecho de ser columnas JSONB. Constituyen un punto de excepción que debe resolverse o justificarse expresamente. La consulta de la clave `estado` refuerza que, al menos en ese uso, el contenido interno forma parte del modelo de información.
+
+**EJECUCION_PROCESO.resultado**
+
+- El atributo es anulable y de tipo JSONB.
+- A diferencia de los snapshots de auditoría, la tabla no declara un CHECK que limite el valor a un objeto JSON. El DDL no establece una estructura, unas claves permitidas ni tipos de valor.
+- Con la definición actual no se puede saber si se almacenará un escalar indivisible o un resultado compuesto por varias propiedades, listas u objetos anidados.
+
+**Valoración inicial:** no hay información suficiente para demostrar que `resultado` cumpla 1FN. Solo podría tratarse como valor atómico si el dominio del proyecto lo define como un resultado opaco que se almacena y recupera como unidad, sin depender de sus componentes internos. Esa condición no está establecida en el esquema ni documentada como regla funcional; si el resultado contiene datos consultables por separado, la columna representa una estructura compuesta.
+
+**Alternativas para resolverlo**
+
+1. **Modelo relacional estricto:** trasladar cada dato interno relevante a relaciones dependientes, con una fila por atributo del snapshot o del resultado y valores escalares tipados. Para auditoría habría que distinguir el lado anterior/nuevo y el campo modificado; para procesos, definir el esquema de salida o relaciones específicas por tipo de proceso. Los valores compuestos o multivaluados también tendrían que modelarse sin volver a introducir listas u objetos anidados en una única celda.
+2. **Excepción semiestructurada documentada:** mantener JSONB por la flexibilidad de los snapshots y resultados variables, pero reconocer que no se acredita la atomicidad estricta de esos atributos y explicar el motivo, sus límites y las operaciones permitidas. Esta decisión no permite afirmar sin matices que todas las relaciones cumplen 1FN.
+
+**Decisión provisional:** no se cambia el SQL canónico durante esta revisión. Se registra la limitación para decidir, dentro del control de cambios y según el criterio docente, si se normalizan estos contenidos o se aceptan como excepciones semiestructuradas justificadas. Hasta resolverlo, no se considera cerrada la comprobación de 1FN para `AUDITORIA` y `EJECUCION_PROCESO`, ni el criterio de aceptación JSONB de SAPO-031.
+
 ## 6. Pendiente de completar
 
 1. Revisar atributos, claves y dependencias de las relaciones 14–24.
