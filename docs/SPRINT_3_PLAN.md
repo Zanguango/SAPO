@@ -97,7 +97,7 @@ La distribución por día mantiene el periodo del sprint y las 18 h estimadas, s
 
 ## 6. Validación y Definition of Done
 
-- La normalización se revisará contra el SQL canónico y las 25 relaciones reales; no se aceptará un análisis basado solo en el número de tablas o claves.
+- La normalización se contrastó con el SQL canónico (25/25 relaciones y 191/191 columnas) y las 25 fichas contienen justificaciones separadas de 1FN, 2FN y 3FN; la matriz registra las dependencias, claves globales, unicidades parciales y claves temporales.
 - La cobertura se calcula mediante el inventario de 28 vistas y las 14 seleccionadas para modelado (50,0 %); los wireframes correspondientes están versionados.
 - Las salidas de reportes y estadística están contrastadas con SAPO-020, SAPO-021 y SAPO-022; su ejecución y validación con datos de prueba quedan para la fase de implementación.
 - Cada artefacto tendrá ubicación versionada, versión/fecha y enlace desde la documentación principal.
