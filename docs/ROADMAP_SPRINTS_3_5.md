@@ -1,22 +1,22 @@
 # Calendario y hoja de ruta de los Sprints 3–5 — S.A.P.O.
 
-**Revisión:** 16/12/2026  
+**Revisión:** 18/12/2026 (reajuste de calendario)  
 **Entrega anticipada para revisión del profesor:** 14/01/2027  
 **Primera convocatoria / entrega oficial final:** 03/02/2027  
 **Herramienta de seguimiento:** https://github.com/users/Zanguango/projects/1
 
 ## 1. Calendario y fechas clave
 
-Se mantiene la cadencia de sprints de 14 días naturales. A raíz de la recomendación del profesor, se añade un hito intermedio: disponer de una versión completa del proyecto y del informe final alrededor del 14/01/2027 para recibir observaciones con tiempo suficiente para mejorarla o corregirla antes de la primera convocatoria.
+Se mantiene la cadencia de 14 días naturales para los Sprints 4 y 5. El Sprint 3, que tenía un periodo inicial aprobado de 14 días, se acorta de forma excepcional al 19/12 por decisión del responsable para entregar el Informe 03 el 19/12 y comenzar la nueva iteración el 20/12; no consta aprobación docente específica de este adelanto. A raíz de la recomendación del profesor, se mantiene un hito intermedio: disponer de una versión completa del proyecto y del informe final alrededor del 14/01/2027 para recibir observaciones con tiempo suficiente para mejorarla o corregirla antes de la primera convocatoria.
 
 | Iteración o hito | Inicio | Fin | Entrega / resultado |
 |---|---|---|---|
 | Sprint 2 | 01/12/2026 | 14/12/2026 | Informe de cierre 14/12/2026 |
-| Sprint 3 | 15/12/2026 | 28/12/2026 | Informe de cierre 29/12/2026 |
-| Sprint 4 | 29/12/2026 | 11/01/2027 | Informe de cierre 12/01/2027 |
+| Sprint 3 | 15/12/2026 | 19/12/2026 | Informe 03: 19/12/2026 (cierre anticipado decidido por el responsable; periodo original aprobado hasta 28/12) |
+| Sprint 4 | 20/12/2026 | 02/01/2027 | Informe de cierre 02/01/2027 |
 | **Entrega anticipada para revisión** | — | **14/01/2027** | Versión completa del proyecto e informe final para revisión/observaciones del profesor |
-| Sprint 5 | 12/01/2027 | 25/01/2027 | Correcciones, mejoras y validación final tras la entrega anticipada |
-| Cierre y preparación de convocatoria | 26/01/2027 | 02/02/2027 | Consolidación de correcciones, evidencias y paquete final |
+| Sprint 5 | 03/01/2027 | 16/01/2027 | Informe de cierre 17/01/2027; incluye revisión anticipada del 14/01 |
+| Cierre y preparación de convocatoria | 18/01/2027 | 02/02/2027 | Consolidación de correcciones, evidencias y paquete final |
 | **Primera convocatoria** | — | **03/02/2027** | Entrega oficial final / nueva entrega revisada, según las instrucciones de la asignatura |
 
 El 14/01/2027 se considera una entrega anticipada para obtener revisión y margen de mejora. No sustituye ni modifica la fecha oficial de primera convocatoria indicada para el 03/02/2027. La nueva estrategia sigue la recomendación comunicada por el profesor; cualquier requisito concreto sobre el formato o canal de esa revisión se confirmará con él.
@@ -33,7 +33,7 @@ La distribución es una hoja de ruta de trabajo, no sustituye la aprobación de 
 
 SAPO-010 (consulta de antecedentes) sigue siendo de alcance condicionado y no se programa salvo que el flujo implementado demuestre que es necesaria. Las historias Futuro no se trasladan a estos sprints.
 
-La agrupación de Sprint 4 concentra muchas historias y es ambiciosa. No significa que todas estén garantizadas dentro de la capacidad disponible: durante su planificación se estimarán las horas de cada historia y tarea técnica, se ordenarán por dependencia y se ajustará el alcance comprometido. No se marcará como completada ninguna funcionalidad que no esté implementada y validada. Si algún requisito no llega a la revisión del 14/01, el informe anticipado deberá identificarlo claramente y se incluirá su cierre en Sprint 5 cuando sea viable y necesario.
+La propuesta revisada de Sprint 4 queda limitada a ocho historias y 16 h, según `SPRINT_4_PLAN.md`. Las historias candidatas de Sprint 5 no están comprometidas y deberán dimensionarse de forma realista. La revisión del 14/01 tendrá lugar dentro del Sprint 5; el informe anticipado deberá identificar claramente lo completado, lo parcial y lo pendiente.
 
 ## 3. Objetivos de la entrega anticipada del 14/01/2027
 
@@ -60,7 +60,7 @@ El trabajo de Sprint 5 debe priorizar:
 5. Revisar coherencia entre código, base de datos, diseño, Product Backlog, issues e informes.
 6. Preparar una versión revisada del informe final y las evidencias para la primera convocatoria.
 
-El cierre interno de Sprint 5 se prevé para el 25/01/2027, con revisión y consolidación del paquete final del 26/01 al 02/02. La fecha de convocatoria sigue siendo el 03/02/2027.
+Sprint 5 termina el 16/01/2027, con entrega de su informe prevista para el 17/01. La consolidación final se adelanta al 18/01–02/02. La fecha oficial de convocatoria sigue siendo el 03/02/2027.
 
 ## 5. Condiciones de planificación
 
@@ -77,14 +77,14 @@ El cierre interno de Sprint 5 se prevé para el 25/01/2027, con revisión y cons
 
 El Sprint 2 tuvo una estimación aprobada de 14 horas. Para su cierre se utilizó una aproximación retrospectiva de 7 horas para SAPO-002 y 5 horas para la tarea técnica #51, porque no se registró el tiempo de forma contemporánea. Este dato sirve como referencia de capacidad observada, no como límite obligatorio.
 
-El Sprint 4 concentra gran parte del incremento funcional obligatorio y presenta un riesgo alto de capacidad. Su planificación deberá calcular las horas antes de comprometer historias y priorizar primero los flujos que permiten demostrar el mínimo práctico. La revisión del 14/01 debe mostrar con transparencia el estado real y el Sprint 5 debe reservar capacidad suficiente para corregir y verificar, no solo para producir documentación.
+Sprint 4 tiene un alcance inicial acotado de 16 h y un primer flujo vertical. El principal riesgo se desplaza a Sprint 5, que concentra migración controlada de base de datos, transición/auditoría, automatización, reportes, estadística, pruebas y restauración. La revisión del 14/01 debe reflejar con transparencia el estado real y el trabajo que continúe pendiente.
 
 ## 7. Sincronización con GitHub Projects
 
 La persona responsable debe mantener en el tablero:
-- Sprint 3: 15–28/12/2026.
-- Sprint 4: 29/12/2026–11/01/2027.
-- Sprint 5: 12–25/01/2027.
+- Sprint 3: 15–19/12/2026 (cierre anticipado; periodo original 15–28/12).
+- Sprint 4: 20/12/2026–02/01/2027.
+- Sprint 5: 03/01/2027–16/01/2027.
 - #52 y #53 corresponden al Sprint 3; ambas issues se cerraron internamente el 18/12/2026 tras completar sus criterios y evidencias. La valoración docente del incremento sigue pendiente.
 - Las historias de Sprint 4 y Sprint 5 se asignarán formalmente tras preparar y validar sus planificaciones; el mapa de esta hoja de ruta no sustituye esa decisión.
 - #2 y #51 en Sprint 2, ambas en Finalizado.
@@ -98,7 +98,7 @@ La visibilidad pública del repositorio y del tablero fue confirmada por el resp
 
 La planificación original del Sprint 3, por 16 h (SAPO-031: 8 h; SAPO-032: 8 h), recibió aprobación docente el 16/12/2026. El 18/12/2026 se incorporó T6 a SAPO-031 y se reestimó el sprint a 18 h (SAPO-031: 10 h; SAPO-032: 8 h), mediante un cambio aprobado internamente por el responsable y documentado en `CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md`. No consta una aprobación docente específica del incremento de 2 h.
 
-A 18/12/2026, SAPO-031 (#52) y SAPO-032 (#53) están cerradas internamente con evidencias versionadas. Este estado no equivale a calificación o aceptación docente del incremento. El periodo 21–28/12 se reserva para consolidar el worklog, preparar el informe de Sprint 3, guion y vídeo de máximo cinco minutos, y preparar la planificación siguiente. Sprint 4 y Sprint 5 siguen siendo una hoja de ruta: sus historias no están comprometidas ni estimadas hasta sus respectivas planificaciones.
+A 18/12/2026, SAPO-031 (#52) y SAPO-032 (#53) están cerradas internamente con evidencias versionadas. Este estado no equivale a calificación o aceptación docente del incremento. El cierre administrativo del Sprint 3 y la entrega del Informe 03 se adelantan al 19/12; Sprint 4 empieza el 20/12. Sprint 4 dispone de una propuesta detallada de 16 h, todavía pendiente de aprobación; Sprint 5 sigue siendo una hoja de ruta que requiere planificación propia.
 
 ## 9. Ajuste de capacidad de Sprint 4 y distribución del trabajo restante — 18/12/2026
 
@@ -109,3 +109,17 @@ Se propone limitar Sprint 4 a 16 h y ocho historias: SAPO-004, SAPO-005, SAPO-00
 Se reservan como candidatas de Sprint 5 SAPO-008, SAPO-015, SAPO-017–023, SAPO-027 y SAPO-029. La migración JSONB a la base activa `sapo_db` deberá planificarse como cambio técnico separado, con backup, diagnóstico de datos, copia restaurada, comparación y reversión. Se ejecutará antes de las funcionalidades que dependan de `AUDITORIA_CAMPO` y solo después de comprobar el entorno de destino. La base activa no se migrará de forma automática ni como parte de una tarea de CRUD.
 
 El hito anticipado del 14/01/2027 se utilizará para mostrar el incremento real disponible, el trabajo en curso de Sprint 5 y las limitaciones conocidas. No se afirmará que todos los requisitos mínimos están terminados si permanecen historias sin implementar.
+
+## 10. Ajuste de calendario — 18/12/2026
+
+A petición del responsable, el Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará anticipadamente en esa fecha. El periodo inicialmente aprobado por el profesor era 15–28/12/2026; no consta aprobación docente específica de este cambio de calendario. No se solapan iteraciones: Sprint 4 comienza el 20/12/2026.
+
+| Iteración o hito | Inicio revisado | Fin revisado | Entrega / resultado |
+|---|---|---|---|
+| Sprint 3 | 15/12/2026 | 19/12/2026 | Informe 03: 19/12/2026 |
+| Sprint 4 | 20/12/2026 | 02/01/2027 | Informe de cierre: 02/01/2027 |
+| Sprint 5 | 03/01/2027 | 16/01/2027 | Informe de cierre: 17/01/2027; revisión anticipada: 14/01/2027 |
+| Consolidación final | 18/01/2027 | 02/02/2027 | Paquete final para convocatoria |
+| Primera convocatoria | — | — | 03/02/2027 |
+
+La revisión anticipada del 14/01 ocurre durante Sprint 5. Sprint 4 mantiene 14 días naturales, al igual que Sprint 5. La propuesta de Sprint 4 tiene 16 h y ocho historias, y permanece pendiente de aprobación. Estas fechas documentales no cambian por sí solas el campo Iteration de GitHub Projects: ese calendario del tablero debe actualizarse por separado para mantener la sincronización.
