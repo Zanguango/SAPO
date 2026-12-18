@@ -79,3 +79,25 @@ El esquema canónico de GitHub se ha actualizado para incluir 25 tablas, 191 col
 
 La migración versionada y las pruebas positivas/negativas están en `database/migrations` y `database/tests`. La validación automatizada de CI [#36](https://github.com/Zanguango/SAPO/actions/runs/50314667182) terminó correctamente, incluida la verificación exacta de los valores migrados y los escenarios de rechazo. El 18/12/2026 se completó también el ensayo local en la copia restaurada `sapo_db_jsonb_prueba_20261218`: diagnóstico previo sin violaciones, migración con `COMMIT`, auditoría estructural, batería de integridad y comparación de recuentos/catálogos superadas. Los resultados y la limitación relativa a la ausencia de registros locales de `AUDITORIA` se documentan en [docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md](docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md). **La base de desarrollo `sapo_db` no recibió este cambio y permanece en 24 tablas/187 columnas; la copia migrada no se ha renombrado ni promovido a base activa.** La instancia histórica `sapo_db_original_20261128` tampoco se modificó.
 
+## Estado del proyecto — 18/12/2026
+
+### Sprint 3
+
+La planificación original de Sprint 3 (16 h: SAPO-031 8 h y SAPO-032 8 h) fue aprobada por el profesor el 16/12/2026. El 18/12 se incorporó T6 a SAPO-031 y se reestimó a 18 h (10 h + 8 h); el responsable aprobó internamente el cambio, pero no consta aprobación docente específica del incremento de 2 h.
+
+- [SAPO-031 (#52)](https://github.com/Zanguango/SAPO/issues/52): cerrada internamente. Matriz de 25 relaciones/191 columnas, justificación de 1FN–3FN por relación, migración JSONB versionada, CI #36 y ensayo local en copia restaurada. [Matriz de normalización](docs/NORMALIZATION_MATRIX.md) · [Informe de ensayo local](docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md).
+- [SAPO-032 (#53)](https://github.com/Zanguango/SAPO/issues/53): cerrada internamente. 28 vistas inventariadas, 14 modeladas (50,0 %), flujos, 14 wireframes y salidas de dos informes y una estadística. [Inventario](docs/UI_SCREEN_INVENTORY.md) · [Wireframes](docs/UI_WIREFRAMES.md) · [Salidas](docs/UI_REPORT_OUTPUTS.md).
+
+El cierre interno de ambas historias no equivale a calificación ni aprobación docente del incremento; la valoración está pendiente del cierre del Sprint 3.
+
+### Avance del Product Backlog
+
+A 18/12/2026 figuran cerradas 7 de las 32 historias oficiales del Product Backlog (21,9 % por recuento simple): las cinco reflejadas en el informe de Sprint 2 más SAPO-031 y SAPO-032. Es un indicador de historias cerradas, no un porcentaje de código, funcionalidad implementada ni esfuerzo; las tareas técnicas #51 y #54–#56 no se cuentan como historias.
+
+### Estado funcional y bases de datos
+
+El Sprint 3 se dedicó a diseño y normalización; no implementó CRUD ni nuevas funcionalidades de negocio. La API sigue limitada a endpoints técnicos de salud/conexión: autenticación/autorización funcional, repositorios y CRUD, frontend, proceso programado, reportes, estadística y auditoría mínima siguen pendientes de implementación y validación en las iteraciones posteriores.
+
+El SQL canónico contiene 25 tablas/191 columnas; la base activa de desarrollo sapo_db conserva 24 tablas/187 columnas y no recibió la migración JSONB. La copia sapo_db_jsonb_prueba_20261218 fue migrada y verificada, pero no se ha promovido a base activa. La instancia histórica sapo_db_original_20261128 permanece sin modificar.
+
+El cierre global del Sprint 3 está previsto para el 28/12/2026 y la entrega de informe/vídeo para el 29/12/2026. El informe VIU debe integrar la planificación siguiente en página nueva, validación/DoD y avance global explicado; el vídeo no debe superar cinco minutos. La entrega incorporará además la declaración de uso de IA requerida por la guía VIU.
