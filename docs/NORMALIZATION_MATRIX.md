@@ -5,7 +5,7 @@
 **Revisión inicial:** 15/12/2026  
 **Última actualización:** 18/12/2026  
 **Fuente SQL contrastada:** `database/schema/SAPO_SCHEMA.sql`  
-**SHA del esquema revisado:** `e3594567dbcb5eccb80bdca4da58e2ac4dabb5f6`  
+**SHA del esquema revisado:** `2210ea078d52ca7d24df34a36fede4ec85d4bcb1`  
 **Documento de diseño relacionado:** [DATABASE_DESIGN.md](DATABASE_DESIGN.md)  
 **Historia asociada:** [SAPO-031 (#52)](https://github.com/Zanguango/SAPO/issues/52)
 
@@ -23,9 +23,9 @@ Para cada relación se registrarán:
 
 La presencia de una PK, FK, índice o restricción no demuestra por sí sola el cumplimiento de las formas normales. Las conclusiones se cerrarán después de revisar las dependencias funcionales reales y las claves candidatas.
 
-## 2. Inventario contrastado de las 24 relaciones
+## 2. Inventario contrastado de las 25 relaciones
 
-El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias `CREATE TABLE` de `database/schema/SAPO_SCHEMA.sql`.
+El inventario del documento `DATABASE_DESIGN.md` coincide con las 25 sentencias `CREATE TABLE` de `database/schema/SAPO_SCHEMA.sql`.
 
 | Nº | Área | Relación | Revisión de atributos y claves |
 |---:|---|---|---|
@@ -48,11 +48,12 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Análisis inicial documentado |
 | 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Análisis inicial documentado |
 | 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Análisis inicial documentado |
-| 20 | Operación y trazabilidad | `AUDITORIA` | Análisis inicial documentado; 1FN condicionada por JSONB |
-| 21 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Análisis inicial documentado; 1FN condicionada por JSONB |
-| 22 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
-| 23 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Análisis inicial documentado |
-| 24 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Análisis inicial documentado |
+| 20 | Operación y trazabilidad | `AUDITORIA` | Revisión inicial completada |
+| 21 | Operación y trazabilidad | `AUDITORIA_CAMPO` | Revisión inicial completada |
+| 22 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Revisión inicial completada |
+| 23 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
+| 24 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Análisis inicial documentado |
+| 25 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Análisis inicial documentado |
 
 ## 3. Revisión inicial de atributos y claves
 
@@ -640,8 +641,6 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 | `entidad` | VARCHAR(80) | NULL permitido |
 | `id_registro` | BIGINT | NULL permitido; debe aparecer junto a entidad o ambos ser NULL |
 | `accion` | VARCHAR(40) | NOT NULL; CHECK con el catálogo de acciones permitido |
-| `valores_anteriores` | JSONB | NULL permitido; si existe, debe ser un objeto JSON |
-| `valores_nuevos` | JSONB | NULL permitido; si existe, debe ser un objeto JSON |
 | `detalle` | TEXT | NULL permitido |
 | `fecha_evento` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
 
@@ -651,17 +650,47 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - Las FK de usuario y organización, y los índices de consulta por usuario, entidad/registro, fecha y organización/fecha, no identifican un evento de auditoría.
 
 **Dependencias funcionales relevantes:**
-- `id_auditoria → id_usuario, id_organizacion_contexto, origen, entidad, id_registro, accion, valores_anteriores, valores_nuevos, detalle, fecha_evento`.
+- `id_auditoria → id_usuario, id_organizacion_contexto, origen, entidad, id_registro, accion, detalle, fecha_evento`.
 - Las restricciones CHECK relacionan la nulabilidad de `id_usuario` con `origen`, y la de `entidad` con `id_registro`; no hacen que esos atributos identifiquen de forma única una fila.
 
 **Justificación inicial:**
-- **1FN:** los identificadores, códigos, marcas temporales y detalle son valores escalares. Sin embargo, `valores_anteriores` y `valores_nuevos` son objetos JSONB con pares clave/valor internos, y el diseño consulta individualmente la clave `estado` para analizar cambios. Por ello, no se afirma que esos dos atributos sean atómicos en sentido relacional estricto. Su tratamiento queda sujeto al análisis específico del apartado 5.1; la restricción actual solo exige un objeto JSON de nivel superior.
+- **1FN:** todos los atributos de la cabecera de auditoría son valores escalares. Los campos modificados ya no se almacenan como dos objetos JSON en la cabecera: se representan en `AUDITORIA_CAMPO`, con una fila por campo y valores JSONB limitados a escalares (cadena, número, booleano o JSON null).
 - **2FN:** la única clave candidata identificada es la PK simple `id_auditoria`; no se aprecian dependencias parciales respecto a una clave compuesta.
-- **3FN:** con las dependencias derivables del DDL, no se identifica una dependencia funcional entre atributos no clave que determine otros atributos descriptivos. Los datos del usuario y de la organización se mantienen referenciados por FK, sin duplicar sus descripciones en el evento. La conclusión de normalización completa queda condicionada por el tratamiento de los snapshots JSONB.
+- **3FN:** con las dependencias derivables del DDL, no se identifica una dependencia funcional entre atributos no clave que determine otros atributos descriptivos. Los datos del usuario y de la organización se mantienen referenciados por FK, sin duplicar sus descripciones en el evento.
 
-**Reglas relacionadas:** el trigger `trg_proteger_auditoria` impide actualizar o eliminar físicamente los eventos, conservándolos como registros inmutables. La restricción `ck_auditoria_snapshots_objeto` comprueba el tipo JSON de nivel superior, pero no limita las claves internas ni garantiza que cada valor interno sea escalar. Además, el SQL no genera automáticamente las inserciones de auditoría: el registro explícito de los eventos corresponde al backend, según la decisión documentada en `DATABASE_DESIGN.md`.
+**Reglas relacionadas:** el trigger `trg_proteger_auditoria` impide actualizar o eliminar físicamente los eventos, conservándolos como registros inmutables. El detalle de campos se conserva en `AUDITORIA_CAMPO`; sus restricciones impiden valores compuestos (objetos o arrays), nombres vacíos y líneas que no representen ni un valor anterior ni uno nuevo. El backend debe insertar la cabecera y sus líneas de detalle en la misma transacción que la operación auditada, según la decisión documentada en `DATABASE_DESIGN.md`.
 
-### 3.21. EJECUCION_PROCESO
+### 3.21. AUDITORIA_CAMPO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_auditoria_campo` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_auditoria` | BIGINT | FK a AUDITORIA, NOT NULL |
+| `nombre_campo` | TEXT | NOT NULL; CHECK: no vacío |
+| `anterior_presente` | BOOLEAN | NOT NULL, por defecto FALSE |
+| `valor_anterior` | JSONB | NULL solo cuando el lado anterior está ausente; si está presente, debe ser un escalar JSON |
+| `nuevo_presente` | BOOLEAN | NOT NULL, por defecto FALSE |
+| `valor_nuevo` | JSONB | NULL solo cuando el lado nuevo está ausente; si está presente, debe ser un escalar JSON |
+
+**Claves:**
+- PK: `id_auditoria_campo`.
+- Clave candidata alternativa compuesta: `(id_auditoria, nombre_campo)`, por la restricción `uq_auditoria_campo_evento_nombre`.
+- La pareja garantiza que un evento no repita el mismo campo modificado. Ninguno de sus componentes es único por separado.
+
+**Dependencias funcionales relevantes:**
+- `id_auditoria_campo → id_auditoria, nombre_campo, anterior_presente, valor_anterior, nuevo_presente, valor_nuevo`.
+- `(id_auditoria, nombre_campo) → anterior_presente, valor_anterior, nuevo_presente, valor_nuevo`.
+
+**Justificación inicial:**
+- **1FN:** cada fila representa el cambio de un solo campo. `nombre_campo` es un único nombre, los indicadores son booleanos y los dos valores JSONB están restringidos a valores escalares (cadena, número, booleano o JSON null); no se admiten objetos ni arrays. Los indicadores permiten distinguir JSON null (valor presente) de un lado ausente (SQL NULL).
+- **2FN:** la PK es simple. En la clave candidata alternativa compuesta `(id_auditoria, nombre_campo)`, los valores anterior/nuevo y sus indicadores describen el cambio de ese campo dentro de ese evento; no dependen solo de la cabecera del evento ni solo del nombre de campo.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos generales del evento se mantienen en `AUDITORIA`; esta relación hija almacena solo el campo modificado y sus valores.
+
+**Reglas relacionadas:** la FK obliga a que toda línea pertenezca a un evento de auditoría. Los CHECK rechazan nombres vacíos, líneas sin lado presente y valores JSONB que sean objetos o arrays. El trigger `trg_proteger_auditoria_campo` impide actualizar o eliminar físicamente las líneas, manteniendo la inmutabilidad del historial. Cada campo se inserta en la misma transacción que su cabecera de auditoría y la operación de negocio correspondiente.
+
+### 3.22. EJECUCION_PROCESO
 
 **Atributos del SQL:**
 
@@ -674,7 +703,6 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 | `numero_intento` | INTEGER | NOT NULL, por defecto 1; CHECK: mayor o igual que 1 |
 | `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
 | `fecha_fin` | TIMESTAMPTZ | NULL mientras está en curso; obligatoria al finalizar |
-| `resultado` | JSONB | NULL permitido; el DDL no fija estructura ni tipo JSON interno |
 | `detalle_error` | TEXT | NULL permitido salvo cuando el estado es FALLIDA |
 
 **Claves:**
@@ -684,17 +712,17 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - Los índices sobre proceso/fecha y estado son no únicos.
 
 **Dependencias funcionales relevantes:**
-- `id_ejecucion → codigo_proceso, identificador_ejecucion, estado, numero_intento, fecha_inicio, fecha_fin, resultado, detalle_error`.
+- `id_ejecucion → codigo_proceso, identificador_ejecucion, estado, numero_intento, fecha_inicio, fecha_fin, detalle_error`.
 - `(codigo_proceso, identificador_ejecucion)` identifica de forma única las filas que tienen identificador no nulo; esta dependencia se limita a ese subconjunto y no se extiende a todas las ejecuciones.
 
 **Justificación inicial:**
-- **1FN:** los códigos, estados, intentos, fechas y detalle de error son atributos escalares. No obstante, `resultado` es JSONB y el esquema no impone que sea un escalar, un objeto con claves cerradas ni una estructura concreta. No se puede acreditar su atomicidad con el DDL actual. El análisis y las alternativas quedan desarrollados en el apartado 5.1; no se considera resuelta la 1FN de esta relación.
+- **1FN:** todos los atributos son escalares: código, identificador, estado, número de intento, marcas temporales y detalle de error. Se ha retirado `resultado JSONB` porque no existía un requisito funcional que definiera su estructura o justificara conservarlo.
 - **2FN:** la única clave candidata global identificada es la PK simple `id_ejecucion`. La pareja de idempotencia es una unicidad condicionada y no se toma como clave candidata de la relación completa.
-- **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia de fecha final y detalle de error, pero no determinan los valores concretos de esas columnas para las distintas ejecuciones. La conclusión final queda condicionada por la decisión sobre `resultado` JSONB.
+- **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia de fecha final y detalle de error, pero no determinan los valores concretos de esas columnas para las distintas ejecuciones.
 
-**Reglas relacionadas:** el trigger `trg_validar_ejecucion_proceso` impide el borrado físico y hace inmutables el código, identificador, número de intento y fecha de inicio. Toda ejecución nueva comienza en `EN_EJECUCION` y sin fecha final; solo puede pasar a `COMPLETADA` o `FALLIDA`, y el trigger establece automáticamente `fecha_fin`. Una ejecución finalizada es inmutable. El CHECK exige un detalle de error no vacío para ejecuciones fallidas. Estas reglas controlan el ciclo de vida, pero no añaden claves candidatas diferentes de la unicidad parcial de idempotencia.
+**Reglas relacionadas:** el trigger `trg_validar_ejecucion_proceso` impide el borrado físico y hace inmutables el código, identificador, número de intento y fecha de inicio. Toda ejecución nueva comienza en `EN_EJECUCION` y sin fecha final; solo puede pasar a `COMPLETADA` o `FALLIDA`, y el trigger establece automáticamente `fecha_fin`. Una ejecución finalizada es inmutable. El CHECK exige un detalle de error no vacío para ejecuciones fallidas. Estas reglas controlan el ciclo de vida, pero no añaden claves candidatas diferentes de la unicidad parcial de idempotencia. La relación no contiene un atributo genérico `resultado`; los resultados futuros, si se necesitan, deberán definirse mediante atributos escalares o relaciones específicas.
 
-### 3.22. ALERTA_TECNICA
+### 3.23. ALERTA_TECNICA
 
 **Atributos del SQL:**
 
@@ -734,7 +762,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `fn_validar_alerta_tecnica` impide el borrado físico. Una alerta nueva comienza en estado `NUEVA` y sin fechas de resolución o cierre; si se asigna responsable, debe estar activo. La identidad (código, origen, recurso, alerta anterior y primera ocurrencia) es inmutable; una alerta cerrada no puede modificarse. El contador y la última ocurrencia no pueden retroceder y el responsable no puede sustituirse ni retirarse. Las transiciones permitidas son `NUEVA → EN_REVISION/RESUELTA`, `EN_REVISION → RESUELTA` y `RESUELTA → CERRADA`. Resolver exige registrar una acción correctiva y una verificación; cerrar exige resolución previa y observación final. Estas reglas sostienen la trazabilidad; el índice parcial deduplica únicamente alertas abiertas.
 
-### 3.23. ACTUACION_ALERTA
+### 3.24. ACTUACION_ALERTA
 
 **Atributos del SQL:**
 
@@ -763,7 +791,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `trg_proteger_actuacion_alerta` impide actualizar o eliminar físicamente las actuaciones. Por tanto, la relación funciona como un registro append-only de trazabilidad. El SQL no establece una unicidad por alerta, fecha o tipo; varias actuaciones del mismo tipo pueden registrarse para una alerta, lo que permite dejar constancia de acciones correctivas y verificaciones separadas.
 
-### 3.24. CONFIGURACION_UMBRAL
+### 3.25. CONFIGURACION_UMBRAL
 
 **Atributos del SQL:**
 
@@ -799,137 +827,93 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 ## 4. Primera observación sobre las formas normales
 
-Con la inspección inicial del SQL:
-- Las veinticuatro relaciones tienen atributos definidos como valores escalares en el DDL, salvo las columnas JSONB de AUDITORIA y EJECUCION_PROCESO que se mantienen como excepciones pendientes de resolver; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las veinticuatro tienen una clave primaria simple.
+Con la inspección del esquema normalizado:
+- Las veinticinco relaciones almacenan valores escalares por atributo. En `AUDITORIA_CAMPO`, los JSONB se limitan a un único valor escalar y no aceptan objetos ni arrays. En `PERSONA`, se mantiene el criterio de que teléfono, email, domicilio y observaciones se gestionen como valores individuales, no como listas concatenadas.
+- Las veinticinco tienen una clave primaria simple.
 - ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION las implementan mediante expresiones normalizadas.
 - ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
 - USUARIO tiene dos índices únicos sobre expresiones normalizadas.
 - TRANSICION_ESTADO_INCIDENTE tiene la clave candidata alternativa compuesta `(id_estado_origen, id_estado_destino)`.
 - VINCULACION_PERSONA_INCIDENTE tiene un índice único parcial sobre `(id_persona, id_incidente, tipo_vinculacion)` para filas activas; no es una clave candidata global de toda la tabla.
-- INCIDENTE y DOCUMENTO_ASOCIADO no declaran claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
 - ASIGNACION_INCIDENTE contiene dos índices únicos parciales para asignaciones activas de usuario o unidad; no son claves candidatas globales.
 - AVISO_SEGUIMIENTO tiene una clave de deduplicación única para el subconjunto de avisos automáticos, pero no una clave alternativa global para toda la relación.
 - EJECUCION_PROCESO tiene una clave de idempotencia compuesta única solo cuando se informa `identificador_ejecucion`; no es global para las filas sin identificador.
 - ALERTA_TECNICA tiene un índice único parcial sobre una expresión para alertas abiertas (`NUEVA` o `EN_REVISION`); no es clave candidata global.
 - CONFIGURACION_UMBRAL tiene una clave candidata alternativa compuesta por código normalizado y versión; además, un índice parcial limita a una la versión vigente por código.
+- AUDITORIA_CAMPO tiene clave candidata alternativa compuesta `(id_auditoria, nombre_campo)`.
+- INCIDENTE y DOCUMENTO_ASOCIADO no declaran claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
 - ACTUACION_ALERTA no declara clave candidata alternativa; su índice por alerta y fecha es no único y la tabla es append-only.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–24 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN se han revisado para las relaciones 1–25 a partir de las dependencias funcionales derivables del esquema y las reglas de dominio documentadas. La normalización estricta de los valores auditados queda protegida por las restricciones escalares de AUDITORIA_CAMPO. La revisión de reglas de dominio que puedan aparecer durante la implementación seguirá siendo necesaria.
 
 ### 4.1. Resultado de la revisión cruzada del esquema
 
-Se ha hecho una segunda comprobación mecánica comparando las columnas de cada `CREATE TABLE` del SQL canónico con las fichas de esta matriz:
+Tras aplicar la migración de diseño al SQL canónico, se ha repetido la comprobación mecánica comparando las columnas de cada `CREATE TABLE` con las fichas de esta matriz:
 
 | Comprobación | Resultado |
 |---|---|
-| Relaciones del SQL frente a apartados de la matriz | 24 de 24 coinciden por nombre y orden. |
-| Atributos documentados frente a columnas del DDL | 187 de 187 columnas documentadas; no se han detectado atributos omitidos ni añadidos. |
-| Justificación de formas normales | Las 24 fichas contienen apartados separados de 1FN, 2FN y 3FN. |
-| Restricciones de unicidad | Los 14 índices `CREATE UNIQUE INDEX` y las 5 restricciones `UNIQUE` están identificados en el análisis. |
+| Relaciones del SQL frente a apartados de la matriz | 25 de 25 coinciden por nombre y orden. |
+| Atributos documentados frente a columnas del DDL | 191 de 191 columnas documentadas; no se han detectado atributos omitidos ni añadidos. |
+| Justificación de formas normales | Las 25 fichas contienen apartados separados de 1FN, 2FN y 3FN. |
+| Índices únicos explícitos | Los 14 índices `CREATE UNIQUE INDEX` están identificados. |
+| Restricciones UNIQUE de tabla | Las 6 restricciones `UNIQUE` están identificadas. |
 | Restricciones temporales | Las 3 restricciones `EXCLUDE` están identificadas y relacionadas con las claves candidatas temporales. |
 
-**Conclusión provisional de 1FN:**
-- En 22 relaciones, el DDL almacena valores escalares por columna. En `PERSONA`, esto depende además de que el backend trate teléfono, email, domicilio y observaciones como valores individuales y no como listas concatenadas.
-- En `AUDITORIA`, los snapshots JSONB almacenan objetos con varias propiedades; además, el diseño consulta internamente `estado`. No se considera acreditada la atomicidad estricta de esas dos columnas.
-- En `EJECUCION_PROCESO`, el DDL permite cualquier tipo de valor JSONB y no define una estructura ni una regla de uso opaco. La 1FN no se puede acreditar con el diseño actual.
+**Conclusión de 1FN según el DDL actual:**
+- Las 25 relaciones almacenan un valor escalar por atributo. En `AUDITORIA_CAMPO`, los valores JSONB se limitan mediante CHECK a escalares JSON y no admiten objetos ni arrays.
+- `EJECUCION_PROCESO` ya no contiene `resultado JSONB`; conserva únicamente metadatos de ejecución y detalle de error.
+- En `PERSONA`, el backend debe seguir tratando los datos de contacto como valores individuales y no como listas concatenadas.
 
-**Conclusión provisional de 2FN:**
+**Conclusión de 2FN:**
 - Las claves candidatas simples no presentan dependencias parciales.
-- Se han revisado expresamente las claves candidatas compuestas de `UNIDAD_ORGANIZATIVA`, las tres tablas de historial, `TRANSICION_ESTADO_INCIDENTE` y `CONFIGURACION_UMBRAL`. Con las dependencias derivables del DDL y las reglas de dominio documentadas, no se ha identificado una dependencia parcial de atributos no clave respecto de una parte propia de esas claves.
-- En `AUDITORIA` y `EJECUCION_PROCESO`, la conclusión de 2FN no se declara cerrada mientras no se resuelva primero la atomicidad de sus atributos JSONB.
+- Se han revisado las claves candidatas compuestas de `UNIDAD_ORGANIZATIVA`, las tres tablas de historial, `TRANSICION_ESTADO_INCIDENTE`, `CONFIGURACION_UMBRAL` y `AUDITORIA_CAMPO`. Con las dependencias derivables del DDL y las reglas de dominio documentadas, no se identifica una dependencia parcial de atributos no clave respecto de una parte de esas claves.
+- Las restricciones únicas parciales siguen tratándose como unicidades condicionadas, no como claves candidatas globales.
 
-**Conclusión provisional de 3FN:**
-- No se ha identificado una dependencia funcional entre atributos no clave que introduzca una dependencia transitiva dentro de las otras 22 relaciones.
+**Conclusión de 3FN:**
+- No se ha identificado una dependencia funcional entre atributos no clave que introduzca una dependencia transitiva en las 25 relaciones.
 - Los datos descriptivos de entidades relacionadas se mantienen en sus tablas y se referencian mediante FK, en vez de repetirse en las relaciones dependientes.
-- Esta conclusión se basa en el DDL y en las reglas de dominio que están documentadas. No sustituye la comprobación de reglas de negocio adicionales que pudieran aparecer durante la implementación.
-- En `AUDITORIA` y `EJECUCION_PROCESO`, 3FN queda pendiente de la resolución de 1FN y de la revisión posterior de sus dependencias.
+- En `AUDITORIA_CAMPO`, la cabecera permanece en `AUDITORIA` y el detalle se separa por campo; no se duplican atributos de la cabecera dentro de la relación hija.
 
-Esta revisión aumenta la confianza en la cobertura de la matriz, pero no equivale todavía a declarar todo el modelo en 3FN: siguen pendientes la decisión de diseño sobre JSONB y la validación final de las dependencias funcionales con el dominio completo.
+Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada de sintaxis e integridad del esquema y la migración se registra en GitHub Actions; hasta completar esa ejecución no se considera cerrada la evidencia de SAPO-031.
+## 5. Tratamiento de JSONB tras la normalización
 
-## 5. Aspectos que requieren revisión específica en el resto del modelo
+El SQL canónico ya no almacena snapshots JSONB compuestos en `AUDITORIA` ni un resultado JSONB de estructura abierta en `EJECUCION_PROCESO`.
 
-- En `AUDITORIA`, `valores_anteriores` y `valores_nuevos` son JSONB.
-- En `EJECUCION_PROCESO`, `resultado` es JSONB.
-- En las tablas de historial, las restricciones EXCLUDE regulan solapamientos temporales. En las tres revisadas también implican combinaciones candidatas con la fecha de inicio, pero deben describirse como claves derivadas de reglas temporales, no como restricciones UNIQUE convencionales.
-- En `VINCULACION_PERSONA_INCIDENTE`, `ASIGNACION_INCIDENTE`, `AVISO_SEGUIMIENTO`, `ALERTA_TECNICA` y `CONFIGURACION_UMBRAL` hay índices únicos parciales o expresionales. Se debe distinguir la unicidad condicionada de una clave candidata de toda la relación.
-- Las restricciones CHECK, triggers y reglas temporales pueden reforzar integridad, pero no sustituyen el análisis de dependencias funcionales.
+### 5.1. AUDITORIA_CAMPO: un valor escalar por campo
 
+- Cada fila identifica un campo concreto dentro de un evento mediante `(id_auditoria, nombre_campo)`.
+- `valor_anterior` y `valor_nuevo` continúan siendo de tipo JSONB para preservar los tipos de los valores originales, pero los CHECK solo permiten escalares JSON: cadena, número, booleano o JSON null. Los objetos y arrays quedan rechazados.
+- `anterior_presente` y `nuevo_presente` permiten distinguir un JSON null (valor presente) de la ausencia de ese lado (SQL NULL).
+- La migración convierte cada clave de los snapshots anterior/nuevo en una fila. Los campos que solo existían en uno de los dos snapshots se conservan con el indicador correspondiente.
+- El trigger `trg_proteger_auditoria_campo` impide alterar o eliminar físicamente el histórico.
 
+Por tanto, el JSONB de esta relación contiene un valor atómico por celda y no un grupo de atributos. El nombre del campo y la cabecera del evento se almacenan en atributos/relaciones independientes.
 
-### 5.1. Análisis inicial de atomicidad de los campos JSONB
+### 5.2. EJECUCION_PROCESO
 
-El hecho de que PostgreSQL almacene un documento JSONB como un único valor de columna no demuestra, por sí solo, que ese atributo sea atómico desde el punto de vista semántico de la primera forma normal. Hay que comprobar qué representa el documento y si sus componentes internos tienen significado propio para el sistema.
+Se ha retirado `resultado JSONB`. SAPO-019 exige registrar código de proceso, identificador idempotente, estado, número de intento, fechas y detalle de error; no exige conservar un documento dinámico de resultados. Si una evolución posterior necesita métricas, deberán definirse como columnas escalares o en relaciones específicas con un contrato funcional concreto.
 
-**AUDITORIA.valores_anteriores y AUDITORIA.valores_nuevos**
+### 5.3. Guardas de migración y conservación de datos
 
-- Ambos atributos son anulables y de tipo JSONB.
-- La restricción `ck_auditoria_snapshots_objeto` exige que, cuando no sean NULL, el valor de nivel superior sea un objeto JSON.
-- El diseño funcional prevé que cada snapshot contenga pares clave/valor de los campos afectados por una operación. Además, para los cambios de estado de una incidencia se ha definido la clave `estado` y la consulta de `valores_nuevos ->> 'estado'` para localizar el último cambio a `PENDIENTE`.
-- Por tanto, estos documentos no se utilizan únicamente como un bloque opaco: contienen atributos internos con significado funcional y uno de ellos ya se consulta individualmente. El objeto puede representar varios valores de atributos dentro de una sola columna.
-- La restricción actual solo valida que el nivel superior sea un objeto. No impide que sus propiedades contengan a su vez arrays u otros objetos, ni define un conjunto cerrado de claves o tipos escalares.
+La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql`:
+1. bloquea las dos tablas durante el cambio;
+2. comprueba que existe el esquema de origen esperado;
+3. aborta si detecta objetos/arrays anidados o claves vacías en snapshots;
+4. aborta si encuentra algún `EJECUCION_PROCESO.resultado` no nulo;
+5. traslada todas las claves de snapshots a `AUDITORIA_CAMPO` y comprueba el número de líneas generadas;
+6. solo entonces elimina las columnas antiguas y crea la protección de inmutabilidad.
 
-**Valoración inicial:** bajo una interpretación estricta de 1FN, los snapshots son estructuras compuestas y no puede afirmarse que `valores_anteriores` y `valores_nuevos` sean atómicos por el mero hecho de ser columnas JSONB. Constituyen un punto de excepción que debe resolverse o justificarse expresamente. La consulta de la clave `estado` refuerza que, al menos en ese uso, el contenido interno forma parte del modelo de información.
-
-**EJECUCION_PROCESO.resultado**
-
-- El atributo es anulable y de tipo JSONB.
-- A diferencia de los snapshots de auditoría, la tabla no declara un CHECK que limite el valor a un objeto JSON. El DDL no establece una estructura, unas claves permitidas ni tipos de valor.
-- Con la definición actual no se puede saber si se almacenará un escalar indivisible o un resultado compuesto por varias propiedades, listas u objetos anidados.
-
-**Valoración inicial:** no hay información suficiente para demostrar que `resultado` cumpla 1FN. Solo podría tratarse como valor atómico si el dominio del proyecto lo define como un resultado opaco que se almacena y recupera como unidad, sin depender de sus componentes internos. Esa condición no está establecida en el esquema ni documentada como regla funcional; si el resultado contiene datos consultables por separado, la columna representa una estructura compuesta.
-
-**Alternativas para resolverlo**
-
-1. **Modelo relacional estricto:** trasladar cada dato interno relevante a relaciones dependientes, con una fila por atributo del snapshot o del resultado y valores escalares tipados. Para auditoría habría que distinguir el lado anterior/nuevo y el campo modificado; para procesos, definir el esquema de salida o relaciones específicas por tipo de proceso. Los valores compuestos o multivaluados también tendrían que modelarse sin volver a introducir listas u objetos anidados en una única celda.
-2. **Excepción semiestructurada documentada:** mantener JSONB por la flexibilidad de los snapshots y resultados variables, pero reconocer que no se acredita la atomicidad estricta de esos atributos y explicar el motivo, sus límites y las operaciones permitidas. Esta decisión no permite afirmar sin matices que todas las relaciones cumplen 1FN.
-
-**Decisión provisional:** no se cambia el SQL canónico durante esta revisión. Se registra la limitación para decidir, dentro del control de cambios y según el criterio docente, si se normalizan estos contenidos o se aceptan como excepciones semiestructuradas justificadas. Hasta resolverlo, no se considera cerrada la comprobación de 1FN para `AUDITORIA` y `EJECUCION_PROCESO`, ni el criterio de aceptación JSONB de SAPO-031.
-
-### 5.2. Propuesta preferente para resolver las excepciones JSONB
-
-La revisión del alcance funcional y del estado del código permite concretar una solución, en lugar de mantener abiertas indefinidamente las dos alternativas genéricas:
-
-**A. Sustituir los snapshots de AUDITORIA por una relación hija**
-
-Se propone retirar `AUDITORIA.valores_anteriores` y `AUDITORIA.valores_nuevos` y crear `AUDITORIA_CAMPO`, con una fila por cada campo modificado en un evento:
-
-| Atributo propuesto | Función |
-|---|---|
-| `id_auditoria_campo` | PK de la línea de detalle |
-| `id_auditoria` | FK NOT NULL a AUDITORIA |
-| `nombre_campo` | Nombre del atributo modificado |
-| `valor_anterior` | Valor anterior serializado como texto escalar |
-| `valor_nuevo` | Valor nuevo serializado como texto escalar |
-| `anterior_presente` | Booleano que distingue un valor anterior SQL NULL de la ausencia de valor anterior |
-| `nuevo_presente` | Booleano equivalente para el valor nuevo |
-
-Se impondría `UNIQUE (id_auditoria, nombre_campo)` para que un evento no repita la misma línea de campo. Cada fila representa un solo campo y sus dos valores; no contiene un objeto ni una lista dentro de una columna. Los indicadores de presencia permiten distinguir una columna cuyo valor era SQL NULL de un lado que no existía (por ejemplo, el lado anterior de un evento `INSERT`). Los valores se serializarían en un formato textual estable e independiente de la configuración regional (por ejemplo, fechas ISO 8601, números con punto decimal y booleanos `true/false`).
-
-El evento de cambio de estado requerido por SAPO-018 se representaría con una fila `nombre_campo='estado'`, `valor_anterior='EN_GESTION'`, `valor_nuevo='PENDIENTE'`, ambos indicadores de presencia a `TRUE`. La consulta del proceso pasaría a unir AUDITORIA con AUDITORIA_CAMPO y filtrar por el campo `estado`, `nuevo_presente=TRUE` y el valor nuevo `PENDIENTE`. El evento seguiría insertándose en la misma transacción que la actualización de INCIDENTE.
-
-La tabla de detalle también conserva los snapshots de los demás campos relevantes, excluyendo contraseñas, tokens, secretos y datos sensibles innecesarios, tal como establece la línea base.
-
-**B. Retirar EJECUCION_PROCESO.resultado del incremento actual**
-
-SAPO-019 exige registrar cada ejecución, su identificador idempotente y su estado; no exige conservar un documento dinámico de resultados. La tabla ya dispone de código de proceso, identificador, estado, número de intento, fechas y detalle de error. Se propone eliminar `resultado JSONB` del modelo del incremento, en vez de añadir una relación genérica de pares clave/valor sin un requisito que la justifique.
-
-Si durante una evolución posterior aparece un requisito para guardar métricas o resultados, se definirán atributos escalares tipados o una relación hija con campos y dominios concretos, a partir de los datos que realmente deban consultarse. No se volverá a introducir un JSON de estructura abierta por comodidad.
-
-**Estado de la propuesta:** esta solución es la recomendación de diseño derivada de SAPO-018, SAPO-019 y del requisito de normalización. Todavía no se ha aplicado al SQL canónico ni a la base activa. Antes de hacerlo se debe documentar el control de cambios, crear una migración versionada que preserve cualquier dato existente, actualizar las pruebas SQL y verificar el resultado en una copia aislada. También habrá que actualizar el contrato técnico de SAPO-018 para consultar AUDITORIA_CAMPO en vez de una propiedad JSON. No se debe ejecutar ningún cambio directamente sobre la base histórica ni sobre la base activa sin esa validación.
-
+La migración es transaccional: cualquier error provoca rollback del DDL y de las inserciones. No se ha ejecutado sobre `sapo_db` ni sobre la instancia histórica. Las pruebas de migración se realizan en bases temporales de CI con una fixture antigua y casos positivos y negativos. Si aparecen datos no trasladables, deben exportarse y revisarse; no se fuerzan ni se descartan.
 ## 6. Pendiente de completar
 
-1. Validar con el criterio de la asignatura la propuesta de sustitución de los snapshots JSONB por `AUDITORIA_CAMPO` y retirada de `EJECUCION_PROCESO.resultado` del incremento.
-2. Si se adopta la propuesta, tramitar el control de cambios: actualizar SQL canónico, crear migración de preservación de datos, adaptar el contrato de SAPO-018 y las pruebas SQL, y validar en una copia aislada.
-3. Repetir la revisión de 1FN sobre el esquema resultante y cerrar las justificaciones de 2FN y 3FN a partir de las dependencias definitivas.
-4. Actualizar `DATABASE_DESIGN.md`, `PROJECT_BASELINE.md` y los criterios de aceptación de SAPO-031 cuando el cambio esté probado.
-5. Mantener la historia abierta hasta disponer de las evidencias del SQL, la migración y las pruebas.
-
+1. Confirmar que GitHub Actions finaliza correctamente la creación limpia del esquema de 25 tablas, la batería de integridad y los tres escenarios de migración (migración correcta, rechazo de JSON anidado y rechazo de resultado no nulo).
+2. Actualizar el contrato de SAPO-018, el Product Backlog, la línea base y los entregables del Sprint 3 para que todos utilicen `AUDITORIA_CAMPO`.
+3. Ejecutar la migración solo sobre una copia restaurada de la base activa, después de realizar backup, verificar compatibilidad y comparar recuentos/catálogos. No ejecutarla directamente en `sapo_db`.
+4. Repetir la revisión final de dependencias funcionales y conservar la historia abierta hasta disponer de evidencia de CI y de la migración probada en copia aislada.
 
 ---
 
-**Alcance de esta revisión:** se ha contrastado la matriz con las 24 relaciones y sus 187 columnas; los apartados de atributos, claves, dependencias y formas normales están presentes en las 24 fichas. Se han contrastado los 14 índices UNIQUE, las 5 restricciones UNIQUE y las 3 restricciones EXCLUDE. La primera pasada de 1FN–3FN queda documentada, pero AUDITORIA y EJECUCION_PROCESO mantienen una excepción pendiente por JSONB. Se propone una modificación controlada del modelo, aún no aplicada ni aprobada. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. La ejecución de las pruebas de CI y la validación en una copia restaurada siguen siendo requisitos antes de cerrar SAPO-031 o migrar la base activa.
