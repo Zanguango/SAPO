@@ -107,6 +107,16 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - Soluciones conocidas a problemas del entorno (por ejemplo, usar `npm.cmd` si PowerShell bloquea `npm.ps1`).
 - No modificar políticas de seguridad de Windows solo para facilitar la grabación; preferir el ejecutable `.cmd` cuando sea suficiente.
 
+## 9. Control específico del reajuste de calendario — 19/12/2026
+
+- [ ] Entregar el Informe 03 el 19/12/2026 con el periodo operativo revisado de Sprint 3: 15–19/12/2026. Mantener constancia de que la planificación inicialmente aprobada cubría 15–28/12/2026 y de que el adelanto fue decisión del responsable.
+- [ ] Incorporar en el mismo PDF la planificación detallada de Sprint 4, empezando en una página nueva: 20/12/2026–02/01/2027, 16 h, ocho historias y tres tareas técnicas.
+- [ ] Actualizar el campo Iteration de GitHub Projects para reflejar Sprint 3 (15–19/12/2026), Sprint 4 (20/12/2026–02/01/2027) y Sprint 5 (03/01/2027–16/01/2027). Comprobar que las fechas del tablero y de los documentos coinciden.
+- [ ] Añadir al texto de entrega enlaces al repositorio, GitHub Projects, PDF y vídeo accesible de máximo cinco minutos.
+- [ ] Registrar en el worklog el tiempo real de la revisión/entrega del 19/12; no completar esa cifra antes de realizar la sesión.
+- [ ] No declarar como grabado ni publicado el vídeo hasta disponer de su enlace real. Si no está listo a la hora de generar el documento, dejar claramente identificado el campo pendiente y completar la entrega conforme al canal/indicación del profesor.
+- [ ] La declaración de uso de IA se reserva para la memoria final y no se añade a este informe de sprint.
+
 ## 8. Referencias oficiales
 
 - «2026 12 03 Observaciones generales», Dr. Horacio Daniel Kuna, 03/12/2026.
