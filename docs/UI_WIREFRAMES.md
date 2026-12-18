@@ -62,7 +62,7 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 │              Sistema de registro de incidencias                │
 │                                                                │
 │                  ┌─────────────────────────┐                   │
-│                  │ Iniciar sesión         │                    │
+│                  │ Iniciar sesión          │                   │
 │                  │                         │                   │
 │                  │ Usuario o correo        │                   │
 │                  │ [____________________]  │                   │
