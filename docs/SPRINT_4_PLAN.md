@@ -1,7 +1,7 @@
 # Propuesta de planificación del Sprint 4 — S.A.P.O.
 
-> **Estado: BORRADOR INTERNO, pendiente de aprobación docente y de confirmar la disponibilidad del responsable.**  
-> Esta propuesta sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog ni asigna formalmente las historias en GitHub Projects.  
+> **Estado: planificación de trabajo preparada por el responsable para comunicar en el Informe 03 y reflejar en GitHub Projects.**  
+> Esta planificación sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog; las fechas y la asignación del campo Sprint del tablero deben sincronizarse con este documento.  
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
@@ -148,4 +148,4 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 
 **Límite del prototipo:** datos exclusivamente ficticios, sin conexión con sistemas reales ni despliegue en producción.
 
-**Criterio de estado:** este documento es una propuesta para revisión y aprobación. Las historias no se asignarán formalmente a Sprint 4 ni se marcarán como comprometidas en GitHub Projects hasta validar la capacidad y obtener la aprobación que corresponda.
+**Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog recogerá la dedicación real y cualquier ajuste de alcance durante la ejecución.
