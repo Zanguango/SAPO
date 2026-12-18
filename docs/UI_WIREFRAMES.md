@@ -383,4 +383,4 @@ La definición mantiene las siguientes exclusiones: no incorpora consulta de ant
 
 ---
 
-**Estado a 18/12/2026:** se han documentado 14 wireframes de baja fidelidad para las 14 vistas seleccionadas. T5 ha contrastado su contenido con los flujos, el Product Backlog, la línea base y los campos del modelo de datos. Se mantienen como esquemas de baja fidelidad; no son interfaz gráfica implementada ni sustituyen las pruebas de interacción que se realizarán durante el desarrollo.
+**Estado a 18/12/2026:** se han documentado 14 wireframes de baja fidelidad para las 14 vistas seleccionadas. T5 ha contrastado su contenido con los flujos, el Product Backlog, la línea base y los campos del modelo de datos. En la revisión visual se ha corregido la alineación horizontal de los 15 bloques esquemáticos (marco común y 14 vistas), comprobando que todas las líneas no vacías mantienen un ancho uniforme dentro de cada bloque. Se mantienen como esquemas de baja fidelidad; no son interfaz gráfica implementada ni sustituyen las pruebas de interacción que se realizarán durante el desarrollo.
