@@ -820,6 +820,36 @@ Con la inspección inicial del SQL:
 
 Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–24 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
+### 4.1. Resultado de la revisión cruzada del esquema
+
+Se ha hecho una segunda comprobación mecánica comparando las columnas de cada `CREATE TABLE` del SQL canónico con las fichas de esta matriz:
+
+| Comprobación | Resultado |
+|---|---|
+| Relaciones del SQL frente a apartados de la matriz | 24 de 24 coinciden por nombre y orden. |
+| Atributos documentados frente a columnas del DDL | 187 de 187 columnas documentadas; no se han detectado atributos omitidos ni añadidos. |
+| Justificación de formas normales | Las 24 fichas contienen apartados separados de 1FN, 2FN y 3FN. |
+| Restricciones de unicidad | Los 14 índices `CREATE UNIQUE INDEX` y las 5 restricciones `UNIQUE` están identificados en el análisis. |
+| Restricciones temporales | Las 3 restricciones `EXCLUDE` están identificadas y relacionadas con las claves candidatas temporales. |
+
+**Conclusión provisional de 1FN:**
+- En 22 relaciones, el DDL almacena valores escalares por columna. En `PERSONA`, esto depende además de que el backend trate teléfono, email, domicilio y observaciones como valores individuales y no como listas concatenadas.
+- En `AUDITORIA`, los snapshots JSONB almacenan objetos con varias propiedades; además, el diseño consulta internamente `estado`. No se considera acreditada la atomicidad estricta de esas dos columnas.
+- En `EJECUCION_PROCESO`, el DDL permite cualquier tipo de valor JSONB y no define una estructura ni una regla de uso opaco. La 1FN no se puede acreditar con el diseño actual.
+
+**Conclusión provisional de 2FN:**
+- Las claves candidatas simples no presentan dependencias parciales.
+- Se han revisado expresamente las claves candidatas compuestas de `UNIDAD_ORGANIZATIVA`, las tres tablas de historial, `TRANSICION_ESTADO_INCIDENTE` y `CONFIGURACION_UMBRAL`. Con las dependencias derivables del DDL y las reglas de dominio documentadas, no se ha identificado una dependencia parcial de atributos no clave respecto de una parte propia de esas claves.
+- En `AUDITORIA` y `EJECUCION_PROCESO`, la conclusión de 2FN no se declara cerrada mientras no se resuelva primero la atomicidad de sus atributos JSONB.
+
+**Conclusión provisional de 3FN:**
+- No se ha identificado una dependencia funcional entre atributos no clave que introduzca una dependencia transitiva dentro de las otras 22 relaciones.
+- Los datos descriptivos de entidades relacionadas se mantienen en sus tablas y se referencian mediante FK, en vez de repetirse en las relaciones dependientes.
+- Esta conclusión se basa en el DDL y en las reglas de dominio que están documentadas. No sustituye la comprobación de reglas de negocio adicionales que pudieran aparecer durante la implementación.
+- En `AUDITORIA` y `EJECUCION_PROCESO`, 3FN queda pendiente de la resolución de 1FN y de la revisión posterior de sus dependencias.
+
+Esta revisión aumenta la confianza en la cobertura de la matriz, pero no equivale todavía a declarar todo el modelo en 3FN: siguen pendientes la decisión de diseño sobre JSONB y la validación final de las dependencias funcionales con el dominio completo.
+
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
 - En `AUDITORIA`, `valores_anteriores` y `valores_nuevos` son JSONB.
@@ -859,14 +889,45 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 **Decisión provisional:** no se cambia el SQL canónico durante esta revisión. Se registra la limitación para decidir, dentro del control de cambios y según el criterio docente, si se normalizan estos contenidos o se aceptan como excepciones semiestructuradas justificadas. Hasta resolverlo, no se considera cerrada la comprobación de 1FN para `AUDITORIA` y `EJECUCION_PROCESO`, ni el criterio de aceptación JSONB de SAPO-031.
 
+### 5.2. Propuesta preferente para resolver las excepciones JSONB
+
+La revisión del alcance funcional y del estado del código permite concretar una solución, en lugar de mantener abiertas indefinidamente las dos alternativas genéricas:
+
+**A. Sustituir los snapshots de AUDITORIA por una relación hija**
+
+Se propone retirar `AUDITORIA.valores_anteriores` y `AUDITORIA.valores_nuevos` y crear `AUDITORIA_CAMPO`, con una fila por cada campo modificado en un evento:
+
+| Atributo propuesto | Función |
+|---|---|
+| `id_auditoria_campo` | PK de la línea de detalle |
+| `id_auditoria` | FK NOT NULL a AUDITORIA |
+| `nombre_campo` | Nombre del atributo modificado |
+| `valor_anterior` | Valor anterior serializado como texto escalar; NULL cuando no corresponde o el valor anterior era NULL |
+| `valor_nuevo` | Valor nuevo serializado como texto escalar; NULL cuando no corresponde o el valor nuevo era NULL |
+
+Se impondría `UNIQUE (id_auditoria, nombre_campo)` para que un evento no repita la misma línea de campo. Cada fila representa un solo campo y sus dos valores; no contiene un objeto ni una lista dentro de una columna. Para inserciones y eliminaciones, la acción del encabezado (`INSERT` o la acción de borrado que se defina) determina qué lado no corresponde. En los eventos de actualización, un NULL en uno de los valores representa el valor SQL NULL de ese campo.
+
+El evento de cambio de estado requerido por SAPO-018 se representaría con una fila `nombre_campo='estado'`, `valor_anterior='EN_GESTION'` y `valor_nuevo='PENDIENTE'`. La consulta del proceso pasaría a unir AUDITORIA con AUDITORIA_CAMPO y filtrar por el campo `estado` y el valor nuevo `PENDIENTE`. El evento seguiría insertándose en la misma transacción que la actualización de INCIDENTE.
+
+La tabla de detalle también conserva los snapshots de los demás campos relevantes, excluyendo contraseñas, tokens, secretos y datos sensibles innecesarios, tal como establece la línea base.
+
+**B. Retirar EJECUCION_PROCESO.resultado del incremento actual**
+
+SAPO-019 exige registrar cada ejecución, su identificador idempotente y su estado; no exige conservar un documento dinámico de resultados. La tabla ya dispone de código de proceso, identificador, estado, número de intento, fechas y detalle de error. Se propone eliminar `resultado JSONB` del modelo del incremento, en vez de añadir una relación genérica de pares clave/valor sin un requisito que la justifique.
+
+Si durante una evolución posterior aparece un requisito para guardar métricas o resultados, se definirán atributos escalares tipados o una relación hija con campos y dominios concretos, a partir de los datos que realmente deban consultarse. No se volverá a introducir un JSON de estructura abierta por comodidad.
+
+**Estado de la propuesta:** esta solución es la recomendación de diseño derivada de SAPO-018, SAPO-019 y del requisito de normalización. Todavía no se ha aplicado al SQL canónico ni a la base activa. Antes de hacerlo se debe documentar el control de cambios, crear una migración versionada que preserve cualquier dato existente, actualizar las pruebas SQL y verificar el resultado en una copia aislada. También habrá que actualizar el contrato técnico de SAPO-018 para consultar AUDITORIA_CAMPO en vez de una propiedad JSON. No se debe ejecutar ningún cambio directamente sobre la base histórica ni sobre la base activa sin esa validación.
+
 ## 6. Pendiente de completar
 
-1. Realizar una revisión cruzada final de atributos, claves candidatas y dependencias funcionales de las 24 relaciones, contrastando especialmente los casos temporales y los índices únicos parciales o expresionales.
-2. Resolver el tratamiento de `AUDITORIA.valores_anteriores`, `AUDITORIA.valores_nuevos` y `EJECUCION_PROCESO.resultado`: descomposición relacional o excepción semiestructurada debidamente justificada.
-3. Confirmar las conclusiones de 1FN, 2FN y 3FN por relación a partir de la revisión cruzada y registrar las excepciones reales, sin afirmar cumplimiento donde no esté acreditado.
-4. Determinar si alguna excepción exige una modificación del modelo; si procede, tramitarla mediante control de cambios, migración versionada y validación.
-5. Actualizar la sección de normalización de `DATABASE_DESIGN.md` y los criterios de aceptación de SAPO-031 solo cuando la revisión esté completa.
+1. Validar con el criterio de la asignatura la propuesta de sustitución de los snapshots JSONB por `AUDITORIA_CAMPO` y retirada de `EJECUCION_PROCESO.resultado` del incremento.
+2. Si se adopta la propuesta, tramitar el control de cambios: actualizar SQL canónico, crear migración de preservación de datos, adaptar el contrato de SAPO-018 y las pruebas SQL, y validar en una copia aislada.
+3. Repetir la revisión de 1FN sobre el esquema resultante y cerrar las justificaciones de 2FN y 3FN a partir de las dependencias definitivas.
+4. Actualizar `DATABASE_DESIGN.md`, `PROJECT_BASELINE.md` y los criterios de aceptación de SAPO-031 cuando el cambio esté probado.
+5. Mantener la historia abierta hasta disponer de las evidencias del SQL, la migración y las pruebas.
+
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las 24 relaciones. La normalización completa aún no se considera acreditada, especialmente por el tratamiento pendiente de los campos JSONB. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** se ha contrastado la matriz con las 24 relaciones y sus 187 columnas; los apartados de atributos, claves, dependencias y formas normales están presentes en las 24 fichas. Se han contrastado los 14 índices UNIQUE, las 5 restricciones UNIQUE y las 3 restricciones EXCLUDE. La primera pasada de 1FN–3FN queda documentada, pero AUDITORIA y EJECUCION_PROCESO mantienen una excepción pendiente por JSONB. Se propone una modificación controlada del modelo, aún no aplicada ni aprobada. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
