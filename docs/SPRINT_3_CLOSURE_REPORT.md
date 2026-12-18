@@ -1,7 +1,7 @@
 # Borrador de informe de avance y cierre — Sprint 3 — S.A.P.O.
 
 > **Estado del documento: BORRADOR INTERNO actualizado a 18/12/2026.**  
-> El Sprint 3 finaliza el 28/12/2026 y la entrega académica está prevista para el 29/12/2026. Este borrador recoge únicamente resultados ya acreditados a 18/12; deberá actualizarse con las sesiones restantes, el tiempo real, el vídeo y la planificación detallada de Sprint 4 antes de generar el PDF definitivo.
+> El cierre anticipado revisado de Sprint 3 es el 19/12/2026 y la entrega académica está prevista para ese mismo día. Este borrador recoge únicamente resultados ya acreditados a 18/12; deberá actualizarse con las sesiones restantes, el tiempo real, el vídeo y la planificación detallada de Sprint 4 antes de generar el PDF definitivo.
 
 ## Datos de identificación
 
@@ -9,8 +9,8 @@
 |---|---|
 | Informe | 03 — borrador |
 | Iteración | Sprint 3 |
-| Periodo | 15/12/2026–28/12/2026 |
-| Fecha prevista de entrega | 29/12/2026 |
+| Periodo inicialmente aprobado | 15/12/2026–28/12/2026 |
+| Cierre/entrega revisados | 19/12/2026 |
 | Proyecto | S.A.P.O. — Sistema Avanzado Policial Operativo |
 | Asignatura | Proyecto de Ingeniería de Software (47GIIN) — VIU |
 | Responsable | Ignacio Teruel Cuartero |
@@ -26,7 +26,7 @@ El objetivo del Sprint 3 ha sido completar dos entregables de diseño exigidos p
 
 A 18/12/2026, las dos historias comprometidas —SAPO-031 (#52) y SAPO-032 (#53)— tienen sus criterios de aceptación internos satisfechos, evidencias versionadas y las issues cerradas internamente. SAPO-031 incluye además una migración JSONB versionada, validación automatizada en CI y un ensayo local sobre copia restaurada. SAPO-032 dispone del inventario de pantallas, flujos, permisos propuestos, campos y validaciones, 14 wireframes y el diseño de las salidas.
 
-El cierre de las issues es una decisión de gestión interna del proyecto y no equivale a aprobación o calificación docente. La evaluación del incremento corresponde al cierre del sprint.
+El cierre de las issues es una decisión de gestión interna del proyecto y no equivale a aprobación o calificación docente. A petición del responsable, el calendario operativo se acorta y el Sprint 3 se cierra el 19/12/2026 para entregar el informe y comenzar Sprint 4 el 20/12. El periodo original aprobado por el profesor era 15–28/12; no consta aprobación docente específica de este adelanto de calendario.
 
 La planificación original, de 16 h, fue aprobada por el profesor el 16/12/2026. El 18/12 se añadió T6 a SAPO-031 y se reestimó el sprint a 18 h (10 h + 8 h), con aprobación interna del responsable; no consta aprobación docente específica del incremento de 2 h. El worklog registra al menos 14 h aproximadas, sin presentar estimaciones como tiempo real ni inventar desglose de las sesiones conjuntas.
 
@@ -83,7 +83,7 @@ La planificación original de 16 h (8 h por historia) fue aprobada el 16/12/2026
 | Revisión cruzada final de SAPO-031 | Incluida en el trabajo de revisión | Sin tiempo adicional | No se añade al acumulado al no existir cronometraje independiente. |
 | **Total** | **18 h** | **Al menos 14 h aprox.** | Aproximaciones retrospectivas; no son tiempos cronometrados. |
 
-El worklog distingue las sesiones realizadas, las actividades reprogramadas y las futuras. Las sesiones previstas para el 21–28/12 deberán completarse con su tiempo real o aproximado cuando se ejecuten; no deben rellenarse por anticipado.
+El worklog distingue las sesiones realizadas de la sesión de entrega del 19/12, cuyo tiempo se anotará después de ejecutarla. Las actividades previstas del 21 al 28/12 se cancelan como parte de Sprint 3 y no se imputan.
 
 ## 4. Problemas, decisiones y limitaciones
 
@@ -121,11 +121,11 @@ El cierre interno de las issues #52 y #53 no equivale a aceptación ni calificac
 
 ## 7. Próxima iteración
 
-La hoja de ruta sitúa Sprint 4 entre el 29/12/2026 y el 11/01/2027. Tras contrastar el estado real del repositorio y la capacidad del trabajo individual, se ha preparado una propuesta de 16 h centrada en un primer flujo funcional de extremo a extremo: autenticación y permisos, alta/consulta de personas, alta de incidencias, asociación de personas y consulta/ficha integrada. El detalle se encuentra en [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md).
+La hoja de ruta revisada sitúa Sprint 4 entre el 20/12/2026 y el 02/01/2027. Tras contrastar el estado real del repositorio y la capacidad del trabajo individual, se ha preparado una propuesta de 16 h centrada en un primer flujo funcional de extremo a extremo: autenticación y permisos, alta/consulta de personas, alta de incidencias, asociación de personas y consulta/ficha integrada. El detalle se encuentra en [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md).
 
 La propuesta incluye ocho historias (#4, #5, #6, #7, #12, #13, #14 y #16) y tareas técnicas acotadas para cuentas ficticias, interfaz mínima y pruebas. Quedan fuera de este sprint #8, #15, #17–#23, #27 y #29, que se reservan como candidatos para Sprint 5. La migración JSONB a la base activa se planifica como cambio controlado previo a las historias que dependen de AUDITORIA_CAMPO; no se ejecutará dentro del Sprint 4.
 
-La propuesta de Sprint 4 está en borrador y pendiente de aprobación. No debe asignarse formalmente a GitHub Projects ni presentarse como planificación aprobada hasta cerrar la capacidad y obtener la aprobación que corresponda. En el PDF final de Sprint 3 se incorporará esta planificación detallada en una página nueva, conforme a las indicaciones de VIU.
+La propuesta de Sprint 4 está en borrador, con inicio previsto el 20/12/2026, y pendiente de aprobación. No debe asignarse formalmente a GitHub Projects ni presentarse como planificación aprobada hasta cerrar la capacidad y obtener la aprobación que corresponda. En el PDF final de Sprint 3 se incorporará esta planificación detallada en una página nueva, conforme a las indicaciones de VIU.
 
 ## 8. Enlaces
 
@@ -140,7 +140,7 @@ La propuesta de Sprint 4 está en borrador y pendiente de aprobación. No debe a
 
 ## 9. Pendiente antes de generar el PDF definitivo
 
-- [ ] Registrar el tiempo y los resultados de las sesiones del 21, 22, 23, 24 y 28/12, solo después de ejecutarlas.
+- [ ] Registrar el tiempo y el resultado real de la sesión de revisión/entrega del 19/12, una vez finalizada.
 - [ ] Confirmar que no hay cambios de alcance o incidencias nuevas desde 18/12.
 - [x] Preparar un borrador de planificación de Sprint 4, con ocho historias candidatas, tareas técnicas y estimación inicial de 16 h: [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md).
 - [ ] Revisar disponibilidad/capacidad y aprobación de Sprint 4 antes de asignar historias en GitHub Projects.
@@ -149,5 +149,7 @@ La propuesta de Sprint 4 está en borrador y pendiente de aprobación. No debe a
 - [ ] Revisar el formato VIU, carátula, índice, numeración, enlaces y legibilidad.
 - [ ] No incluir la declaración de uso de IA en este informe de sprint; se reservará para la memoria final, conforme a la decisión del responsable del proyecto.
 - [ ] Registrar la entrega y, cuando exista, la evaluación docente.
+
+**Cambio de calendario:** el periodo originalmente aprobado era 15–28/12/2026; el responsable adelanta el cierre operativo al 19/12 para iniciar Sprint 4 el 20/12. No consta aprobación docente específica del adelanto.
 
 **Criterio de veracidad:** este archivo es un borrador de trabajo al 18/12/2026. No debe presentarse como informe final del sprint hasta cerrar y comprobar todos los puntos pendientes.
