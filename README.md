@@ -30,7 +30,9 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Verificación de copia restaurada (solo lectura)](database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql)
 - [Informe técnico del ensayo de migración incremental](docs/MIGRACION_CONTROLADA_SAPO_DB.md)
 - [Diseño de la base de datos — referencia documental única](docs/DATABASE_DESIGN.md)
-- [Matriz de normalización 1FN–3FN (primera pasada de las 24 relaciones; revisión cruzada y JSONB pendientes)](docs/NORMALIZATION_MATRIX.md)
+- [Matriz de normalización 1FN–3FN (25 relaciones; AUDITORIA_CAMPO y tratamiento JSONB)](docs/NORMALIZATION_MATRIX.md)
+- [Solicitud de cambio: normalización de auditoría](docs/CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md)
+- [Migración versionada de normalización JSONB](database/migrations/20261218_normalizar_jsonb_auditoria.sql)
 - [Checklist de seguridad y privacidad](docs/SECURITY_CHECKLIST.md)
 - [Tablero GitHub Projects](https://github.com/users/Zanguango/projects/1)
 
@@ -65,3 +67,11 @@ La estructura inicial y la documentación de arquitectura, modelo de datos, ento
 El profesor ha recomendado preparar una versión completa del proyecto y del informe para revisión anticipada alrededor del 14/01/2027, con margen para incorporar mejoras antes de la primera convocatoria del 03/02/2027. La hoja de ruta actualizada está en [docs/ROADMAP_SPRINTS_3_5.md](docs/ROADMAP_SPRINTS_3_5.md).
 
 **Referencia del modelo de datos:** `docs/DATABASE_DESIGN.md` es el único documento de diseño de la base de datos. El esquema SQL se preparó y ejecutó antes del Sprint 1. El repositorio conserva `database/schema/SAPO_SCHEMA.sql` como esquema canónico, validado desde una base vacía con PostgreSQL 18.7 y con su batería automatizada. La migración incremental hacia ese modelo se ensayó con éxito en una copia restaurada, posteriormente activada como `sapo_db`; la instancia original se conserva como `sapo_db_original_20261128`. La tarea técnica #51 dispone de una carga equivalente reproducible para ambos catálogos. El procedimiento histórico de alta no pudo recuperarse; esta limitación y los resultados de las pruebas están documentados en [docs/SEEDS_CATALOGOS_VALIDATION.md](SEEDS_CATALOGOS_VALIDATION.md).
+
+
+## Actualización del esquema canónico — 18/12/2026
+
+El esquema canónico de GitHub se ha actualizado para incluir 25 tablas, 191 columnas, 32 claves foráneas, 53 restricciones CHECK y 49 triggers. Se ha añadido AUDITORIA_CAMPO para almacenar una fila por campo modificado, con valores JSONB escalares, y se ha retirado EJECUCION_PROCESO.resultado.
+
+La migración versionada y las pruebas positivas/negativas están en database/migrations y database/tests. **Este cambio no se ha aplicado a la base local sapo_db ni a la instancia histórica**; primero debe finalizar CI y después ensayarse sobre una copia restaurada. El diagnóstico de 24 tablas y 187 columnas descrito en la sección histórica anterior corresponde al estado local previo al cambio.
+
