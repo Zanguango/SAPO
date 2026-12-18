@@ -1,6 +1,8 @@
 -- S.A.P.O. - Verificación de copia restaurada (SOLO LECTURA)
 -- Ejecutar por separado en sapo_db y sapo_db_migracion_prueba.
 -- Devuelve una sola cuadrícula para exportar y comparar entre las dos bases.
+-- Incluye AUDITORIA_CAMPO (relación añadida el 18/12/2026); las cifras de una
+-- copia anterior a esa actualización pueden diferir en el recuento de tablas.
 -- No realiza INSERT, UPDATE, DELETE, DDL ni cambia la configuración.
 -- Muestra recuentos de todas las tablas y datos de catálogos ficticios,
 -- incluyendo identificadores para comprobar que la restauración los conserva.
@@ -30,6 +32,7 @@ WITH snapshot(tipo, elemento, valor, detalle) AS (
     UNION ALL SELECT 'RECUENTO', 'DOCUMENTO_ASOCIADO', COUNT(*)::text, NULL::text FROM DOCUMENTO_ASOCIADO
     UNION ALL SELECT 'RECUENTO', 'AVISO_SEGUIMIENTO', COUNT(*)::text, NULL::text FROM AVISO_SEGUIMIENTO
     UNION ALL SELECT 'RECUENTO', 'AUDITORIA', COUNT(*)::text, NULL::text FROM AUDITORIA
+    UNION ALL SELECT 'RECUENTO', 'AUDITORIA_CAMPO', COUNT(*)::text, NULL::text FROM AUDITORIA_CAMPO
     UNION ALL SELECT 'RECUENTO', 'EJECUCION_PROCESO', COUNT(*)::text, NULL::text FROM EJECUCION_PROCESO
     UNION ALL SELECT 'RECUENTO', 'ALERTA_TECNICA', COUNT(*)::text, NULL::text FROM ALERTA_TECNICA
     UNION ALL SELECT 'RECUENTO', 'ACTUACION_ALERTA', COUNT(*)::text, NULL::text FROM ACTUACION_ALERTA
