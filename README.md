@@ -19,6 +19,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Inventario de pantallas y cobertura del 50 %](docs/UI_SCREEN_INVENTORY.md)
 - [Flujos, roles, campos y validaciones de interfaces](docs/UI_FLOWS_AND_FIELDS.md)
 - [Wireframes de baja fidelidad de las 14 vistas](docs/UI_WIREFRAMES.md)
+- [Diseño de salidas de reportes y estadística](docs/UI_REPORT_OUTPUTS.md)
 - [Registro diario Sprint 3](docs/SPRINT_3_WORKLOG.md)
 - [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Vídeo de cierre Sprint 1](https://youtu.be/2A_PbxtvO3E)
