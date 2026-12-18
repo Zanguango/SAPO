@@ -877,7 +877,7 @@ Tras aplicar la migración de diseño al SQL canónico, se ha repetido la compro
 - Los datos descriptivos de entidades relacionadas se mantienen en sus tablas y se referencian mediante FK, en vez de repetirse en las relaciones dependientes.
 - En `AUDITORIA_CAMPO`, la cabecera permanece en `AUDITORIA` y el detalle se separa por campo; no se duplican atributos de la cabecera dentro de la relación hija.
 
-Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada de sintaxis e integridad del esquema y la migración se registra en GitHub Actions; hasta completar esa ejecución no se considera cerrada la evidencia de SAPO-031.
+Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada del esquema, la batería de integridad, la migración positiva/negativa y los diagnósticos de solo lectura ha finalizado correctamente en [GitHub Actions #33](https://github.com/Zanguango/SAPO/actions/runs/50313002695). La evidencia que falta para SAPO-031 es el ensayo de la migración sobre una copia restaurada de la base local, sin modificar sapo_db.
 ## 5. Tratamiento de JSONB tras la normalización
 
 El SQL canónico ya no almacena snapshots JSONB compuestos en `AUDITORIA` ni un resultado JSONB de estructura abierta en `EJECUCION_PROCESO`.
@@ -909,11 +909,10 @@ La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql`:
 La migración es transaccional: cualquier error provoca rollback del DDL y de las inserciones. No se ha ejecutado sobre `sapo_db` ni sobre la instancia histórica. Las pruebas de migración se realizan en bases temporales de CI con una fixture antigua y casos positivos y negativos. Si aparecen datos no trasladables, deben exportarse y revisarse; no se fuerzan ni se descartan.
 ## 6. Pendiente de completar
 
-1. Confirmar que GitHub Actions finaliza correctamente la creación limpia del esquema de 25 tablas, la batería de integridad y los tres escenarios de migración (migración correcta, rechazo de JSON anidado y rechazo de resultado no nulo).
-2. Actualizar el contrato de SAPO-018, el Product Backlog, la línea base y los entregables del Sprint 3 para que todos utilicen `AUDITORIA_CAMPO`.
-3. Ejecutar la migración solo sobre una copia restaurada de la base activa, después de realizar backup, verificar compatibilidad y comparar recuentos/catálogos. No ejecutarla directamente en `sapo_db`.
-4. Repetir la revisión final de dependencias funcionales y conservar la historia abierta hasta disponer de evidencia de CI y de la migración probada en copia aislada.
+1. Ejecutar la migración versionada sobre una copia restaurada y aislada de sapo_db, después de realizar backup y diagnóstico de compatibilidad; comparar recuentos y catálogos antes/después. No ejecutarla directamente en sapo_db ni en la instancia histórica.
+2. Conservar evidencia de la restauración, aplicación y verificación de la migración. La CI ya ha validado una fixture antigua en bases temporales, no los datos de la instancia local.
+3. Completar la revisión final de dependencias funcionales y mantener SAPO-031 abierta hasta disponer de la prueba de migración en copia restaurada y de la aceptación docente que corresponda.
 
 ---
 
-**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. La ejecución de las pruebas de CI y la validación en una copia restaurada siguen siendo requisitos antes de cerrar SAPO-031 o migrar la base activa.
+**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. GitHub Actions #33 ha validado el esquema, la batería principal y los casos positivos/negativos de migración. Solo queda probar la migración en una copia restaurada con los datos locales; sapo_db y la instancia histórica siguen sin cambios.
