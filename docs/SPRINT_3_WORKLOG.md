@@ -45,7 +45,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 25/12/2026 | Descanso por Navidad | — | — | No planificado | — |
 | 26–27/12/2026 | Descanso | — | — | No planificado | — |
 | 28/12/2026 | Cierre global del Sprint 3 y preparación de la entrega del 29/12. | 2 h | Pendiente de registrar | Worklog, issues, informe, vídeo, planificación de Sprint 4 y Definition of Done. | Las dos historias están cerradas internamente; queda la entrega y evaluación docente. |
-| **Total planificado** |  | **18 h** | **Al menos 14 h registradas (aprox.)** |  |  |
+| **Estimación por historias** |  | **18 h** | **Al menos 14 h registradas al 18/12 (aprox.); sesión de entrega del 19/12 pendiente de registrar** |  |  |
 
 ## 3. Registro de ejecución
 
