@@ -27,9 +27,9 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 15/12/2026 | Contraste del inventario y análisis inicial de las relaciones 1–4. Creación de la matriz. | 1 h 30 min previstas | 1 h (aprox. retrospectiva) | Matriz inicial versionada y enlazada desde DATABASE_DESIGN.md. | Sin incidencias; no se modificó PostgreSQL. |
 | 15/12/2026 | Adelanto del análisis de las tablas de historial 5–7, previsto inicialmente para el 16/12. | No previsto inicialmente | 1 h (aprox. retrospectiva) | Atributos, claves candidatas temporales, dependencias y reglas de integridad incorporadas a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
 | 15/12/2026 | Adelanto de #52 T2 para las relaciones 8–10, previstas inicialmente para el 16/12. | 1 h 30 min previstas para el bloque del 16/12 | 1 h (aprox. retrospectiva) | Análisis inicial de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE incorporado a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
-| 16/12/2026 | #52 T2: continuar con TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13). | 1 h 30 min | Pendiente de registrar | Pendiente | — |
+| 16/12/2026 | #52 T2: bloque previsto para TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13); completado finalmente el 18/12. | 1 h 30 min | Pendiente de confirmar | Véase registro del 18/12; análisis inicial incorporado a NORMALIZATION_MATRIX.md. | La sesión se desplazó para completar el bloque antes de continuar con T3. |
 | 17/12/2026 | #52 T3: revisar atomicidad/1FN y comenzar análisis específico de JSONB. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
-| 18/12/2026 | Continuar T3 (0,5 h) y comenzar T4 (1 h): dependencias y 2FN/3FN. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
+| 18/12/2026 | #52 T2 (reprogramada): análisis inicial de TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13), contrastado con el SQL canónico. T3 y T4 quedan desplazadas a próximas sesiones. | 1 h 30 min previstas para el bloque original; dedicación real pendiente de confirmar | Pendiente de confirmar | NORMALIZATION_MATRIX.md y DATABASE_DESIGN.md; avance registrado en issue #52. | Se priorizó cerrar el análisis inicial de las tablas 11–13 antes de continuar con 1FN/JSONB. |
 | 19–20/12/2026 | Descanso | — | — | No planificado | — |
 | 21/12/2026 | Final de T4 y T5: coherencia y actualización de DATABASE_DESIGN.md. | 2 h | Pendiente de registrar | Pendiente | — |
 | 22/12/2026 | #53 T1 y comienzo de T2: inventario de pantallas y navegación. | 2 h | Pendiente de registrar | Pendiente | — |
@@ -51,6 +51,7 @@ Añadir una entrada al finalizar cada sesión:
 | 15/12/2026 | SAPO-031 (#52), adelanto de T2 | Análisis de las tablas 8–10: atributos, claves alternativas normalizadas, dependencias y reglas de integridad. | 1 h (aprox.) | `NORMALIZATION_MATRIX.md`, SQL canónico; commit `a87080d`. | Sin incidencias; sin cambios en PostgreSQL. |
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
+| 18/12/2026 | SAPO-031 (#52), T2 (reprogramada) | Análisis inicial de las relaciones 11–13: atributos, claves candidatas, dependencias funcionales, formas normales y reglas de integridad; contraste con SQL canónico. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commit `9246391` y `24f17f0`. | Sin modificaciones de la base de datos. |
 | 18/12/2026 | Pendiente |  |  |  |  |
 | 21/12/2026 | Pendiente |  |  |  |  |
 | 22/12/2026 | Pendiente |  |  |  |  |
@@ -62,7 +63,7 @@ Añadir una entrada al finalizar cada sesión:
 
 Registrar aquí cualquier diferencia respecto a la planificación: tareas que hayan requerido más o menos tiempo, dependencias, cambios aprobados, bloqueos y su impacto. Si se modifica el alcance, enlazar la issue o solicitud de cambio correspondiente.
 
-**Incidencias registradas a 15/12/2026:** no se han producido bloqueos y no se ha modificado la base de datos. Se adelantó el análisis de las relaciones 5–7 y 8–10. Las primeras se estiman retrospectivamente en 1 hora adicional; el tiempo empleado en el bloque 8–10 queda pendiente de confirmar.
+**Incidencias registradas a 18/12/2026:** no se han producido bloqueos ni se ha modificado la base de datos. Se adelantó el análisis de las relaciones 5–7 y 8–10 y, posteriormente, se completó el análisis inicial de las relaciones 11–13 el 18/12. La dedicación de este último bloque queda pendiente de confirmar; no se suma al total de horas confirmadas hasta disponer del dato.
 
 ## 5. Validación y Definition of Done
 
