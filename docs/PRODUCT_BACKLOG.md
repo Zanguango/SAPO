@@ -564,3 +564,12 @@ El Product Backlog de este documento prevalece como referencia de prioridad y al
 | #53 / SAPO-032 — Interfaces del 50 % y salidas | Alta | Incremento |
 
 Las issues #52 y #53 deben conservarse abiertas. La tarea técnica #51 está relacionada con la provisión reproducible de catálogos y se incorpora a la propuesta de Sprint 2, pero no es una historia adicional del total de 32 elementos del Product Backlog. En la revisión del campo `Sprint` se localizaron #51, #54, #55 y #56 asignadas a Sprint 1, aunque ninguna pertenece a las cuatro historias del Sprint Backlog aprobado: retirar esas cuatro asignaciones; proponer #51 para Sprint 2 tras la aprobación y dejar #54–56 sin iteración. Confirmar que #1, #3, #48 y #50 permanecen en Sprint 1. La asignación de iteraciones se realiza en GitHub Projects y no altera el alcance global.
+
+### Actualización de estado de SAPO-031 y SAPO-032 — 18/12/2026
+
+La instrucción histórica de la revisión del 28/11/2026 de conservar abiertas las issues #52 y #53 queda superada por el cierre de sus criterios de aceptación y evidencias el 18/12/2026:
+
+- **SAPO-031 (#52):** cerrada internamente. La matriz cubre 25/25 relaciones y 191/191 columnas del SQL canónico, con justificación separada de 1FN, 2FN y 3FN. La migración JSONB está versionada, CI #36 pasó y el ensayo local en copia restaurada terminó correctamente. La base activa `sapo_db` no recibió el cambio.
+- **SAPO-032 (#53):** cerrada internamente. Se inventariaron 28 vistas y se modelaron 14 (50,0 %), con flujos, roles propuestos, campos, validaciones, 14 wireframes y salidas de dos informes y una estadística.
+
+Ambos cierres son internos y no anticipan una calificación ni aprobación docente. Las dos historias siguen formando parte del total de 32 historias del Product Backlog; las tareas técnicas #51 y #54–#56 no se cuentan como historias.
