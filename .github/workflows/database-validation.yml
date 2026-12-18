@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "database/schema/**"
+      - "database/migrations/**"
       - "database/tests/**"
       - "database/diagnostics/**"
       - ".github/workflows/database-validation.yml"
@@ -73,6 +74,62 @@ jobs:
           set -euo pipefail
           container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
           docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_ci < database/tests/TEST_REGLAS_INTEGRIDAD.sql
+
+      - name: Create isolated database for the JSONB migration test
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec "${container_id}" createdb -U postgres sapo_migration_ci
+
+      - name: Prepare legacy JSONB migration fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_ci < database/tests/fixtures/LEGACY_JSONB_MIGRATION_FIXTURE.sql
+
+      - name: Apply versioned JSONB normalization migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_ci < database/migrations/20261218_normalizar_jsonb_auditoria.sql
+
+      - name: Verify JSONB migration and preservation of scalar snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_ci < database/tests/TEST_MIGRACION_NORMALIZACION_JSONB.sql
+
+      - name: Validate that the JSONB migration refuses nested snapshot values
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec "${container_id}" createdb -U postgres sapo_migration_nested_ci
+          docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_nested_ci < database/tests/fixtures/LEGACY_JSONB_MIGRATION_FIXTURE.sql
+          docker exec "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_nested_ci -c "ALTER TABLE AUDITORIA DISABLE TRIGGER trg_proteger_auditoria; UPDATE AUDITORIA SET valores_nuevos = jsonb_set(valores_nuevos, '{estado}', '{\"estado\":\"ANIDADO\"}'::jsonb) WHERE id_registro = 500; ALTER TABLE AUDITORIA ENABLE TRIGGER trg_proteger_auditoria;"
+          if docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_nested_ci < database/migrations/20261218_normalizar_jsonb_auditoria.sql; then
+            echo "La migración debía rechazar snapshots anidados." >&2
+            exit 1
+          fi
+          docker exec "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_nested_ci -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='auditoria' AND column_name='valores_anteriores') OR to_regclass('AUDITORIA_CAMPO') IS NOT NULL THEN RAISE EXCEPTION 'La migración fallida modificó el esquema.'; END IF; END \$\$;"
+
+      - name: Validate that the JSONB migration refuses non-null execution results
+        shell: bash
+        run: |
+          set -euo pipefail
+          container_id="$(docker ps --filter 'ancestor=postgres:18.7' --format '{{.ID}}' | head -n 1)"
+          docker exec "${container_id}" createdb -U postgres sapo_migration_result_ci
+          docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_result_ci < database/tests/fixtures/LEGACY_JSONB_MIGRATION_FIXTURE.sql
+          docker exec "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_result_ci -c "UPDATE EJECUCION_PROCESO SET resultado = '{\"total\":1}'::jsonb;"
+          if docker exec -i "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_result_ci < database/migrations/20261218_normalizar_jsonb_auditoria.sql; then
+            echo "La migración debía rechazar resultados de ejecución no nulos." >&2
+            exit 1
+          fi
+          docker exec "${container_id}" psql -X -v ON_ERROR_STOP=1 -U postgres -d sapo_migration_result_ci -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='ejecucion_proceso' AND column_name='resultado') OR to_regclass('AUDITORIA_CAMPO') IS NOT NULL THEN RAISE EXCEPTION 'La migración fallida modificó el esquema.'; END IF; END \$\$;"
 
       - name: Validate read-only local-schema diagnostic
         shell: bash
