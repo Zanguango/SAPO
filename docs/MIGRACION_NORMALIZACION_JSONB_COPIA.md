@@ -1,86 +1,137 @@
-# Ensayo local de normalización JSONB sobre una copia restaurada
+# Informe del ensayo local de normalización JSONB sobre una copia restaurada
 
-**Fecha:** 18/12/2026  
-**Esquema de destino:** 25 tablas / 191 columnas  
-**Base de origen prevista:** `sapo_db` (esquema previo de 24 tablas / 187 columnas)  
-**Base de prueba:** `sapo_db_jsonb_prueba_20261218`  
-**Migración:** `database/migrations/20261218_normalizar_jsonb_auditoria.sql`
+**Fecha de ejecución:** 18/12/2026  
+**Proyecto:** S.A.P.O. — 47GIIN  
+**Base de origen:** `sapo_db`  
+**Copia de ensayo:** `sapo_db_jsonb_prueba_20261218`  
+**Motor:** PostgreSQL 18.7  
+**Migración aplicada:** `database/migrations/20261218_normalizar_jsonb_auditoria.sql`
 
-> **Aviso:** este procedimiento es para una copia restaurada. No ejecutar el SQL de migración sobre `sapo_db` ni sobre `sapo_db_original_20261128`. No renombrar la copia como base activa al terminar. La finalidad es comprobar la compatibilidad de los datos locales y conservar evidencia antes de tomar una decisión posterior.
+## 1. Objetivo y alcance
 
-## 1. Preparación y backup
+Se realizó un ensayo local de la migración de normalización JSONB sobre una copia restaurada de la base de desarrollo. El objetivo fue comprobar la compatibilidad de los datos existentes, aplicar el cambio de esquema, verificar la integridad estructural y funcional y comparar los recuentos y catálogos con el origen.
 
-1. Comprueba que la API está detenida para evitar escrituras concurrentes mientras haces el backup.
-2. En pgAdmin 4, localiza la base `sapo_db`, botón derecho → **Backup…**.
-3. Selecciona formato **Custom** y guarda el archivo fuera del repositorio, por ejemplo en una carpeta de backups local. No incluyas el backup en Git.
-4. Espera a que pgAdmin informe de que el backup ha terminado correctamente y comprueba que el fichero existe y tiene un tamaño razonable.
-5. Crea una base de datos nueva llamada `sapo_db_jsonb_prueba_20261218`. No reutilices ni sobrescribas otra base sin comprobar primero su contenido.
+El ensayo se limitó a la copia temporal. **No se migró, renombró ni sustituyó la base de desarrollo `sapo_db`**, ni se modificó la base histórica `sapo_db_original_20261128`.
 
-## 2. Restaurar la copia
+## 2. Entorno y preparación
 
-1. Selecciona la base nueva `sapo_db_jsonb_prueba_20261218`, botón derecho → **Restore…**.
-2. Selecciona el backup Custom creado desde `sapo_db`.
-3. Espera a que pgAdmin termine correctamente.
-4. Abre un Query Tool conectado expresamente a la base de prueba y ejecuta:
+- Se generó desde pgAdmin 4 una copia de seguridad completa en formato **Custom**: `sapo_db_pre_jsonb_20261218.backup`.
+- El Explorador de Windows confirmó que el archivo se había creado en la carpeta local `SAPO_BACKUPS` y mostraba un tamaño de **168 KB**.
+- Se creó la base independiente `sapo_db_jsonb_prueba_20261218` y se restauró en ella el backup. pgAdmin informó de que la restauración había finalizado correctamente.
+- La consulta de identificación confirmó que el Query Tool estaba conectado a `sapo_db_jsonb_prueba_20261218`, con el usuario `postgres`, el esquema `public` y PostgreSQL **18.7**.
+- Antes de la migración, la copia restaurada presentaba el esquema previo: **24 tablas y 187 columnas**.
 
-```sql
-SELECT current_database() AS base_seleccionada,
-       current_user AS usuario_conectado,
-       current_setting('server_version') AS version_postgresql;
+## 3. Diagnóstico previo de compatibilidad
+
+Se ejecutó `database/diagnostics/VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql` sobre la copia restaurada.
+
+**Resultado:** las 12 reglas evaluadas devolvieron `violation_count = 0` y resultado `OK`. No se encontraron filas incompatibles con las reglas comprobadas por este diagnóstico.
+
+Este resultado se complementó con las guardas internas de la propia migración, que también se ejecutaron durante el ensayo.
+
+## 4. Aplicación de la migración
+
+Se ejecutó íntegramente `database/migrations/20261218_normalizar_jsonb_auditoria.sql` sobre `sapo_db_jsonb_prueba_20261218`.
+
+La ejecución terminó con `COMMIT` y sin errores. La consulta posterior de comprobación devolvió:
+
+| Comprobación | Resultado |
+|---|---:|
+| Base de datos | `sapo_db_jsonb_prueba_20261218` |
+| Tablas | 25 |
+| Columnas | 191 |
+| `AUDITORIA_CAMPO` creada | `true` |
+| Columnas `valores_anteriores` y `valores_nuevos` retiradas de `AUDITORIA` | `true` |
+| Columna `resultado` retirada de `EJECUCION_PROCESO` | `true` |
+
+La estructura resultante coincide con el esquema canónico actualizado.
+
+## 5. Verificación estructural y funcional
+
+### 5.1. Auditoría de metadatos
+
+Se ejecutó `database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql`. La exportación generó **621 filas** de metadatos. Los valores principales fueron:
+
+| Elemento | Resultado |
+|---|---:|
+| Tablas | 25 |
+| Columnas | 191 |
+| Claves foráneas | 32 |
+| Restricciones CHECK | 53 |
+| Índices visibles en `pg_indexes` | 73 |
+| Índices explícitos definidos por el modelo | 38 |
+| Triggers no internos | 49 |
+| Definiciones de funciones propias | 37 |
+| Nombres distintos de funciones propias | 37 |
+| Extensión `btree_gist` | 1.8 |
+
+El total de 73 índices incluye también los asociados a claves primarias y restricciones. La batería de integridad verificó por separado la presencia de los 38 índices explícitos esperados.
+
+### 5.2. Batería de integridad
+
+Se ejecutó `database/tests/TEST_REGLAS_INTEGRIDAD.sql`. pgAdmin mostró el aviso:
+
+```text
+OK: todas las pruebas estructurales y funcionales han terminado correctamente.
+ROLLBACK
+Query returned successfully
 ```
 
-El resultado debe mostrar `sapo_db_jsonb_prueba_20261218` y PostgreSQL 18.7. Si el nombre no coincide exactamente, detente y no ejecutes la migración.
+La batería verificó los casos estructurales y funcionales incluidos en el script. Las operaciones de prueba terminaron con `ROLLBACK`; por tanto, los registros ficticios insertados por esa batería no quedaron almacenados. Los valores de las secuencias de identidad pueden avanzar aunque la transacción se revierta.
 
-## 3. Diagnóstico de compatibilidad previo
+## 6. Comparación de datos con el origen
 
-Sobre esa misma copia restaurada, ejecuta el script de solo lectura:
+Se ejecutó `database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql` sobre la copia migrada y una consulta equivalente, adaptada al esquema anterior, sobre `sapo_db`.
 
-`database/diagnostics/VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql`
+Los CSV obtenidos se compararon por tabla, identificador y detalle de catálogo:
 
-Revisa todas las filas. Los registros con `violation_count > 0` deben analizarse antes de continuar. Este diagnóstico comprueba las doce reglas de datos previas para las restricciones añadidas en la reconciliación anterior; **no sustituye** las guardas específicas de la migración JSONB.
+- Los recuentos de las **24 tablas compartidas** coinciden entre origen y copia migrada.
+- Los **20 registros de catálogo** seleccionados coinciden, incluidos sus identificadores, códigos/nombres y valores descriptivos.
+- En el origen, `AUDITORIA` y `EJECUCION_PROCESO` no contienen registros.
+- En la copia migrada, `AUDITORIA_CAMPO` existe y está vacía, coherentemente con que no había registros de auditoría de origen que convertir.
 
-La propia migración abortará si detecta:
-- un nombre de campo vacío en un snapshot;
-- un objeto o array JSON anidado como valor de un campo;
-- cualquier `EJECUCION_PROCESO.resultado` no nulo.
+Por tanto, el ensayo local no detectó pérdida de registros en las tablas compartidas ni diferencias en los catálogos comparados.
 
-No desactives triggers ni modifiques manualmente los datos para conseguir que la migración pase. Si la guarda aborta, conserva el mensaje, identifica los registros indicados y revisa cómo preservar esa información antes de plantear un nuevo script.
+## 7. Comprobación de que la base de desarrollo permanece intacta
 
-## 4. Aplicar la migración en la copia
+Se ejecutó una consulta de solo lectura directamente sobre `sapo_db`. El resultado confirmó:
 
-1. Mantén seleccionada `sapo_db_jsonb_prueba_20261218`.
-2. Abre `database/migrations/20261218_normalizar_jsonb_auditoria.sql` en el Query Tool de pgAdmin.
-3. Comprueba de nuevo que la conexión del Query Tool corresponde a la base de prueba, no a `sapo_db`.
-4. Ejecuta el script completo.
-5. La salida debe terminar con `COMMIT` y sin errores.
+| Comprobación | Resultado |
+|---|---:|
+| Base seleccionada | `sapo_db` |
+| Tablas | 24 |
+| Columnas | 187 |
+| `AUDITORIA.valores_anteriores` conservada | `true` |
+| `AUDITORIA.valores_nuevos` conservada | `true` |
+| `EJECUCION_PROCESO.resultado` conservada | `true` |
+| `AUDITORIA_CAMPO` no creada | `true` |
 
-La migración es transaccional. Si alguna guarda, inserción o verificación falla, PostgreSQL revierte los cambios. No intentes continuar ejecutando el final del archivo manualmente ni elimines restricciones para forzar el resultado.
+La consulta confirma que `sapo_db` conserva el esquema anterior y no recibió la migración JSONB. La base histórica `sapo_db_original_20261128` tampoco se utilizó durante el ensayo.
 
-## 5. Verificación posterior
+## 8. Resultado, limitaciones y decisión operativa
 
-Ejecuta, siempre sobre la copia ya migrada:
+**Resultado del ensayo local: satisfactorio.** La migración se aplicó correctamente en la copia restaurada; la estructura, la batería de integridad y la comparación de recuentos/catálogos finalizaron sin discrepancias.
 
-1. `database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql` para comprobar los metadatos estructurales.
-2. `database/tests/TEST_REGLAS_INTEGRIDAD.sql` para verificar la batería estructural y funcional. El script termina con `ROLLBACK`; los valores de secuencia de identidad pueden avanzar aunque los registros de prueba se reviertan.
-3. `database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql` para comparar recuentos de las 25 tablas e identificadores/nombres de los catálogos principales.
+Existe una limitación que debe quedar explícita: como la tabla de origen `AUDITORIA` estaba vacía, el ensayo local no convirtió snapshots reales de la base de desarrollo. La preservación exacta de valores durante la conversión sí se validó mediante los datos ficticios de la fixture y las pruebas automatizadas de GitHub Actions [#36](https://github.com/Zanguango/SAPO/actions/runs/50314667182), que también comprobaron los escenarios de rechazo previstos.
 
-En el esquema de destino se esperan 25 tablas, 191 columnas, 32 claves foráneas, 38 índices explícitos, 53 restricciones CHECK, 49 triggers y 37 nombres de funciones propias. Los recuentos y catálogos de negocio que ya existían en `sapo_db` deben conservarse. La nueva tabla `AUDITORIA_CAMPO` debe contener las líneas derivadas de los snapshots antiguos; la migración ya compara cada línea, sus indicadores de presencia y los valores JSONB con el origen antes de retirar las columnas antiguas.
+Las bases mantienen, por tanto, funciones distintas:
 
-La ejecución de CI [#33](https://github.com/Zanguango/SAPO/actions/runs/50313002695) ya validó el esquema desde cero, la batería principal y la migración con una fixture ficticia. El ensayo local de este documento añade la comprobación con el contenido real de la copia restaurada.
+- **`sapo_db`:** continúa siendo la base de desarrollo y trabajo conectada a la configuración actual de la aplicación. Conserva el esquema de 24 tablas y 187 columnas. No se ha modificado.
+- **`sapo_db_jsonb_prueba_20261218`:** copia temporal restaurada y migrada, utilizada exclusivamente para este ensayo. Conserva el esquema actualizado de 25 tablas y 191 columnas. No se ha promovido a base activa.
+- **`sapo_db_original_20261128`:** base histórica conservada, no utilizada ni modificada en este ensayo.
 
-## 6. Evidencias que deben conservarse
+No se deben renombrar estas bases ni cambiar la conexión de la aplicación como consecuencia automática de este ensayo. Una eventual sustitución de la base de trabajo deberá tratarse como un cambio independiente, con planificación, backup, comprobación de permisos y conexiones, pruebas de funcionamiento y procedimiento de reversión.
 
-Guarda fuera del repositorio el backup y dentro de la carpeta local del proyecto, si así se desea, capturas/exportaciones de:
-- resultado del backup y de la restauración;
-- consulta `current_database()` antes de migrar;
-- diagnóstico de compatibilidad previo;
-- salida de ejecución de la migración con `COMMIT`;
-- diagnóstico estructural posterior;
-- batería de integridad terminada correctamente;
-- verificación posterior de recuentos y catálogos.
+## 9. Evidencias y artefactos relacionados
 
-No publiques backups ni exportaciones que contengan filas de negocio. Para el repositorio basta con documentar resultados agregados y el nombre de la base temporal, sin incorporar datos personales u operativos.
+- Backup local: `SAPO_BACKUPS/sapo_db_pre_jsonb_20261218.backup` (168 KB; no incorporado al repositorio).
+- [Migración versionada](../database/migrations/20261218_normalizar_jsonb_auditoria.sql).
+- [Diagnóstico previo de compatibilidad](../database/diagnostics/VERIFICAR_COMPATIBILIDAD_DATOS_PRE_MIGRACION_SOLO_LECTURA.sql).
+- [Auditoría estructural posterior](../database/diagnostics/AUDITAR_ESQUEMA_LOCAL_SOLO_LECTURA.sql).
+- [Batería de integridad](../database/tests/TEST_REGLAS_INTEGRIDAD.sql).
+- [Verificación de recuentos y catálogos](../database/diagnostics/VERIFICAR_COPIA_RESTAURADA_SAPO_SOLO_LECTURA.sql).
+- [Validación automatizada CI #36](https://github.com/Zanguango/SAPO/actions/runs/50314667182).
+- [Solicitud de cambio JSONB](CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md).
+- [Registro de trabajo del Sprint 3](SPRINT_3_WORKLOG.md).
 
-## 7. Condición para cerrar SAPO-031
-
-No se cierra SAPO-031 ni se sustituye la base activa por esta copia hasta revisar las evidencias del ensayo. La base `sapo_db` original de desarrollo y `sapo_db_original_20261128` deben permanecer intactas durante este procedimiento. Una eventual activación requerirá una decisión y un procedimiento separado de backup, ventana de cambio, comprobación y reversión.
+Los backups y CSV que contienen datos o metadatos locales se conservan fuera del repositorio. El repositorio documenta los resultados agregados y no incorpora copias de seguridad ni exportaciones de datos de negocio.
