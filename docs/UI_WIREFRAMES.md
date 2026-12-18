@@ -28,26 +28,26 @@ Son esquemas funcionales, no diseños gráficos definitivos ni pantallas impleme
 El mismo marco se reutiliza en las pantallas autenticadas S02–S28. Las entradas del menú se muestran en función del perfil.
 
 ```text
-┌─────────────────────────────────────────────────────────────────────────────────────┐
-│ S.A.P.O.                                      Perfil: ADMINISTRADOR   [Cerrar sesión] │
-├───────────────────┬─────────────────────────────────────────────────────────────────┤
-│ MENÚ              │ Zona de contenido                                                │
-│                   │                                                                 │
-│ ▸ Inicio          │ Título de la vista                         [Acción principal]    │
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ S.A.P.O.                                      Perfil: ADMINISTRADOR   [Cerrar sesión]  │
+├───────────────────┬────────────────────────────────────────────────────────────────────┤
+│ MENÚ              │ Zona de contenido                                                  │
+│                   │                                                                    │
+│ ▸ Inicio          │ Título de la vista                         [Acción principal]      │
 │ ▸ Personas        │ Subtítulo o contexto                                               │
-│ ▸ Incidencias     │                                                                 │
-│ ▸ Organización*   │ ┌─────────────────────────────────────────────────────────────┐ │
-│ ▸ Informes*       │ │ Filtros / formulario / resumen                              │ │
-│ ▸ Estadística*    │ └─────────────────────────────────────────────────────────────┘ │
-│                   │                                                                 │
-│                   │ ┌─────────────────────────────────────────────────────────────┐ │
-│                   │ │ Tabla / ficha / resultado                                  │ │
-│                   │ └─────────────────────────────────────────────────────────────┘ │
-│                   │                                                                 │
-├───────────────────┴─────────────────────────────────────────────────────────────────┤
-│ * Organización: lectura para AGENTE; edición solo ADMINISTRADOR.                    │
-│ * Informes y estadística: ADMINISTRADOR en la propuesta de permisos del incremento. │
-└─────────────────────────────────────────────────────────────────────────────────────┘
+│ ▸ Incidencias     │                                                                    │
+│ ▸ Organización*   │ ┌─────────────────────────────────────────────────────────────┐    │
+│ ▸ Informes*       │ │ Filtros / formulario / resumen                              │    │
+│ ▸ Estadística*    │ └─────────────────────────────────────────────────────────────┘    │
+│                   │                                                                    │
+│                   │ ┌─────────────────────────────────────────────────────────────┐    │
+│                   │ │ Tabla / ficha / resultado                                  │     │
+│                   │ └─────────────────────────────────────────────────────────────┘    │
+│                   │                                                                    │
+├───────────────────┴────────────────────────────────────────────────────────────────────┤
+│ * Organización: lectura para AGENTE; edición solo ADMINISTRADOR.                       │
+│ * Informes y estadística: ADMINISTRADOR en la propuesta de permisos del incremento.    │
+└────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su función principal es facilitar el acceso a las vistas ya comprometidas.
@@ -57,26 +57,26 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S01 — Inicio de sesión
 
 ```text
-┌───────────────────────────────────────────────────────────────┐
-│                         S.A.P.O.                              │
+┌────────────────────────────────────────────────────────────────┐
+│                         S.A.P.O.                               │
 │              Sistema de registro de incidencias                │
-│                                                               │
-│                  ┌─────────────────────────┐                  │
-│                  │ Iniciar sesión         │                  │
-│                  │                         │                  │
-│                  │ Usuario o correo        │                  │
-│                  │ [____________________]  │                  │
-│                  │                         │                  │
-│                  │ Contraseña              │                  │
-│                  │ [____________________]  │                  │
-│                  │                         │                  │
-│                  │ [      Entrar       ]   │                  │
-│                  │                         │                  │
-│                  │ Error genérico aquí     │                  │
-│                  └─────────────────────────┘                  │
-│                                                               │
+│                                                                │
+│                  ┌─────────────────────────┐                   │
+│                  │ Iniciar sesión         │                    │
+│                  │                         │                   │
+│                  │ Usuario o correo        │                   │
+│                  │ [____________________]  │                   │
+│                  │                         │                   │
+│                  │ Contraseña              │                   │
+│                  │ [____________________]  │                   │
+│                  │                         │                   │
+│                  │ [      Entrar       ]   │                   │
+│                  │                         │                   │
+│                  │ Error genérico aquí     │                   │
+│                  └─────────────────────────┘                   │
+│                                                                │
 │               Prototipo académico · Datos ficticios            │
-└───────────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** campos obligatorios; error genérico para credenciales inválidas; no indicar si el usuario existe. La contraseña nunca se muestra ni se devuelve.
@@ -111,7 +111,7 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Personas                                               [+ Nueva persona]     │
-│ Buscar por DNI: [____________________] [Buscar] [Limpiar]                   │
+│ Buscar por DNI: [____________________] [Buscar] [Limpiar]                    │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ID     DNI          Nombre y apellidos                   Estado   Acción     │
 │ 101    X0000001A    Persona Ficticia Uno                 Activa   [Ver]      │
@@ -127,20 +127,20 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S04 — Ficha de persona
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
+┌───────────────────────────────────────────────────────────────────────────────┐
 │ Personas / Ficha de persona                       [Editar] [Volver al listado]│
-├──────────────────────────────────────────────────────────────────────────────┤
+├───────────────────────────────────────────────────────────────────────────────┤
 │ Identificador: 101                      Estado: Activa                        │
-│                                                                              │
+│                                                                               │
 │ DNI:                 X0000001A          Fecha nacimiento: 01/01/1990          │
 │ Nombre:              Persona Ficticia Uno                                     │
 │ Apellidos:           Apellido Ejemplo                                         │
 │ Teléfono:            —                   Email: —                             │
-│ Domicilio:           —                                                       │
-│ Observaciones:       —                                                       │
-│                                                                              │
-│ [Antecedentes no incluidos en este incremento salvo justificación SAPO-010]  │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Domicilio:           —                                                        │
+│ Observaciones:       —                                                        │
+│                                                                               │
+│ [Antecedentes no incluidos en este incremento salvo justificación SAPO-010]   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** «Editar» abre S05 en modo edición. No se añade una pestaña de antecedentes porque SAPO-010 es condicional.
@@ -148,24 +148,24 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S05 — Formulario de alta/edición de persona
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Personas / Nueva persona                                                     │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ DNI *                    [________________________]                          │
-│ Nombre *                 [________________________]                          │
-│ Apellidos *              [________________________]                          │
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Personas / Nueva persona                                                      │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ DNI *                    [________________________]                           │
+│ Nombre *                 [________________________]                           │
+│ Apellidos *              [________________________]                           │
 │ Fecha de nacimiento      [____/____/________]                                 │
-│ Teléfono                 [________________________]                          │
-│ Email                    [________________________]                          │
-│ Domicilio                [____________________________________________]     │
-│ Observaciones            [____________________________________________]     │
-│                          [____________________________________________]     │
-│                                                                              │
-│ * Campo obligatorio                                                         │
-│ Mensajes de validación aparecen junto al campo correspondiente.             │
-│                                                                              │
-│ [Cancelar]                                                [Guardar persona]  │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Teléfono                 [________________________]                           │
+│ Email                    [________________________]                           │
+│ Domicilio                [____________________________________________]       │
+│ Observaciones            [____________________________________________]       │
+│                          [____________________________________________]       │
+│                                                                               │
+│ * Campo obligatorio                                                           │
+│ Mensajes de validación aparecen junto al campo correspondiente.               │
+│                                                                               │
+│ [Cancelar]                                                [Guardar persona]   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Modo edición:** DNI se muestra bloqueado/no editable. No se incluye acción de archivo en este incremento.
@@ -193,9 +193,9 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Incidencias / Nueva incidencia                                               │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ Título *                 [____________________________________________]     │
-│ Descripción *            [____________________________________________]     │
-│                          [____________________________________________]     │
+│ Título *                 [____________________________________________]      │
+│ Descripción *            [____________________________________________]      │
+│                          [____________________________________________]      │
 │ Fecha del incidente *    [____/____/________] [__:__]                        │
 │ Organización *           [Seleccionar organización              v]           │
 │ Tipo de incidente *      [Seleccionar tipo                      v]           │
@@ -212,25 +212,25 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S09 — Ficha integrada de incidencia
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Incidencias / Ficha #501                              [Volver al listado]    │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ Incidencia ficticia A                    Estado: REGISTRADO                  │
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Incidencias / Ficha #501                              [Volver al listado]     │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ Incidencia ficticia A                    Estado: REGISTRADO                   │
 │ Fecha: 10/12/2026   Tipo: ROBO   Organización: Organización ficticia          │
-│ Ubicación: —                                                                │
-│ Descripción: Descripción ficticia de ejemplo.                                │
-│                                                                              │
-│ PERSONAS VINCULADAS                                     [+ Asociar persona]  │
-│ Persona               Tipo de vinculación                 Acción             │
-│ Persona Ficticia Uno  TESTIGO                             [Consultar]        │
-│ Persona Ficticia Dos  AFECTADO                            [Consultar]        │
-│                                                                              │
-│ CAMBIAR ESTADO                                                               │
-│ Nuevo estado: [EN_GESTION                           v] [Aplicar transición]  │
-│                                                                              │
-│ SEGUIMIENTO                                                                  │
-│ Avisos asociados: 1                                      [Consultar avisos]  │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Ubicación: —                                                                  │
+│ Descripción: Descripción ficticia de ejemplo.                                 │
+│                                                                               │
+│ PERSONAS VINCULADAS                                     [+ Asociar persona]   │
+│ Persona               Tipo de vinculación                 Acción              │
+│ Persona Ficticia Uno  TESTIGO                             [Consultar]         │
+│ Persona Ficticia Dos  AFECTADO                            [Consultar]         │
+│                                                                               │
+│ CAMBIAR ESTADO                                                                │
+│ Nuevo estado: [EN_GESTION                           v] [Aplicar transición]   │
+│                                                                               │
+│ SEGUIMIENTO                                                                   │
+│ Avisos asociados: 1                                      [Consultar avisos]   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** la lista de estados se limita a transiciones válidas desde el estado actual. La asociación exige persona activa e incidencia activa/no terminal; se evita duplicar una vinculación activa. El cambio de estado y el evento de auditoría se realizan en una transacción.
@@ -238,16 +238,16 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S10 — Consulta de datos generales de organización
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
+┌───────────────────────────────────────────────────────────────────────────────┐
 │ Organización                                                                  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ Nombre:       Organización Demo S.A.P.O.                                     │
-│ Descripción:  Organización ficticia para pruebas académicas.                 │
-│ Estado:       Activa                                                         │
-│                                                                              │
-│ [Consulta de solo lectura para AGENTE]                                       │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ Nombre:       Organización Demo S.A.P.O.                                      │
+│ Descripción:  Organización ficticia para pruebas académicas.                  │
+│ Estado:       Activa                                                          │
+│                                                                               │
+│ [Consulta de solo lectura para AGENTE]                                        │
 │ [Editar datos] (solo visible para ADMINISTRADOR)                              │
-└──────────────────────────────────────────────────────────────────────────────┘
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** vista de consulta para ambos perfiles; la acción de edición solo se presenta a ADMINISTRADOR. No se muestran unidades como módulo gestionable.
@@ -255,18 +255,18 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S11 — Formulario de datos generales de organización
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Organización / Editar datos                                                  │
-├──────────────────────────────────────────────────────────────────────────────┤
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Organización / Editar datos                                                   │
+├───────────────────────────────────────────────────────────────────────────────┤
 │ Nombre *        [Organización Demo S.A.P.O.________________________]          │
-│ Descripción     [_______________________________________________]            │
-│                 [_______________________________________________]            │
-│ Activa          [x]                                                         │
-│                                                                              │
-│ Aviso de validación o bloqueo de archivado aquí.                            │
-│                                                                              │
-│ [Cancelar]                                     [Guardar cambios]             │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Descripción     [_______________________________________________]             │
+│                 [_______________________________________________]             │
+│ Activa          [x]                                                           │
+│                                                                               │
+│ Aviso de validación o bloqueo de archivado aquí.                              │
+│                                                                               │
+│ [Cancelar]                                     [Guardar cambios]              │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Acceso:** ADMINISTRADOR. El nombre es obligatorio y único. La desactivación solo se permite cuando se cumplen las reglas de integridad; no hay borrado físico.
@@ -274,37 +274,37 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S12 — Panel de avisos vinculados
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Incidencias / Ficha #501 / Avisos                         [Volver a ficha]  │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ Avisos de seguimiento asociados a la incidencia                             │
-│                                                                              │
-│ ID    Origen       Estado       Creación             Gestión                 │
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Incidencias / Ficha #501 / Avisos                         [Volver a ficha]    │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ Avisos de seguimiento asociados a la incidencia                               │
+│                                                                               │
+│ ID    Origen       Estado       Creación             Gestión                  │
 │ 801   AUTOMATICO   PENDIENTE    15/12/2026 09:00      —                       │
-│                                                                              │
-│ Descripción: Aviso ficticio de seguimiento.                                 │
-│                                                                              │
-│ Vista de consulta. No permite enviar comunicaciones ni editar el aviso.     │
-└──────────────────────────────────────────────────────────────────────────────┘
+│                                                                               │
+│ Descripción: Aviso ficticio de seguimiento.                                   │
+│                                                                               │
+│ Vista de consulta. No permite enviar comunicaciones ni editar el aviso.       │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### S26 — Reporte de incidencias por periodo y estado
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Reportes / Incidencias por periodo y estado                                 │
-├──────────────────────────────────────────────────────────────────────────────┤
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Reportes / Incidencias por periodo y estado                                   │
+├───────────────────────────────────────────────────────────────────────────────┤
 │ Desde *       [____/____/________]      Hasta * [____/____/________]          │
-│ Estado(s)     [Seleccionar estados                            v]             │
-│                                             [Limpiar] [Generar reporte]      │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ RESULTADOS                                                                   │
-│ ID     Título              Fecha             Tipo       Estado               │
-│ 501    Incidencia A        10/12/2026        ROBO       REGISTRADO           │
-│ 502    Incidencia B        11/12/2026        HURTO      PENDIENTE            │
-│                                                                              │
-│ Total: 2 incidencias                                                         │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Estado(s)     [Seleccionar estados                            v]              │
+│                                             [Limpiar] [Generar reporte]       │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ RESULTADOS                                                                    │
+│ ID     Título              Fecha             Tipo       Estado                │
+│ 501    Incidencia A        10/12/2026        ROBO       REGISTRADO            │
+│ 502    Incidencia B        11/12/2026        HURTO      PENDIENTE             │
+│                                                                               │
+│ Total: 2 incidencias                                                          │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** fecha inicial ≤ fecha final; los estados deben pertenecer al catálogo; los totales usan los mismos filtros que las filas; el caso vacío presenta total cero.
@@ -312,23 +312,23 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S27 — Reporte de actividad por tipo de incidente
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Reportes / Actividad por tipo                                                │
-├──────────────────────────────────────────────────────────────────────────────┤
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Reportes / Actividad por tipo                                                 │
+├───────────────────────────────────────────────────────────────────────────────┤
 │ Desde *       [____/____/________]      Hasta * [____/____/________]          │
-│ Tipo(s)       [Seleccionar tipos                             v]              │
-│                                             [Limpiar] [Generar reporte]      │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ ROBO — 4 incidencias                                                        │
-│   ID     Fecha          Título                         Acción                │
-│   501    10/12/2026     Incidencia ficticia A          [Ver detalle]         │
-│   504    12/12/2026     Incidencia ficticia D          [Ver detalle]         │
-│                                                                              │
-│ HURTO — 2 incidencias                                                       │
-│   502    11/12/2026     Incidencia ficticia B          [Ver detalle]         │
-│                                                                              │
-│ Total general: 6 incidencias                                                │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Tipo(s)       [Seleccionar tipos                             v]               │
+│                                             [Limpiar] [Generar reporte]       │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ ROBO — 4 incidencias                                                          │
+│   ID     Fecha          Título                         Acción                 │
+│   501    10/12/2026     Incidencia ficticia A          [Ver detalle]          │
+│   504    12/12/2026     Incidencia ficticia D          [Ver detalle]          │
+│                                                                               │
+│ HURTO — 2 incidencias                                                         │
+│   502    11/12/2026     Incidencia ficticia B          [Ver detalle]          │
+│                                                                               │
+│ Total general: 6 incidencias                                                  │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** el detalle abre S09. Es un único reporte agrupado por tipo; no se añade un tercer informe.
@@ -336,23 +336,23 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S28 — Estadística agregada del circuito
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Estadística / Incidencias agregadas                                         │
-├──────────────────────────────────────────────────────────────────────────────┤
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Estadística / Incidencias agregadas                                           │
+├───────────────────────────────────────────────────────────────────────────────┤
 │ Periodo desde [____/____/________] hasta [____/____/________]                 │
-│ Agrupar por: [Tipo de incidente                         v] [Actualizar]      │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ RESULTADO AGREGADO                                                           │
-│                                                                              │
-│ Tipo / estado              Número de incidencias                            │
-│ ROBO                       4                                                 │
-│ HURTO                      2                                                 │
-│ DAÑOS                      1                                                 │
-│                                                                              │
-│ Total general: 7                                                             │
-│                                                                              │
-│ [Gráfico de barras sencillo con los mismos valores de la tabla]              │
-└──────────────────────────────────────────────────────────────────────────────┘
+│ Agrupar por: [Tipo de incidente                         v] [Actualizar]       │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ RESULTADO AGREGADO                                                            │
+│                                                                               │
+│ Tipo / estado              Número de incidencias                              │
+│ ROBO                       4                                                  │
+│ HURTO                      2                                                  │
+│ DAÑOS                      1                                                  │
+│                                                                               │
+│ Total general: 7                                                              │
+│                                                                               │
+│ [Gráfico de barras sencillo con los mismos valores de la tabla]               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Comportamiento:** el conteo se calcula a partir de INCIDENTE según periodo y agrupación seleccionada. Se muestran únicamente datos agregados, sin información personal.
