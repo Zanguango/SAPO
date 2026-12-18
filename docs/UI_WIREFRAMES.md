@@ -383,4 +383,4 @@ La definición mantiene las siguientes exclusiones: no incorpora consulta de ant
 
 ---
 
-**Estado a 18/12/2026:** se han documentado 14 wireframes de baja fidelidad para las 14 vistas seleccionadas. La maquetación gráfica definitiva, los estados de interacción y la revisión final de consistencia deben validarse antes de dar T3 por cerrada.
+**Estado a 18/12/2026:** se han documentado 14 wireframes de baja fidelidad para las 14 vistas seleccionadas. T5 ha contrastado su contenido con los flujos, el Product Backlog, la línea base y los campos del modelo de datos. Se mantienen como esquemas de baja fidelidad; no son interfaz gráfica implementada ni sustituyen las pruebas de interacción que se realizarán durante el desarrollo.
