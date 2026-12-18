@@ -110,4 +110,4 @@ S06 no se selecciona porque la consulta de antecedentes es condicional. S13–S2
 
 ---
 
-**Estado a 18/12/2026:** T1 — inventario completo y selección de cobertura — documentado. La cobertura de modelado es del 50,0 % como objetivo seleccionado; la creación y revisión de wireframes queda pendiente de T2/T3.
+**Estado a 18/12/2026:** T1 — inventario completo y selección de cobertura — documentado. La cobertura de modelado es del 50,0 % como objetivo seleccionado. La definición de navegación, roles, campos, acciones y validaciones está en [UI_FLOWS_AND_FIELDS.md](UI_FLOWS_AND_FIELDS.md); los wireframes quedan pendientes de T3.
