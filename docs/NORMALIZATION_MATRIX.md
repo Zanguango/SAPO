@@ -39,9 +39,9 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 8 | Personas y antecedentes | `PERSONA` | Análisis inicial documentado |
 | 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Análisis inicial documentado |
 | 10 | Personas y antecedentes | `ANTECEDENTE` | Análisis inicial documentado |
-| 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Pendiente |
-| 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Pendiente |
-| 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Pendiente |
+| 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Análisis inicial documentado |
+| 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Análisis inicial documentado |
+| 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Análisis inicial documentado |
 | 14 | Incidentes y catálogos | `UBICACION` | Análisis inicial documentado |
 | 15 | Incidentes y catálogos | `INCIDENTE` | Análisis inicial documentado |
 | 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Análisis inicial documentado |
@@ -78,7 +78,10 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 - `id_organizacion → nombre, descripcion, activo, fecha_creacion`.
 - `nombre → id_organizacion, descripcion, activo, fecha_creacion`.
 
-**Observación inicial de normalización:** los atributos definidos son escalares en el esquema y cada fila representa una organización. No se aprecia una clave compuesta, por lo que no aparece una dependencia parcial respecto a la PK. La posible dependencia transitiva se revisará cuando se analicen las reglas del dominio; con el SQL actual no se identifica otra clave no primaria de la que dependan atributos descriptivos.
+**Justificación inicial:**
+- **1FN:** todos los atributos son valores escalares: identificador, nombre, descripción, indicador de actividad y fecha de creación. No hay listas ni grupos repetidos en la relación.
+- **2FN:** la PK `id_organizacion` y la clave candidata alternativa `nombre` son simples. No existe una clave candidata compuesta que pueda originar dependencias parciales.
+- **3FN:** las dependencias funcionales identificadas parten de claves candidatas (`id_organizacion` y `nombre`). El DDL no establece una dependencia entre atributos no clave que determine otros atributos descriptivos; con las reglas disponibles no se aprecia una dependencia transitiva almacenada en esta relación.
 
 ### 3.2. UNIDAD_ORGANIZATIVA
 
@@ -102,7 +105,10 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 - `id_unidad → id_organizacion, nombre, descripcion, activo, fecha_creacion`.
 - `(id_organizacion, nombre) → id_unidad, descripcion, activo, fecha_creacion`.
 
-**Observación inicial de normalización:** la clave primaria es simple. La relación contiene la FK `id_organizacion`, pero la descripción de la organización no se duplica en esta tabla: se obtiene mediante la relación. No se observa dependencia parcial con respecto a la PK. La dependencia basada en la clave alternativa compuesta se revisará en el análisis 3FN, comprobando si existen atributos no clave que dependan solo de una parte de esa clave.
+**Justificación inicial:**
+- **1FN:** todos los atributos contienen valores escalares; cada fila describe una unidad organizativa y referencia una sola organización.
+- **2FN:** la PK `id_unidad` es simple. Respecto a la clave candidata alternativa compuesta `(id_organizacion, nombre)`, los atributos propios de la unidad (`descripcion`, `activo` y `fecha_creacion`) describen la unidad concreta, no dependen únicamente de la organización ni únicamente del nombre. El DDL permite varias unidades por organización y repetir nombres en organizaciones distintas; no se observa una dependencia parcial.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. La descripción de la organización no se almacena en esta tabla, sino que se obtiene mediante `id_organizacion`. Tanto la PK como la clave alternativa compuesta determinan los atributos restantes.
 
 ### 3.3. PERFIL
 
@@ -124,7 +130,10 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 - `id_perfil → codigo, descripcion, protegido, activo`.
 - `codigo → id_perfil, descripcion, protegido, activo`.
 
-**Observación inicial de normalización:** el código identifica un perfil y la restricción CHECK normaliza su formato a mayúsculas y sin espacios laterales. Los atributos son escalares y la PK es simple. No se aprecia dependencia parcial; se revisará si existe alguna regla externa que haga depender un atributo descriptivo de otro atributo no clave.
+**Justificación inicial:**
+- **1FN:** todos los atributos son escalares; el código y la descripción son campos de texto individuales y los indicadores son booleanos.
+- **2FN:** la PK `id_perfil` y la clave candidata alternativa `codigo` son simples, por lo que no se identifican dependencias parciales.
+- **3FN:** las dependencias funcionales identificadas parten de claves candidatas. El DDL no establece que un atributo no clave (descripción, protección o actividad) determine otro atributo no clave.
 
 ### 3.4. USUARIO
 
@@ -155,7 +164,10 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `LOWER(BTRIM(username)) → id_usuario` y, por transitividad, los demás atributos de la fila.
 - `LOWER(BTRIM(email)) → id_usuario` y, por transitividad, los demás atributos de la fila.
 
-**Observación inicial de normalización:** los atributos están almacenados como valores escalares. La clave primaria es simple, por lo que no se aprecia dependencia parcial. Las claves alternativas se basan en expresiones funcionales; el análisis 3FN debe considerar esa normalización y comprobar que no haya atributos no clave que determinen otros atributos no clave.
+**Justificación inicial:**
+- **1FN:** los atributos se almacenan como valores individuales: identificadores, nombre de usuario, correo, hash de contraseña, contadores, marcas temporales e indicadores. No se definen colecciones ni listas dentro de una columna.
+- **2FN:** la PK `id_usuario` y las dos claves candidatas funcionales (`LOWER(BTRIM(username))` y `LOWER(BTRIM(email))`) son simples. No se identifica una clave candidata compuesta ni dependencias parciales.
+- **3FN:** cada una de las claves candidatas identificadas determina el resto de los atributos del usuario. No se deriva del DDL que un atributo no clave como `intentos_fallidos`, `auth_version` o `activo` determine otro atributo no clave. Los índices expresionales se consideran sobre los valores normalizados y no alteran esta conclusión.
 
 ### 3.5. HISTORIAL_PERTENENCIA_ORGANIZATIVA
 
@@ -849,11 +861,11 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ## 6. Pendiente de completar
 
-1. Realizar una revisión cruzada final de los atributos, claves, dependencias y conclusiones de las 24 relaciones.
-2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
-3. Analizar de forma expresa la atomicidad y el modelado JSONB.
-4. Revisar si hay excepciones o descomposiciones justificadas.
-5. Contrastar el documento final con el SQL canónico y actualizar la sección de normalización de `DATABASE_DESIGN.md` cuando el análisis esté cerrado.
+1. Realizar una revisión cruzada final de atributos, claves candidatas y dependencias funcionales de las 24 relaciones, contrastando especialmente los casos temporales y los índices únicos parciales o expresionales.
+2. Resolver el tratamiento de `AUDITORIA.valores_anteriores`, `AUDITORIA.valores_nuevos` y `EJECUCION_PROCESO.resultado`: descomposición relacional o excepción semiestructurada debidamente justificada.
+3. Confirmar las conclusiones de 1FN, 2FN y 3FN por relación a partir de la revisión cruzada y registrar las excepciones reales, sin afirmar cumplimiento donde no esté acreditado.
+4. Determinar si alguna excepción exige una modificación del modelo; si procede, tramitarla mediante control de cambios, migración versionada y validación.
+5. Actualizar la sección de normalización de `DATABASE_DESIGN.md` y los criterios de aceptación de SAPO-031 solo cuando la revisión esté completa.
 
 ---
 
