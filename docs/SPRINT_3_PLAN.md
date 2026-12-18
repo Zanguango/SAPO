@@ -105,7 +105,7 @@ La distribución por día mantiene el periodo del sprint y las 18 h estimadas, s
 
 ## 7. Riesgos y límites
 
-- La revisión de 25 relaciones y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
+- La revisión cruzada de las 25 relaciones y sus dependencias funcionales se completó el 18/12/2026 y quedó documentada en la matriz. Si un cambio posterior del esquema o de las reglas de dominio afecta a atributos o dependencias, se revisarán las fichas afectadas; no se presupone que la matriz permanezca inmutable.
 - La migración JSONB ha superado CI y el ensayo local en copia restaurada. Su eventual aplicación a `sapo_db` requiere un cambio separado; no forma parte de este ensayo.
 - El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 18 horas estimadas se distribuyen en las jornadas planificadas entre el 15 y el 28/12.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
