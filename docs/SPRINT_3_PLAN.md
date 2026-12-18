@@ -4,7 +4,7 @@
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Responsable:** Ignacio Teruel Cuartero  
-**Periodo inicialmente aprobado:** 15/12/2026–28/12/2026 (14 días naturales). **Cierre anticipado revisado:** 19/12/2026, por decisión del responsable el 18/12 para entregar el Informe 03 al día siguiente e iniciar Sprint 4 el 20/12. No consta aprobación docente específica de este adelanto.  
+**Periodo inicialmente aprobado:** 15/12/2026–28/12/2026 (14 días naturales). **Cierre operativo excepcional revisado:** 19/12/2026 (5 días naturales). Durante los primeros días se concentró trabajo intensivo y se completaron anticipadamente las dos historias comprometidas (#52 y #53); para aprovechar ese adelanto y comenzar antes el siguiente incremento, el responsable decidió entregar el Informe 03 el 19/12 e iniciar Sprint 4 el 20/12. La excepción responde a esta circunstancia concreta, no establece una nueva duración habitual. No consta aprobación docente específica del adelanto.  
 **Entrega del informe de cierre:** 19/12/2026  
 **Esfuerzo revisado:** 18 horas (16 h de planificación original aprobada + 2 h incorporadas mediante T6)  
 **Repositorio:** https://github.com/Zanguango/SAPO  
@@ -100,7 +100,7 @@ Las actividades de SAPO-031 y SAPO-032 se completaron documentalmente y las dos 
 
 - La revisión cruzada de las 25 relaciones y sus dependencias funcionales se completó el 18/12/2026 y quedó documentada en la matriz. Si un cambio posterior del esquema o de las reglas de dominio afecta a atributos o dependencias, se revisarán las fichas afectadas; no se presupone que la matriz permanezca inmutable.
 - La migración JSONB ha superado CI y el ensayo local en copia restaurada. Su eventual aplicación a `sapo_db` requiere un cambio separado; no forma parte de este ensayo.
-- El periodo operativo revisado de Sprint 3 es 15–19/12/2026. El plan original de 14 días se acorta por decisión del responsable para entregar el informe el día 19 e iniciar la siguiente iteración el 20; no consta aprobación docente específica de este cambio de calendario.
+- El periodo operativo revisado de Sprint 3 es 15–19/12/2026 (5 días naturales). Aunque el periodo inicialmente aprobado era de 14 días, el trabajo se concentró intensivamente, las dos historias comprometidas se completaron antes de lo previsto y se decidió adelantar la siguiente iteración. Este acortamiento es excepcional y no una pauta para futuros sprints; no consta aprobación docente específica del cambio.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
 ## 8. Enlaces
