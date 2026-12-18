@@ -83,12 +83,12 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Viernes 18/12 | 1 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
 | Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 3 h | **#52 T6 (2 h):** preparar y validar la migración versionada de JSONB en base temporal. **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. |
-| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** definir navegación, roles, campos, acciones y validaciones. **#53 T3 (1 h):** comenzar wireframes/mockups. |
+| Martes 22/12 | 3 h | **#52 T6 (1 h):** preparar la migración versionada y sus guardas. **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
+| Miércoles 23/12 | 3 h | **#52 T6 (1 h):** completar pruebas positivas/negativas y revisar el resultado de CI. **#53 T2 (1 h):** completar la definición de flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
 | Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
 | Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
-| Lunes 28/12 | 3 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. **#52 T6 (1 h, si fuese necesario):** cerrar incidencias de CI o evidencias de migración sin aplicar cambios a la base activa. |
+| Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
 La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
