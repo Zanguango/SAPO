@@ -69,7 +69,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 **Criterios de aceptación:** existe un inventario completo; el 50 % modelado queda identificado y es comprobable; se representan los flujos principales seleccionados; los dos informes y la estadística tienen salidas definidas; los diseños son coherentes con las historias, permisos y modelo de datos.
 
-**Revisión de alcance (18/12/2026):** se amplía la estimación de SAPO-031 de 8 a 10 horas y la del Sprint 3 de 16 a 18 horas al incorporar T6 (migración versionada y pruebas). La modificación se justifica en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. Las horas reales de T6 quedan pendientes de registrar; no se imputan por el mero hecho de preparar los ficheros.
+**Revisión de alcance (18/12/2026):** se amplía la estimación de SAPO-031 de 8 a 10 horas y la del Sprint 3 de 16 a 18 horas al incorporar T6 (migración versionada y pruebas). La modificación se justifica en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. El ensayo local en copia restaurada se adelantó al 18/12/2026 y su dedicación aproximada de 2 h está registrada en `SPRINT_3_WORKLOG.md`; el detalle de resultados y límites se recoge en `MIGRACION_NORMALIZACION_JSONB_COPIA.md`. La ejecución no modificó `sapo_db` ni cambió la base activa. La estimación planificada se mantiene; el tiempo real de cada actividad se consigna en el worklog.
 
 ## 5. Calendario de trabajo por días
 
