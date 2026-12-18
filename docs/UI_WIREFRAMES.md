@@ -173,19 +173,19 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S07 — Listado y consulta de incidencias
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Incidencias                                         [+ Nueva incidencia]     │
-│                                                                              │
-│ ID       Título                  Fecha              Tipo          Estado     │
-│ 501      Incidencia ficticia A   10/12/2026         ROBO          REGISTRADO │
-│ 502      Incidencia ficticia B   11/12/2026         HURTO         PENDIENTE  │
-│ 503      Incidencia ficticia C   12/12/2026         DAÑOS         RESUELTO   │
-│                                                                              │
-│ 3 resultados                                                   [Anterior][>] │
-└──────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────┐
+│Incidencias                                      [+ Nueva incidencia]           │
+│Buscar por identificador: [__________] [Buscar] [Limpiar]                       │
+│ID     Título                  Fecha        Tipo       Estado       Acción      │
+│501    Incidencia ficticia A   10/12/2026   ROBO       REGISTRADO   [Ver]       │
+│502    Incidencia ficticia B   11/12/2026   HURTO      PENDIENTE    [Ver]       │
+│503    Incidencia ficticia C   12/12/2026   DAÑOS      RESUELTO     [Ver]       │
+│                                                                                │
+│3 resultados                                                                    │
+└────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** «Nueva incidencia» abre S08; seleccionar una fila o pulsar «Ver» abre S09. No se incluyen filtros avanzados.
+**Comportamiento:** «Nueva incidencia» abre S08; la búsqueda se realiza por identificador y «Ver» abre S09. No se incluyen filtros avanzados.
 
 ### S08 — Formulario de registro de incidencia
 
@@ -212,28 +212,32 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S09 — Ficha integrada de incidencia
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ Incidencias / Ficha #501                              [Volver al listado]     │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ Incidencia ficticia A                    Estado: REGISTRADO                   │
-│ Fecha: 10/12/2026   Tipo: ROBO   Organización: Organización ficticia          │
-│ Ubicación: —                                                                  │
-│ Descripción: Descripción ficticia de ejemplo.                                 │
-│                                                                               │
-│ PERSONAS VINCULADAS                                     [+ Asociar persona]   │
-│ Persona               Tipo de vinculación                 Acción              │
-│ Persona Ficticia Uno  TESTIGO                             [Consultar]         │
-│ Persona Ficticia Dos  AFECTADO                            [Consultar]         │
-│                                                                               │
-│ CAMBIAR ESTADO                                                                │
-│ Nuevo estado: [EN_GESTION                           v] [Aplicar transición]   │
-│                                                                               │
-│ SEGUIMIENTO                                                                   │
-│ Avisos asociados: 1                                      [Consultar avisos]   │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────┐
+│Incidencias / Ficha #501                         [Volver al listado]            │
+│Incidencia ficticia A                         Estado: REGISTRADO                │
+│Fecha: 10/12/2026   Tipo: ROBO   Organización: Organización ficticia            │
+│Ubicación: —                                                                    │
+│Descripción: Descripción ficticia de ejemplo.                                   │
+│                                                                                │
+│PERSONAS VINCULADAS                                                             │
+│Persona               Tipo de vinculación                 Acción                │
+│Persona Ficticia Uno  TESTIGO                             [Consultar]           │
+│Persona Ficticia Dos  AFECTADO                            [Consultar]           │
+│                                                                                │
+│ASOCIAR PERSONA (panel desplegable en esta misma vista)                         │
+│Persona activa:       [Seleccionar persona existente          v]                │
+│Tipo de vinculación:  [Seleccionar tipo                        v]               │
+│                                            [Asociar] [Cancelar]                │
+│                                                                                │
+│CAMBIAR ESTADO                                                                  │
+│Nuevo estado: [EN_GESTION                           v] [Aplicar transición]     │
+│                                                                                │
+│SEGUIMIENTO                                                                     │
+│Avisos asociados: 1                                      [Consultar avisos]     │
+└────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** la lista de estados se limita a transiciones válidas desde el estado actual. La asociación exige persona activa e incidencia activa/no terminal; se evita duplicar una vinculación activa. El cambio de estado y el evento de auditoría se realizan en una transacción.
+**Comportamiento:** la lista de estados se limita a transiciones válidas desde el estado actual. El panel desplegable de asociación permite seleccionar una persona existente/activa y un tipo de vinculación; es un estado de interacción de S09, no una pantalla adicional. Se evita duplicar una vinculación activa. El cambio de estado y el evento de auditoría se realizan en una transacción.
 
 ### S10 — Consulta de datos generales de organización
 
@@ -250,7 +254,7 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** vista de consulta para ambos perfiles; la acción de edición solo se presenta a ADMINISTRADOR. No se muestran unidades como módulo gestionable.
+**Comportamiento:** vista de consulta para ambos perfiles; la acción de edición solo se presenta a ADMINISTRADOR. Si todavía no existe el registro, ADMINISTRADOR puede iniciar el alta desde esta vista; AGENTE solo ve el estado vacío. No se muestran unidades como módulo gestionable.
 
 ### S11 — Formulario de datos generales de organización
 
@@ -269,7 +273,7 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Acceso:** ADMINISTRADOR. El nombre es obligatorio y único. La desactivación solo se permite cuando se cumplen las reglas de integridad; no hay borrado físico.
+**Acceso:** ADMINISTRADOR. El mismo formulario se reutiliza en modo alta y edición: crea el registro si aún no existe y guarda cambios cuando ya existe. El nombre es obligatorio y único. La desactivación solo se permite cuando se cumplen las reglas de integridad; no hay borrado físico.
 
 ### S12 — Panel de avisos vinculados
 
@@ -291,71 +295,71 @@ El panel no introduce KPI adicionales ni un nuevo módulo de negocio. Su funció
 ### S26 — Reporte de incidencias por periodo y estado
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ Reportes / Incidencias por periodo y estado                                   │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ Desde *       [____/____/________]      Hasta * [____/____/________]          │
-│ Estado(s)     [Seleccionar estados                            v]              │
-│                                             [Limpiar] [Generar reporte]       │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ RESULTADOS                                                                    │
-│ ID     Título              Fecha             Tipo       Estado                │
-│ 501    Incidencia A        10/12/2026        ROBO       REGISTRADO            │
-│ 502    Incidencia B        11/12/2026        HURTO      PENDIENTE             │
-│                                                                               │
-│ Total: 2 incidencias                                                          │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────┐
+│Reportes / Incidencias por periodo y estado                                     │
+│Desde *       [____/____/________]      Hasta * [____/____/________]            │
+│Estado(s) *   [Seleccionar uno o varios estados                 v]              │
+│                                   [Limpiar] [Generar reporte]                  │
+│RESULTADOS                                                                      │
+│ID     Título              Fecha       Tipo       Estado       Acción           │
+│501    Incidencia A        10/12/26    ROBO       REGISTRADO   [Ver]            │
+│502    Incidencia B        11/12/26    HURTO      PENDIENTE    [Ver]            │
+│                                                                                │
+│Resumen por estado:                                                             │
+│REGISTRADO: 1                                                                   │
+│PENDIENTE:  1                                                                   │
+│TOTAL: 2 incidencias                                                            │
+└────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** fecha inicial ≤ fecha final; los estados deben pertenecer al catálogo; los totales usan los mismos filtros que las filas; el caso vacío presenta total cero.
+**Comportamiento:** fecha inicial ≤ fecha final; se selecciona al menos un estado válido del catálogo; el total y los subtotales usan los mismos filtros que las filas; el caso vacío presenta total cero.
 
 ### S27 — Reporte de actividad por tipo de incidente
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ Reportes / Actividad por tipo                                                 │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ Desde *       [____/____/________]      Hasta * [____/____/________]          │
-│ Tipo(s)       [Seleccionar tipos                             v]               │
-│                                             [Limpiar] [Generar reporte]       │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ ROBO — 4 incidencias                                                          │
-│   ID     Fecha          Título                         Acción                 │
-│   501    10/12/2026     Incidencia ficticia A          [Ver detalle]          │
-│   504    12/12/2026     Incidencia ficticia D          [Ver detalle]          │
-│                                                                               │
-│ HURTO — 2 incidencias                                                         │
-│   502    11/12/2026     Incidencia ficticia B          [Ver detalle]          │
-│                                                                               │
-│ Total general: 6 incidencias                                                  │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────┐
+│Reportes / Actividad por tipo                                                   │
+│Desde *       [____/____/________]      Hasta * [____/____/________]            │
+│Tipo(s)       [Seleccionar tipos                             v]                 │
+│                                   [Limpiar] [Generar reporte]                  │
+│ROBO — 2 incidencias                                                            │
+│ID     Fecha       Título                   Estado       Acción                 │
+│501    10/12/26    Incidencia ficticia A    REGISTRADO   [Ver S09]              │
+│  Personas: Persona Ficticia Uno (TESTIGO), Persona Ficticia Dos (AFECTADO)     │
+│  Seguimiento: AUTOMATICO · PENDIENTE · 15/12/26                                │
+│                                                                                │
+│HURTO — 1 incidencia                                                            │
+│502    11/12/26    Incidencia ficticia B    PENDIENTE    [Ver S09]              │
+│  Personas: Persona Ficticia Tres (DENUNCIANTE)                                 │
+│  Seguimiento: Sin avisos                                                       │
+│                                                                                │
+│TOTAL GENERAL: 3 incidencias                                                    │
+└────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** el detalle abre S09. Es un único reporte agrupado por tipo; no se añade un tercer informe.
+**Comportamiento:** el detalle muestra, sin multiplicar el recuento, las personas vinculadas y el seguimiento permitido de cada incidencia; la acción abre su ficha S09. Es un único reporte agrupado por tipo; no se añade un tercer informe.
 
 ### S28 — Estadística agregada del circuito
 
 ```text
-┌───────────────────────────────────────────────────────────────────────────────┐
-│ Estadística / Incidencias agregadas                                           │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ Periodo desde [____/____/________] hasta [____/____/________]                 │
-│ Agrupar por: [Tipo de incidente                         v] [Actualizar]       │
-├───────────────────────────────────────────────────────────────────────────────┤
-│ RESULTADO AGREGADO                                                            │
-│                                                                               │
-│ Tipo / estado              Número de incidencias                              │
-│ ROBO                       4                                                  │
-│ HURTO                      2                                                  │
-│ DAÑOS                      1                                                  │
-│                                                                               │
-│ Total general: 7                                                              │
-│                                                                               │
-│ [Gráfico de barras sencillo con los mismos valores de la tabla]               │
-└───────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────┐
+│Estadística / Incidencias agregadas                                             │
+│Periodo desde * [____/____/________] hasta * [____/____/________]               │
+│Agrupar por: [Tipo de incidente / Estado                 v] [Actualizar]        │
+│RESULTADO AGREGADO                                                              │
+│                                                                                │
+│Grupo              Incidencias       Porcentaje                                 │
+│ROBO                    4              57,1 %                                   │
+│HURTO                   2              28,6 %                                   │
+│DAÑOS                   1              14,3 %                                   │
+│                                                                                │
+│TOTAL                   7             100,0 %                                   │
+│                                                                                │
+│[Gráfico de barras con los mismos valores de la tabla]                          │
+└────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Comportamiento:** el conteo se calcula a partir de INCIDENTE según periodo y agrupación seleccionada. Se muestran únicamente datos agregados, sin información personal.
+**Comportamiento:** el conteo y el porcentaje se calculan a partir de INCIDENTE según periodo y agrupación seleccionada (tipo o estado). El gráfico reutiliza los mismos conteos. Se muestran únicamente datos agregados, sin información personal.
 
 ## 5. Estados comunes que deben representarse en la revisión
 
