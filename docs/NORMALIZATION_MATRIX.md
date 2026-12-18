@@ -909,7 +909,7 @@ La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql`:
 La migración es transaccional: cualquier error provoca rollback del DDL y de las inserciones. No se ha ejecutado sobre `sapo_db` ni sobre la instancia histórica. Las pruebas de migración se realizan en bases temporales de CI con una fixture antigua y casos positivos y negativos. Si aparecen datos no trasladables, deben exportarse y revisarse; no se fuerzan ni se descartan.
 ## 6. Pendiente de completar
 
-1. Ejecutar la migración versionada sobre una copia restaurada y aislada de sapo_db, después de realizar backup y diagnóstico de compatibilidad; comparar recuentos y catálogos antes/después. No ejecutarla directamente en sapo_db ni en la instancia histórica.
+1. Ejecutar la migración versionada sobre una copia restaurada y aislada de sapo_db, siguiendo el [runbook de migración JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md), después de realizar backup y diagnóstico de compatibilidad; comparar recuentos y catálogos antes/después. No ejecutarla directamente en sapo_db ni en la instancia histórica.
 2. Conservar evidencia de la restauración, aplicación y verificación de la migración. La CI ya ha validado una fixture antigua en bases temporales, no los datos de la instancia local.
 3. Completar la revisión final de dependencias funcionales y mantener SAPO-031 abierta hasta disponer de la prueba de migración en copia restaurada y de la aceptación docente que corresponda.
 
