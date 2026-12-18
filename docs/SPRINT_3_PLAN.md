@@ -23,8 +23,7 @@ Al cierre se espera disponer de:
 - Una matriz documentada para las 25 relaciones del esquema canónico actualizado, con atributos, claves primarias/candidatas y dependencias funcionales relevantes.
 - Una justificación explícita de 1FN, 2FN y 3FN por relación, incluyendo AUDITORIA_CAMPO y las restricciones que limitan los valores JSONB a escalares.
 - Una migración versionada para convertir los snapshots de AUDITORIA a AUDITORIA_CAMPO y retirar EJECUCION_PROCESO.resultado, con pruebas positivas y negativas en bases temporales.
-- [Inventario de pantallas](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %); [flujos y definición de campos](UI_FLOWS_AND_FIELDS.md); [wireframes de baja fidelidad](UI_WIREFRAMES.md); y [salidas de reportes y estadística](UI_REPORT_OUTPUTS.md). Los cuatro artefactos se han preparado; T5 registra la revisión cruzada.
-- [Inventario de pantallas](UI_SCREEN_INVENTORY.md) y [definición de flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md). Los [wireframes de baja fidelidad](UI_WIREFRAMES.md) cubren las 14 vistas seleccionadas.
+- [Inventario de pantallas](UI_SCREEN_INVENTORY.md), con 28 vistas identificadas y 14 seleccionadas para modelado (50,0 %); [flujos, roles, campos, acciones y validaciones](UI_FLOWS_AND_FIELDS.md); [wireframes de baja fidelidad](UI_WIREFRAMES.md) para las 14 vistas; y [salidas de reportes y estadística](UI_REPORT_OUTPUTS.md). Los artefactos T1–T4 están preparados y T5 ha realizado la revisión cruzada.
 - Wireframes/mockups de los flujos principales del incremento: autenticación y permisos, personas, incidencias, organización, seguimiento e informes/estadística.
 - Modelado de las salidas de los dos informes y de la estadística, incluyendo campos, filtros y relaciones con los datos persistidos.
 - Enlaces a los artefactos desde la documentación central, manteniendo docs/DATABASE_DESIGN.md como referencia única del modelo de datos.
@@ -74,7 +73,7 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 y el inventario T1 de SAPO-032 se adelantaron al 18/12/2026; sus 2 h y 1 h estimadas, respectivamente, se reflejan en esa jornada y se retiran de los bloques previstos para el 22/12. Ese día queda 1 h para comenzar T2; el 23/12 conserva 2 h para completar T2 e iniciar T3. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
+La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 y las tareas T1–T5 de SAPO-032 se adelantaron en forma de artefactos y revisión documental al 18/12/2026. Las horas reales de T1–T5 quedan pendientes de confirmar y no se suman al acumulado. Las sesiones del 22, 23 y 24/12 se reservan para la revisión final de los diseños, posibles ajustes y comprobación de los casos vacíos/errores/permisos; el 28/12 se destina a la consolidación de evidencias y preparación del cierre. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
@@ -84,12 +83,12 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Viernes 18/12 | 4 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. **#53 T1 (1 h, adelantada):** inventariar las vistas y fijar la selección del 50 % para modelado. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
 | Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 1 h | **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones; T1 se completó anticipadamente el 18/12. |
-| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** completar la definición de flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
-| Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
+| Martes 22/12 | 1 h | **#53 revisión (1 h):** revisar la propuesta de perfiles, la navegación y los campos de las vistas; ajustar lo que resulte necesario tras la lectura conjunta de los artefactos. |
+| Miércoles 23/12 | 2 h | **#53 revisión (1 h):** comprobar los 14 wireframes y los estados de interacción. **#53 revisión (1 h):** comprobar los filtros, agrupaciones, detalle y totales de los reportes/estadística. |
+| Jueves 24/12 | 2 h | **#53 ajustes (1 h):** incorporar correcciones resultantes de la revisión. **#53 T5 (1 h):** cerrar coherencia y trazabilidad de los artefactos. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
 | Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
-| Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
+| Lunes 28/12 | 2 h | **Cierre de SAPO-031/SAPO-032 (2 h):** revisar criterios de aceptación, enlazar evidencias, actualizar issues/worklog y preparar el informe de Sprint 3. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
 La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 de SAPO-031 y las tareas T1–T4 de SAPO-032 se adelantaron y documentaron el 18/12/2026. El T5 de SAPO-032 se utilizó para la revisión cruzada de los artefactos y sus enlaces. Los tiempos reales de T1–T5 quedan pendientes de confirmación y no se suman al acumulado hasta que se disponga de esa cifra. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios.
