@@ -51,8 +51,8 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 20 | Operación y trazabilidad | `AUDITORIA` | Análisis inicial documentado; 1FN condicionada por JSONB |
 | 21 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Análisis inicial documentado; 1FN condicionada por JSONB |
 | 22 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
-| 23 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Pendiente |
-| 24 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Pendiente |
+| 23 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Análisis inicial documentado |
+| 24 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Análisis inicial documentado |
 
 ## 3. Revisión inicial de atributos y claves
 
@@ -722,11 +722,74 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `fn_validar_alerta_tecnica` impide el borrado físico. Una alerta nueva comienza en estado `NUEVA` y sin fechas de resolución o cierre; si se asigna responsable, debe estar activo. La identidad (código, origen, recurso, alerta anterior y primera ocurrencia) es inmutable; una alerta cerrada no puede modificarse. El contador y la última ocurrencia no pueden retroceder y el responsable no puede sustituirse ni retirarse. Las transiciones permitidas son `NUEVA → EN_REVISION/RESUELTA`, `EN_REVISION → RESUELTA` y `RESUELTA → CERRADA`. Resolver exige registrar una acción correctiva y una verificación; cerrar exige resolución previa y observación final. Estas reglas sostienen la trazabilidad; el índice parcial deduplica únicamente alertas abiertas.
 
+### 3.23. ACTUACION_ALERTA
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_actuacion` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_alerta` | BIGINT | FK a ALERTA_TECNICA, NOT NULL |
+| `id_usuario` | BIGINT | FK a USUARIO, NULL permitido |
+| `tipo_actuacion` | VARCHAR(40) | NOT NULL; CHECK con siete tipos de actuación |
+| `descripcion` | TEXT | NOT NULL; CHECK: no vacía ni compuesta solo por espacios |
+| `fecha_actuacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_actuacion`.
+- El SQL no declara claves candidatas alternativas ni índices UNIQUE.
+- El índice `idx_actuacion_alerta_fecha` sobre `(id_alerta, fecha_actuacion)` no es único: permite registrar varias actuaciones para una alerta, incluso con la misma marca temporal.
+
+**Dependencias funcionales relevantes:**
+- `id_actuacion → id_alerta, id_usuario, tipo_actuacion, descripcion, fecha_actuacion`.
+- Ni la alerta y fecha, ni el usuario, tipo o descripción identifican de forma única una actuación conforme al DDL.
+
+**Justificación inicial:**
+- **1FN:** todos los atributos contienen valores individuales. El tipo es un código de un catálogo cerrado mediante CHECK y la descripción es un único texto obligatorio y no vacío.
+- **2FN:** la única clave candidata identificada es la PK simple `id_actuacion`; no se aprecian dependencias parciales respecto a una clave compuesta.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. La descripción, tipo y fecha describen la actuación; los datos de la alerta y del usuario se obtienen mediante sus FK y no se duplican en la tabla.
+
+**Reglas relacionadas:** el trigger `trg_proteger_actuacion_alerta` impide actualizar o eliminar físicamente las actuaciones. Por tanto, la relación funciona como un registro append-only de trazabilidad. El SQL no establece una unicidad por alerta, fecha o tipo; varias actuaciones del mismo tipo pueden registrarse para una alerta, lo que permite dejar constancia de acciones correctivas y verificaciones separadas.
+
+### 3.24. CONFIGURACION_UMBRAL
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_configuracion` | BIGINT IDENTITY | PK, NOT NULL |
+| `codigo` | VARCHAR(100) | NOT NULL; CHECK: mayúsculas, sin espacios laterales y no vacío |
+| `version` | INTEGER | NOT NULL; CHECK: mayor o igual que 1 |
+| `valor` | NUMERIC(15,4) | NOT NULL; CHECK: mayor o igual que cero |
+| `severidad` | VARCHAR(20) | NOT NULL; CHECK con INFO, WARNING, ERROR o CRITICAL |
+| `condicion` | VARCHAR(250) | NOT NULL |
+| `motivo` | TEXT | NOT NULL |
+| `fecha_efectiva` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `vigente` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+
+**Claves:**
+- PK: `id_configuracion`.
+- Clave candidata alternativa compuesta: `(LOWER(BTRIM(codigo)), version)`, por el índice único no parcial `uq_umbral_codigo_version_normalizado`. Ambos componentes son obligatorios; el CHECK normaliza el código almacenado y exige una versión positiva.
+- El índice único parcial `uq_umbral_vigente` sobre `LOWER(BTRIM(codigo))`, con `WHERE vigente = TRUE`, garantiza una sola versión vigente por código normalizado. Esta unicidad se limita a las filas vigentes y no es una clave candidata global, ya que el histórico conserva varias versiones del mismo código.
+- `idx_umbral_codigo_fecha` es un índice no único para consultar por código y fecha efectiva.
+
+**Dependencias funcionales relevantes:**
+- `id_configuracion → codigo, version, valor, severidad, condicion, motivo, fecha_efectiva, vigente`.
+- `(LOWER(BTRIM(codigo)), version) → valor, severidad, condicion, motivo, fecha_efectiva, vigente`, además de identificar el propio código y versión.
+- El código normalizado por sí solo no determina todos los atributos de la relación porque puede tener varias versiones históricas. Solo identifica una fila dentro del subconjunto vigente gracias al índice parcial.
+
+**Justificación inicial:**
+- **1FN:** todos los campos son valores individuales: identificadores, código, número de versión, valor numérico, severidad, condición textual, motivo, fecha y estado de vigencia. El esquema no almacena la condición como una lista ni como un documento JSON.
+- **2FN:** con la clave candidata compuesta código normalizado-versión, los atributos de configuración describen la versión concreta. No se identifica una dependencia parcial de los atributos descriptivos respecto al código por sí solo, porque un código puede tener varias versiones; tampoco la versión numérica aislada identifica una configuración.
+- **3FN:** no se deriva del SQL una dependencia funcional entre atributos no clave. Severidad, valor, condición, motivo y fecha efectiva pertenecen a la versión identificada por código y versión; el modelo conserva cada versión como fila independiente, sin sobrescribir el contenido histórico.
+
+**Reglas relacionadas:** el trigger `trg_proteger_version_umbral` impide eliminar versiones y hace inmutable su contenido (código, versión, valor, severidad, condición, fecha efectiva y motivo). Una versión nueva debe ser la siguiente en la secuencia del código y debe crearse vigente. Una versión histórica no puede reactivarse; la versión vigente puede pasar a no vigente. El bloqueo transaccional por código coordina las altas concurrentes y el índice parcial asegura que no haya dos versiones vigentes simultáneas. Estas reglas refuerzan la gestión de versiones y la integridad, pero no cambian la clave candidata compuesta global.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las veintidós relaciones analizadas tienen atributos definidos como valores escalares en el DDL, salvo las columnas JSONB de AUDITORIA y EJECUCION_PROCESO que se mantienen como excepciones pendientes de resolver; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las veintidós tienen una clave primaria simple.
+- Las veinticuatro relaciones tienen atributos definidos como valores escalares en el DDL, salvo las columnas JSONB de AUDITORIA y EJECUCION_PROCESO que se mantienen como excepciones pendientes de resolver; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las veinticuatro tienen una clave primaria simple.
 - ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION las implementan mediante expresiones normalizadas.
 - ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
@@ -738,10 +801,12 @@ Con la inspección inicial del SQL:
 - AVISO_SEGUIMIENTO tiene una clave de deduplicación única para el subconjunto de avisos automáticos, pero no una clave alternativa global para toda la relación.
 - EJECUCION_PROCESO tiene una clave de idempotencia compuesta única solo cuando se informa `identificador_ejecucion`; no es global para las filas sin identificador.
 - ALERTA_TECNICA tiene un índice único parcial sobre una expresión para alertas abiertas (`NUEVA` o `EN_REVISION`); no es clave candidata global.
+- CONFIGURACION_UMBRAL tiene una clave candidata alternativa compuesta por código normalizado y versión; además, un índice parcial limita a una la versión vigente por código.
+- ACTUACION_ALERTA no declara clave candidata alternativa; su índice por alerta y fecha es no único y la tabla es append-only.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–22 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–24 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -784,7 +849,7 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 23–24.
+1. Realizar una revisión cruzada final de los atributos, claves, dependencias y conclusiones de las 24 relaciones.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -792,4 +857,4 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–22. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las 24 relaciones. La normalización completa aún no se considera acreditada, especialmente por el tratamiento pendiente de los campos JSONB. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
