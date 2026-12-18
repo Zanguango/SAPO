@@ -3,6 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Revisión inicial:** 15/12/2026  
+**Última actualización:** 18/12/2026  
 **Fuente SQL contrastada:** `database/schema/SAPO_SCHEMA.sql`  
 **SHA del esquema revisado:** `e3594567dbcb5eccb80bdca4da58e2ac4dabb5f6`  
 **Documento de diseño relacionado:** [DATABASE_DESIGN.md](DATABASE_DESIGN.md)  
@@ -330,18 +331,105 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el CHECK limita el estado a tres códigos. El trigger `trg_validar_estado_antecedente` impide archivar un antecedente que siga en estado PENDIENTE y, al darlo de alta o reactivarlo, comprueba que la persona y el tipo de antecedente estén activos. Son reglas de integridad entre relaciones y de ciclo de vida; no añaden una clave candidata a ANTECEDENTE.
 
+### 3.11. TIPO_INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_tipo_incidente` | BIGINT IDENTITY | PK, NOT NULL |
+| `nombre` | VARCHAR(120) | NOT NULL |
+| `descripcion` | TEXT | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_tipo_incidente`.
+- Clave candidata funcional: `LOWER(BTRIM(nombre))`, por el índice único `uq_tipo_incidente_nombre`. La unicidad se aplica al nombre una vez eliminados los espacios laterales y convertidas las letras a minúsculas.
+- El SQL no incluye un CHECK que impida que `nombre` esté vacío o contenga únicamente espacios. En ese caso, la expresión normalizada sería la cadena vacía; el índice evita repetirla, pero no sustituye una validación de contenido.
+
+**Dependencias funcionales relevantes:**
+- `id_tipo_incidente → nombre, descripcion, activo, fecha_creacion`.
+- `LOWER(BTRIM(nombre)) → id_tipo_incidente` y, por transitividad, los demás atributos de la fila.
+
+**Justificación inicial:**
+- **1FN:** cada columna almacena un único valor escalar. La descripción es un campo de texto de un tipo de incidente y no se define como una colección de valores.
+- **2FN:** la PK es simple, por lo que no existen dependencias parciales respecto a una clave primaria compuesta.
+- **3FN:** el identificador y el nombre normalizado identifican el tipo de incidente completo. No se observa una dependencia entre atributos no clave; la descripción, la marca de actividad y la fecha de creación corresponden al tipo identificado.
+
+**Reglas relacionadas:** el trigger de protección del catálogo impide el borrado físico y limita los cambios de identidad cuando el tipo ya está referenciado. Estas reglas conservan la integridad referencial e histórica, pero no añaden otra clave candidata ni una dependencia funcional entre atributos no clave.
+
+### 3.12. ESTADO_INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_estado_incidente` | BIGINT IDENTITY | PK, NOT NULL |
+| `codigo` | VARCHAR(50) | NOT NULL; UNIQUE; CHECK: igual a `UPPER(BTRIM(codigo))` y no vacío |
+| `descripcion` | VARCHAR(200) | NOT NULL |
+| `orden_visualizacion` | INTEGER | NOT NULL; CHECK: mayor o igual que cero |
+| `protegido` | BOOLEAN | NOT NULL, valor por defecto FALSE |
+| `es_terminal` | BOOLEAN | NOT NULL, valor por defecto FALSE |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+
+**Claves:**
+- PK: `id_estado_incidente`.
+- Clave candidata alternativa: `codigo`, por la restricción `uq_estado_incidente_codigo` junto con `NOT NULL`.
+- `orden_visualizacion` no es una clave candidata: el SQL solo exige que sea mayor o igual que cero y no declara unicidad sobre este atributo.
+
+**Dependencias funcionales relevantes:**
+- `id_estado_incidente → codigo, descripcion, orden_visualizacion, protegido, es_terminal, activo`.
+- `codigo → id_estado_incidente` y, por transitividad, los demás atributos de la fila.
+
+**Justificación inicial:**
+- **1FN:** todos los atributos son escalares: código y descripción son valores de texto, el orden es entero y los indicadores son booleanos.
+- **2FN:** la PK y la clave candidata alternativa son simples. No hay una clave candidata compuesta que pueda originar dependencias parciales.
+- **3FN:** las dependencias funcionales identificadas parten de claves candidatas. No se deriva del SQL que `orden_visualizacion`, `protegido`, `es_terminal` o `activo` determinen otros atributos no clave. La descripción y los indicadores pertenecen al estado identificado por su código.
+
+**Reglas relacionadas:** el esquema inserta inicialmente los estados `REGISTRADO`, `EN_GESTION`, `PENDIENTE` y `RESUELTO`. El trigger `trg_proteger_estado_incidente` impide cambiar el código técnico, retirar la protección de los estados protegidos o eliminar físicamente estados; también aplica restricciones al archivado y a la terminalidad. Son reglas de ciclo de vida y consistencia, no claves alternativas adicionales. El valor de `orden_visualizacion` no queda protegido por una restricción de unicidad, aunque se utilice para ordenar la presentación.
+
+### 3.13. TRANSICION_ESTADO_INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_transicion` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_estado_origen` | BIGINT | FK a ESTADO_INCIDENTE, NOT NULL |
+| `id_estado_destino` | BIGINT | FK a ESTADO_INCIDENTE, NOT NULL |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+
+**Claves:**
+- PK: `id_transicion`.
+- Clave candidata alternativa compuesta: `(id_estado_origen, id_estado_destino)`, por la restricción `uq_transicion_origen_destino`.
+- La restricción `ck_transicion_estados_distintos` impide que origen y destino sean el mismo estado. Ninguna de las dos FK es única por separado; un estado puede participar en varias transiciones como origen y también como destino.
+
+**Dependencias funcionales relevantes:**
+- `id_transicion → id_estado_origen, id_estado_destino, activo`.
+- `(id_estado_origen, id_estado_destino) → id_transicion, activo`.
+
+**Justificación inicial:**
+- **1FN:** los cuatro atributos son escalares. Cada fila representa una transición entre un único estado de origen y un único estado de destino, con un indicador de actividad.
+- **2FN:** tomando la clave candidata compuesta `(id_estado_origen, id_estado_destino)`, el atributo `activo` describe la transición concreta entre ambos estados. No se identifica una dependencia parcial de `activo` respecto al origen por separado o al destino por separado; el esquema permite que un mismo estado participe en varias transiciones.
+- **3FN:** no se almacenan en esta tabla los códigos, descripciones ni indicadores de los estados relacionados. Se conservan únicamente sus identificadores mediante las dos claves foráneas, evitando duplicar atributos descriptivos de `ESTADO_INCIDENTE`. No se aprecia una dependencia transitiva entre atributos no clave.
+
+**Reglas relacionadas:** el trigger `trg_validar_transicion_catalogo` impide el borrado físico y hace inmutables el origen y el destino una vez creada la transición. Cuando la transición está activa, exige que el estado de origen exista, esté activo y no sea terminal, y que el destino esté activo. Estas validaciones entre tablas no modifican las claves candidatas de la relación. El SQL incluye inicialmente cinco transiciones permitidas; esos registros ilustran el catálogo, pero no constituyen una restricción de unicidad distinta de la pareja origen-destino.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las diez relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las diez tienen una clave primaria simple.
-- ORGANIZACION, PERFIL, PERSONA y TIPO_ANTECEDENTE tienen identificadores alternativos únicos, aunque PERSONA y TIPO_ANTECEDENTE los implementan mediante expresiones normalizadas.
+- Las trece relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las trece tienen una clave primaria simple.
+- ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE y TIPO_INCIDENTE tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE y TIPO_INCIDENTE las implementan mediante expresiones normalizadas.
+- ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
 - USUARIO tiene dos índices únicos sobre expresiones normalizadas.
+- TRANSICION_ESTADO_INCIDENTE tiene la clave candidata alternativa compuesta `(id_estado_origen, id_estado_destino)`.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–10 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–13 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -353,7 +441,7 @@ Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–10 son iniciales y se b
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 11–24.
+1. Revisar atributos, claves y dependencias de las relaciones 14–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -361,4 +449,4 @@ Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–10 son iniciales y se b
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–10. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–13. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
