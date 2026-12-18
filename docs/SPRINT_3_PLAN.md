@@ -40,7 +40,7 @@ Las dos historias pertenecen al Product Backlog. Las descomposiciones siguientes
 
 ## 4. Descomposición y estimaciones
 
-### SAPO-031 (#52) — Normalización (8 h)
+### SAPO-031 (#52) — Normalización (10 h)
 
 | Tarea | Trabajo | Estimación |
 |---|---|---:|
@@ -82,22 +82,22 @@ La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
 | Viernes 18/12 | 4 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. **#53 T1 (1 h, adelantada):** inventariar las vistas y fijar la selección del 50 % para modelado. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
-| Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 1 h | **#53 revisión (1 h):** revisar la propuesta de perfiles, la navegación y los campos de las vistas; ajustar lo que resulte necesario tras la lectura conjunta de los artefactos. |
-| Miércoles 23/12 | 2 h | **#53 revisión (1 h):** comprobar los 14 wireframes y los estados de interacción. **#53 revisión (1 h):** comprobar los filtros, agrupaciones, detalle y totales de los reportes/estadística. |
-| Jueves 24/12 | 2 h | **#53 ajustes (1 h):** incorporar correcciones resultantes de la revisión. **#53 T5 (1 h):** cerrar coherencia y trazabilidad de los artefactos. |
+| Lunes 21/12 | 2 h | Consolidar evidencias de SAPO-031 y SAPO-032 en el registro del sprint; revisar la checklist de entregables y preparar la estructura del informe de avance 03. |
+| Martes 22/12 | 1 h | Preparar el guion y la selección de capturas para el vídeo de cierre del Sprint 3, distinguiendo diseño documentado de funcionalidades implementadas. |
+| Miércoles 23/12 | 2 h | Redactar el informe de avance 03: avances, decisiones, limitaciones, evidencias y trabajo previsto para la siguiente iteración. |
+| Jueves 24/12 | 2 h | Completar el borrador del informe, revisar enlaces del repositorio y preparar la propuesta de planificación del Sprint 4; dejar el 25/12 libre. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
 | Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
-| Lunes 28/12 | 2 h | **Cierre de SAPO-031/SAPO-032 (2 h):** revisar criterios de aceptación, enlazar evidencias, actualizar issues/worklog y preparar el informe de Sprint 3. |
+| Lunes 28/12 | 2 h | Cierre global del Sprint 3: revisar criterios y evidencias, terminar informe y vídeo, consolidar la planificación siguiente y preparar la entrega del 29/12. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
-La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 de SAPO-031 y las tareas T1–T4 de SAPO-032 se adelantaron y documentaron el 18/12/2026. El T5 de SAPO-032 se utilizó para la revisión cruzada de los artefactos y sus enlaces. La dedicación real de SAPO-032 T1–T5 se registra como un mínimo conjunto de 6 h aproximadas, sin reparto artificial por tarea. La revisión de alineación de los wireframes se ha incorporado como ajuste de calidad; cualquier sesión adicional de corrección se registrará aparte. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios.
+La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 de SAPO-031 y las tareas T1–T4 de SAPO-032 se adelantaron y documentaron el 18/12/2026. El T5 de SAPO-032 se utilizó para la revisión cruzada de los artefactos y sus enlaces. La dedicación real de SAPO-032 T1–T5 se registra como un mínimo conjunto de 6 h aproximadas, sin reparto artificial por tarea. La revisión de alineación de los wireframes se ha incorporado como ajuste de calidad; cualquier sesión adicional de corrección se registrará aparte. Las jornadas restantes se reservan para ajustes derivados de la revisión, completar los elementos de SAPO-031 que sigan pendientes y preparar las evidencias de cierre. No se altera el esfuerzo estimado de 18 h ni se declara cerrada una historia sin revisar todos sus criterios.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
 ## 6. Validación y Definition of Done
 
-- La normalización se revisará contra el SQL canónico y las 24 relaciones reales; no se aceptará un análisis basado solo en el número de tablas o claves.
+- La normalización se revisará contra el SQL canónico y las 25 relaciones reales; no se aceptará un análisis basado solo en el número de tablas o claves.
 - La cobertura se calcula mediante el inventario de 28 vistas y las 14 seleccionadas para modelado (50,0 %); los wireframes correspondientes están versionados.
 - Las salidas de reportes y estadística están contrastadas con SAPO-020, SAPO-021 y SAPO-022; su ejecución y validación con datos de prueba quedan para la fase de implementación.
 - Cada artefacto tendrá ubicación versionada, versión/fecha y enlace desde la documentación principal.
