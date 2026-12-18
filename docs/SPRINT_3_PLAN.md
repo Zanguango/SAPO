@@ -73,25 +73,25 @@ La actualización del esquema ya está justificada por SAPO-031, SAPO-018 y SAPO
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para la migración versionada y sus pruebas. Se mantienen los días de descanso, pero las sesiones del 22 y 23/12 pasan a 3 horas para encajar T6 sin solapar historias. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
+La dedicación estimada revisada es de 18 horas, tras añadir 2 horas a SAPO-031 para T6. El ensayo local de T6 se adelantó y completó el 18/12/2026; sus 2 h se reflejan en esa jornada y se retiran de los bloques previstos para el 22 y 23/12. Esos dos días quedan dedicados a SAPO-032 con 2 h cada uno. Los sábados y domingos quedan libres y también se deja libre el 25/12 por Navidad.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
 | Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 tablas. **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
 | Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** revisar atributos, claves y dependencias funcionales de `TIPO_INCIDENTE`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE` (tablas 11–13). |
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
-| Viernes 18/12 | 1 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. |
+| Viernes 18/12 | 3 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. |
 | Sábado 19/12 y domingo 20/12 | Descanso | Sin trabajo planificado. |
 | Lunes 21/12 | 2 h | **#52 T4 (1 h):** completar la revisión de 2FN y 3FN. **#52 T5 (1 h):** revisar coherencia e incorporar la matriz y conclusiones en docs/DATABASE_DESIGN.md. |
-| Martes 22/12 | 3 h | **#52 T6 (1 h):** preparar la migración versionada y sus guardas. **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
-| Miércoles 23/12 | 3 h | **#52 T6 (1 h):** completar pruebas positivas/negativas y revisar el resultado de CI. **#53 T2 (1 h):** completar la definición de flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
+| Martes 22/12 | 2 h | **#53 T1 (1 h):** inventariar pantallas y calcular la cobertura. **#53 T2 (1 h):** comenzar navegación, roles, campos, acciones y validaciones. |
+| Miércoles 23/12 | 2 h | **#53 T2 (1 h):** completar la definición de flujos. **#53 T3 (1 h):** comenzar wireframes/mockups. |
 | Jueves 24/12 | 2 h | **#53 T3 (1 h):** completar wireframes/mockups principales. **#53 T4 (1 h):** comenzar el diseño de las salidas de informes y estadística. |
 | Viernes 25/12 | Descanso | Navidad. Sin trabajo planificado. |
 | Sábado 26/12 y domingo 27/12 | Descanso | Sin trabajo planificado. |
 | Lunes 28/12 | 2 h | **#53 T4 (1 h):** completar las salidas de los dos informes y la estadística. **#53 T5 (1 h):** revisar la coherencia con backlog, modelo de datos y arquitectura; enlazar artefactos y preparar evidencias de cierre. |
 | **Total** | **18 h** | **#52: 10 h · #53: 8 h** |
 
-La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
+La distribución por día es orientativa dentro de cada bloque, pero se mantiene el total estimado de cada historia y el periodo del sprint. El T6 se adelantó al 18/12/2026 y sus 2 h de ensayo local se han registrado en el worklog; por ello, las sesiones del 22 y 23/12 vuelven a 2 h y se concentran en SAPO-032. Si una tarea requiere más tiempo del previsto, se anotará el tiempo real y se revisará el alcance antes de darla por terminada; no se ocultarán desviaciones para ajustar el registro a la estimación.
 
 **Ritmo recomendado:** una sesión al día, sin recuperar trabajo durante los fines de semana. Al terminar cada sesión, actualizar el registro de trabajo con lo que realmente se haya completado, el tiempo dedicado y la evidencia disponible.
 
@@ -106,7 +106,7 @@ La distribución por día es orientativa dentro de cada bloque, pero se mantiene
 ## 7. Riesgos y límites
 
 - La revisión de 25 relaciones y dependencias funcionales puede revelar casos que requieran una explicación más profunda. No ocultar excepciones para forzar una conclusión de cumplimiento.
-- La migración JSONB debe superar los escenarios de éxito y rechazo antes de plantear su ejecución sobre una copia restaurada.
+- La migración JSONB ha superado CI y el ensayo local en copia restaurada. Su eventual aplicación a `sapo_db` requiere un cambio separado; no forma parte de este ensayo.
 - El periodo incluye Nochebuena y Navidad. Se ha dejado el 25/12 y los fines de semana sin sesiones; las 16 horas se concentran en nueve jornadas entre el 15 y el 28/12.
 - No se iniciará la implementación funcional de las interfaces como sustituto de su modelado.
 
