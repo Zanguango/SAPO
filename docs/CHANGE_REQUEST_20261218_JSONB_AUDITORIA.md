@@ -87,6 +87,6 @@ La validación prevista cubre:
 - **Responsable del proyecto:** cambio aprobado para preparación técnica el 18/12/2026.
 - **Profesor:** no consta todavía una aprobación docente específica de este cambio.
 - **SQL canónico y migración:** preparados y versionados.
-- **CI:** pendiente de confirmación de resultado para esta revisión.
+- **CI:** validación satisfactoria en [GitHub Actions #33](https://github.com/Zanguango/SAPO/actions/runs/50313002695); todos los pasos del job PostgreSQL 18.7 finalizaron correctamente.
 - **Base activa:** sin modificar.
-- **SAPO-031:** permanece abierta hasta validar la migración en CI y en una copia restaurada y actualizar la matriz/contratos con las evidencias definitivas.
+- **SAPO-031:** permanece abierta hasta probar la migración sobre una copia restaurada real de sapo_db y completar la revisión final de dependencias. La CI valida la fixture, no los datos locales.
