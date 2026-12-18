@@ -2,7 +2,7 @@
 
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
-**Revisión inicial:** 15/12/2026  
+**Revisión cruzada de normalización:** 18/12/2026  
 **Última actualización:** 18/12/2026  
 **Fuente SQL contrastada:** `database/schema/SAPO_SCHEMA.sql`  
 **SHA del esquema revisado:** `2210ea078d52ca7d24df34a36fede4ec85d4bcb1`  
@@ -11,17 +11,17 @@
 
 ## 1. Objetivo y forma de trabajo
 
-Este documento recoge la revisión formal de las tres primeras formas normales del modelo relacional de S.A.P.O. La revisión se hace sobre el SQL canónico versionado, no sobre una reconstrucción posterior de la base activa.
+Este documento recoge la revisión formal de las tres primeras formas normales del modelo relacional de S.A.P.O. El análisis se contrasta con el SQL canónico versionado y con las reglas de dominio documentadas; no se reconstruye a partir de la instancia local activa.
 
-Para cada relación se registrarán:
+Para cada relación se documentan:
 - atributos y dominios/tipos;
-- clave primaria y claves candidatas declaradas;
+- clave primaria y claves candidatas declaradas o derivadas de restricciones temporales;
 - claves foráneas que permiten entender las relaciones entre entidades;
-- dependencias funcionales relevantes;
+- dependencias funcionales relevantes y su alcance;
 - análisis de 1FN, 2FN y 3FN;
 - excepciones, supuestos o decisiones que deban justificarse.
 
-La presencia de una PK, FK, índice o restricción no demuestra por sí sola el cumplimiento de las formas normales. Las conclusiones se cerrarán después de revisar las dependencias funcionales reales y las claves candidatas.
+La presencia de una PK, FK, índice o restricción no demuestra por sí sola el cumplimiento de las formas normales. Por ello, la revisión distingue claves candidatas globales, unicidades parciales limitadas a subconjuntos y claves temporales derivadas de restricciones EXCLUDE. La revisión cruzada de las 25 fichas con el DDL y sus dependencias se completó el 18/12/2026. Las conclusiones se mantienen sujetas a revisión si la implementación introduce nuevas reglas de dominio o modifica el esquema.
 
 ## 2. Inventario contrastado de las 25 relaciones
 
@@ -29,7 +29,7 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 25 sentencias 
 
 | Nº | Área | Relación | Revisión de atributos y claves |
 |---:|---|---|---|
-| 1 | Organización, unidades y acceso | `ORGANIZACION` | Análisis inicial documentado |
+| 1 | Organización, unidades y acceso | `ORGANIZACION` | Ficha revisada |
 | 2 | Organización, unidades y acceso | `UNIDAD_ORGANIZATIVA` | Análisis inicial documentado |
 | 3 | Organización, unidades y acceso | `PERFIL` | Análisis inicial documentado |
 | 4 | Organización, unidades y acceso | `USUARIO` | Análisis inicial documentado |
@@ -48,16 +48,16 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 25 sentencias 
 | 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Análisis inicial documentado |
 | 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Análisis inicial documentado |
 | 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Análisis inicial documentado |
-| 20 | Operación y trazabilidad | `AUDITORIA` | Revisión inicial completada |
+| 20 | Operación y trazabilidad | `AUDITORIA` | Ficha revisada |
 | 21 | Operación y trazabilidad | `AUDITORIA_CAMPO` | Revisión inicial completada |
 | 22 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Revisión inicial completada |
 | 23 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
 | 24 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Análisis inicial documentado |
 | 25 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Análisis inicial documentado |
 
-## 3. Revisión inicial de atributos y claves
+## 3. Atributos, claves y dependencias funcionales por relación
 
-Esta primera pasada registra las columnas y las claves que aparecen en el SQL. Las dependencias funcionales se consideran iniciales y deben confirmarse contra las reglas de negocio y las restricciones del esquema.
+Esta sección registra las columnas y claves que aparecen en el SQL canónico. Las dependencias funcionales se derivan de las claves declaradas, las expresiones de unicidad y las reglas de dominio que figuran en el esquema. Las unicidades parciales se limitan expresamente al subconjunto que las satisface; no se elevan a claves candidatas globales.
 
 ### 3.1. ORGANIZACION
 
@@ -79,7 +79,7 @@ Esta primera pasada registra las columnas y las claves que aparecen en el SQL. L
 - `id_organizacion → nombre, descripcion, activo, fecha_creacion`.
 - `nombre → id_organizacion, descripcion, activo, fecha_creacion`.
 
-**Justificación inicial:**
+**Análisis de formas normales:**
 - **1FN:** todos los atributos son valores escalares: identificador, nombre, descripción, indicador de actividad y fecha de creación. No hay listas ni grupos repetidos en la relación.
 - **2FN:** la PK `id_organizacion` y la clave candidata alternativa `nombre` son simples. No existe una clave candidata compuesta que pueda originar dependencias parciales.
 - **3FN:** las dependencias funcionales identificadas parten de claves candidatas (`id_organizacion` y `nombre`). El DDL no establece una dependencia entre atributos no clave que determine otros atributos descriptivos; con las reglas disponibles no se aprecia una dependencia transitiva almacenada en esta relación.
@@ -825,7 +825,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `trg_proteger_version_umbral` impide eliminar versiones y hace inmutable su contenido (código, versión, valor, severidad, condición, fecha efectiva y motivo). Una versión nueva debe ser la siguiente en la secuencia del código y debe crearse vigente. Una versión histórica no puede reactivarse; la versión vigente puede pasar a no vigente. El bloqueo transaccional por código coordina las altas concurrentes y el índice parcial asegura que no haya dos versiones vigentes simultáneas. Estas reglas refuerzan la gestión de versiones y la integridad, pero no cambian la clave candidata compuesta global.
 
-## 4. Primera observación sobre las formas normales
+## 4. Conclusiones de normalización
 
 Con la inspección del esquema normalizado:
 - Las veinticinco relaciones almacenan valores escalares por atributo. En `AUDITORIA_CAMPO`, los JSONB se limitan a un único valor escalar y no aceptan objetos ni arrays. En `PERSONA`, se mantiene el criterio de que teléfono, email, domicilio y observaciones se gestionen como valores individuales, no como listas concatenadas.
@@ -849,9 +849,9 @@ Con la inspección del esquema normalizado:
 
 Las conclusiones de 1FN, 2FN y 3FN se han revisado para las relaciones 1–25 a partir de las dependencias funcionales derivables del esquema y las reglas de dominio documentadas. La normalización estricta de los valores auditados queda protegida por las restricciones escalares de AUDITORIA_CAMPO. La revisión de reglas de dominio que puedan aparecer durante la implementación seguirá siendo necesaria.
 
-### 4.1. Resultado de la revisión cruzada del esquema
+### 4.1. Resultado de la revisión cruzada del esquema y de las formas normales
 
-Tras aplicar la migración de diseño al SQL canónico, se ha repetido la comprobación mecánica comparando las columnas de cada `CREATE TABLE` con las fichas de esta matriz:
+La revisión cruzada del 18/12/2026 se realizó comparando las fichas con `database/schema/SAPO_SCHEMA.sql` y revisando la naturaleza de las claves y de las dependencias funcionales:
 
 | Comprobación | Resultado |
 |---|---|
@@ -863,21 +863,30 @@ Tras aplicar la migración de diseño al SQL canónico, se ha repetido la compro
 | Restricciones temporales | Las 3 restricciones `EXCLUDE` están identificadas y relacionadas con las claves candidatas temporales. |
 
 **Conclusión de 1FN según el DDL actual:**
-- Las 25 relaciones almacenan un valor escalar por atributo. En `AUDITORIA_CAMPO`, los valores JSONB se limitan mediante CHECK a escalares JSON y no admiten objetos ni arrays.
-- `EJECUCION_PROCESO` ya no contiene `resultado JSONB`; conserva únicamente metadatos de ejecución y detalle de error.
-- En `PERSONA`, el backend debe seguir tratando los datos de contacto como valores individuales y no como listas concatenadas.
+- Las 25 relaciones almacenan valores escalares por atributo. En `AUDITORIA_CAMPO`, los valores JSONB se limitan mediante CHECK a escalares y no admiten objetos ni arrays.
+- `EJECUCION_PROCESO` ya no contiene `resultado JSONB`; conserva metadatos de ejecución y detalle de error.
+- En `PERSONA`, teléfono, email, domicilio y observaciones se consideran valores individuales. La futura implementación debe evitar concatenar listas de valores en esas columnas.
 
 **Conclusión de 2FN:**
-- Las claves candidatas simples no presentan dependencias parciales.
-- Se han revisado las claves candidatas compuestas de `UNIDAD_ORGANIZATIVA`, las tres tablas de historial, `TRANSICION_ESTADO_INCIDENTE`, `CONFIGURACION_UMBRAL` y `AUDITORIA_CAMPO`. Con las dependencias derivables del DDL y las reglas de dominio documentadas, no se identifica una dependencia parcial de atributos no clave respecto de una parte de esas claves.
-- Las restricciones únicas parciales siguen tratándose como unicidades condicionadas, no como claves candidatas globales.
+- Las 25 relaciones tienen PK simples; las claves candidatas simples no presentan dependencias parciales.
+- Se revisaron las siete claves candidatas alternativas compuestas: `UNIDAD_ORGANIZATIVA (id_organizacion, nombre)`, `HISTORIAL_PERTENENCIA_ORGANIZATIVA (id_usuario, fecha_inicio)`, `HISTORIAL_UNIDAD_USUARIO (id_historial, fecha_inicio)`, `HISTORIAL_PERFIL_USUARIO (id_usuario, id_perfil, fecha_inicio)`, `TRANSICION_ESTADO_INCIDENTE (id_estado_origen, id_estado_destino)`, `AUDITORIA_CAMPO (id_auditoria, nombre_campo)` y `CONFIGURACION_UMBRAL (LOWER(BTRIM(codigo)), version)`. En cada caso, los atributos no clave describen la combinación completa y no se identificó una dependencia parcial respecto de un subconjunto propio.
+- Las restricciones EXCLUDE de las tres tablas de historial impiden periodos solapados dentro del ámbito definido; junto con los intervalos válidos `[fecha_inicio, fecha_fin)`, sustentan las claves temporales documentadas.
+- Las unicidades parciales de vinculaciones, asignaciones, avisos, ejecuciones, alertas y umbrales vigentes se mantienen como dependencias condicionadas al subconjunto aplicable. No se consideran claves candidatas globales ni se usan para afirmar una 2FN global.
 
 **Conclusión de 3FN:**
-- No se ha identificado una dependencia funcional entre atributos no clave que introduzca una dependencia transitiva en las 25 relaciones.
-- Los datos descriptivos de entidades relacionadas se mantienen en sus tablas y se referencian mediante FK, en vez de repetirse en las relaciones dependientes.
-- En `AUDITORIA_CAMPO`, la cabecera permanece en `AUDITORIA` y el detalle se separa por campo; no se duplican atributos de la cabecera dentro de la relación hija.
+- Para las dependencias funcionales respaldadas por las claves candidatas y las reglas de dominio expresas en el diseño, no se identificó un atributo no clave que determine otro atributo no clave en ninguna de las 25 relaciones.
+- Los datos descriptivos de entidades relacionadas permanecen en sus propias tablas y se referencian mediante FK, en lugar de repetirse en las relaciones dependientes.
+- En `AUDITORIA_CAMPO`, los datos generales del evento permanecen en `AUDITORIA`; la relación hija conserva el campo modificado y sus valores.
 
-Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada del esquema, la batería de integridad, la migración positiva/negativa y los diagnósticos de solo lectura ha finalizado correctamente en [GitHub Actions #36](https://github.com/Zanguango/SAPO/actions/runs/50314667182). La evidencia que falta para SAPO-031 es el ensayo de la migración sobre una copia restaurada de la base local, sin modificar sapo_db.
+Estas conclusiones se basan en el DDL y las reglas de dominio que están documentadas. No sustituyen la revisión de nuevas dependencias que puedan surgir de requisitos funcionales todavía no implementados. Cualquier cambio en esas reglas deberá reflejarse en la matriz.
+
+**Validación del esquema y de la migración:**
+- GitHub Actions [#36](https://github.com/Zanguango/SAPO/actions/runs/50314667182) validó creación limpia, batería funcional, migración positiva/negativa con fixtures, comparación exacta de valores y diagnósticos de solo lectura.
+- El ensayo local del 18/12/2026 sobre `sapo_db_jsonb_prueba_20261218` también terminó satisfactoriamente: diagnóstico previo 12/12 reglas sin violaciones; migración con `COMMIT`; auditoría estructural de 621 filas; batería de integridad con `ROLLBACK`; y coincidencia de recuentos en las 24 tablas compartidas y de los 20 registros de catálogo comparados.
+- La tabla `AUDITORIA` estaba vacía en `sapo_db`; por ello, el ensayo local no convirtió snapshots reales. La conversión exacta y los escenarios de rechazo se validaron mediante fixtures en CI.
+- La consulta final confirmó que `sapo_db` conserva 24 tablas/187 columnas y sus columnas JSONB anteriores. La copia migrada no se ha promovido a base activa.
+
+El detalle del ensayo local se recoge en el [informe técnico de migración JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
 ## 5. Tratamiento de JSONB tras la normalización
 
 El SQL canónico ya no almacena snapshots JSONB compuestos en `AUDITORIA` ni un resultado JSONB de estructura abierta en `EJECUCION_PROCESO`.
@@ -907,12 +916,17 @@ La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql`:
 6. solo entonces elimina las columnas antiguas y crea la protección de inmutabilidad.
 
 La migración es transaccional: cualquier error provoca rollback del DDL y de las inserciones. No se ha ejecutado sobre `sapo_db` ni sobre la instancia histórica. Las pruebas de migración se realizan en bases temporales de CI con una fixture antigua y casos positivos y negativos. Si aparecen datos no trasladables, deben exportarse y revisarse; no se fuerzan ni se descartan.
-## 6. Pendiente de completar
+## 6. Estado de validación y aspectos a mantener
 
-1. Ejecutar la migración versionada sobre una copia restaurada y aislada de sapo_db, siguiendo el [runbook de migración JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md), después de realizar backup y diagnóstico de compatibilidad; comparar recuentos y catálogos antes/después. No ejecutarla directamente en sapo_db ni en la instancia histórica.
-2. Conservar evidencia de la restauración, aplicación y verificación de la migración. La CI ya ha validado una fixture antigua en bases temporales, no los datos de la instancia local.
-3. Completar la revisión final de dependencias funcionales y mantener SAPO-031 abierta hasta disponer de la prueba de migración en copia restaurada y de la aceptación docente que corresponda.
+La revisión documental de las 25 relaciones y sus dependencias funcionales, así como el ensayo local de T6, se consideran completados a 18/12/2026. Se mantienen los siguientes controles para las siguientes fases del proyecto:
+
+1. Si la implementación funcional introduce reglas de negocio que generen nuevas dependencias funcionales, actualizar las fichas afectadas y revisar de nuevo 2FN/3FN.
+2. Si se modifica el SQL canónico, repetir el contraste de atributos, claves, restricciones y formas normales en las relaciones afectadas.
+3. Mantener `sapo_db_jsonb_prueba_20261218` como copia de ensayo. No renombrarla ni convertirla en base activa como consecuencia de esta validación.
+4. La base de desarrollo `sapo_db` conserva 24 tablas/187 columnas. La aplicación del nuevo esquema a la base de trabajo requiere un procedimiento de cambio separado, con backup, comprobación de permisos y conexión, pruebas de aplicación y reversión.
+
+La revisión acredita las formas normales con respecto al DDL y a las reglas de dominio documentadas a esta fecha; no pretende anticipar requisitos aún no implementados ni sustituye una eventual observación del profesor.
 
 ---
 
-**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. GitHub Actions #36 ha validado el esquema, la batería principal y los casos positivos/negativos de migración. Solo queda probar la migración en una copia restaurada con los datos locales; sapo_db y la instancia histórica siguen sin cambios.
+**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación separada de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los valores JSONB de `AUDITORIA_CAMPO` están limitados a escalares; `EJECUCION_PROCESO` ya no contiene `resultado JSONB`. GitHub Actions #36 y el ensayo local en copia restaurada han validado el esquema, la batería de integridad y la migración. La base `sapo_db` y la instancia histórica permanecen sin modificar.
