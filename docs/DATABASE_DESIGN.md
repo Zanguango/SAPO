@@ -87,7 +87,7 @@ Las operaciones de la futura API deberán respetar estas reglas y no sustituirla
 
 ## 7. Relación con los requisitos de la asignatura
 
-La revisión formal del modelo se está desarrollando en [NORMALIZATION_MATRIX.md](NORMALIZATION_MATRIX.md), contrastando cada una de las 24 relaciones con el SQL canónico. La matriz registra atributos, claves candidatas, dependencias funcionales y justificación de 1FN, 2FN y 3FN. A 18/12/2026 se ha confirmado el inventario completo y se ha documentado un análisis inicial de atributos y claves para las 24 relaciones. En AUDITORIA y EJECUCION_PROCESO la 1FN sigue condicionada por el tratamiento de JSONB y queda pendiente la revisión cruzada definitiva; todavía no se declara acreditada la normalización del modelo completo.
+La revisión formal del modelo se desarrolla en [NORMALIZATION_MATRIX.md](NORMALIZATION_MATRIX.md), contrastando las 24 relaciones con el SQL canónico. A 18/12/2026 se ha completado una primera pasada por relación que registra atributos, claves candidatas, dependencias funcionales y justificación inicial de 1FN, 2FN y 3FN. En AUDITORIA y EJECUCION_PROCESO la 1FN sigue condicionada por el tratamiento de JSONB. Quedan pendientes la revisión cruzada definitiva y la decisión sobre esos campos; por tanto, todavía no se declara acreditada la normalización completa.
 
 
 | Requisito | Cómo lo aborda el diseño |
