@@ -74,7 +74,7 @@ Registrar aquí cualquier diferencia respecto a la planificación: tareas que ha
 
 
 
-**Cambio de calendario — 18/12/2026:** a petición del responsable, Sprint 3 se cierra anticipadamente el 19/12/2026 para entregar el Informe 03 e iniciar Sprint 4 el 20/12/2026. El periodo originalmente aprobado por el profesor era 15–28/12/2026; no consta aprobación docente específica del adelanto. Las sesiones previstas entre el 21 y el 28/12 se cancelan como actividades de Sprint 3 y no se imputan. La dedicación de la sesión de entrega del 19/12 se registrará solo después de realizarla.
+**Cambio de calendario — 18/12/2026:** el trabajo de Sprint 3 se concentró intensivamente entre el 15 y el 18/12 y permitió completar anticipadamente SAPO-031 y SAPO-032. Para aprovechar ese adelanto y anticipar el siguiente incremento, el responsable decidió cerrar operativamente Sprint 3 el 19/12/2026, entregar el Informe 03 ese día e iniciar Sprint 4 el 20/12. El periodo originalmente aprobado por el profesor era 15–28/12/2026 (14 días); el periodo operativo excepcional queda en 5 días naturales. No se convierte en pauta habitual ni consta aprobación docente específica del adelanto. Las sesiones previstas entre el 21 y el 28/12 se cancelan y no se imputan. La dedicación de la sesión de entrega del 19/12 se registrará solo después de realizarla.
 
 ## 5. Validación y Definition of Done
 
