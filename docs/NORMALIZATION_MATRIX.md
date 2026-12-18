@@ -902,12 +902,14 @@ Se propone retirar `AUDITORIA.valores_anteriores` y `AUDITORIA.valores_nuevos` y
 | `id_auditoria_campo` | PK de la línea de detalle |
 | `id_auditoria` | FK NOT NULL a AUDITORIA |
 | `nombre_campo` | Nombre del atributo modificado |
-| `valor_anterior` | Valor anterior serializado como texto escalar; NULL cuando no corresponde o el valor anterior era NULL |
-| `valor_nuevo` | Valor nuevo serializado como texto escalar; NULL cuando no corresponde o el valor nuevo era NULL |
+| `valor_anterior` | Valor anterior serializado como texto escalar |
+| `valor_nuevo` | Valor nuevo serializado como texto escalar |
+| `anterior_presente` | Booleano que distingue un valor anterior SQL NULL de la ausencia de valor anterior |
+| `nuevo_presente` | Booleano equivalente para el valor nuevo |
 
-Se impondría `UNIQUE (id_auditoria, nombre_campo)` para que un evento no repita la misma línea de campo. Cada fila representa un solo campo y sus dos valores; no contiene un objeto ni una lista dentro de una columna. Para inserciones y eliminaciones, la acción del encabezado (`INSERT` o la acción de borrado que se defina) determina qué lado no corresponde. En los eventos de actualización, un NULL en uno de los valores representa el valor SQL NULL de ese campo.
+Se impondría `UNIQUE (id_auditoria, nombre_campo)` para que un evento no repita la misma línea de campo. Cada fila representa un solo campo y sus dos valores; no contiene un objeto ni una lista dentro de una columna. Los indicadores de presencia permiten distinguir una columna cuyo valor era SQL NULL de un lado que no existía (por ejemplo, el lado anterior de un evento `INSERT`). Los valores se serializarían en un formato textual estable e independiente de la configuración regional (por ejemplo, fechas ISO 8601, números con punto decimal y booleanos `true/false`).
 
-El evento de cambio de estado requerido por SAPO-018 se representaría con una fila `nombre_campo='estado'`, `valor_anterior='EN_GESTION'` y `valor_nuevo='PENDIENTE'`. La consulta del proceso pasaría a unir AUDITORIA con AUDITORIA_CAMPO y filtrar por el campo `estado` y el valor nuevo `PENDIENTE`. El evento seguiría insertándose en la misma transacción que la actualización de INCIDENTE.
+El evento de cambio de estado requerido por SAPO-018 se representaría con una fila `nombre_campo='estado'`, `valor_anterior='EN_GESTION'`, `valor_nuevo='PENDIENTE'`, ambos indicadores de presencia a `TRUE`. La consulta del proceso pasaría a unir AUDITORIA con AUDITORIA_CAMPO y filtrar por el campo `estado`, `nuevo_presente=TRUE` y el valor nuevo `PENDIENTE`. El evento seguiría insertándose en la misma transacción que la actualización de INCIDENTE.
 
 La tabla de detalle también conserva los snapshots de los demás campos relevantes, excluyendo contraseñas, tokens, secretos y datos sensibles innecesarios, tal como establece la línea base.
 
