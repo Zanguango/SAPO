@@ -7,7 +7,7 @@
 
 ## 1. Calendario y fechas clave
 
-Se mantiene la cadencia de 14 días naturales para los Sprints 4 y 5. El Sprint 3, que tenía un periodo inicial aprobado de 14 días, se acorta de forma excepcional al 19/12 por decisión del responsable para entregar el Informe 03 el 19/12 y comenzar la nueva iteración el 20/12; no consta aprobación docente específica de este adelanto. A raíz de la recomendación del profesor, se mantiene un hito intermedio: disponer de una versión completa del proyecto y del informe final alrededor del 14/01/2027 para recibir observaciones con tiempo suficiente para mejorarla o corregirla antes de la primera convocatoria.
+Se mantiene la cadencia de 14 días naturales para los Sprints 4 y 5. El Sprint 3, cuyo periodo inicial aprobado era de 14 días, se acorta excepcionalmente al 19/12 porque el trabajo se concentró intensivamente y las dos historias comprometidas finalizaron antes de lo previsto; el responsable decide aprovechar ese adelanto para entregar el Informe 03 el 19/12 e iniciar la siguiente iteración el 20/12. La duración operativa resultante es de 5 días y no se adopta como pauta futura. No consta aprobación docente específica del cambio. A raíz de la recomendación del profesor, se mantiene un hito intermedio: disponer de una versión completa del proyecto y del informe final alrededor del 14/01/2027 para recibir observaciones con tiempo suficiente para mejorarla o corregirla antes de la primera convocatoria.
 
 | Iteración o hito | Inicio | Fin | Entrega / resultado |
 |---|---|---|---|
@@ -112,7 +112,7 @@ El hito anticipado del 14/01/2027 se utilizará para mostrar el incremento real 
 
 ## 10. Ajuste de calendario — 18/12/2026
 
-A petición del responsable, el Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará anticipadamente en esa fecha. El periodo inicialmente aprobado por el profesor era 15–28/12/2026; no consta aprobación docente específica de este cambio de calendario. No se solapan iteraciones: Sprint 4 comienza el 20/12/2026.
+El Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará operativamente en esa fecha porque la concentración intensiva del trabajo permitió completar anticipadamente las dos historias comprometidas y se decidió adelantar el siguiente incremento. El periodo inicialmente aprobado por el profesor era 15–28/12/2026; el periodo efectivo es de 5 días naturales y constituye una excepción no recurrente. No consta aprobación docente específica de este cambio. No se solapan iteraciones: Sprint 4 comienza el 20/12/2026.
 
 | Iteración o hito | Inicio revisado | Fin revisado | Entrega / resultado |
 |---|---|---|---|
