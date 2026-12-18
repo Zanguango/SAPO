@@ -105,7 +105,7 @@ Estas consultas son `SELECT`: no crean, actualizan ni borran datos ni objetos.
 
 **LEE:**
 
-«Presento el cierre del Sprint 3 de S.A.P.O., proyecto de la asignatura Proyecto de Ingeniería de Software. La planificación inicial abarcaba del 15 al 28 de diciembre. Sin embargo, concentramos intensivamente el trabajo, completamos antes de lo previsto las dos historias comprometidas y decidimos adelantar el cierre al día 19 para comenzar antes el siguiente incremento. Ha sido una circunstancia excepcional, no una nueva duración habitual de los sprints.»
+«Presento el cierre del Sprint 3 de S.A.P.O., de la asignatura Proyecto de Ingeniería de Software. El trabajo se concentró intensivamente, completamos las dos historias comprometidas y adelantamos el siguiente incremento. Por eso el cierre operativo se fija excepcionalmente el 19 de diciembre, sin cambiar la cadencia habitual de los próximos sprints.»
 
 ### 0:25–1:45 — Parte técnica para el Scrum Master
 
@@ -125,7 +125,7 @@ Muestra la salida durante unos segundos. No leas el hash del commit.
 
 **LEE:**
 
-«El repositorio mantiene el control de versiones y las evidencias de las dos historias. La revisión se apoya en artefactos versionados y pruebas reproducibles.»
+«El repositorio conserva los artefactos versionados y las evidencias reproducibles de ambas historias.»
 
 #### 0:38–0:54 — Matriz de normalización
 
@@ -135,7 +135,7 @@ Muestra la salida durante unos segundos. No leas el hash del commit.
 
 **LEE:**
 
-«La matriz recoge 25 relaciones y 191 columnas del esquema canónico. Cada relación tiene su análisis de primera, segunda y tercera forma normal, con atributos, claves y dependencias funcionales. La contrastamos campo por campo con el SQL de referencia.»
+«La matriz documenta las 25 relaciones y 191 columnas del esquema canónico. Cada relación tiene una justificación específica de primera, segunda y tercera forma normal, contrastada con el SQL.»
 
 #### 0:54–1:07 — Cambio de auditoría JSONB en el SQL canónico
 
@@ -152,7 +152,7 @@ jsonb_typeof(valor_nuevo) NOT IN ('object', 'array')
 
 **LEE:**
 
-«El cambio separa la auditoría en una fila por campo modificado. Los valores JSONB se restringen a escalares y se distingue entre un valor JSON null y un lado que no estaba presente. También se retiró un resultado JSONB genérico que no respondía a un requisito funcional.»
+«La auditoría se descompone en una fila por campo. Las restricciones rechazan objetos y arrays, y las banderas distinguen JSON null de un campo ausente.»
 
 #### 1:07–1:25 — Integración continua
 
@@ -162,7 +162,7 @@ jsonb_typeof(valor_nuevo) NOT IN ('object', 'array')
 
 **LEE:**
 
-«La validación automatizada se ejecutó sobre bases temporales de PostgreSQL 18.7. La ejecución 36 terminó correctamente: creó el esquema, ejecutó las pruebas de integridad, probó la migración positiva y comprobó que los escenarios rechazados no dejan cambios parciales.»
+«CI número 36, sobre PostgreSQL 18.7 y bases temporales, validó el esquema, la migración positiva y los rechazos sin cambios parciales.»
 
 #### 1:25–1:45 — Comprobación de la base activa
 
@@ -172,7 +172,7 @@ jsonb_typeof(valor_nuevo) NOT IN ('object', 'array')
 
 **LEE:**
 
-«La migración se ensayó también en una copia restaurada, pero no se aplicó a la base activa ni a la histórica. En la base de desarrollo se conservó el esquema anterior, con 24 tablas y 187 columnas. La tabla de auditoría estaba vacía en el origen; por eso la conservación de snapshots se comprobó con datos ficticios de prueba en CI.»
+«En pgAdmin mostramos sapo_db: conserva 24 tablas y 187 columnas. La migración no se aplicó a la base activa ni a la histórica; AUDITORIA estaba vacía en el origen y los snapshots se probaron con fixtures de CI.»
 
 ### 1:45–3:20 — Parte funcional para el Product Owner
 
@@ -184,7 +184,7 @@ jsonb_typeof(valor_nuevo) NOT IN ('object', 'array')
 
 **LEE:**
 
-«En la parte de usuario, identificamos 28 vistas necesarias para el producto y modelamos 14, exactamente la mitad. Esto nos permite definir cómo se organizará el sistema antes de construir las pantallas.»
+«Identificamos 28 vistas del producto y modelamos 14, exactamente el 50 %. Así definimos la organización de las pantallas antes de construirlas.»
 
 #### 2:02–2:18 — Navegación, roles y validaciones
 
@@ -194,7 +194,7 @@ jsonb_typeof(valor_nuevo) NOT IN ('object', 'array')
 
 **LEE:**
 
-«Para esas vistas documentamos la navegación, los campos, las acciones y sus validaciones. También definimos una propuesta de permisos para los perfiles de administrador y agente, que se confirmará cuando implementemos el control de acceso.»
+«Documentamos la navegación, los campos, las acciones y las validaciones. También propusimos permisos para administrador y agente, que se confirmarán al implementar el control de acceso.»
 
 #### 2:18–2:52 — Wireframes
 
@@ -210,7 +210,7 @@ No intentes recorrer los 14 wireframes uno a uno; mantén cada vista representat
 
 **LEE:**
 
-«Los wireframes muestran cómo se organizará la experiencia: acceso, consulta y ficha de incidencias, relación de personas y vistas de resultados. Revisamos su alineación y ajustamos detalles de búsqueda, asociación y presentación de resultados. Son prototipos de baja fidelidad: todavía no son pantallas funcionales.»
+«Los wireframes representan el acceso, la consulta y ficha de incidencias, la relación de personas y los resultados. Revisamos su alineación y ajustamos búsqueda y asociación. Son prototipos de baja fidelidad, no pantallas funcionales.»
 
 #### 2:52–3:20 — Salidas de informes y estadística
 
@@ -220,7 +220,7 @@ No intentes recorrer los 14 wireframes uno a uno; mantén cada vista representat
 
 **LEE:**
 
-«También definimos dos informes y una estadística. Especificamos los filtros, las columnas, los totales y las agrupaciones. El detalle del segundo informe permite consultar las personas vinculadas y el seguimiento sin contar dos veces una misma incidencia. Estos diseños servirán de referencia para su implementación posterior.»
+«Definimos dos informes y una estadística con filtros, columnas, totales y agrupaciones. El segundo informe muestra las personas vinculadas y su seguimiento sin duplicar el recuento de incidencias. Son diseños para la implementación posterior.»
 
 ### 3:20–4:05 — Historias, esfuerzo y avance global
 
@@ -234,9 +234,9 @@ No intentes recorrer los 14 wireframes uno a uno; mantén cada vista representat
 
 **LEE:**
 
-«Las dos historias comprometidas, SAPO-031 y SAPO-032, tienen sus criterios internos satisfechos y las evidencias enlazadas. La estimación conjunta es de 18 horas; hasta el 18 de diciembre constan al menos 14 horas aproximadas, diferenciadas del tiempo estimado y sin inventar un reparto de las sesiones conjuntas.
+«SAPO-031 y SAPO-032 tienen sus criterios internos satisfechos y evidencias enlazadas. La estimación es de 18 horas y hasta el 18 de diciembre constan al menos 14 horas aproximadas, diferenciadas del tiempo estimado.
 
-En el Product Backlog figuran cerradas siete de las 32 historias, un 21,9 por ciento por recuento simple. Es una medida de historias cerradas, no del porcentaje de código ni de funcionalidad implementada.»
+En el Product Backlog figuran cerradas siete de 32 historias, un 21,9 por ciento por recuento simple. No representa código ni funcionalidad implementada.»
 
 ### 4:05–4:55 — Próxima iteración y cierre
 
@@ -249,7 +249,7 @@ En el Product Backlog figuran cerradas siete de las 32 historias, un 21,9 por ci
 
 **LEE:**
 
-«El siguiente incremento comienza el 20 de diciembre. Sprint 4 se centra en autenticación y permisos, el alta y consulta de personas e incidencias y su asociación, con una planificación de 16 horas. La automatización, los informes y la estadística quedan como candidatas de Sprint 5. Con esto termina el resumen del Sprint 3. Las evidencias y los diseños están disponibles en el repositorio.»
+«El siguiente incremento comienza el 20 de diciembre. Sprint 4 se centra en autenticación, permisos y un primer flujo de personas e incidencias, con 16 horas planificadas. La automatización, los informes y la estadística quedan como candidatas de Sprint 5. Con esto termina el resumen del Sprint 3.»
 
 ## 4. Comandos y SQL: resumen para copiar y pegar
 
