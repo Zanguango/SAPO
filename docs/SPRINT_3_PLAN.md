@@ -77,7 +77,7 @@ La dedicación estimada vigente es de 18 horas: 10 h para SAPO-031 (incluye T6) 
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
-| Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 tablas. **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
+| Martes 15/12 | 1 h 30 min | **#52 T1 (1 h):** contrastar el esquema SQL y el inventario de las 24 relaciones existentes en esa fecha (el esquema se amplió a 25 el 18/12 al incorporar AUDITORIA_CAMPO). **#52 T2 (30 min):** comenzar el inventario de atributos y claves. |
 | Miércoles 16/12 | 1 h 30 min | **#52 T2 (1 h 30 min):** revisar atributos, claves y dependencias funcionales de `TIPO_INCIDENTE`, `ESTADO_INCIDENTE` y `TRANSICION_ESTADO_INCIDENTE` (tablas 11–13). |
 | Jueves 17/12 | 1 h 30 min | **#52 T3 (1 h 30 min):** revisar 1FN y la atomicidad de los atributos; empezar el análisis específico de JSONB. |
 | Viernes 18/12 | 4 h 30 min | **#52 T3 (30 min):** terminar el análisis de 1FN/JSONB. **#52 T4 (1 h):** comenzar la revisión de 2FN y 3FN. **#52 T6 (2 h, adelantada):** ensayo local de la migración JSONB en copia restaurada y verificaciones posteriores. **#53 T1 (1 h, adelantada):** inventariar las vistas y fijar la selección del 50 % para modelado. |
