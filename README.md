@@ -100,4 +100,4 @@ El Sprint 3 se dedicó a diseño y normalización; no implementó CRUD ni nuevas
 
 El SQL canónico contiene 25 tablas/191 columnas; la base activa de desarrollo sapo_db conserva 24 tablas/187 columnas y no recibió la migración JSONB. La copia sapo_db_jsonb_prueba_20261218 fue migrada y verificada, pero no se ha promovido a base activa. La instancia histórica sapo_db_original_20261128 permanece sin modificar.
 
-El cierre global del Sprint 3 está previsto para el 28/12/2026 y la entrega de informe/vídeo para el 29/12/2026. El informe VIU debe integrar la planificación siguiente en página nueva, validación/DoD y avance global explicado; el vídeo no debe superar cinco minutos. La entrega incorporará además la declaración de uso de IA requerida por la guía VIU.
+El cierre global del Sprint 3 está previsto para el 28/12/2026 y la entrega de informe/vídeo para el 29/12/2026. El informe VIU debe integrar la planificación siguiente en página nueva, validación/DoD y avance global explicado; el vídeo no debe superar cinco minutos. La memoria final incorporará la declaración de uso de IA conforme a la guía VIU; no se añadirá por defecto a cada informe de sprint.
