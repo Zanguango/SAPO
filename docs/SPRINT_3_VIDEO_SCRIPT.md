@@ -1,13 +1,13 @@
 # Guion del vídeo de cierre — Sprint 3 — S.A.P.O.
 
 > **Estado: borrador de preparación a 18/12/2026.**  
-> Se grabará después de completar las actividades restantes del sprint. Duración objetivo: **4 min 50 s**; límite absoluto: **5 min**. No usarlo como evidencia de una actividad que todavía no se haya ejecutado.
+> La grabación y su enlace deben quedar preparados para la entrega del Informe 03 el 19/12/2026, si el vídeo se presenta en el mismo envío. Duración objetivo: **4 min 50 s**; límite absoluto: **5 min**. No usarlo como evidencia de una actividad que todavía no se haya ejecutado.
 
 ## Datos de la grabación
 
 | Campo | Valor |
 |---|---|
-| Iteración | Sprint 3 (15/12/2026–28/12/2026) |
+| Iteración | Sprint 3 (periodo inicialmente aprobado: 15/12/2026–28/12/2026; cierre anticipado revisado: 19/12/2026) |
 | Duración objetivo | 4 min 50 s |
 | Duración máxima | 5 min |
 | Repositorio | https://github.com/Zanguango/SAPO |
@@ -89,7 +89,7 @@ En el conjunto del Product Backlog figuran cerradas siete de las 32 historias, u
 
 **Locución:**
 
-«Como limitaciones, la migración JSONB no se ha aplicado a la base activa, los perfiles de usuario siguen siendo una propuesta de diseño y las interfaces están modeladas, no implementadas. La planificación de Sprint 4 deberá dimensionar la capacidad disponible y priorizar el circuito de personas e incidencias, la autenticación y permisos, la organización y los requisitos de automatización, informes y estadística.
+«Como limitaciones, la migración JSONB no se ha aplicado a la base activa, los perfiles de usuario siguen siendo una propuesta de diseño y las interfaces están modeladas, no implementadas. Sprint 4 comienza el 20/12/2026 con una propuesta de 16 h centrada en autenticación/permisos y un primer flujo funcional de personas e incidencias. La automatización, organización, informes y estadística se dejan como candidatas de Sprint 5.
 
 Con esto concluye el resumen del Sprint 3. El repositorio conserva las evidencias técnicas, los diseños y el seguimiento de la iteración.»
 
