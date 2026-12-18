@@ -58,7 +58,7 @@ Este documento es la lista de control operativa que se utilizará en los Sprints
 - [ ] Explicación de cómo se validó el incremento y cómo se verificó la Definition of Done (DoD).
 - [ ] Artefactos de diseño creados/actualizados en el sprint, o indicación expresa de que no se generaron artefactos nuevos y referencia a los artefactos previos reutilizados.
 - [ ] La planificación detallada del siguiente sprint forma parte del mismo PDF y comienza en una página nueva.
-- [ ] Si se ha utilizado IA en el trabajo evaluable, incluir la declaración exigida por la guía VIU: herramienta/modelo y versión, tareas o fases en las que intervino, tipo de datos aportados, revisión crítica/correcciones realizadas y responsabilidad del estudiante; completar la identificación, fecha y firma requeridas.
+- [ ] No se exige incorporar una declaración de IA en cada informe de sprint. Preparar una declaración proporcionada para la memoria final, siguiendo la guía VIU e indicando el uso como apoyo, las tareas generales en las que intervino, la revisión del estudiante y la naturaleza de los datos utilizados.
 
 ### Vídeo de cierre
 
