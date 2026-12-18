@@ -21,7 +21,7 @@ Para cada relación se documentan:
 - análisis de 1FN, 2FN y 3FN;
 - excepciones, supuestos o decisiones que deban justificarse.
 
-La presencia de una PK, FK, índice o restricción no demuestra por sí sola el cumplimiento de las formas normales. Por ello, la revisión distingue claves candidatas globales, unicidades parciales limitadas a subconjuntos y claves temporales derivadas de restricciones EXCLUDE. La revisión cruzada de las 25 fichas con el DDL y sus dependencias se completó el 18/12/2026. Las conclusiones se mantienen sujetas a revisión si la implementación introduce nuevas reglas de dominio o modifica el esquema.
+La presencia de una PK, FK, índice o restricción no demuestra por sí sola el cumplimiento de las formas normales. Por ello, la revisión distingue claves candidatas globales, unicidades parciales limitadas a subconjuntos y claves temporales derivadas de restricciones EXCLUDE. La revisión cruzada final de las 25 fichas con el DDL y sus dependencias se completó el 18/12/2026. El inventario indica el mismo estado de revisión para las 25 relaciones. Las conclusiones se mantienen sujetas a revisión si la implementación introduce nuevas reglas de dominio o modifica el esquema.
 
 ## 2. Inventario contrastado de las 25 relaciones
 
@@ -29,31 +29,31 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 25 sentencias 
 
 | Nº | Área | Relación | Revisión de atributos y claves |
 |---:|---|---|---|
-| 1 | Organización, unidades y acceso | `ORGANIZACION` | Ficha revisada |
-| 2 | Organización, unidades y acceso | `UNIDAD_ORGANIZATIVA` | Análisis inicial documentado |
-| 3 | Organización, unidades y acceso | `PERFIL` | Análisis inicial documentado |
-| 4 | Organización, unidades y acceso | `USUARIO` | Análisis inicial documentado |
-| 5 | Organización, unidades y acceso | `HISTORIAL_PERTENENCIA_ORGANIZATIVA` | Análisis inicial documentado |
-| 6 | Organización, unidades y acceso | `HISTORIAL_UNIDAD_USUARIO` | Análisis inicial documentado |
-| 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Análisis inicial documentado |
-| 8 | Personas y antecedentes | `PERSONA` | Análisis inicial documentado |
-| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Análisis inicial documentado |
-| 10 | Personas y antecedentes | `ANTECEDENTE` | Análisis inicial documentado |
-| 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Análisis inicial documentado |
-| 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Análisis inicial documentado |
-| 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Análisis inicial documentado |
-| 14 | Incidentes y catálogos | `UBICACION` | Análisis inicial documentado |
-| 15 | Incidentes y catálogos | `INCIDENTE` | Análisis inicial documentado |
-| 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Análisis inicial documentado |
-| 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Análisis inicial documentado |
-| 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Análisis inicial documentado |
-| 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Análisis inicial documentado |
-| 20 | Operación y trazabilidad | `AUDITORIA` | Ficha revisada |
-| 21 | Operación y trazabilidad | `AUDITORIA_CAMPO` | Revisión inicial completada |
-| 22 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Revisión inicial completada |
-| 23 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Análisis inicial documentado |
-| 24 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Análisis inicial documentado |
-| 25 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Análisis inicial documentado |
+| 1 | Organización, unidades y acceso | `ORGANIZACION` | Revisión cruzada completada |
+| 2 | Organización, unidades y acceso | `UNIDAD_ORGANIZATIVA` | Revisión cruzada completada |
+| 3 | Organización, unidades y acceso | `PERFIL` | Revisión cruzada completada |
+| 4 | Organización, unidades y acceso | `USUARIO` | Revisión cruzada completada |
+| 5 | Organización, unidades y acceso | `HISTORIAL_PERTENENCIA_ORGANIZATIVA` | Revisión cruzada completada |
+| 6 | Organización, unidades y acceso | `HISTORIAL_UNIDAD_USUARIO` | Revisión cruzada completada |
+| 7 | Organización, unidades y acceso | `HISTORIAL_PERFIL_USUARIO` | Revisión cruzada completada |
+| 8 | Personas y antecedentes | `PERSONA` | Revisión cruzada completada |
+| 9 | Personas y antecedentes | `TIPO_ANTECEDENTE` | Revisión cruzada completada |
+| 10 | Personas y antecedentes | `ANTECEDENTE` | Revisión cruzada completada |
+| 11 | Incidentes y catálogos | `TIPO_INCIDENTE` | Revisión cruzada completada |
+| 12 | Incidentes y catálogos | `ESTADO_INCIDENTE` | Revisión cruzada completada |
+| 13 | Incidentes y catálogos | `TRANSICION_ESTADO_INCIDENTE` | Revisión cruzada completada |
+| 14 | Incidentes y catálogos | `UBICACION` | Revisión cruzada completada |
+| 15 | Incidentes y catálogos | `INCIDENTE` | Revisión cruzada completada |
+| 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Revisión cruzada completada |
+| 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Revisión cruzada completada |
+| 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Revisión cruzada completada |
+| 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Revisión cruzada completada |
+| 20 | Operación y trazabilidad | `AUDITORIA` | Revisión cruzada completada |
+| 21 | Operación y trazabilidad | `AUDITORIA_CAMPO` | Revisión cruzada completada |
+| 22 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Revisión cruzada completada |
+| 23 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Revisión cruzada completada |
+| 24 | Procesos y alertas técnicas | `ACTUACION_ALERTA` | Revisión cruzada completada |
+| 25 | Procesos y alertas técnicas | `CONFIGURACION_UMBRAL` | Revisión cruzada completada |
 
 ## 3. Atributos, claves y dependencias funcionales por relación
 
@@ -106,7 +106,7 @@ Esta sección registra las columnas y claves que aparecen en el SQL canónico. L
 - `id_unidad → id_organizacion, nombre, descripcion, activo, fecha_creacion`.
 - `(id_organizacion, nombre) → id_unidad, descripcion, activo, fecha_creacion`.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos contienen valores escalares; cada fila describe una unidad organizativa y referencia una sola organización.
 - **2FN:** la PK `id_unidad` es simple. Respecto a la clave candidata alternativa compuesta `(id_organizacion, nombre)`, los atributos propios de la unidad (`descripcion`, `activo` y `fecha_creacion`) describen la unidad concreta, no dependen únicamente de la organización ni únicamente del nombre. El DDL permite varias unidades por organización y repetir nombres en organizaciones distintas; no se observa una dependencia parcial.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. La descripción de la organización no se almacena en esta tabla, sino que se obtiene mediante `id_organizacion`. Tanto la PK como la clave alternativa compuesta determinan los atributos restantes.
@@ -131,7 +131,7 @@ Esta sección registra las columnas y claves que aparecen en el SQL canónico. L
 - `id_perfil → codigo, descripcion, protegido, activo`.
 - `codigo → id_perfil, descripcion, protegido, activo`.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos son escalares; el código y la descripción son campos de texto individuales y los indicadores son booleanos.
 - **2FN:** la PK `id_perfil` y la clave candidata alternativa `codigo` son simples, por lo que no se identifican dependencias parciales.
 - **3FN:** las dependencias funcionales identificadas parten de claves candidatas. El DDL no establece que un atributo no clave (descripción, protección o actividad) determine otro atributo no clave.
@@ -165,7 +165,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `LOWER(BTRIM(username)) → id_usuario` y, por transitividad, los demás atributos de la fila.
 - `LOWER(BTRIM(email)) → id_usuario` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** los atributos se almacenan como valores individuales: identificadores, nombre de usuario, correo, hash de contraseña, contadores, marcas temporales e indicadores. No se definen colecciones ni listas dentro de una columna.
 - **2FN:** la PK `id_usuario` y las dos claves candidatas funcionales (`LOWER(BTRIM(username))` y `LOWER(BTRIM(email))`) son simples. No se identifica una clave candidata compuesta ni dependencias parciales.
 - **3FN:** cada una de las claves candidatas identificadas determina el resto de los atributos del usuario. No se deriva del DDL que un atributo no clave como `intentos_fallidos`, `auth_version` o `activo` determine otro atributo no clave. Los índices expresionales se consideran sobre los valores normalizados y no alteran esta conclusión.
@@ -190,7 +190,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_historial → id_usuario, id_organizacion, fecha_inicio, fecha_fin`.
 - `(id_usuario, fecha_inicio) → id_historial, id_organizacion, fecha_fin`, bajo las reglas temporales del SQL.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los campos son valores escalares; las fechas se almacenan como instantes y no como listas o grupos repetidos.
 - **2FN:** tomando la clave candidata compuesta `(id_usuario, fecha_inicio)`, la organización y la fecha de fin describen el periodo completo. No se aprecia que `id_organizacion` dependa solo del usuario, porque el historial permite que un usuario tenga pertenencias en organizaciones distintas en periodos diferentes. Tampoco `fecha_fin` depende solo del instante de inicio.
 - **3FN:** no se identifica un atributo no clave que determine otro atributo no clave. La organización se referencia por FK y no se duplica su nombre u otros datos descriptivos en el historial.
@@ -217,7 +217,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_historial_unidad → id_historial, id_unidad, fecha_inicio, fecha_fin`.
 - `(id_historial, fecha_inicio) → id_historial_unidad, id_unidad, fecha_fin`, bajo la exclusión temporal.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** los cinco atributos son escalares y cada fila representa una adscripción a una unidad durante un intervalo.
 - **2FN:** con la clave candidata compuesta `(id_historial, fecha_inicio)`, `id_unidad` y `fecha_fin` dependen del periodo concreto. No se aprecia que la unidad dependa solo de `id_historial`, ya que una pertenencia puede comprender sucesivas adscripciones a unidades; tampoco que la fecha fin dependa solo de la fecha de inicio.
 - **3FN:** la tabla no almacena datos descriptivos de la unidad ni de la pertenencia organizativa. Los identifica mediante sus claves foráneas, evitando repetir en esta relación la organización, el usuario o el nombre de la unidad.
@@ -244,7 +244,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_historial_perfil → id_usuario, id_perfil, fecha_inicio, fecha_fin`.
 - `(id_usuario, id_perfil, fecha_inicio) → id_historial_perfil, fecha_fin`, bajo la exclusión temporal.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos son escalares; cada fila describe una asignación de un perfil a un usuario durante un intervalo.
 - **2FN:** la fecha final depende de la asignación concreta, identificada por usuario, perfil y fecha de inicio. No depende únicamente del usuario ni únicamente del perfil, ya que cada uno puede aparecer en múltiples periodos.
 - **3FN:** no se almacenan aquí el código o la descripción del perfil ni los datos del usuario. Estos datos se obtienen mediante las claves foráneas, por lo que no se identifica una dependencia transitiva almacenada dentro de la tabla.
@@ -278,7 +278,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_persona → dni, nombre, apellidos, fecha_nacimiento, telefono, email, domicilio, observaciones, activo, fecha_creacion, fecha_modificacion`.
 - `UPPER(BTRIM(dni)) → id_persona` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada columna almacena un único valor de su dominio. El modelo no define listas ni grupos repetidos para teléfonos, correos o domicilios; se revisará en la validación final que el uso funcional mantenga ese criterio y no se introduzcan varios valores concatenados en un campo.
 - **2FN:** la PK es simple y no hay dependencia parcial respecto a una clave compuesta.
 - **3FN:** con las dependencias derivables del SQL, los atributos descriptivos dependen de la persona identificada y no se observa un atributo no clave que determine a otro atributo no clave. El DNI normalizado actúa como identificador alternativo de la misma fila, no como atributo descriptivo intermedio.
@@ -306,7 +306,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_tipo_antecedente → nombre, descripcion, activo, fecha_creacion`.
 - `LOWER(BTRIM(nombre)) → id_tipo_antecedente` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada fila representa un tipo de antecedente y sus columnas contienen valores escalares; no se definen colecciones ni atributos multivaluados.
 - **2FN:** la PK es simple, por lo que no se producen dependencias parciales respecto a una clave compuesta.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. El nombre normalizado identifica el tipo completo y la descripción corresponde a ese tipo, no a otra entidad.
@@ -337,7 +337,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_antecedente → id_persona, id_tipo_antecedente, descripcion, estado, fecha_registro, fecha_modificacion, activo`.
 - No se puede afirmar a partir del SQL que `(id_persona, id_tipo_antecedente)` sea una clave: no existe una restricción que impida repetir ese par.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada atributo almacena un valor por fila. La descripción es un texto narrativo único del antecedente; no se define como una lista de elementos ni como un conjunto de antecedentes.
 - **2FN:** la PK es simple y no se observan dependencias parciales.
 - **3FN:** no aparece una dependencia entre atributos no clave. La descripción y el estado pertenecen al antecedente concreto; los datos personales y la descripción del tipo se mantienen en sus tablas y se referencian mediante FK, evitando duplicarlos aquí.
@@ -365,7 +365,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_tipo_incidente → nombre, descripcion, activo, fecha_creacion`.
 - `LOWER(BTRIM(nombre)) → id_tipo_incidente` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada columna almacena un único valor escalar. La descripción es un campo de texto de un tipo de incidente y no se define como una colección de valores.
 - **2FN:** la PK es simple, por lo que no existen dependencias parciales respecto a una clave primaria compuesta.
 - **3FN:** el identificador y el nombre normalizado identifican el tipo de incidente completo. No se observa una dependencia entre atributos no clave; la descripción, la marca de actividad y la fecha de creación corresponden al tipo identificado.
@@ -395,7 +395,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_estado_incidente → codigo, descripcion, orden_visualizacion, protegido, es_terminal, activo`.
 - `codigo → id_estado_incidente` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos son escalares: código y descripción son valores de texto, el orden es entero y los indicadores son booleanos.
 - **2FN:** la PK y la clave candidata alternativa son simples. No hay una clave candidata compuesta que pueda originar dependencias parciales.
 - **3FN:** las dependencias funcionales identificadas parten de claves candidatas. No se deriva del SQL que `orden_visualizacion`, `protegido`, `es_terminal` o `activo` determinen otros atributos no clave. La descripción y los indicadores pertenecen al estado identificado por su código.
@@ -422,7 +422,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_transicion → id_estado_origen, id_estado_destino, activo`.
 - `(id_estado_origen, id_estado_destino) → id_transicion, activo`.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** los cuatro atributos son escalares. Cada fila representa una transición entre un único estado de origen y un único estado de destino, con un indicador de actividad.
 - **2FN:** tomando la clave candidata compuesta `(id_estado_origen, id_estado_destino)`, el atributo `activo` describe la transición concreta entre ambos estados. No se identifica una dependencia parcial de `activo` respecto al origen por separado o al destino por separado; el esquema permite que un mismo estado participe en varias transiciones.
 - **3FN:** no se almacenan en esta tabla los códigos, descripciones ni indicadores de los estados relacionados. Se conservan únicamente sus identificadores mediante las dos claves foráneas, evitando duplicar atributos descriptivos de `ESTADO_INCIDENTE`. No se aprecia una dependencia transitiva entre atributos no clave.
@@ -453,7 +453,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_ubicacion → nombre, descripcion, direccion_simulada, municipio, provincia, activo, fecha_creacion`.
 - `LOWER(BTRIM(nombre)) → id_ubicacion` y, por transitividad, los demás atributos de la fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada columna almacena un valor por fila. Nombre, descripción, dirección simulada, municipio y provincia son campos simples; el esquema no define listas de direcciones ni varios municipios/provincias dentro de una misma columna.
 - **2FN:** la PK y la clave candidata funcional alternativa se basan en un único identificador o expresión de nombre; no se identifica una clave candidata compuesta con dependencias parciales.
 - **3FN:** no se deriva del SQL una dependencia entre atributos descriptivos no clave. Municipio y provincia se almacenan como datos de la ubicación, pero el DDL no establece una regla funcional por la que uno determine al otro. La tabla que referencia la ubicación conserva solo `id_ubicacion`, sin duplicar esos datos.
@@ -488,7 +488,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_incidente → id_organizacion, id_tipo_incidente, id_estado_incidente, id_ubicacion, titulo, descripcion, fecha_incidente, activo, fecha_creacion, fecha_modificacion`.
 - No se puede afirmar a partir del SQL que el título, la fecha del incidente o alguna combinación de FK identifique de forma única una incidencia.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** los atributos almacenan valores escalares. Las relaciones con organización, tipo, estado y ubicación se representan mediante identificadores; título y descripción se guardan como campos de texto y no como colecciones de valores.
 - **2FN:** la única clave candidata identificada es la PK simple `id_incidente`; no puede haber dependencias parciales respecto a una clave compuesta.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos descriptivos de la organización, el tipo, el estado y la ubicación no se copian en INCIDENTE, sino que se obtienen mediante las FK. Con las dependencias derivables del DDL, los atributos restantes dependen de la clave del incidente.
@@ -520,7 +520,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_vinculacion → id_persona, id_incidente, tipo_vinculacion, descripcion, activo, fecha_creacion, fecha_modificacion`.
 - El índice parcial no permite afirmar sin condición que `(id_persona, id_incidente, tipo_vinculacion)` determine el resto de atributos en toda la tabla; esa unicidad solo está garantizada para las filas con `activo = TRUE`.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada fila representa una vinculación concreta entre una persona y un incidente. Los identificadores, el código de tipo, la descripción y las marcas temporales se almacenan como valores individuales; el CHECK limita el tipo a uno de los códigos previstos.
 - **2FN:** la clave candidata global identificada, `id_vinculacion`, es simple, por lo que no se aprecian dependencias parciales. El índice compuesto parcial no se trata como clave candidata de toda la relación y, por tanto, no se usa para afirmar una dependencia funcional global.
 - **3FN:** no se identifica una dependencia entre atributos no clave. Los datos personales y los datos propios del incidente no se duplican en esta relación, sino que se recuperan mediante `id_persona` e `id_incidente`. La descripción corresponde a la vinculación concreta.
@@ -553,7 +553,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_asignacion → id_incidente, id_usuario, id_unidad, fecha_inicio, fecha_fin, activo, observaciones`.
 - Las parejas incidente-usuario e incidente-unidad son únicas únicamente dentro de sus respectivos subconjuntos de asignaciones activas. No se puede afirmar esa dependencia para el histórico completo.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos contienen valores individuales. Las dos columnas de destinatario no forman una lista: el CHECK exige que exactamente una de ellas tenga valor en cada fila.
 - **2FN:** la única clave candidata global identificada, `id_asignacion`, es simple. Las restricciones compuestas parciales no se toman como claves alternativas globales, por lo que no se derivan de ellas dependencias parciales para toda la tabla.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos del incidente, usuario y unidad no se duplican; la asignación conserva sus identificadores y los atributos propios del periodo y de su retirada.
@@ -587,7 +587,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_documento → id_incidente, id_persona, id_antecedente, nombre, tipo_documento, descripcion, referencia_simulada, activo, fecha_creacion`.
 - No se puede afirmar que el destino, el nombre o la referencia simulada identifiquen de forma única un documento, ya que el DDL no establece esa unicidad.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada documento se representa en una fila. Los campos descriptivos y la referencia simulada almacenan valores individuales. El CHECK impide registrar más de un destino en la misma fila y también impide que el documento quede sin destino.
 - **2FN:** la PK es simple y no se identifican claves candidatas compuestas; no hay dependencias parciales.
 - **3FN:** no se identifica una dependencia entre atributos no clave. Los datos del incidente, persona o antecedente no se duplican en el documento; se conserva una sola FK de destino según el tipo de asociación.
@@ -621,7 +621,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_aviso → id_incidente, id_usuario_gestion, origen, clave_deduplicacion, estado, descripcion, fecha_creacion, fecha_gestion, activo`.
 - En el subconjunto de avisos automáticos, `clave_deduplicacion` identifica un aviso y determina sus demás atributos. Esta dependencia está condicionada a que la clave no sea NULL y no se extiende a los avisos manuales.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos contienen valores individuales. Los códigos de origen y estado son escalares y están limitados por CHECK; las fechas se almacenan como marcas temporales y la descripción es un único texto.
 - **2FN:** la clave candidata global identificada, `id_aviso`, es simple. La clave de deduplicación es un identificador alternativo condicionado al subconjunto automático, no una clave candidata de la relación completa.
 - **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia o ausencia de responsable y fecha de gestión, pero no hacen que el valor concreto de un usuario o de una fecha quede determinado por el estado. Los datos descriptivos del incidente y del usuario se obtienen mediante las FK.
@@ -653,7 +653,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_auditoria → id_usuario, id_organizacion_contexto, origen, entidad, id_registro, accion, detalle, fecha_evento`.
 - Las restricciones CHECK relacionan la nulabilidad de `id_usuario` con `origen`, y la de `entidad` con `id_registro`; no hacen que esos atributos identifiquen de forma única una fila.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos de la cabecera de auditoría son valores escalares. Los campos modificados ya no se almacenan como dos objetos JSON en la cabecera: se representan en `AUDITORIA_CAMPO`, con una fila por campo y valores JSONB limitados a escalares (cadena, número, booleano o JSON null).
 - **2FN:** la única clave candidata identificada es la PK simple `id_auditoria`; no se aprecian dependencias parciales respecto a una clave compuesta.
 - **3FN:** con las dependencias derivables del DDL, no se identifica una dependencia funcional entre atributos no clave que determine otros atributos descriptivos. Los datos del usuario y de la organización se mantienen referenciados por FK, sin duplicar sus descripciones en el evento.
@@ -683,7 +683,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_auditoria_campo → id_auditoria, nombre_campo, anterior_presente, valor_anterior, nuevo_presente, valor_nuevo`.
 - `(id_auditoria, nombre_campo) → anterior_presente, valor_anterior, nuevo_presente, valor_nuevo`.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada fila representa el cambio de un solo campo. `nombre_campo` es un único nombre, los indicadores son booleanos y los dos valores JSONB están restringidos a valores escalares (cadena, número, booleano o JSON null); no se admiten objetos ni arrays. Los indicadores permiten distinguir JSON null (valor presente) de un lado ausente (SQL NULL).
 - **2FN:** la PK es simple. En la clave candidata alternativa compuesta `(id_auditoria, nombre_campo)`, los valores anterior/nuevo y sus indicadores describen el cambio de ese campo dentro de ese evento; no dependen solo de la cabecera del evento ni solo del nombre de campo.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos generales del evento se mantienen en `AUDITORIA`; esta relación hija almacena solo el campo modificado y sus valores.
@@ -715,7 +715,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_ejecucion → codigo_proceso, identificador_ejecucion, estado, numero_intento, fecha_inicio, fecha_fin, detalle_error`.
 - `(codigo_proceso, identificador_ejecucion)` identifica de forma única las filas que tienen identificador no nulo; esta dependencia se limita a ese subconjunto y no se extiende a todas las ejecuciones.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos son escalares: código, identificador, estado, número de intento, marcas temporales y detalle de error. Se ha retirado `resultado JSONB` porque no existía un requisito funcional que definiera su estructura o justificara conservarlo.
 - **2FN:** la única clave candidata global identificada es la PK simple `id_ejecucion`. La pareja de idempotencia es una unicidad condicionada y no se toma como clave candidata de la relación completa.
 - **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia de fecha final y detalle de error, pero no determinan los valores concretos de esas columnas para las distintas ejecuciones.
@@ -755,7 +755,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_alerta → id_usuario_responsable, id_alerta_anterior, codigo, origen, recurso, severidad, estado, descripcion, observacion_final, numero_ocurrencias, primera_ocurrencia, ultima_ocurrencia, fecha_resolucion, fecha_cierre`.
 - `(codigo, origen, COALESCE(recurso, ''))` determina una fila únicamente para las alertas cuyo estado es `NUEVA` o `EN_REVISION`. No se extiende al conjunto completo de alertas históricas.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** cada columna almacena un valor individual: códigos, nivel de severidad, estado, contador, textos y fechas. No se definen colecciones ni atributos JSON en esta relación.
 - **2FN:** la clave candidata global identificada, `id_alerta`, es simple. La expresión compuesta del índice parcial solo es única dentro del subconjunto abierto y no se usa como clave candidata de toda la relación.
 - **3FN:** no se identifica una dependencia funcional global entre atributos no clave. El estado condiciona la obligatoriedad y cronología de determinadas fechas y de la observación final, pero no determina los valores concretos de esas fechas ni de los demás atributos. Los datos del usuario responsable y de la alerta anterior se referencian mediante FK, sin duplicar sus datos descriptivos.
@@ -784,7 +784,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `id_actuacion → id_alerta, id_usuario, tipo_actuacion, descripcion, fecha_actuacion`.
 - Ni la alerta y fecha, ni el usuario, tipo o descripción identifican de forma única una actuación conforme al DDL.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los atributos contienen valores individuales. El tipo es un código de un catálogo cerrado mediante CHECK y la descripción es un único texto obligatorio y no vacío.
 - **2FN:** la única clave candidata identificada es la PK simple `id_actuacion`; no se aprecian dependencias parciales respecto a una clave compuesta.
 - **3FN:** no se identifica una dependencia funcional entre atributos no clave. La descripción, tipo y fecha describen la actuación; los datos de la alerta y del usuario se obtienen mediante sus FK y no se duplican en la tabla.
@@ -818,7 +818,7 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 - `(LOWER(BTRIM(codigo)), version) → valor, severidad, condicion, motivo, fecha_efectiva, vigente`, además de identificar el propio código y versión.
 - El código normalizado por sí solo no determina todos los atributos de la relación porque puede tener varias versiones históricas. Solo identifica una fila dentro del subconjunto vigente gracias al índice parcial.
 
-**Justificación inicial:**
+**Justificación de formas normales:**
 - **1FN:** todos los campos son valores individuales: identificadores, código, número de versión, valor numérico, severidad, condición textual, motivo, fecha y estado de vigencia. El esquema no almacena la condición como una lista ni como un documento JSON.
 - **2FN:** con la clave candidata compuesta código normalizado-versión, los atributos de configuración describen la versión concreta. No se identifica una dependencia parcial de los atributos descriptivos respecto al código por sí solo, porque un código puede tener varias versiones; tampoco la versión numérica aislada identifica una configuración.
 - **3FN:** no se deriva del SQL una dependencia funcional entre atributos no clave. Severidad, valor, condición, motivo y fecha efectiva pertenecen a la versión identificada por código y versión; el modelo conserva cada versión como fila independiente, sin sobrescribir el contenido histórico.
