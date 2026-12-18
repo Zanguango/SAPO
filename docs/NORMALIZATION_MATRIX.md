@@ -877,7 +877,7 @@ Tras aplicar la migración de diseño al SQL canónico, se ha repetido la compro
 - Los datos descriptivos de entidades relacionadas se mantienen en sus tablas y se referencian mediante FK, en vez de repetirse en las relaciones dependientes.
 - En `AUDITORIA_CAMPO`, la cabecera permanece en `AUDITORIA` y el detalle se separa por campo; no se duplican atributos de la cabecera dentro de la relación hija.
 
-Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada del esquema, la batería de integridad, la migración positiva/negativa y los diagnósticos de solo lectura ha finalizado correctamente en [GitHub Actions #35](https://github.com/Zanguango/SAPO/actions/runs/50314317319). La evidencia que falta para SAPO-031 es el ensayo de la migración sobre una copia restaurada de la base local, sin modificar sapo_db.
+Estas conclusiones se basan en el SQL canónico y las reglas de dominio documentadas. Deben revisarse si la implementación introduce nuevas dependencias o requisitos. La validación automatizada del esquema, la batería de integridad, la migración positiva/negativa y los diagnósticos de solo lectura ha finalizado correctamente en [GitHub Actions #36](https://github.com/Zanguango/SAPO/actions/runs/50314667182). La evidencia que falta para SAPO-031 es el ensayo de la migración sobre una copia restaurada de la base local, sin modificar sapo_db.
 ## 5. Tratamiento de JSONB tras la normalización
 
 El SQL canónico ya no almacena snapshots JSONB compuestos en `AUDITORIA` ni un resultado JSONB de estructura abierta en `EJECUCION_PROCESO`.
@@ -903,7 +903,7 @@ La migración `database/migrations/20261218_normalizar_jsonb_auditoria.sql`:
 2. comprueba que existe el esquema de origen esperado;
 3. aborta si detecta objetos/arrays anidados o claves vacías en snapshots;
 4. aborta si encuentra algún `EJECUCION_PROCESO.resultado` no nulo;
-5. traslada todas las claves de snapshots a `AUDITORIA_CAMPO` y comprueba el número de líneas generadas;
+5. traslada todas las claves de snapshots a `AUDITORIA_CAMPO`, comprueba el número de líneas y compara exactamente cada indicador de presencia y cada valor anterior/nuevo con el snapshot de origen;
 6. solo entonces elimina las columnas antiguas y crea la protección de inmutabilidad.
 
 La migración es transaccional: cualquier error provoca rollback del DDL y de las inserciones. No se ha ejecutado sobre `sapo_db` ni sobre la instancia histórica. Las pruebas de migración se realizan en bases temporales de CI con una fixture antigua y casos positivos y negativos. Si aparecen datos no trasladables, deben exportarse y revisarse; no se fuerzan ni se descartan.
@@ -915,4 +915,4 @@ La migración es transaccional: cualquier error provoca rollback del DDL y de la
 
 ---
 
-**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. GitHub Actions #35 ha validado el esquema, la batería principal y los casos positivos/negativos de migración. Solo queda probar la migración en una copia restaurada con los datos locales; sapo_db y la instancia histórica siguen sin cambios.
+**Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los campos JSONB de AUDITORIA_CAMPO están limitados a escalares; EJECUCION_PROCESO ya no contiene resultado JSONB. El SQL canónico y la migración están versionados. GitHub Actions #36 ha validado el esquema, la batería principal y los casos positivos/negativos de migración. Solo queda probar la migración en una copia restaurada con los datos locales; sapo_db y la instancia histórica siguen sin cambios.
