@@ -16,7 +16,7 @@ La base utiliza claves primarias, claves foráneas, restricciones, índices y me
 
 ## 2. Estructura general
 
-La estructura implementada en el script de referencia contiene:
+La estructura implementada en el esquema SQL canónico actualizado el 18/12/2026 contiene:
 
 | Elemento | Cantidad |
 |---|---:|
@@ -24,6 +24,7 @@ La estructura implementada en el script de referencia contiene:
 | Claves foráneas | 32 |
 | Índices | 38 |
 | Triggers | 49 |
+| Restricciones CHECK | 53 |
 | Sentencias `CREATE OR REPLACE FUNCTION` | 41 |
 | Nombres de función distintos en el script | 37 |
 
