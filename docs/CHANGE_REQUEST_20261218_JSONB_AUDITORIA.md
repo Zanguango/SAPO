@@ -72,6 +72,9 @@ La función común de inmutabilidad se reutiliza; no se añade una función PL/p
 
 ## 6. Validación y límites de aplicación
 
+Procedimiento para el ensayo local: [Runbook de ensayo en copia restaurada](MIGRACION_NORMALIZACION_JSONB_COPIA.md).
+
+
 La validación prevista cubre:
 - creación limpia del esquema actualizado en PostgreSQL 18.7;
 - pruebas estructurales y de integridad;
