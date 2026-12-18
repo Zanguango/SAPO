@@ -2,8 +2,8 @@
 
 > **Estado: BORRADOR INTERNO, pendiente de aprobación docente y de confirmar la disponibilidad del responsable.**  
 > Esta propuesta sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog ni asigna formalmente las historias en GitHub Projects.  
-> **Periodo previsto:** 29/12/2026–11/01/2027.  
-> **Entrega del informe:** 12/01/2027.  
+> **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
+> **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
 > **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.
 
@@ -90,18 +90,18 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario de trabajo propuesto
 
-Se reservan ocho jornadas de aproximadamente dos horas. No se planifican sesiones el 01/01 (Año Nuevo), el 06/01 (Reyes), fines de semana ni se presupone disponibilidad fuera de estas jornadas.
+Se reservan ocho jornadas de aproximadamente dos horas. El Sprint comienza el domingo 20/12/2026; las sesiones previstas se realizan los días 21–24 y 28–31/12. No se planifican sesiones el 25/12 (Navidad), fines de semana ni el 01/01 (Año Nuevo).
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|
-| Martes 29/12/2026 | 2 h | T1 (1 h) y comienzo de #4 (1 h). |
-| Miércoles 30/12/2026 | 2 h | Completar #4 y comenzar #5. |
-| Jueves 31/12/2026 | 2 h | Completar #5 y comenzar #6. |
-| Lunes 04/01/2027 | 2 h | Completar #6 y realizar #7. |
-| Martes 05/01/2027 | 2 h | #12: alta de incidencia y validaciones. |
-| Jueves 07/01/2027 | 2 h | #13: asociación de personas a incidencias. |
-| Viernes 08/01/2027 | 2 h | #14 y comienzo de #16: listado, consulta y ficha. |
-| Lunes 11/01/2027 | 2 h | Terminar #16, T2/T3, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
+| Lunes 21/12/2026 | 2 h | T1 (1 h) y comienzo de #4 (1 h). |
+| Martes 22/12/2026 | 2 h | Completar #4 y comenzar #5. |
+| Miércoles 23/12/2026 | 2 h | Completar #5 y comenzar #6. |
+| Jueves 24/12/2026 | 2 h | Completar #6 e iniciar #7. |
+| Lunes 28/12/2026 | 2 h | Completar #7 y realizar #12: alta de incidencia. |
+| Martes 29/12/2026 | 2 h | #13: asociación de personas a incidencias. |
+| Miércoles 30/12/2026 | 2 h | #14 y comienzo de #16: listado, consulta y ficha. |
+| Jueves 31/12/2026 | 2 h | Terminar #16, T2/T3, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
 | **Total** | **16 h** | |
 
 La distribución diaria es orientativa; el worklog registrará lo efectivamente realizado, no lo que se había previsto. Si una historia no cumple todos sus criterios, no se marcará como completada y se revisará el alcance antes de comprometerla.
@@ -130,7 +130,7 @@ La distribución diaria es orientativa; el worklog registrará lo efectivamente 
 
 ## 9. Preparación de la revisión anticipada del 14/01/2027
 
-El incremento de Sprint 4 debe quedar disponible y estable para la revisión anticipada del 14/01. El informe de cierre de Sprint 4, previsto para el 12/01, documentará el resultado real, las historias terminadas, las pendientes y los problemas encontrados. Entre el 12 y el 14/01 no se presentarán como terminadas funcionalidades de Sprint 5 que todavía no estén implementadas.
+El incremento de Sprint 4 debe quedar disponible y estable para la revisión anticipada del 14/01. El informe de cierre de Sprint 4 se prevé para el 02/01/2027, al término de esta iteración. Documentará el resultado real, las historias terminadas, las pendientes y los problemas encontrados. La revisión anticipada del 14/01 tendrá lugar durante Sprint 5; no se presentarán como terminadas funcionalidades que todavía no estén implementadas.
 
 La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una razón para cerrar historias incompletas.
 
