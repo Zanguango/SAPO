@@ -263,4 +263,4 @@ La implementación posterior deberá incorporar pruebas unitarias/de consulta y 
 
 ---
 
-**Estado a 18/12/2026:** diseño de las salidas de ambos reportes y de la estadística documentado. Falta la revisión de consistencia y su contraste final con los criterios de aceptación antes de cerrar T4.
+**Estado a 18/12/2026:** diseño de las salidas de los dos reportes y la estadística documentado. La revisión cruzada T5 contrastó los filtros y campos con SAPO-020/021/022, las relaciones INCIDENTE–TIPO_INCIDENTE–ESTADO_INCIDENTE–PERSONA–VINCULACION_PERSONA_INCIDENTE–AVISO_SEGUIMIENTO y los límites de privacidad. Los conteos de incidencias se definen sobre identificadores distintos para evitar duplicaciones causadas por joins. Las consultas y las pruebas de resultados pertenecen a la fase de implementación; este documento especifica el diseño.
