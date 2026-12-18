@@ -51,7 +51,7 @@ La organización ficticia y los siete tipos de incidente existentes en los catá
 | T3 | Añadir pruebas unitarias/de integración del flujo comprometido, errores y permisos; documentar datos de prueba y ejecución reproducible. | 1,5 h |
 | | **Subtotal de tareas técnicas** | **4,5 h** |
 
-<text>**Esfuerzo total propuesto: 16 horas.**</text>
+**Esfuerzo total propuesto: 16 horas.**
 
 Las estimaciones son iniciales y deben revisarse si el primer contacto con el código o con la base activa revela una dependencia no prevista. Las pruebas básicas de cada historia forman parte de su aceptación; T3 cubre la comprobación transversal del flujo integrado, no sustituye las pruebas propias de cada historia.
 
