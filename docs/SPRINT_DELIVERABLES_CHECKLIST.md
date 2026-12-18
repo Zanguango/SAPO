@@ -1,6 +1,6 @@
 # Entregables mínimos de cada sprint — S.A.P.O. (47GIIN)
 
-**Revisión:** 14/12/2026  
+**Revisión:** 18/12/2026  
 **Fuentes:** documento del profesor «2026 12 03 Observaciones generales»; «Sobre la planificación y cierre de las iteraciones»; «Modelo de informe de avance» de VIU.
 
 Este documento es la lista de control operativa que se utilizará en los Sprints 3, 4 y 5. Distingue los requisitos expresos del profesor de las prácticas internas de trazabilidad de S.A.P.O.
@@ -58,6 +58,7 @@ Este documento es la lista de control operativa que se utilizará en los Sprints
 - [ ] Explicación de cómo se validó el incremento y cómo se verificó la Definition of Done (DoD).
 - [ ] Artefactos de diseño creados/actualizados en el sprint, o indicación expresa de que no se generaron artefactos nuevos y referencia a los artefactos previos reutilizados.
 - [ ] La planificación detallada del siguiente sprint forma parte del mismo PDF y comienza en una página nueva.
+- [ ] Si se ha utilizado IA en el trabajo evaluable, incluir la declaración exigida por la guía VIU: herramienta/modelo y versión, tareas o fases en las que intervino, tipo de datos aportados, revisión crítica/correcciones realizadas y responsabilidad del estudiante; completar la identificación, fecha y firma requeridas.
 
 ### Vídeo de cierre
 
@@ -111,6 +112,7 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - «2026 12 03 Observaciones generales», Dr. Horacio Daniel Kuna, 03/12/2026.
 - «Sobre la planificación y cierre de las iteraciones», VIU.
 - «Modelo de informe de avance», VIU.
+- «Guía IA para alumnos», VIU.
 - Aplicación y directrices de continuidad en [PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
 **Criterio de aplicación:** las casillas de las secciones 1 y 3 reflejan lo que la documentación académica exige. Los registros Markdown y el guion técnico son prácticas internas de S.A.P.O. para mejorar la trazabilidad; no se presentan como formatos obligatorios impuestos por la Universidad.
