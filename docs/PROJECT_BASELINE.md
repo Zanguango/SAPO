@@ -140,9 +140,9 @@ Las cargas iniciales deben:
 
 ### Control de cambios — normalización de auditoría (18/12/2026)
 
-La modificación del esquema aprobada por el responsable del proyecto queda documentada en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. Se añade AUDITORIA_CAMPO, se retiran los snapshots compuestos de AUDITORIA y EJECUCION_PROCESO.resultado. El SQL canónico y la migración versionada están preparados, pero la aplicación a la base activa sigue condicionada a la validación de CI y a una prueba en una copia restaurada. La aprobación del responsable del proyecto no equivale a aprobación docente.
+La modificación del esquema aprobada por el responsable del proyecto queda documentada en CHANGE_REQUEST_20261218_JSONB_AUDITORIA.md. Se añade AUDITORIA_CAMPO, se retiran los snapshots compuestos de AUDITORIA y EJECUCION_PROCESO.resultado. A 18/12/2026, la creación limpia del esquema y la migración positiva/negativa han superado CI #36, y la migración se ha ensayado en la copia restaurada sapo_db_jsonb_prueba_20261218. No se ha aplicado a la base activa ni a la histórica; cualquier cambio de base activa requiere una actuación separada, con backup, comprobaciones y reversión. No consta aprobación docente específica del cambio JSONB ni de la reestimación de 2 h.
 
-## 8. Requisitos de diseño pendientes de acreditar
+## 8. Requisitos de diseño pendientes de acreditar al inicio del Sprint 3 (14/12/2026)
 
 La asignatura exige:
 - arquitectura con componentes e interacciones;
@@ -332,3 +332,28 @@ A partir del Sprint 3, cada iteración conservará:
 - guion de vídeo con parte técnica y funcional, y anexo de comandos/consultas cuando se demuestre terminal o base de datos.
 
 La planificación y el informe PDF son las entregas académicas descritas por la Universidad. Los registros Markdown y la checklist son prácticas internas de trazabilidad para mantener coherencia y facilitar el informe final. El Sprint 2 ya cuenta con plan, worklog, resumen de cierre, PDF con planificación propuesta del Sprint 3, vídeo y evidencias enlazadas.
+
+## 15. Estado de referencia actualizado — 18/12/2026
+
+Esta sección complementa, sin reescribir, los estados históricos fechados en los apartados 10, 12.6, 13 y 14.
+
+### 15.1. Sprint 3 y evaluación
+
+- La planificación original del Sprint 3 (16 h: SAPO-031 8 h y SAPO-032 8 h) fue aprobada por el profesor el 16/12/2026, según la corrección docente de esa fecha.
+- El 18/12/2026 se incorporó T6 a SAPO-031 para versionar y probar el cambio JSONB. La estimación se revisó a 18 h (SAPO-031 10 h; SAPO-032 8 h). La ampliación está aprobada internamente y documentada; no consta una aprobación docente específica de las 2 h adicionales.
+- SAPO-031 (#52) y SAPO-032 (#53) se cerraron internamente el 18/12/2026 tras completar sus criterios y enlazar evidencias. No se atribuye al profesor una aceptación o calificación que todavía no consta.
+- La dedicación mínima registrada en el worklog es de aproximadamente 14 h sobre 18 h estimadas. SAPO-031 suma aproximadamente 8 h identificadas; SAPO-032 registra al menos 6 h conjuntas. La revisión independiente final no añade tiempo sin cronometraje.
+
+### 15.2. Resultados documentados
+
+- **SAPO-031:** 25 relaciones y 191 columnas contrastadas con el SQL canónico; 25 justificaciones separadas de 1FN, 2FN y 3FN. CI #36 y el ensayo en copia restaurada finalizaron correctamente. La tabla AUDITORIA estaba vacía en la base de origen; la conservación exacta de snapshots se probó con fixtures en CI. sapo_db conserva 24 tablas/187 columnas y no recibió el cambio.
+- **SAPO-032:** inventario de 28 vistas y selección de 14 (50,0 %), flujos, perfiles propuestos, campos, acciones, validaciones, 14 wireframes y diseños de dos informes y una estadística. Son artefactos de diseño; no acreditan implementación de frontend, login, permisos o reportes.
+- Los cierres de #52 y #53 son de gestión interna del proyecto. La observación/evaluación docente del incremento corresponde al cierre del Sprint 3.
+
+### 15.3. Estado funcional y próximos hitos
+
+El Sprint 3 priorizó diseño y normalización; no incorporó CRUD ni funcionalidades de negocio nuevas. A 18/12/2026 siguen pendientes de implementación y validación funcional los CRUD de personas/incidencias/organización, autenticación/autorización, scheduler, informes, estadística, auditoría mínima y frontend, de acuerdo con su planificación posterior.
+
+El cierre global del Sprint 3 está previsto para el 28/12/2026 y la entrega del informe/vídeo para el 29/12/2026. El PDF debe integrar la planificación detallada del siguiente sprint en una página nueva, incorporar la validación y DoD, el avance global explicado y un vídeo de máximo cinco minutos. Al utilizar IA en el trabajo evaluable, debe incluirse la declaración exigida por la guía VIU, indicando herramienta/modelo, tareas asistidas, revisión humana y naturaleza de los datos utilizados.
+
+Sprint 4 y Sprint 5 continúan como hoja de ruta, no como compromiso ni estimación aprobada. Sus planificaciones deben dimensionar capacidad e incluir tareas técnicas recurrentes antes de comprometer historias.
