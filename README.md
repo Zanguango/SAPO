@@ -73,5 +73,5 @@ El profesor ha recomendado preparar una versión completa del proyecto y del inf
 
 El esquema canónico de GitHub se ha actualizado para incluir 25 tablas, 191 columnas, 32 claves foráneas, 53 restricciones CHECK y 49 triggers. Se ha añadido AUDITORIA_CAMPO para almacenar una fila por campo modificado, con valores JSONB escalares, y se ha retirado EJECUCION_PROCESO.resultado.
 
-La migración versionada y las pruebas positivas/negativas están en database/migrations y database/tests. **Este cambio no se ha aplicado a la base local sapo_db ni a la instancia histórica**; primero debe finalizar CI y después ensayarse sobre una copia restaurada. El diagnóstico de 24 tablas y 187 columnas descrito en la sección histórica anterior corresponde al estado local previo al cambio.
+La migración versionada y las pruebas positivas/negativas están en database/migrations y database/tests. **Este cambio no se ha aplicado a la base local sapo_db ni a la instancia histórica**; la validación CI #33 ya ha finalizado correctamente y el siguiente paso es ensayarla sobre una copia restaurada. El diagnóstico de 24 tablas y 187 columnas descrito en la sección histórica anterior corresponde al estado local previo al cambio.
 
