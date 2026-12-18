@@ -78,7 +78,7 @@ Pantallas seleccionadas para modelado: 14
 Cobertura prevista: 14 / 28 × 100 = 50,0 %
 ```
 
-La selección alcanza el mínimo exigido. En las siguientes tareas T2 y T3 se desarrollarán la navegación, roles, campos, acciones, validaciones y wireframes de estas vistas. La selección de una pantalla para modelado no significa que la funcionalidad correspondiente ya esté implementada.
+La selección alcanza el mínimo exigido. T2–T5 han completado la definición de navegación, perfiles, campos, acciones, validaciones, wireframes y salidas; los cuatro artefactos están enlazados en este inventario y desde README.md. La selección de una pantalla para modelado no significa que la funcionalidad correspondiente ya esté implementada.
 
 ## 5. Relación con el incremento práctico
 
@@ -111,4 +111,4 @@ S06 no se selecciona porque la consulta de antecedentes es condicional. S13–S2
 La revisión cruzada de T5 comprobó que la selección de pantallas se corresponde con el Product Backlog y la línea base, que las funciones mostradas están dentro del incremento y que los módulos futuros o condicionados permanecen identificados como tales.
 ---
 
-**Estado a 18/12/2026:** T1 completada. Se inventariaron 28 vistas y se seleccionaron 14 para modelado (50,0 %). T2–T4 tienen artefactos versionados; la revisión cruzada T5 comprobó su coherencia con el backlog, la línea base, la arquitectura y el modelo de datos. Ninguna de estas vistas se considera implementada por el hecho de estar modelada.
+**Estado a 18/12/2026:** T1–T5 completadas documentalmente. Se inventariaron 28 vistas y se seleccionaron 14 para modelado (50,0 %). Los flujos, roles, campos y validaciones, los 14 wireframes y las salidas de S26–S28 están versionados y enlazados desde README.md. La revisión cruzada incluyó los ajustes finales de contenido y presentación. Ninguna de estas vistas se considera implementada por el hecho de estar modelada.
