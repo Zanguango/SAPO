@@ -307,9 +307,13 @@ Los criterios siguientes expresan condiciones observables para considerar acepta
 
 **Criterios de aceptación:**
 - El proceso identifica solo incidencias activas que permanecen en el estado de revisión definido durante el umbral configurado.
-- El tiempo se calcula desde el último cambio efectivo al estado pendiente, no desde una modificación genérica de otros campos.
+- Cada cambio de estado realizado por la API inserta, en la misma transacción, una cabecera en `AUDITORIA` y una línea en `AUDITORIA_CAMPO` para el campo `estado`, con los indicadores de presencia y los valores anterior/nuevo.
+- El tiempo se calcula desde el `fecha_evento` del último evento `STATE_CHANGE` cuyo detalle tenga `nombre_campo='estado'`, `nuevo_presente=TRUE` y `valor_nuevo=to_jsonb('PENDIENTE'::TEXT)`, siempre que la incidencia continúe en ese estado. No se usa `fecha_modificacion` general.
+- Si una incidencia figura como pendiente pero carece del evento de transición necesario, el proceso no debe inventar una fecha ni emitir el aviso; debe dejar constancia de una inconsistencia para revisión.
 - La regla y el umbral quedan documentados y son verificables con fechas controladas.
 - La detección por sí sola no altera el estado de la incidencia.
+
+**Contrato de persistencia:** la cabecera y el detalle se insertan dentro de la misma transacción que el cambio de estado. Los valores JSONB de AUDITORIA_CAMPO son escalares; objetos y arrays no están permitidos.
 
 ### SAPO-019 — Generar avisos de seguimiento sin duplicados mediante una tarea programada
 
@@ -473,10 +477,12 @@ Los criterios siguientes expresan condiciones observables para considerar acepta
 **Historia de usuario:** Como analista/desarrollador, quiero justificar formalmente las tres primeras formas normales del modelo de datos completo, para acreditar el requisito de diseño de la asignatura.
 
 **Criterios de aceptación:**
-- Se documentan las 24 relaciones del modelo, sus atributos, claves primarias/candidatas y dependencias funcionales relevantes.
+- Se documentan las 25 relaciones del esquema canónico actualizado, sus atributos, claves primarias/candidatas y dependencias funcionales relevantes.
 - Se justifica, relación por relación, el cumplimiento de 1FN, 2FN y 3FN o se identifican y corrigen las excepciones.
-- Se explica el tratamiento de los campos JSONB de AUDITORIA y EJECUCION_PROCESO respecto a atomicidad/1FN, sin dar por válida la normalización únicamente por usar PostgreSQL.
+- Se explica el tratamiento de los valores JSONB de AUDITORIA_CAMPO: cada celda debe contener un valor escalar y el esquema debe rechazar objetos y arrays. EJECUCION_PROCESO no conserva un resultado JSONB genérico.
 - El análisis se contrasta con el SQL de referencia y queda enlazado desde DATABASE_DESIGN.md.
+- La migración versionada conserva los snapshots escalares y aborta sin pérdida de datos si encuentra valores anidados o resultados de ejecución no nulos.
+- La batería de pruebas valida el esquema nuevo y la migración en bases temporales; no se aplica a la base activa sin prueba previa sobre una copia restaurada.
 
 ### SAPO-032 — Modelar las interfaces del 50 % del producto y las salidas
 
