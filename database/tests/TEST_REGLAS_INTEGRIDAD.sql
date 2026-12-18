@@ -27,6 +27,8 @@ DECLARE
     v_alerta BIGINT;
     v_aviso BIGINT;
     v_ejecucion BIGINT;
+    v_auditoria BIGINT;
+    v_auditoria_campo BIGINT;
     v_usuario BIGINT;
     v_registrado BIGINT;
     v_rejected BOOLEAN;
@@ -36,8 +38,8 @@ BEGIN
     -- --------------------------------------------------------
     -- 1. Comprobaciones estructurales mínimas
     -- --------------------------------------------------------
-    IF (SELECT COUNT(*) FROM pg_tables WHERE schemaname = current_schema()) <> 24 THEN
-        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 24 tablas.';
+    IF (SELECT COUNT(*) FROM pg_tables WHERE schemaname = current_schema()) <> 25 THEN
+        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 25 tablas.';
     END IF;
 
     IF (
@@ -47,8 +49,8 @@ BEGIN
         JOIN pg_namespace n ON n.oid = t.relnamespace
         WHERE n.nspname = current_schema()
           AND c.contype = 'f'
-    ) <> 31 THEN
-        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 31 claves foráneas.';
+    ) <> 32 THEN
+        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 32 claves foráneas.';
     END IF;
 
     IF (
@@ -106,8 +108,8 @@ BEGIN
         JOIN pg_namespace n ON n.oid = t.relnamespace
         WHERE n.nspname = current_schema()
           AND NOT tr.tgisinternal
-    ) <> 48 THEN
-        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 48 triggers.';
+    ) <> 49 THEN
+        RAISE EXCEPTION 'TEST FALLIDO: el esquema no contiene 49 triggers.';
     END IF;
 
     IF (
@@ -155,9 +157,35 @@ BEGIN
         WHERE conname = 'ck_ejecucion_error_fallida'
     ) OR NOT EXISTS (
         SELECT 1 FROM pg_constraint
-        WHERE conname = 'ck_auditoria_snapshots_objeto'
+        WHERE conname = 'ck_auditoria_campo_valor_anterior'
+    ) OR NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'ck_auditoria_campo_valor_nuevo'
+    ) OR NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'ck_auditoria_campo_lado_presente'
+    ) OR NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_auditoria_campo_evento_nombre'
     ) THEN
         RAISE EXCEPTION 'TEST FALLIDO: faltan restricciones nuevas de integridad.';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_schema = current_schema()
+          AND (
+              (table_name = 'auditoria' AND column_name IN ('valores_anteriores', 'valores_nuevos'))
+              OR
+              (table_name = 'ejecucion_proceso' AND column_name = 'resultado')
+          )
+    ) THEN
+        RAISE EXCEPTION 'TEST FALLIDO: siguen presentes las columnas JSONB compuestas eliminadas.';
+    END IF;
+
+    IF to_regclass('AUDITORIA_CAMPO') IS NULL THEN
+        RAISE EXCEPTION 'TEST FALLIDO: falta la relación AUDITORIA_CAMPO.';
     END IF;
 
     IF POSITION('FOR UPDATE' IN pg_get_functiondef(
@@ -741,34 +769,144 @@ BEGIN
     END IF;
 
     -- --------------------------------------------------------
-    -- 6. Auditoría: snapshots JSONB de tipo objeto
+    -- 6. Auditoría normalizada: una fila por campo escalar
     -- --------------------------------------------------------
     INSERT INTO AUDITORIA (
-        origen, entidad, id_registro, accion,
-        valores_anteriores, valores_nuevos
+        origen, entidad, id_registro, accion
     )
     VALUES (
-        'SISTEMA', 'INCIDENTE', v_incidente, 'STATE_CHANGE',
-        '{"estado":"REGISTRADO"}'::JSONB,
-        '{"estado":"EN_GESTION"}'::JSONB
+        'SISTEMA', 'INCIDENTE', v_incidente, 'STATE_CHANGE'
+    )
+    RETURNING id_auditoria INTO v_auditoria;
+
+    INSERT INTO AUDITORIA_CAMPO (
+        id_auditoria, nombre_campo,
+        anterior_presente, valor_anterior,
+        nuevo_presente, valor_nuevo
+    )
+    VALUES (
+        v_auditoria, 'estado',
+        TRUE, to_jsonb('REGISTRADO'::TEXT),
+        TRUE, to_jsonb('EN_GESTION'::TEXT)
+    )
+    RETURNING id_auditoria_campo INTO v_auditoria_campo;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM AUDITORIA_CAMPO
+        WHERE id_auditoria_campo = v_auditoria_campo
+          AND nombre_campo = 'estado'
+          AND anterior_presente = TRUE
+          AND valor_anterior = to_jsonb('REGISTRADO'::TEXT)
+          AND nuevo_presente = TRUE
+          AND valor_nuevo = to_jsonb('EN_GESTION'::TEXT)
+    ) THEN
+        RAISE EXCEPTION 'TEST FALLIDO: no se conservó correctamente el cambio de estado.';
+    END IF;
+
+    -- Un JSON null es un valor presente; no debe confundirse con un lado ausente.
+    INSERT INTO AUDITORIA_CAMPO (
+        id_auditoria, nombre_campo,
+        anterior_presente, valor_anterior,
+        nuevo_presente, valor_nuevo
+    )
+    VALUES (
+        v_auditoria, 'observacion',
+        TRUE, 'null'::JSONB,
+        FALSE, NULL
     );
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM AUDITORIA_CAMPO
+        WHERE id_auditoria = v_auditoria
+          AND nombre_campo = 'observacion'
+          AND anterior_presente = TRUE
+          AND jsonb_typeof(valor_anterior) = 'null'
+          AND nuevo_presente = FALSE
+          AND valor_nuevo IS NULL
+    ) THEN
+        RAISE EXCEPTION 'TEST FALLIDO: no se distinguió JSON null de un lado ausente.';
+    END IF;
 
     v_rejected := FALSE;
     BEGIN
-        INSERT INTO AUDITORIA (
-            origen, entidad, id_registro, accion,
-            valores_anteriores, valores_nuevos
+        INSERT INTO AUDITORIA_CAMPO (
+            id_auditoria, nombre_campo,
+            anterior_presente, valor_anterior,
+            nuevo_presente, valor_nuevo
         )
         VALUES (
-            'SISTEMA', 'INCIDENTE', v_incidente, 'STATE_CHANGE',
-            '[]'::JSONB,
-            '{"estado":"EN_GESTION"}'::JSONB
+            v_auditoria, 'campo_anidado',
+            FALSE, NULL,
+            TRUE, '{"propiedad":"no escalar"}'::JSONB
         );
     EXCEPTION WHEN check_violation THEN
         v_rejected := TRUE;
     END;
     IF NOT v_rejected THEN
-        RAISE EXCEPTION 'TEST FALLIDO: se aceptó un snapshot JSONB que no es un objeto.';
+        RAISE EXCEPTION 'TEST FALLIDO: se aceptó un objeto JSON anidado como valor de campo.';
+    END IF;
+
+    v_rejected := FALSE;
+    BEGIN
+        INSERT INTO AUDITORIA_CAMPO (
+            id_auditoria, nombre_campo,
+            anterior_presente, valor_anterior,
+            nuevo_presente, valor_nuevo
+        )
+        VALUES (
+            v_auditoria, 'campo_ausente',
+            FALSE, NULL,
+            FALSE, NULL
+        );
+    EXCEPTION WHEN check_violation THEN
+        v_rejected := TRUE;
+    END;
+    IF NOT v_rejected THEN
+        RAISE EXCEPTION 'TEST FALLIDO: se aceptó una línea sin valor anterior ni nuevo.';
+    END IF;
+
+    v_rejected := FALSE;
+    BEGIN
+        INSERT INTO AUDITORIA_CAMPO (
+            id_auditoria, nombre_campo,
+            anterior_presente, valor_anterior,
+            nuevo_presente, valor_nuevo
+        )
+        VALUES (
+            v_auditoria, 'estado',
+            TRUE, to_jsonb('REGISTRADO'::TEXT),
+            TRUE, to_jsonb('PENDIENTE'::TEXT)
+        );
+    EXCEPTION WHEN unique_violation THEN
+        v_rejected := TRUE;
+    END;
+    IF NOT v_rejected THEN
+        RAISE EXCEPTION 'TEST FALLIDO: se permitió repetir un campo dentro del mismo evento.';
+    END IF;
+
+    v_rejected := FALSE;
+    BEGIN
+        UPDATE AUDITORIA_CAMPO
+        SET valor_nuevo = to_jsonb('RESUELTO'::TEXT)
+        WHERE id_auditoria_campo = v_auditoria_campo;
+    EXCEPTION WHEN raise_exception THEN
+        v_rejected := TRUE;
+    END;
+    IF NOT v_rejected THEN
+        RAISE EXCEPTION 'TEST FALLIDO: se permitió modificar una línea de auditoría.';
+    END IF;
+
+    v_rejected := FALSE;
+    BEGIN
+        DELETE FROM AUDITORIA_CAMPO
+        WHERE id_auditoria_campo = v_auditoria_campo;
+    EXCEPTION WHEN raise_exception THEN
+        v_rejected := TRUE;
+    END;
+    IF NOT v_rejected THEN
+        RAISE EXCEPTION 'TEST FALLIDO: se permitió borrar una línea de auditoría.';
     END IF;
 
     RAISE NOTICE 'OK: todas las pruebas estructurales y funcionales han terminado correctamente.';
