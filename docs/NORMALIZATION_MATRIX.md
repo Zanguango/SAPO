@@ -45,9 +45,9 @@ El inventario del documento `DATABASE_DESIGN.md` coincide con las 24 sentencias 
 | 14 | Incidentes y catálogos | `UBICACION` | Análisis inicial documentado |
 | 15 | Incidentes y catálogos | `INCIDENTE` | Análisis inicial documentado |
 | 16 | Incidentes y catálogos | `VINCULACION_PERSONA_INCIDENTE` | Análisis inicial documentado |
-| 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Pendiente |
-| 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Pendiente |
-| 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Pendiente |
+| 17 | Operación y trazabilidad | `ASIGNACION_INCIDENTE` | Análisis inicial documentado |
+| 18 | Operación y trazabilidad | `DOCUMENTO_ASOCIADO` | Análisis inicial documentado |
+| 19 | Operación y trazabilidad | `AVISO_SEGUIMIENTO` | Análisis inicial documentado |
 | 20 | Operación y trazabilidad | `AUDITORIA` | Pendiente |
 | 21 | Procesos y alertas técnicas | `EJECUCION_PROCESO` | Pendiente |
 | 22 | Procesos y alertas técnicas | `ALERTA_TECNICA` | Pendiente |
@@ -514,22 +514,125 @@ Los índices de unicidad se aplican a las expresiones normalizadas, no a las col
 
 **Reglas relacionadas:** el trigger `fn_validar_vinculacion_persona_incidente` prohíbe el borrado físico y hace inmutables la persona, el incidente, el tipo de vinculación y la fecha de creación una vez dada de alta. Para crear o reactivar una fila, exige que la persona esté activa y que el incidente esté activo y no se encuentre en un estado terminal. El archivado se representa mediante `activo = FALSE`, lo que permite conservar el histórico y explica el carácter parcial del índice único. Estas reglas no añaden una clave candidata global.
 
+### 3.17. ASIGNACION_INCIDENTE
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_asignacion` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_incidente` | BIGINT | FK a INCIDENTE, NOT NULL |
+| `id_usuario` | BIGINT | FK a USUARIO, NULL permitido; destinatario alternativo |
+| `id_unidad` | BIGINT | FK a UNIDAD_ORGANIZATIVA, NULL permitido; destinatario alternativo |
+| `fecha_inicio` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_fin` | TIMESTAMPTZ | NULL mientras la asignación está activa |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `observaciones` | TEXT | NULL permitido |
+
+**Claves:**
+- PK: `id_asignacion`.
+- El SQL no declara una clave candidata alternativa global.
+- `uq_asignacion_incidente_usuario_activa` impone unicidad sobre `(id_incidente, id_usuario)` solo cuando `activo = TRUE` y `id_usuario IS NOT NULL`.
+- `uq_asignacion_incidente_unidad_activa` impone unicidad sobre `(id_incidente, id_unidad)` solo cuando `activo = TRUE` y `id_unidad IS NOT NULL`.
+- El CHECK `ck_asignacion_destinatario` exige exactamente un destinatario: usuario o unidad, nunca ambos ni ninguno. Las dos restricciones UNIQUE parciales impiden duplicar asignaciones vigentes al mismo destinatario, pero permiten conservar asignaciones retiradas y crear otras posteriores. No son claves candidatas de toda la relación.
+
+**Dependencias funcionales relevantes:**
+- `id_asignacion → id_incidente, id_usuario, id_unidad, fecha_inicio, fecha_fin, activo, observaciones`.
+- Las parejas incidente-usuario e incidente-unidad son únicas únicamente dentro de sus respectivos subconjuntos de asignaciones activas. No se puede afirmar esa dependencia para el histórico completo.
+
+**Justificación inicial:**
+- **1FN:** todos los atributos contienen valores individuales. Las dos columnas de destinatario no forman una lista: el CHECK exige que exactamente una de ellas tenga valor en cada fila.
+- **2FN:** la única clave candidata global identificada, `id_asignacion`, es simple. Las restricciones compuestas parciales no se toman como claves alternativas globales, por lo que no se derivan de ellas dependencias parciales para toda la tabla.
+- **3FN:** no se identifica una dependencia funcional entre atributos no clave. Los datos del incidente, usuario y unidad no se duplican; la asignación conserva sus identificadores y los atributos propios del periodo y de su retirada.
+
+**Reglas relacionadas:** el trigger `trg_validar_alta_asignacion` hace inmutables el incidente, el destinatario y la fecha de inicio. Una asignación activa solo puede retirarse registrando una fecha final posterior al inicio; una fila retirada es inmutable y no se elimina físicamente. El alta exige que el incidente esté activo. Si el destinatario es un usuario, debe estar activo y pertenecer a la organización del incidente en la fecha de inicio; si es una unidad, debe estar activa y pertenecer a esa organización. Estas reglas temporales y de pertenencia no crean claves candidatas adicionales.
+
+### 3.18. DOCUMENTO_ASOCIADO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_documento` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_incidente` | BIGINT | FK a INCIDENTE, NULL permitido |
+| `id_persona` | BIGINT | FK a PERSONA, NULL permitido |
+| `id_antecedente` | BIGINT | FK a ANTECEDENTE, NULL permitido |
+| `nombre` | VARCHAR(200) | NOT NULL |
+| `tipo_documento` | VARCHAR(80) | NULL permitido |
+| `descripcion` | TEXT | NULL permitido |
+| `referencia_simulada` | VARCHAR(500) | NOT NULL |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+
+**Claves:**
+- PK: `id_documento`.
+- El SQL no declara claves candidatas alternativas ni índices UNIQUE adicionales.
+- Las tres FK de destino no son únicas por separado ni conjuntamente. El CHECK `ck_documento_destino`, mediante `num_nonnulls(...)=1`, exige que cada documento esté asociado exactamente a un incidente, una persona o un antecedente.
+- Los índices sobre las FK son no únicos y parciales para omitir valores NULL; facilitan búsquedas, pero no identifican un documento.
+
+**Dependencias funcionales relevantes:**
+- `id_documento → id_incidente, id_persona, id_antecedente, nombre, tipo_documento, descripcion, referencia_simulada, activo, fecha_creacion`.
+- No se puede afirmar que el destino, el nombre o la referencia simulada identifiquen de forma única un documento, ya que el DDL no establece esa unicidad.
+
+**Justificación inicial:**
+- **1FN:** cada documento se representa en una fila. Los campos descriptivos y la referencia simulada almacenan valores individuales. El CHECK impide registrar más de un destino en la misma fila y también impide que el documento quede sin destino.
+- **2FN:** la PK es simple y no se identifican claves candidatas compuestas; no hay dependencias parciales.
+- **3FN:** no se identifica una dependencia entre atributos no clave. Los datos del incidente, persona o antecedente no se duplican en el documento; se conserva una sola FK de destino según el tipo de asociación.
+
+**Reglas relacionadas:** el trigger `trg_proteger_documento_asociado` hace inmutables las FK de destino y la fecha de creación, prohíbe el borrado físico y exige que el destino exista y esté activo al dar de alta el documento. Un documento archivado es inmutable y el archivado no puede combinarse con cambios de nombre, tipo, descripción o referencia simulada. Son reglas de trazabilidad y ciclo de vida, no claves alternativas.
+
+### 3.19. AVISO_SEGUIMIENTO
+
+**Atributos del SQL:**
+
+| Atributo | Tipo | Nulabilidad / observación |
+|---|---|---|
+| `id_aviso` | BIGINT IDENTITY | PK, NOT NULL |
+| `id_incidente` | BIGINT | FK a INCIDENTE, NOT NULL |
+| `id_usuario_gestion` | BIGINT | FK a USUARIO, NULL permitido |
+| `origen` | VARCHAR(20) | NOT NULL; CHECK: AUTOMATICO o MANUAL |
+| `clave_deduplicacion` | VARCHAR(120) | NULL permitido; obligatoria para avisos automáticos y ausente en manuales |
+| `estado` | VARCHAR(20) | NOT NULL, por defecto PENDIENTE; CHECK con cuatro estados |
+| `descripcion` | TEXT | NULL permitido |
+| `fecha_creacion` | TIMESTAMPTZ | NOT NULL, valor por defecto CURRENT_TIMESTAMP |
+| `fecha_gestion` | TIMESTAMPTZ | NULL permitido |
+| `activo` | BOOLEAN | NOT NULL, valor por defecto TRUE |
+
+**Claves:**
+- PK: `id_aviso`.
+- El SQL no declara una clave candidata alternativa global para todas las filas.
+- El índice único parcial `uq_aviso_clave_deduplicacion` garantiza que `clave_deduplicacion` no se repita cuando no es NULL. Por el CHECK `ck_aviso_origen_deduplicacion`, los avisos automáticos tienen una clave no nula y los manuales la tienen a NULL. Por tanto, la clave de deduplicación identifica de forma única los avisos automáticos, pero no identifica los avisos manuales ni es una clave candidata de toda la relación.
+- El índice `idx_aviso_incidente_estado` y el índice parcial de usuario gestor son no únicos.
+
+**Dependencias funcionales relevantes:**
+- `id_aviso → id_incidente, id_usuario_gestion, origen, clave_deduplicacion, estado, descripcion, fecha_creacion, fecha_gestion, activo`.
+- En el subconjunto de avisos automáticos, `clave_deduplicacion` identifica un aviso y determina sus demás atributos. Esta dependencia está condicionada a que la clave no sea NULL y no se extiende a los avisos manuales.
+
+**Justificación inicial:**
+- **1FN:** todos los atributos contienen valores individuales. Los códigos de origen y estado son escalares y están limitados por CHECK; las fechas se almacenan como marcas temporales y la descripción es un único texto.
+- **2FN:** la clave candidata global identificada, `id_aviso`, es simple. La clave de deduplicación es un identificador alternativo condicionado al subconjunto automático, no una clave candidata de la relación completa.
+- **3FN:** no se identifica una dependencia funcional global entre atributos no clave. Los CHECK relacionan el estado con la presencia o ausencia de responsable y fecha de gestión, pero no hacen que el valor concreto de un usuario o de una fecha quede determinado por el estado. Los datos descriptivos del incidente y del usuario se obtienen mediante las FK.
+
+**Reglas relacionadas:** un aviso nuevo debe comenzar activo, en estado `PENDIENTE` y sin responsable ni fecha de gestión, asociado a un incidente activo. El trigger `trg_validar_aviso_seguimiento` hace inmutables el incidente, el origen, la clave de deduplicación y la fecha de creación; impide el borrado físico y limita las transiciones a `PENDIENTE → EN_GESTION/CANCELADO` y `EN_GESTION → GESTIONADO/CANCELADO`. Al iniciar la gestión exige un usuario activo y genera la fecha. Solo se archivan avisos terminales (`GESTIONADO` o `CANCELADO`), sin alterar sus demás datos; un aviso archivado solo puede reactivarse conservando la información y si el incidente continúa activo. Estas reglas preservan trazabilidad, mientras que la unicidad de la clave de deduplicación evita duplicar avisos automáticos.
+
 ## 4. Primera observación sobre las formas normales
 
 Con la inspección inicial del SQL:
-- Las dieciséis relaciones analizadas tienen atributos definidos como valores escalares; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
-- Las dieciséis tienen una clave primaria simple.
+- Las diecinueve relaciones analizadas tienen atributos definidos como valores escalares en el DDL; en PERSONA se deja además como criterio de uso que los campos de contacto no se utilicen para concatenar varios valores.
+- Las diecinueve tienen una clave primaria simple.
 - ORGANIZACION, PERFIL, PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION tienen claves candidatas alternativas sobre atributos o expresiones de nombre/código; PERSONA, TIPO_ANTECEDENTE, TIPO_INCIDENTE y UBICACION las implementan mediante expresiones normalizadas.
 - ESTADO_INCIDENTE tiene la clave candidata alternativa `codigo`, declarada UNIQUE y NOT NULL.
 - UNIDAD_ORGANIZATIVA tiene una clave candidata alternativa compuesta `(id_organizacion, nombre)`.
 - USUARIO tiene dos índices únicos sobre expresiones normalizadas.
 - TRANSICION_ESTADO_INCIDENTE tiene la clave candidata alternativa compuesta `(id_estado_origen, id_estado_destino)`.
 - VINCULACION_PERSONA_INCIDENTE tiene un índice único parcial sobre `(id_persona, id_incidente, tipo_vinculacion)` para filas activas; no es una clave candidata global de toda la tabla.
-- INCIDENTE no declara claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
+- INCIDENTE y DOCUMENTO_ASOCIADO no declaran claves alternativas ni índices únicos adicionales; sus índices individuales son no únicos.
+- ASIGNACION_INCIDENTE contiene dos índices únicos parciales para asignaciones activas de usuario o unidad; no son claves candidatas globales.
+- AVISO_SEGUIMIENTO tiene una clave de deduplicación única para el subconjunto de avisos automáticos, pero no una clave alternativa global para toda la relación.
 - Las tres tablas de historial tienen claves candidatas temporales implícitas derivadas de restricciones EXCLUDE.
 - ANTECEDENTE no declara una clave alternativa; sus dos FK no deben considerarse una clave compuesta porque el SQL no impide repetir el par.
 
-Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–16 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
+Las conclusiones de 1FN, 2FN y 3FN de las relaciones 1–19 son iniciales y se basan en las dependencias funcionales derivables del esquema y en las reglas documentadas. La revisión final debe contrastar también las reglas del dominio que no pueden deducirse únicamente del DDL.
 
 ## 5. Aspectos que requieren revisión específica en el resto del modelo
 
@@ -572,7 +675,7 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ## 6. Pendiente de completar
 
-1. Revisar atributos, claves y dependencias de las relaciones 17–24.
+1. Revisar atributos, claves y dependencias de las relaciones 20–24.
 2. Completar la justificación tabla por tabla de 1FN, 2FN y 3FN.
 3. Analizar de forma expresa la atomicidad y el modelado JSONB.
 4. Revisar si hay excepciones o descomposiciones justificadas.
@@ -580,4 +683,4 @@ El hecho de que PostgreSQL almacene un documento JSONB como un único valor de c
 
 ---
 
-**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–16. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
+**Alcance de esta revisión:** inventario de las 24 relaciones confirmado y análisis inicial documentado de las relaciones 1–19. Las conclusiones sobre historiales se apoyan en las restricciones EXCLUDE y en las reglas temporales del SQL canónico; las conclusiones de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE se apoyan en sus índices, restricciones y triggers. Todo el análisis queda sujeto a la revisión cruzada final. No se han ejecutado sentencias de modificación ni migraciones sobre PostgreSQL.
