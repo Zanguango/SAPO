@@ -117,7 +117,7 @@ A 18/12/2026, los criterios internos de SAPO-031 y SAPO-032 se comprobaron contr
 
 El cierre interno de las issues #52 y #53 no equivale a aceptación ni calificación docente. La validación docente del incremento se mantiene pendiente de la evaluación del cierre del Sprint 3.
 
-**Pendiente para el cierre definitivo:** actualizar esta sección con cualquier actividad adicional realmente ejecutada entre el 21 y el 28/12, revisar de nuevo el estado de las evidencias y registrar el resultado de la entrega/evaluación cuando se produzca.
+**Pendiente para la entrega del 19/12:** registrar el tiempo y el resultado real de la sesión final, comprobar el enlace del vídeo y verificar que el PDF integra la planificación revisada de Sprint 4. La evaluación docente se registrará cuando se produzca.
 
 ## 7. Próxima iteración
 
