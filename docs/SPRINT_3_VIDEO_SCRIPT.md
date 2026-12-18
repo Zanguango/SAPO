@@ -32,7 +32,7 @@
 
 **Locución:**
 
-«Se presenta el cierre del Sprint 3 del proyecto S.A.P.O., desarrollado para la asignatura Proyecto de Ingeniería de Software, 47GIIN. Esta iteración se centró en dos entregables de diseño: justificar la normalización del modelo de datos completo y modelar la mitad de las interfaces del producto, junto con las salidas de dos informes y una estadística. No se comprometió desarrollar nuevas funcionalidades CRUD durante este sprint.»
+«Se presenta el cierre del Sprint 3 del proyecto S.A.P.O., desarrollado para la asignatura Proyecto de Ingeniería de Software, 47GIIN. El periodo inicialmente aprobado era del 15 al 28 de diciembre, pero, por la concentración intensiva del trabajo y la finalización anticipada de las dos historias comprometidas, se decidió excepcionalmente entregar el informe el día 19 y adelantar la siguiente iteración al día 20. El sprint operativo ha durado cinco días; no se plantea como duración habitual. Esta iteración se centró en justificar la normalización del modelo de datos y modelar la mitad de las interfaces del producto y sus salidas principales.»
 
 ### 0:25–1:45 | Parte técnica — normalización y validación de base de datos
 
