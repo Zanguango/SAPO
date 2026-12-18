@@ -29,7 +29,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 15/12/2026 | Adelanto de #52 T2 para las relaciones 8–10, previstas inicialmente para el 16/12. | 1 h 30 min previstas para el bloque del 16/12 | 1 h (aprox. retrospectiva) | Análisis inicial de PERSONA, TIPO_ANTECEDENTE y ANTECEDENTE incorporado a NORMALIZATION_MATRIX.md. | Sin incidencias; no se modificó PostgreSQL. |
 | 16/12/2026 | #52 T2: bloque previsto para TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13); completado finalmente el 18/12. | 1 h 30 min | Pendiente de confirmar | Véase registro del 18/12; análisis inicial incorporado a NORMALIZATION_MATRIX.md. | La sesión se desplazó para completar el bloque antes de continuar con T3. |
 | 17/12/2026 | #52 T3: revisar atomicidad/1FN y comenzar análisis específico de JSONB. | 1 h 30 min | Pendiente de registrar | Pendiente | — |
-| 18/12/2026 | #52 T2 (reprogramada): análisis inicial de TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13), contrastado con el SQL canónico. T3 y T4 quedan desplazadas a próximas sesiones. | 1 h 30 min previstas para el bloque original; dedicación real pendiente de confirmar | Pendiente de confirmar | NORMALIZATION_MATRIX.md y DATABASE_DESIGN.md; avance registrado en issue #52. | Se priorizó cerrar el análisis inicial de las tablas 11–13 antes de continuar con 1FN/JSONB. |
+| 18/12/2026 | #52 T2 (reprogramada): análisis inicial de TIPO_INCIDENTE, ESTADO_INCIDENTE y TRANSICION_ESTADO_INCIDENTE (tablas 11–13), y comienzo de T3 con la revisión de JSONB. | 1 h 30 min previstas para el bloque original; dedicación real pendiente de confirmar | Pendiente de confirmar | NORMALIZATION_MATRIX.md y DATABASE_DESIGN.md; avances registrados en issue #52. | Se priorizó completar las tablas 11–13 y empezar el análisis de atomicidad JSONB; T3 no queda cerrada. |
 | 19–20/12/2026 | Descanso | — | — | No planificado | — |
 | 21/12/2026 | Final de T4 y T5: coherencia y actualización de DATABASE_DESIGN.md. | 2 h | Pendiente de registrar | Pendiente | — |
 | 22/12/2026 | #53 T1 y comienzo de T2: inventario de pantallas y navegación. | 2 h | Pendiente de registrar | Pendiente | — |
@@ -52,6 +52,7 @@ Añadir una entrada al finalizar cada sesión:
 | 16/12/2026 | Pendiente |  |  |  |  |
 | 17/12/2026 | Pendiente |  |  |  |  |
 | 18/12/2026 | SAPO-031 (#52), T2 (reprogramada) | Análisis inicial de las relaciones 11–13: atributos, claves candidatas, dependencias funcionales, formas normales y reglas de integridad; contraste con SQL canónico. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commit `9246391` y `24f17f0`. | Sin modificaciones de la base de datos. |
+| 18/12/2026 | SAPO-031 (#52), T3 (inicio) | Revisión inicial de atomicidad de `AUDITORIA.valores_anteriores`, `AUDITORIA.valores_nuevos` y `EJECUCION_PROCESO.resultado`; identificación de límites del DDL y alternativas de tratamiento. | Pendiente de confirmar | `NORMALIZATION_MATRIX.md`, `DATABASE_DESIGN.md`; commits `3378246` y `c360a16`. | Se deja decisión pendiente; no se modifica el SQL. |
 | 18/12/2026 | Pendiente |  |  |  |  |
 | 21/12/2026 | Pendiente |  |  |  |  |
 | 22/12/2026 | Pendiente |  |  |  |  |
