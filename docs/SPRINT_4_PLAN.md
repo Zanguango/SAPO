@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.  
+> **Capacidad propuesta:** 16 horas en total. El 20/12/2026 ya se han realizado 6 horas efectivas; las 10 horas previstas restantes se distribuyen entre ocho sesiones breves de 1 h–1 h 30 min (21–24 y 28–31/12), para evitar concentrar el trabajo. 01/01, 06/01 y fines de semana quedan sin sesiones.  
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -19,8 +19,8 @@ Este sprint continúa el orden de trabajo indicado por el profesor: diseñar ant
 ## 2. Estado técnico de partida y restricciones
 
 A 18/12/2026, el repositorio contiene:
-- Backend Node.js/Express con `GET /api/health`, `GET /api/health/database`, `POST /api/auth/login` y `GET /api/auth/me`. No existen aún endpoints de negocio ni repositorios de personas/incidencias. El middleware de autenticación está implementado; la matriz y middleware de autorización inicial se añadieron el 20/12/2026.
-- `backend/package.json` incluye dotenv, Express y pg; no se han añadido dependencias externas para autenticación/autorización. SAPO-004 se probó localmente con 6/6 pruebas unitarias correctas y evidencias HTTP; la matriz de autorización añade cinco pruebas nuevas todavía pendientes de ejecución local.
+- Backend Node.js/Express con health checks, autenticación (`POST /api/auth/login`, `GET /api/auth/me`) y, desde el 20/12/2026, una primera API protegida de personas (`GET/POST /api/personas` y consultas por DNI/ID). No existen todavía endpoints de incidencias. El middleware de autenticación y la matriz/middleware de autorización están implementados; las rutas de personas usan los permisos correspondientes.
+- `backend/package.json` incluye dotenv, Express y pg; no se han añadido dependencias externas para autenticación/autorización. SAPO-004 cuenta con evidencias HTTP de autenticación, bloqueo, expiración y revocación. Las cinco pruebas de autorización y las cinco de validación de personas se ejecutaron localmente junto con las seis originales: 16/16 aprobadas, 0 fallos.
 - `frontend/` solo contiene directorios `.gitkeep`; no existe todavía una interfaz web implementada.
 - `tests/unit/` y `tests/integration/` están vacíos.
 - La base anterior `sapo_db` conserva el esquema pre-JSONB de 24 tablas/187 columnas.
@@ -28,7 +28,7 @@ A 18/12/2026, el repositorio contiene:
 - El ensayo del 18/12/2026 comparó los recuentos de las 24 tablas compartidas y 20 registros de catálogo entre origen y copia, sin discrepancias. La comparación no fue fila a fila de todas las tablas.
 - El diagnóstico del 20/12/2026 en la copia JSONB confirmó PostgreSQL 18.7, 25 tablas, 191 columnas, tres perfiles, una organización y siete tipos de incidente.
 
-**Decisión de base de datos para Sprint 4:** no desarrollar nuevas funcionalidades sobre la base pre-JSONB. La base objetivo es `sapo_db`, que identifica la copia JSONB restaurada y migrada. La base anterior se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. Los permisos mínimos de autenticación de `sapo_app` se concedieron y verificaron el 20/12/2026 mediante `database/security/GRANTS_SAPO_APP_AUTH_SPRINT4.sql`. El backup completo previo a la adopción se generó correctamente. Los renombrados y la habilitación de conexiones están ejecutados; el diagnóstico posterior confirmó 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios. El backend Node.js también ha respondido HTTP 200 en `GET /api/health/database`, con `database.status = connected`. La identidad efectiva del pool Node.js se ha comprobado explícitamente: `sapo_db` / `sapo_app` / `public` / PostgreSQL 18.7. La implementación de SAPO-004 está en `main`; las seis pruebas unitarias locales originales pasaron (0 fallos), `AUTH_TOKEN_SECRET` se comprobó localmente configurado (64 bytes), las cuentas demo se provisionaron y las pruebas HTTP de login, bloqueo, caducidad y revocación se completaron. La matriz/middleware de autorización también está en `main`; las cinco nuevas pruebas se ejecutaron localmente y pasaron. Falta integrar la autorización en rutas de negocio reales. La base pre-JSONB y la histórica permanecen bloqueadas para nuevas conexiones.
+**Decisión de base de datos para Sprint 4:** no desarrollar nuevas funcionalidades sobre la base pre-JSONB. La base objetivo es `sapo_db`, que identifica la copia JSONB restaurada y migrada. La base anterior se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. Los permisos mínimos de autenticación de `sapo_app` se concedieron y verificaron el 20/12/2026 mediante `database/security/GRANTS_SAPO_APP_AUTH_SPRINT4.sql`. El backup completo previo a la adopción se generó correctamente. Los renombrados y la habilitación de conexiones están ejecutados; el diagnóstico posterior confirmó 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios. El backend Node.js también ha respondido HTTP 200 en `GET /api/health/database`, con `database.status = connected`. La identidad efectiva del pool Node.js se ha comprobado explícitamente: `sapo_db` / `sapo_app` / `public` / PostgreSQL 18.7. La implementación de SAPO-004 está en `main`; las seis pruebas unitarias locales originales pasaron (0 fallos), `AUTH_TOKEN_SECRET` se comprobó localmente configurado (64 bytes), las cuentas demo se provisionaron y las pruebas HTTP de login, bloqueo, caducidad y revocación se completaron. La matriz/middleware de autorización también está en `main`; sus cinco pruebas unitarias pasaron. Está integrado en la API inicial de personas. Faltan pruebas HTTP contra esa API y una operación real que permita demostrar la denegación entre perfiles. La base pre-JSONB y la histórica permanecen bloqueadas para nuevas conexiones.
 
 **Continuidad de datos y trabajo:** la copia JSONB procede de un backup completo de `sapo_db` realizado el 18/12/2026. Por tanto, conserva el estado de los datos de aquella fecha y el trabajo de base de datos realizado hasta entonces; no es una base vacía ni requiere repetir la carga de catálogos. Los diagnósticos ejecutados posteriormente sobre la base pre-JSONB se conservan como evidencia histórica de comparación, pero no se contabilizan como implementación funcional del Sprint 4.
 
@@ -98,21 +98,22 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario de trabajo propuesto
 
-Se reservan ocho jornadas de aproximadamente dos horas. El Sprint comienza el domingo 20/12/2026; las sesiones previstas se realizan los días 21–24 y 28–31/12. No se planifican sesiones el 25/12 (Navidad), fines de semana ni el 01/01 (Año Nuevo).
+El responsable ha comunicado 6 horas efectivas realizadas el domingo 20/12/2026. Para no concentrar el esfuerzo, se distribuyen las 10 horas previstas restantes en ocho sesiones breves entre el 21–24 y el 28–31/12. No se planifican sesiones el 25/12 (Navidad), fines de semana ni el 01/01 (Año Nuevo). La dedicación futura es una previsión, no tiempo realizado.
 
-| Fecha | Dedicación | Trabajo previsto |
+| Fecha | Dedicación prevista | Trabajo previsto |
 |---|---:|---|
-| Lunes 21/12/2026 | 2 h | T1 (1 h) y comienzo de #4 (1 h). |
-| Martes 22/12/2026 | 2 h | Completar #4 y comenzar #5. |
-| Miércoles 23/12/2026 | 2 h | Completar #5 y comenzar #6. |
-| Jueves 24/12/2026 | 2 h | Completar #6 e iniciar #7. |
-| Lunes 28/12/2026 | 2 h | Completar #7 y realizar #12: alta de incidencia. |
-| Martes 29/12/2026 | 2 h | #13: asociación de personas a incidencias. |
-| Miércoles 30/12/2026 | 2 h | #14 y comienzo de #16: listado, consulta y ficha. |
-| Jueves 31/12/2026 | 2 h | Terminar #16, T2/T3, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
-| **Total** | **16 h** | |
+| Domingo 20/12/2026 | **6 h realizadas** | Adopción de base JSONB, autenticación y cuentas demo, matriz de autorización, primera implementación de personas y ejecución de tests (16/16). |
+| Lunes 21/12/2026 | 1 h 30 min | Revisar el script de privilegios de PERSONA, aplicarlo en `sapo_db` y probar las rutas de listado/búsqueda/detalle/alta si las verificaciones pasan. |
+| Martes 22/12/2026 | 1 h 30 min | Completar pruebas HTTP de personas: validación, DNI duplicado, identificador inexistente y acceso sin token; corregir incidencias. |
+| Miércoles 23/12/2026 | 1 h 30 min | Revisar reglas y catálogos de INCIDENTE; implementar la primera parte del alta (#12). |
+| Jueves 24/12/2026 | 1 h | Completar y probar el alta de incidencia con datos ficticios. |
+| Lunes 28/12/2026 | 1 h | Implementar el vínculo persona-incidencia (#13), respetando estados y unicidad. |
+| Martes 29/12/2026 | 1 h 15 min | Completar pruebas de asociación y comenzar listado/detalle de incidencias (#14). |
+| Miércoles 30/12/2026 | 1 h 15 min | Completar #14 y avanzar la ficha integrada (#16). |
+| Jueves 31/12/2026 | 1 h | T2/T3: interfaz mínima, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
+| **Total** | **6 h realizadas + 10 h previstas = 16 h** | |
 
-La distribución diaria es orientativa; el worklog registrará lo efectivamente realizado, no lo que se había previsto. Si una historia no cumple todos sus criterios, no se marcará como completada y se revisará el alcance antes de comprometerla.
+La distribución diaria es orientativa y se ha reducido tras registrar las 6 horas efectivas del 20/12. El worklog `docs/SPRINT_4_WORKLOG.md` registrará por separado lo realmente realizado y las previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada; se moverá trabajo o se revisará el alcance sin alargar artificialmente las jornadas.
 
 ## 7. Definition of Done propuesta
 
@@ -133,7 +134,7 @@ La distribución diaria es orientativa; el worklog registrará lo efectivamente 
 | El backend parte solo de endpoints técnicos y no existe frontend implementado. | Alto | Mantener una interfaz mínima sin frameworks ni componentes innecesarios; priorizar un recorrido completo sobre el acabado visual. |
 | Autenticación/perfiles dependen de USUARIO, PERFIL e HISTORIAL_PERFIL_USUARIO. | Alto | Validar primero el esquema de la base activa y preparar dos cuentas ficticias; no asumir que los catálogos implican usuarios ya creados. |
 | Las horas son limitadas para ocho historias y una interfaz. | Alto | Mantener 16 h como capacidad máxima propuesta; recortar primero acabado visual, no las validaciones de seguridad ni los criterios de aceptación. |
-| La copia JSONB todavía no está preparada para la aplicación porque `sapo_app` carece de privilegios DML/lectura sobre las tablas consultadas. | Alto | Conceder únicamente los permisos imprescindibles, validar backend y pruebas de humo y solo entonces efectuar el intercambio de nombres; conservar la base pre-JSONB. |
+| La API de personas está montada, pero el script de privilegios de PERSONA aún no se ha ejecutado y faltan pruebas HTTP/integración. | Alto | Revisar y ejecutar únicamente el script acotado a `sapo_db`, verificar privilegios mínimos y probar con datos ficticios; no modificar bases de referencia. |
 | El flujo principal puede revelar defectos de modelo o integridad. | Medio | Utilizar datos ficticios de prueba y registrar cualquier cambio de esquema por separado, con justificación y pruebas. |
 
 ## 9. Preparación de la revisión anticipada del 14/01/2027
@@ -148,6 +149,8 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 - [Repositorio](https://github.com/Zanguango/SAPO)
 - [Product Backlog](PRODUCT_BACKLOG.md)
 - [Project Baseline](PROJECT_BASELINE.md)
+- [Registro diario Sprint 4](SPRINT_4_WORKLOG.md)
+- [Registro técnico Sprint 4](SPRINT_4_TECHNICAL_LOG.md)
 - [Arquitectura](ARCHITECTURE.md)
 - [Diseño de datos](DATABASE_DESIGN.md)
 - [Flujos y campos de interfaces](UI_FLOWS_AND_FIELDS.md)
@@ -159,62 +162,42 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 **Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog recogerá la dedicación real y cualquier ajuste de alcance durante la ejecución.
 
 
-## 11. Avance comprobado de autenticación (20/12/2026)
+## 11. Estado comprobado de autenticación (20/12/2026)
 
 La base JSONB `sapo_db` está adoptada y el backend conecta como `sapo_app`. Se han provisionado y verificado las cuentas ficticias `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE).
 
-Evidencia funcional:
-- Ambas cuentas superan `POST /api/auth/login`.
-- Ambas reciben token Bearer con expiración de 900 segundos.
-- Ambas superan `GET /api/auth/me`, que devuelve su propia identidad y perfil.
+Evidencia funcional ya obtenida:
+- Ambas cuentas superan `POST /api/auth/login` y `GET /api/auth/me`; reciben token Bearer con expiración de 900 segundos.
 - Las credenciales incorrectas se rechazan con HTTP 401.
-- Un login correcto posterior restablece los intentos fallidos.
-- En `agente.demo`, cinco intentos incorrectos consecutivos produjeron HTTP 401 y la base confirmó `intentos_fallidos=5`, `bloqueado_hasta` informado y `bloqueo_vigente=TRUE`, con aproximadamente 14,7 minutos restantes.
+- Cinco fallos consecutivos activan el bloqueo temporal; la contraseña correcta no lo elude y la recuperación posterior quedó verificada.
+- Tokens válidos, ausentes, manipulados y caducados se comprobaron por HTTP.
+- La revocación mediante incremento de `auth_version` se comprobó: el token anterior responde 401 y un nuevo login funciona.
 
-Pendiente para cerrar SAPO-004:
-1. Probar revocación por `auth_version`/cuenta inactiva.
-2. Ejecutar cualquier prueba adicional prevista por los criterios de aceptación y documentar evidencia.
+**Estado SAPO-004:** los criterios descritos en la issue #4 están técnicamente cubiertos por las evidencias disponibles. La issue sigue abierta en GitHub hasta su revisión/cierre formal; no se afirma que esté cerrada.
 
-SAPO-005 continúa pendiente: se debe implementar y probar autorización efectiva por rol en endpoints de negocio (acceso permitido para el perfil autorizado y denegado para el otro). La autenticación y la devolución de perfiles no acreditan todavía autorización por rol.
+## 12. Estado de autorización y API inicial de personas (20/12/2026)
 
-La recuperación tras el ensayo de bloqueo ya se ha completado: `agente.demo` se desbloqueó mediante UPDATE transaccional condicionado; consulta posterior confirmó ambas cuentas con contador cero y bloqueo NULL; el login de agente volvió a responder `ok` y `/api/auth/me` también. Quedan pendientes las pruebas de token ausente/manipulado/caducado y revocación por estado/`auth_version`.
+### SAPO-005 — Autorización por perfil
 
-Pruebas de tokens HTTP ya realizadas con `admin.demo`:
-- Bearer válido: HTTP 200.
-- Sin cabecera Authorization: HTTP 401.
-- Firma manipulada: HTTP 401.
-Caducidad y revocación por `auth_version` verificadas posteriormente; el token antiguo respondió 401 tras el `UPDATE 1` y el nuevo login volvió a responder 200.
+La matriz y el middleware `requirePermission` están implementados. Las cinco pruebas unitarias de autorización pasaron y el middleware está montado en las rutas de personas:
+- `GET /api/personas` y `GET /api/personas/:id`: autenticación + `persona:read`.
+- `POST /api/personas`: autenticación + `persona:write`.
 
-Caducidad de token verificada el 20/12/2026: con TTL temporal de 5 segundos, `GET /api/auth/me` devolvió 200 antes de expirar y 401 tras esperar 7 segundos. Se restauró `AUTH_TOKEN_TTL_SECONDS=900`; el token volvió a permanecer válido tras 7 segundos (200).
+ADMINISTRADOR y AGENTE comparten esos permisos de personas. Por tanto, las pruebas unitarias y esta integración no demuestran todavía una operación de negocio denegada a uno de los perfiles. SAPO-005 permanece abierta hasta realizar una prueba HTTP real permitida/denegada según perfil en una operación incluida en el alcance, sin crear endpoints artificiales.
 
+### SAPO-006/007 — Personas
 
-Revocación por `auth_version` verificada el 20/12/2026: se emitió un token y se comprobó HTTP 200; tras incrementar `auth_version` en PostgreSQL (`UPDATE 1`), el token antiguo recibió HTTP 401; un login nuevo de `admin.demo` devolvió Login y `/api/auth/me` correctos. La variable antigua se eliminó de PowerShell.
+Se incorporó la primera implementación de listado, búsqueda exacta por DNI normalizado, consulta por ID y alta. Las cinco pruebas unitarias del validador pasaron. La batería local completa ejecutada después de actualizar `main` fue de **16/16 aprobadas, 0 fallos**.
 
-Prueba de revocación completada: `admin.demo` obtuvo un token válido (200); PostgreSQL incrementó `auth_version` (`UPDATE 1`); la petición con el token previo respondió 401; un nuevo login y `/api/auth/me` funcionaron (200). Se eliminó el token previo de la memoria de PowerShell.
+Pendiente:
+1. Revisar y ejecutar manualmente `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin como `postgres`, conectado a `sapo_db`.
+2. Verificar los privilegios de `sapo_app` y probar por HTTP los endpoints con datos exclusivamente ficticios.
+3. Probar persistencia, búsqueda, DNI duplicado (409), datos inválidos (400), ID inexistente (404) y petición sin token (401).
 
-## 12. Autorización por perfil: primera implementación y dependencia de alcance (20/12/2026)
+SAPO-006/007 permanecen abiertas hasta que se complete la prueba de integración y se evidencien todos los criterios de aceptación.
 
-Se añadieron a `main`:
-- `backend/src/security/permissions.js`: política de permisos derivada de la matriz del diseño `UI_FLOWS_AND_FIELDS.md`.
-- `backend/src/middleware/authorization.middleware.js`: middleware `requirePermission(permission)` con respuesta 401 si falta identidad y 403 `Acceso denegado` si el perfil no está autorizado. Los permisos no definidos generan error al crear el middleware.
-- `backend/test/authorization.middleware.test.js`: cinco pruebas unitarias nuevas.
-- `docs/AUTHORIZATION_DESIGN_SPRINT4.md`: definición de permisos y estado.
+## 13. Registro diario y redistribución
 
-Matriz relevante:
-- ADMINISTRADOR y AGENTE: lectura/escritura de personas y operaciones del circuito de incidencias; lectura de datos generales de organización.
-- Solo ADMINISTRADOR: escritura de datos generales de organización, reportes y estadística.
-- La administración de usuarios/perfiles y el histórico completo de auditoría quedan fuera del incremento.
+El responsable comunica 6 horas efectivas realizadas el 20/12/2026. No existe desglose fiable por historia; no se inventa una distribución horaria por ticket. La capacidad de 16 horas de la propuesta deja 10 horas previstas, distribuidas en ocho sesiones breves entre el 21–24 y el 28–31/12.
 
-**Dependencia importante:** la planificación actual de Sprint 4 incluye SAPO-006/007/012/013/014/016, cuyas operaciones están permitidas a ambos perfiles en el diseño. Las operaciones que diferencian ADMINISTRADOR y AGENTE corresponden a SAPO-017/020/021/022, excluidas del Sprint 4. Hasta revisar formalmente el alcance o integrar una operación real de esas historias, la política se puede probar unitariamente, pero SAPO-005 no se considerará Done ni se afirmará que cada endpoint de negocio está protegido.
-
-Resultado local confirmado el 20/12/2026: tras `git pull origin main`, `npm.cmd test` finalizó con 11 pruebas, 11 aprobadas, 0 fallidas, 0 omitidas. Las pruebas nuevas demuestran la política unitaria; no sustituyen las pruebas HTTP en rutas de negocio. Después de crear endpoints, cada ruta protegida deberá combinar `requireAuthentication` y el permiso específico correspondiente, y se deberá realizar una prueba HTTP permitida/denegada entre perfiles.
-
-El 20/12/2026 se ejecutó localmente `npm.cmd test` tras actualizar `main`: 11 pruebas aprobadas, 0 fallidas, 0 omitidas. La autorización se ha probado unitariamente, pero la integración HTTP con operaciones de negocio reales queda pendiente. SAPO-005 no se declara completada.
-
-## 12. Inicio del circuito de personas (20/12/2026)
-
-Se incorporó la primera versión de los endpoints protegidos de personas para avanzar SAPO-006 y SAPO-007. La definición de rutas y validaciones está en `docs/PERSON_API_DESIGN_SPRINT4.md`. La API ofrece listado, búsqueda exacta por DNI normalizado, detalle por ID y alta, con autenticación y permisos en backend.
-
-Se añadió `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` para conceder a `sapo_app` exclusivamente SELECT sobre columnas utilizadas, INSERT sobre campos introducidos por el usuario y USAGE sobre la secuencia identity de PERSONA. El script aborta fuera de `sapo_db` y verifica privilegios; todavía no se ha ejecutado.
-
-Antes de probar los endpoints: actualizar `main`, ejecutar `npm.cmd test` (16 pruebas esperadas), revisar y ejecutar el script de privilegios en pgAdmin como `postgres` conectado a `sapo_db`, reiniciar el backend si es necesario y realizar pruebas HTTP con datos ficticios. No crear registros reales, no ejecutar scripts de esquema y no modificar las bases históricas.
+El detalle de actividades, evidencias y previsiones está en `docs/SPRINT_4_WORKLOG.md`. Las diez horas restantes son una previsión, no un compromiso de terminar criterios sin pruebas; se revisará el alcance si las dependencias requieren más esfuerzo.
