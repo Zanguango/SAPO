@@ -1002,3 +1002,15 @@ Consulta de solo lectura ejecutada inmediatamente después en `sapo_db`:
 La evidencia confirma que el quinto intento activa un bloqueo de aproximadamente 15 minutos. El ensayo se realizó sobre `agente.demo`; la cuenta `admin.demo` no se utilizó ni se modificó durante esta prueba.
 
 **Estado:** umbral y duración del bloqueo temporal verificados en aplicación y base de datos. Para cerrar la prueba completa falta comprobar que una contraseña correcta durante el bloqueo sigue siendo rechazada y después retirar el bloqueo de la cuenta demo mediante una operación administrativa limitada de limpieza, dejando ambos contadores a cero y confirmando que el agente vuelve a iniciar sesión.
+
+
+### 22.4. Rechazo de contraseña correcta durante un bloqueo activo (20/12/2026)
+
+Después de activar el bloqueo por cinco fallos para `agente.demo`, el usuario realizó otra petición de login introduciendo la contraseña correcta. La API respondió HTTP 401. La consulta inmediatamente posterior en pgAdmin confirmó que la cuenta seguía con:
+- `intentos_fallidos = 5`.
+- `bloqueado_hasta` informado.
+- `bloqueo_vigente = TRUE`.
+
+No se incrementó el contador durante la petición con contraseña correcta, ni se eliminó el bloqueo. Esto demuestra que una contraseña correcta no permite eludir el bloqueo vigente.
+
+**Estado:** umbral de cinco fallos, duración aproximada de 15 minutos y rechazo incluso de la contraseña correcta durante el bloqueo, todos verificados. Siguiente paso: restablecer de forma administrativa y limitada únicamente la cuenta ficticia `agente.demo`, comprobar contador cero/bloqueo NULL y hacer un login correcto de recuperación.
