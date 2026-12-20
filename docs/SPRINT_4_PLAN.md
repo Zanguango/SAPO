@@ -157,3 +157,24 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 **Límite del prototipo:** datos exclusivamente ficticios, sin conexión con sistemas reales ni despliegue en producción.
 
 **Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog recogerá la dedicación real y cualquier ajuste de alcance durante la ejecución.
+
+
+## 11. Avance comprobado de autenticación (20/12/2026)
+
+La base JSONB `sapo_db` está adoptada y el backend conecta como `sapo_app`. Se han provisionado y verificado las cuentas ficticias `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE).
+
+Evidencia funcional:
+- Ambas cuentas superan `POST /api/auth/login`.
+- Ambas reciben token Bearer con expiración de 900 segundos.
+- Ambas superan `GET /api/auth/me`, que devuelve su propia identidad y perfil.
+- Las credenciales incorrectas se rechazan con HTTP 401.
+- Un login correcto posterior restablece los intentos fallidos.
+- En `agente.demo`, cinco intentos incorrectos consecutivos produjeron HTTP 401 y la base confirmó `intentos_fallidos=5`, `bloqueado_hasta` informado y `bloqueo_vigente=TRUE`, con aproximadamente 14,7 minutos restantes.
+
+Pendiente para cerrar SAPO-004:
+1. Probar que incluso la contraseña correcta es rechazada durante el bloqueo.
+2. Restablecer administrativamente la cuenta demo tras el ensayo, verificando `intentos_fallidos=0` y `bloqueado_hasta=NULL`.
+3. Probar token ausente, manipulado/caducado y cuenta inactiva/revocación.
+4. Ejecutar cualquier prueba adicional prevista por los criterios de aceptación y documentar evidencia.
+
+SAPO-005 continúa pendiente: se debe implementar y probar autorización efectiva por rol en endpoints de negocio (acceso permitido para el perfil autorizado y denegado para el otro). La autenticación y la devolución de perfiles no acreditan todavía autorización por rol.
