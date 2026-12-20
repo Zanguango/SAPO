@@ -147,12 +147,12 @@ Set-Location 'C:\NACHO\VIU\2026-2027\47GIIN\SAPO\backend'
 npm.cmd test
 ```
 
+Resultado local de primera batería: `npm.cmd test` ejecutado el 20/12/2026, 6 pruebas superadas, 0 fallidas. El secreto se ha comprobado localmente como configurado (64 bytes), sin mostrar su valor.
+
 Queda pendiente:
-- Ejecutar localmente las pruebas unitarias tras actualizar el repositorio.
-- Añadir `AUTH_TOKEN_SECRET` al `.env` local sin compartirlo.
-- Diagnosticar usuarios/asignaciones actuales en `sapo_db`.
-- Preparar de forma administrativa cuentas ficticias con hashes scrypt.
+- Provisionar de forma administrativa dos cuentas ficticias con hashes scrypt generados localmente.
 - Probar login válido, contraseña incorrecta, bloqueo, token válido, token ausente/caducado y usuario inactivo.
+- Añadir pruebas de integración/HTTP del controlador, repositorio, transacciones y middleware.
 - Implementar después los controles de autorización de SAPO-005.
 
 Ninguna historia se considera terminada hasta que sus criterios de aceptación y pruebas estén demostrados.
