@@ -172,7 +172,7 @@ Evidencia funcional:
 - En `agente.demo`, cinco intentos incorrectos consecutivos produjeron HTTP 401 y la base confirmó `intentos_fallidos=5`, `bloqueado_hasta` informado y `bloqueo_vigente=TRUE`, con aproximadamente 14,7 minutos restantes.
 
 Pendiente para cerrar SAPO-004:
-1. Probar token caducado y revocación por `auth_version`/cuenta inactiva.
+1. Probar revocación por `auth_version`/cuenta inactiva.
 2. Ejecutar cualquier prueba adicional prevista por los criterios de aceptación y documentar evidencia.
 
 SAPO-005 continúa pendiente: se debe implementar y probar autorización efectiva por rol en endpoints de negocio (acceso permitido para el perfil autorizado y denegado para el otro). La autenticación y la devolución de perfiles no acreditan todavía autorización por rol.
@@ -184,3 +184,5 @@ Pruebas de tokens HTTP ya realizadas con `admin.demo`:
 - Sin cabecera Authorization: HTTP 401.
 - Firma manipulada: HTTP 401.
 Quedan pendientes la caducidad real y la revocación por cambio de `auth_version`/estado.
+
+Caducidad de token verificada el 20/12/2026: con TTL temporal de 5 segundos, `GET /api/auth/me` devolvió 200 antes de expirar y 401 tras esperar 7 segundos. Se restauró `AUTH_TOKEN_TTL_SECONDS=900`; el token volvió a permanecer válido tras 7 segundos (200). Queda pendiente comprobar revocación por `auth_version`/estado.
