@@ -3,7 +3,7 @@
 **Última actualización:** 20/12/2026  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
 **Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
-**Base de desarrollo adoptada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). Actualmente `ALLOW_CONNECTIONS` sigue en FALSE mientras se completan las verificaciones posteriores al intercambio.
+**Base de desarrollo adoptada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). Desde el 20/12/2026 `ALLOW_CONNECTIONS` está habilitado (TRUE) en la nueva `sapo_db`; la base anterior y la histórica siguen bloqueadas (FALSE). Pendiente la comprobación de estructura, catálogos y privilegios tras el cambio de nombre.
 
 Este documento conserva las decisiones y comprobaciones técnicas del Sprint 4 para que el trabajo pueda retomarse en el Sprint 5 sin reconstruir el contexto a partir de conversaciones. Se actualizará conforme se implementen y prueben los cambios.
 
@@ -495,3 +495,21 @@ La nueva `sapo_db` procede del backup completo de 18/12/2026 restaurado y migrad
 
 La configuración local del backend usa por defecto `DB_NAME=sapo_db`, por lo que, tras habilitar y verificar la nueva base, ese nombre volverá a apuntar al esquema JSONB sin necesidad de modificar el archivo privado `.env`. No se ha comprobado todavía la conexión real de Node.js tras el cambio.
 
+
+
+### 14.1. Habilitación de conexiones en la nueva base (20/12/2026)
+
+Desde la conexión de mantenimiento `postgres/postgres@PostgreSQL 18` se ejecutó correctamente:
+
+```sql
+ALTER DATABASE sapo_db WITH ALLOW_CONNECTIONS true;
+```
+
+La consulta posterior a `pg_database` mostró:
+- `sapo_db`: `datallowconn = TRUE`.
+- `sapo_db_pre_jsonb_20261220`: `datallowconn = FALSE`.
+- `sapo_db_original_20261128`: `datallowconn = FALSE`.
+
+pgAdmin indicó ejecución correcta (42 ms) y la consulta de verificación devolvió tres filas. La base pre-JSONB y la histórica continúan inaccesibles para conexiones nuevas; no se modificaron.
+
+**Estado:** la nueva `sapo_db` ya acepta conexiones. Falta abrir una conexión nueva a este nombre y comprobar que el esquema JSONB, los catálogos y los privilegios de `sapo_app` se conservan tras el renombrado. La prueba de conexión del backend Node.js permanece pendiente.
