@@ -2,7 +2,7 @@
 
 **Historias relacionadas:** SAPO-006 (#6) y SAPO-007 (#7).  
 **Fecha:** 20/12/2026.  
-**Estado:** implementación inicial incorporada a `main`; pendiente de ejecutar pruebas locales, aplicar privilegios mínimos en `sapo_db` y hacer pruebas HTTP con cuentas ficticias.
+**Estado:** implementación inicial incorporada a `main`; las cinco pruebas unitarias del validador han pasado (batería completa: 16/16). Pendientes la aplicación de privilegios mínimos en `sapo_db` y las pruebas HTTP/persistencia con cuentas ficticias.
 
 ## 1. Endpoints
 
@@ -51,6 +51,6 @@ Se añade `backend/test/person.validator.test.js` con cinco casos:
 4. fechas imposibles o con formato no admitido;
 5. formato de email y longitudes máximas.
 
-La ejecución local debe confirmar 16 pruebas totales (las 11 existentes más estas 5). Después se probarán los endpoints HTTP con las cuentas ficticias `admin.demo` y `agente.demo`, además de una petición sin token y otra con DNI duplicado. Las pruebas manuales de alta usarán exclusivamente datos ficticios.
+El 20/12/2026, después de `git pull origin main`, se ejecutó `npm.cmd test`: 16 pruebas, 16 aprobadas, 0 fallidas, 0 omitidas y 0 canceladas. Las cinco pruebas de esta historia cubren el validador; no prueban todavía el acceso HTTP ni la persistencia. Después de aplicar y verificar el script de privilegios se probarán los endpoints con las cuentas ficticias `admin.demo` y `agente.demo`, además de petición sin token, DNI duplicado, datos inválidos e identificador inexistente. Las altas manuales usarán exclusivamente datos ficticios.
 
 **Límite:** SAPO-006/007 no se consideran completadas hasta superar pruebas HTTP contra la base activa y verificar persistencia, búsqueda, duplicados, errores y permisos. La implementación de personas no cierra SAPO-005: ADMINISTRADOR y AGENTE comparten los permisos de este circuito según la matriz actual.
