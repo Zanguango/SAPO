@@ -971,3 +971,19 @@ Consulta de solo lectura ejecutada sobre `sapo_db` como `postgres`:
 | `agente.demo` | 1 | NULL | TRUE |
 
 La cuenta ADMINISTRADOR quedó con contador cero tras un login correcto posterior a los rechazos. La cuenta AGENTE mantiene un intento fallido y no está bloqueada. Antes del ensayo controlado de cinco fallos consecutivos, se efectuará un login correcto de `agente.demo` y se verificará que el contador vuelve a cero; el ensayo de bloqueo se realizará solo después de comprobar ambos contadores en cero.
+
+
+### 22.2. Restablecimiento de contadores antes de probar bloqueo (20/12/2026)
+
+El usuario volvió a autenticarse correctamente con ambas cuentas demo:
+- `admin.demo`: login y `GET /api/auth/me` correctos.
+- `agente.demo`: login y `GET /api/auth/me` correctos.
+
+La consulta posterior de solo lectura sobre `sapo_db` confirmó:
+
+| Cuenta | intentos_fallidos | bloqueado_hasta | activo |
+|---|---:|---|---:|
+| `admin.demo` | 0 | NULL | TRUE |
+| `agente.demo` | 0 | NULL | TRUE |
+
+Esto confirma que el login correcto reinicia los intentos fallidos y que ambas cuentas están activas y desbloqueadas. Los datos constituyen el estado inicial limpio para el ensayo controlado del umbral de cinco fallos.
