@@ -987,3 +987,18 @@ La consulta posterior de solo lectura sobre `sapo_db` confirmó:
 | `agente.demo` | 0 | NULL | TRUE |
 
 Esto confirma que el login correcto reinicia los intentos fallidos y que ambas cuentas están activas y desbloqueadas. Los datos constituyen el estado inicial limpio para el ensayo controlado del umbral de cinco fallos.
+
+
+### 22.3. Ensayo controlado del umbral de bloqueo temporal (20/12/2026)
+
+Con ambos contadores previamente a cero, se realizaron cinco intentos consecutivos con contraseña incorrecta para `agente.demo`. Los cinco respondieron HTTP 401 mediante la función local `Test-SapoLogin`.
+
+Consulta de solo lectura ejecutada inmediatamente después en `sapo_db`:
+- `intentos_fallidos = 5`.
+- `bloqueado_hasta = 2026-12-20 17:15:59.497234+...` (timestamp visible parcialmente en pgAdmin).
+- `bloqueo_vigente = TRUE`.
+- `minutos_restantes = 14.7`.
+
+La evidencia confirma que el quinto intento activa un bloqueo de aproximadamente 15 minutos. El ensayo se realizó sobre `agente.demo`; la cuenta `admin.demo` no se utilizó ni se modificó durante esta prueba.
+
+**Estado:** umbral y duración del bloqueo temporal verificados en aplicación y base de datos. Para cerrar la prueba completa falta comprobar que una contraseña correcta durante el bloqueo sigue siendo rechazada y después retirar el bloqueo de la cuenta demo mediante una operación administrativa limitada de limpieza, dejando ambos contadores a cero y confirmando que el agente vuelve a iniciar sesión.
