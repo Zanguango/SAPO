@@ -863,7 +863,7 @@ En una captura de pgAdmin se observó que el editor abierto era `PROVISIONAR_CUE
 
 **Archivo canónico que se debe utilizar:** `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`. Este contiene marcadores `__HASH_ADMINISTRADOR__` y `__HASH_AGENTE__`, comprobación del entorno/rol, guards de tablas de historial vacías, resolución estricta de perfiles/organización/unidad, provisión en orden requerido por triggers y aserciones finales dentro de una transacción.
 
-No se ejecutó SQL ni se insertaron usuarios durante esta operación. Los hashes solo deben copiarse a una copia local privada de la plantilla canónica. La captura expone cadenas de hash (no contraseñas en texto claro); no se incluyen en el repositorio ni se reproducen en esta documentación. No guardar la pestaña marcada con asterisco ni versionar el archivo modificado.
+En aquella fase todavía no se había ejecutado SQL. Las cadenas de la captura eran hashes, no contraseñas en texto claro; no se incluyen en el repositorio ni se reproducen en esta documentación. La provisión se completó más adelante según la sección 20.
 
 
 ### 19.7. Primera validación del archivo local de provisión (20/12/2026)
@@ -872,7 +872,7 @@ La comprobación local de `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` d
 - `HashesValidos = 0`
 - `MarcadoresPendientes = True`
 
-En la captura de pgAdmin, los hashes generados están en la pestaña antigua `PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql*` (buffer modificado y no guardado), mientras que el archivo local privado fue copiado desde la plantilla canónica con sus dos marcadores originales. Por tanto, los hashes todavía no se han transferido a la copia local correcta.
+En esa primera comprobación, el archivo temporal privado `%TEMP%\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` aún conservaba los marcadores. En la captura posterior el usuario aclaró que los hashes estaban en la pestaña correcta `PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql*`; después los trasladó a la copia privada.
 
 No guardar la pestaña antigua, no ejecutar SQL y no insertar cuentas. La siguiente acción es copiar las dos declaraciones con hash desde el buffer antiguo al archivo temporal privado `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql`, validar de nuevo que aparecen exactamente dos hashes compatibles y que no quedan marcadores, y ejecutar solo tras revisión.
 
@@ -885,4 +885,41 @@ Se verificó localmente el archivo temporal de provisión con PowerShell. Result
 
 La captura de pgAdmin muestra abierta la pestaña `PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql*` (archivo canónico, sin sufijo `.template`) y las dos variables `v_hash_admin` y `v_hash_agent` con hashes scrypt. El asterisco indica modificaciones no guardadas en el editor; se mantiene así para evitar que los hashes se guarden en el archivo versionado. La conexión superior es `sapo_db/postgres@PostgreSQL 18`.
 
-**Resultado:** archivo correcto seleccionado, dos hashes con formato válido y ningún marcador pendiente. La revisión de preparación queda superada. El SQL aún no se ha ejecutado y no se han insertado usuarios. Ejecutar una única vez y no repetir si termina con COMMIT.
+**Resultado en ese momento:** archivo correcto seleccionado, dos hashes con formato válido y ningún marcador pendiente. La revisión de preparación quedó superada. La ejecución posterior y la verificación de usuarios se registran en la sección 20.
+
+
+## 20. Provisión de cuentas ficticias ejecutada y verificada (20/12/2026)
+
+### 20.1. Ejecución transaccional
+
+El usuario ejecutó una sola vez el archivo privado local basado en `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`, conectado en pgAdmin a `sapo_db/postgres@PostgreSQL 18`. Los dos hashes scrypt se sustituyeron únicamente en el buffer local no guardado; no se añadieron hashes ni contraseñas reales al repositorio.
+
+La pestaña SQL mostró asterisco de modificaciones locales. pgAdmin devolvió:
+
+```text
+NOTICE: Provisión demo completada: 2 usuarios ficticios,
+2 perfiles vigentes y 1 adscripción organizativa/unidad para AGENTE.
+COMMIT
+Query returned successfully in 129 msec.
+```
+
+Por tanto, la transacción terminó correctamente y se confirmaron las inserciones. No volver a ejecutar la provisión inicial; el script contiene guardas que abortarán si ya existen usuarios o historiales.
+
+### 20.2. Verificación independiente de los registros creados
+
+Se ejecutó una consulta de solo lectura y se exportó su resultado a CSV. La tabla devuelta contiene exactamente dos filas:
+
+| username | usuario_activo | perfil | organización | unidad |
+|---|---:|---|---|---|
+| `admin.demo` | TRUE | `ADMINISTRADOR` | No requerida | No requerida |
+| `agente.demo` | TRUE | `AGENTE` | `ORGANIZACION DEMO SAPO` | `SEGURIDAD CIUDADANA` |
+
+Ambas asignaciones de perfil tienen `fecha_fin IS NULL`. La asignación AGENTE tiene además una pertenencia organizativa y adscripción a unidad vigentes. La cuenta ADMINISTRADOR no requiere adscripción organizativa según el trigger de alta de perfil del esquema canónico.
+
+La verificación coincide con el resultado inicial de pgAdmin (dos filas) y con el CSV leído. El diagnóstico no devuelve hashes ni contraseñas.
+
+**Estado:** cuentas ficticias provisionadas y verificadas. No se han probado todavía los endpoints HTTP de login, bloqueo ni perfil autenticado; SAPO-004 sigue pendiente de pruebas de integración. SAPO-005 sigue pendiente de autorización específica por rol.
+
+### 20.3. Limpieza y confidencialidad
+
+La copia privada local y el buffer no guardado de pgAdmin contienen hashes de las cuentas demo. No deben guardarse en el repositorio ni subirse a GitHub. Tras confirmar que no se necesitan para otra operación, eliminar la copia privada de `%TEMP%` y cerrar el Query Tool/descartar cambios del buffer sensible, sin modificar la base de datos. Conservar las contraseñas ficticias localmente para pruebas HTTP; no compartirlas en el chat ni incluirlas en capturas.
