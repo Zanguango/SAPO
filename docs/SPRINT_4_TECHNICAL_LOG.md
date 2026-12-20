@@ -864,3 +864,14 @@ En una captura de pgAdmin se observó que el editor abierto era `PROVISIONAR_CUE
 **Archivo canónico que se debe utilizar:** `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`. Este contiene marcadores `__HASH_ADMINISTRADOR__` y `__HASH_AGENTE__`, comprobación del entorno/rol, guards de tablas de historial vacías, resolución estricta de perfiles/organización/unidad, provisión en orden requerido por triggers y aserciones finales dentro de una transacción.
 
 No se ejecutó SQL ni se insertaron usuarios durante esta operación. Los hashes solo deben copiarse a una copia local privada de la plantilla canónica. La captura expone cadenas de hash (no contraseñas en texto claro); no se incluyen en el repositorio ni se reproducen en esta documentación. No guardar la pestaña marcada con asterisco ni versionar el archivo modificado.
+
+
+### 19.7. Primera validación del archivo local de provisión (20/12/2026)
+
+La comprobación local de `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` devolvió:
+- `HashesValidos = 0`
+- `MarcadoresPendientes = True`
+
+En la captura de pgAdmin, los hashes generados están en la pestaña antigua `PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql*` (buffer modificado y no guardado), mientras que el archivo local privado fue copiado desde la plantilla canónica con sus dos marcadores originales. Por tanto, los hashes todavía no se han transferido a la copia local correcta.
+
+No guardar la pestaña antigua, no ejecutar SQL y no insertar cuentas. La siguiente acción es copiar las dos declaraciones con hash desde el buffer antiguo al archivo temporal privado `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql`, validar de nuevo que aparecen exactamente dos hashes compatibles y que no quedan marcadores, y ejecutar solo tras revisión.
