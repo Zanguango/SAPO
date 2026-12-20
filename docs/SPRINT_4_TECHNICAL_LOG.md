@@ -669,3 +669,37 @@ npm.cmd test
 ```
 
 Antes de iniciar la API para probar login, generar un secreto local y añadirlo a `backend/.env`. No pegar ese secreto en el chat ni incluirlo en capturas o commits.
+
+
+## 18. Primera ejecución local de pruebas unitarias de autenticación (20/12/2026)
+
+Después de actualizar `main`, el usuario ejecutó en PowerShell desde `backend`:
+
+```powershell
+npm.cmd test
+```
+
+Resultado observado en la terminal:
+- tests: 6
+- suites: 0
+- pass: 6
+- fail: 0
+- cancelled: 0
+- skipped: 0
+- todo: 0
+
+Pruebas superadas:
+1. Hash scrypt no reversible y verificación correcta/incorrecta.
+2. Validación de longitud mínima y límite de bytes.
+3. Rechazo de hashes alterados o con parámetros no admitidos.
+4. Creación de token firmado con identidad y versión de autenticación.
+5. Rechazo de firmas alteradas y tokens caducados.
+6. Rechazo de formato de token incorrecto.
+
+El comando `npm.cmd` se mantiene como convención para PowerShell en este equipo.
+
+### 18.1. Rotación preventiva del secreto de token
+
+La captura de terminal de esta sesión muestra el valor del secreto aleatorio que se generó mediante consola. Por prudencia, ese valor no debe utilizarse como secreto definitivo. El usuario debe generar un secreto nuevo, copiarlo directamente al `.env` local sin mostrarlo en capturas ni compartirlo, y reiniciar el backend para que cargue el nuevo valor. No se registra ni se versiona el secreto visible ni el nuevo.
+
+**Alcance:** las seis pruebas unitarias no requieren ni demuestran conexión real de login contra cuentas de base de datos. Quedan pendientes las pruebas de integración/HTTP con usuarios ficticios y de middleware de autenticación.
