@@ -3,7 +3,7 @@
 **Última actualización:** 20/12/2026  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
 **Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
-**Base de desarrollo adoptada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). Desde el 20/12/2026 `ALLOW_CONNECTIONS` está habilitado (TRUE) en la nueva `sapo_db`; la base anterior y la histórica siguen bloqueadas (FALSE). Pendiente la comprobación de estructura, catálogos y privilegios tras el cambio de nombre.
+**Base de desarrollo adoptada y verificada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). `ALLOW_CONNECTIONS` está habilitado (TRUE); la base anterior `sapo_db_pre_jsonb_20261220` y la histórica `sapo_db_original_20261128` siguen bloqueadas (FALSE). pgAdmin y el pool de Node.js han confirmado que la aplicación conecta a `sapo_db` como `sapo_app`, esquema `public`, PostgreSQL 18.7.
 
 Este documento conserva las decisiones y comprobaciones técnicas del Sprint 4 para que el trabajo pueda retomarse en el Sprint 5 sin reconstruir el contexto a partir de conversaciones. Se actualizará conforme se implementen y prueben los cambios.
 
@@ -71,7 +71,7 @@ El diagnóstico de columnas no sustituye la comprobación de claves, índices, r
 - El pool PostgreSQL se crea en `backend/src/config/database.js`.
 - La configuración de `backend/src/config/env.js` carga `backend/.env`.
 - El valor por defecto de `DB_NAME` es `sapo_db`; el valor por defecto de `DB_USER` es `sapo_app`.
-- La conexión observada en pgAdmin utilizó `postgres`. No se ha comprobado todavía qué usuario utiliza realmente el backend local ni si su conexión es satisfactoria.
+- Comprobación local real del pool Node.js el 20/12/2026: `database_name=sapo_db`, `connected_user=sapo_app`, `current_schema=public`, `server_version=18.7`.
 - La API tiene los endpoints técnicos `GET /api/health` y `GET /api/health/database`.
 - No se ha verificado todavía un mecanismo de autenticación o autorización implementado en el backend.
 
@@ -87,7 +87,7 @@ Criterios registrados en la issue:
 - Las credenciales inválidas se rechazan con una respuesta controlada.
 - Las contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
 
-Estado técnico: pendiente de implementación. La tabla `USUARIO` dispone de `password_hash`, `intentos_fallidos`, `bloqueado_hasta` y `auth_version`. La base consultada todavía no contiene usuarios con los que probar el flujo.
+Estado técnico: en preparación para implementación. La tabla `USUARIO` dispone de `password_hash`, `intentos_fallidos`, `bloqueado_hasta` y `auth_version`. Antes de preparar las pruebas se comprobará el recuento actual de usuarios en la base JSONB adoptada.
 
 ### SAPO-005 — Permisos según perfil (#5)
 
@@ -97,7 +97,7 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: pendiente de implementación. Existen los perfiles activos ADMINISTRADOR, AGENTE y SUPERVISOR, pero todavía no hay asignaciones en `HISTORIAL_PERFIL_USUARIO`.
+Estado técnico: pendiente de implementación. Existen los perfiles activos ADMINISTRADOR, AGENTE y SUPERVISOR. El estado actual de las asignaciones deberá comprobarse en `sapo_db` antes de provisionar las cuentas ficticias.
 
 ## 4. Decisiones y restricciones vigentes
 
@@ -587,3 +587,34 @@ Esto confirma que el backend Express, mediante el pool PostgreSQL configurado en
 La ruta de salud no devuelve `current_database()`; por tanto, el resultado confirma conexión con la base indicada por la configuración local, pero no identifica por sí mismo el nombre de la base. La configuración de código tiene `DB_NAME=sapo_db` como valor por defecto; no se ha compartido ni inspeccionado el contenido privado del `.env`. No se han publicado secretos.
 
 **Estado:** conectividad PostgreSQL desde Node.js verificada. La infraestructura está preparada para empezar la implementación de SAPO-004, manteniendo pendiente una comprobación explícita de la identidad de la base efectiva del pool. Las historias #4 y #5 continúan abiertas; el health check no equivale a login implementado.
+
+
+## 16. Identidad de la conexión del pool Node.js confirmada (20/12/2026)
+
+Se ejecutó una comprobación directa desde una segunda consola PowerShell en el directorio `backend`, importando el servicio `getDatabaseInfo()` que utiliza el pool PostgreSQL de la aplicación. La salida fue:
+
+```text
+database_name: 'sapo_db'
+connected_user: 'sapo_app'
+current_schema: 'public'
+server_version: '18.7'
+```
+
+La consola confirmó también que dotenv cargó seis variables desde el `.env` local. La prueba se realizó con el backend ya iniciado en el puerto 3000 y no requirió compartir el contenido del archivo de secretos.
+
+**Conclusión:** queda confirmada de forma explícita la identidad de la base JSONB y el rol de mínimo privilegio utilizados por Node.js; no es una inferencia a partir del endpoint de salud. La nueva `sapo_db` es el entorno efectivo de la aplicación.
+
+### 16.1. Estado de las pruebas de infraestructura
+
+- [x] Backup pre-adopción JSONB generado correctamente.
+- [x] Permisos mínimos de autenticación concedidos y verificados.
+- [x] Sesiones cerradas antes del intercambio.
+- [x] Base anterior conservada como `sapo_db_pre_jsonb_20261220`.
+- [x] Copia JSONB adoptada como `sapo_db`.
+- [x] Conexiones habilitadas solo en la nueva `sapo_db`.
+- [x] Esquema JSONB verificado tras el renombrado: 25 tablas/191 columnas.
+- [x] Health check PostgreSQL desde Express: `status=ok`, `database.status=connected`.
+- [x] Identidad del pool Node.js: `sapo_db` / `sapo_app` / `public` / PostgreSQL 18.7.
+- [ ] Pruebas de autenticación con usuarios ficticios (SAPO-004).
+- [ ] Pruebas de autorización por perfil (SAPO-005).
+
