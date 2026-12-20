@@ -5,7 +5,8 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.
+> **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.  
+> **Base de datos objetivo:** trabajar sobre la copia migrada `sapo_db_jsonb_prueba_20261218`, pendiente de completar la preparación de permisos y las pruebas de conexión. Tras validarla, se propone intercambiar los nombres lógicos para que esa base pase a llamarse `sapo_db` y la anterior se conserve como `sapo_db_pre_jsonb_20261220`. El cambio de nombre todavía no se ha ejecutado.
 
 ## 1. Objetivo del Sprint
 
@@ -22,9 +23,14 @@ A 18/12/2026, el repositorio contiene:
 - `backend/package.json` solo incluye dotenv, Express y pg; no hay todavía mecanismo de autenticación ni batería de pruebas del backend.
 - `frontend/` solo contiene directorios `.gitkeep`; no existe todavía una interfaz web implementada.
 - `tests/unit/` y `tests/integration/` están vacíos.
-- La base activa de desarrollo `sapo_db` conserva 24 tablas/187 columnas. El SQL canónico actualizado tiene 25 tablas/191 columnas, pero la migración JSONB no se ha aplicado a la base activa.
+- La base anterior `sapo_db` conserva el esquema pre-JSONB de 24 tablas/187 columnas.
+- La copia restaurada `sapo_db_jsonb_prueba_20261218` contiene el esquema migrado de 25 tablas/191 columnas, con `AUDITORIA_CAMPO` y sin las columnas JSONB antiguas de `AUDITORIA` ni `EJECUCION_PROCESO.resultado`.
+- El ensayo del 18/12/2026 comparó los recuentos de las 24 tablas compartidas y 20 registros de catálogo entre origen y copia, sin discrepancias. La comparación no fue fila a fila de todas las tablas.
+- El diagnóstico del 20/12/2026 en la copia JSONB confirmó PostgreSQL 18.7, 25 tablas, 191 columnas, tres perfiles, una organización y siete tipos de incidente.
 
-**Restricción de base de datos:** este Sprint 4 utilizará el esquema que actualmente existe en `sapo_db` para el circuito básico. No ejecutará el esquema canónico ni la migración JSONB sobre esa base. La actualización de `sapo_db` se planificará como tarea técnica independiente en Sprint 5, con backup, comprobaciones previas, copia restaurada y reversión. Las funcionalidades que dependan de `AUDITORIA_CAMPO` —en particular las transiciones auditadas y el proceso automático— no se comprometen en este sprint.
+**Decisión de base de datos para Sprint 4:** no desarrollar nuevas funcionalidades sobre la base pre-JSONB. La base objetivo será `sapo_db_jsonb_prueba_20261218`. Antes de adoptarla como entorno operativo se deben conceder y verificar los privilegios mínimos a `sapo_app`, probar la conexión del backend y ejecutar comprobaciones de humo sobre la copia. Después se propone renombrar la base anterior a `sapo_db_pre_jsonb_20261220` y la copia migrada a `sapo_db`, manteniendo intacta `sapo_db_original_20261128`. Ninguno de esos renombrados se ha ejecutado todavía. Hasta completarlos, la configuración `DB_NAME=sapo_db` no debe darse por equivalente a la base JSONB.
+
+**Continuidad de datos y trabajo:** la copia JSONB procede de un backup completo de `sapo_db` realizado el 18/12/2026. Por tanto, conserva el estado de los datos de aquella fecha y el trabajo de base de datos realizado hasta entonces; no es una base vacía ni requiere repetir la carga de catálogos. Los diagnósticos ejecutados posteriormente sobre la base pre-JSONB se conservan como evidencia histórica de comparación, pero no se contabilizan como implementación funcional del Sprint 4.
 
 La organización ficticia y los siete tipos de incidente existentes en los catálogos se reutilizan como datos de referencia. No se volverá a ejecutar la carga #51 en la base activa ni se fijarán manualmente valores de columnas identity.
 
@@ -86,7 +92,7 @@ No se comprometen en esta iteración:
 - #27 · Campaña completa de pruebas funcionales e integración de todo el incremento.
 - #29 · Prueba final de backup/restauración exigida por el alcance.
 
-Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser Futuro. Se proponen para Sprint 5, previa estimación y ajuste de capacidad. Sprint 5 tendrá que reservar primero el cambio controlado de la base activa a `AUDITORIA_CAMPO`, antes de implementar las transiciones auditadas y el proceso automático. No se planificará esa migración como una operación directa sin copia restaurada y comprobaciones.
+Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser Futuro. Se proponen para Sprint 5, previa estimación y ajuste de capacidad. La estructura JSONB ya estará adoptada como base de trabajo al iniciar las funcionalidades posteriores, por lo que Sprint 5 no deberá repetir esa migración. Podrá centrarse en la implementación de la escritura transaccional de auditoría en `AUDITORIA`/`AUDITORIA_CAMPO`, las transiciones auditadas y el proceso automático, además de las pruebas de backup/restauración que sigan pendientes. La adopción de la copia en Sprint 4 no elimina la obligación de conservar un procedimiento documentado de recuperación y reversión.
 
 ## 6. Calendario de trabajo propuesto
 
@@ -125,7 +131,7 @@ La distribución diaria es orientativa; el worklog registrará lo efectivamente 
 | El backend parte solo de endpoints técnicos y no existe frontend implementado. | Alto | Mantener una interfaz mínima sin frameworks ni componentes innecesarios; priorizar un recorrido completo sobre el acabado visual. |
 | Autenticación/perfiles dependen de USUARIO, PERFIL e HISTORIAL_PERFIL_USUARIO. | Alto | Validar primero el esquema de la base activa y preparar dos cuentas ficticias; no asumir que los catálogos implican usuarios ya creados. |
 | Las horas son limitadas para ocho historias y una interfaz. | Alto | Mantener 16 h como capacidad máxima propuesta; recortar primero acabado visual, no las validaciones de seguridad ni los criterios de aceptación. |
-| El SQL canónico y la base activa tienen versiones distintas. | Medio/alto | No migrar en este sprint; usar solo las estructuras compatibles con `sapo_db` y reservar una migración controlada para Sprint 5. |
+| La copia JSONB todavía no está preparada para la aplicación porque `sapo_app` carece de privilegios DML/lectura sobre las tablas consultadas. | Alto | Conceder únicamente los permisos imprescindibles, validar backend y pruebas de humo y solo entonces efectuar el intercambio de nombres; conservar la base pre-JSONB. |
 | El flujo principal puede revelar defectos de modelo o integridad. | Medio | Utilizar datos ficticios de prueba y registrar cualquier cambio de esquema por separado, con justificación y pruebas. |
 
 ## 9. Preparación de la revisión anticipada del 14/01/2027
