@@ -336,7 +336,22 @@ El script está limitado por una guarda a la base `sapo_db_jsonb_prueba_20261218
 
 No concede INSERT en `USUARIO` ni en `HISTORIAL_PERFIL_USUARIO`; el alta inicial de cuentas ficticias se hará mediante provisión administrativa controlada. Tampoco concede privilegios globales ni de administración. Los permisos de las historias de personas e incidencias se añadirán de forma incremental, con el alcance de cada historia.
 
-**Estado:** archivo creado y recuperado de GitHub para comprobar su contenido; todavía NO se ha ejecutado en PostgreSQL. Los privilegios efectivos de `sapo_app` en la copia siguen sin cambios hasta que se ejecute y verifique el script.
+**Estado inicial:** el archivo fue creado y verificado en GitHub.  
+**Ejecución confirmada el 20/12/2026:** se ejecutó desde pgAdmin conectado como `postgres` a `sapo_db_jsonb_prueba_20261218`. La guarda de base permitió la operación; la salida mostró el aviso `Permisos mínimos de autenticación concedidos y verificados para sapo_app en sapo_db_jsonb_prueba_20261218.`, seguido de `COMMIT` y `Query returned successfully` (67 ms).
+
+La ejecución confirma que los permisos definidos se concedieron en la copia JSONB. Aun así, antes de renombrar se realizará una consulta independiente de privilegios efectivos y de identidad de conexión.
 
 - Script: [GRANTS_SAPO_APP_AUTH_SPRINT4.sql](../database/security/GRANTS_SAPO_APP_AUTH_SPRINT4.sql)
 - Commit de creación: `b7f41eaa7a32f13613cc34e16edddd3ba089bc10`.
+
+
+### 11.1. Evidencia de ejecución
+
+La captura de pgAdmin del 20/12/2026 muestra:
+- Query Tool conectado a `sapo_db_jsonb_prueba_20261218` mediante el rol administrativo `postgres`.
+- El script `GRANTS_SAPO_APP_AUTH_SPRINT4.sql` abierto.
+- Mensaje NOTICE de permisos mínimos concedidos y verificados.
+- `COMMIT` y ejecución correcta en 67 ms.
+
+No se concedieron privilegios sobre las tablas de personas/incidentes en esta fase, ni permisos INSERT sobre usuarios/historial de perfiles. Los permisos posteriores se diseñarán al implementar esas operaciones.
+
