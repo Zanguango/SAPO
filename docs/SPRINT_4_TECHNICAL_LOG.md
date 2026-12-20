@@ -1051,4 +1051,26 @@ Resultado observado:
 
 La comprobación confirma que el middleware acepta un Bearer válido, exige autenticación y verifica la firma antes de permitir el acceso. La firma alterada se rechaza sin revelar información adicional.
 
-**Pendiente SAPO-004:** comprobar caducidad mediante token real de corta duración y revocación mediante discrepancia de `auth_version` (y, si los criterios lo requieren, cuenta inactiva). No se debe cambiar el código del verificador ni debilitar la validación para facilitar estos ensayos.
+**Pendiente SAPO-004:** comprobar revocación mediante discrepancia de `auth_version` (y, si los criterios lo requieren, cuenta inactiva). La caducidad real se verificó en la sección 22.7.
+
+### 22.7. Caducidad real de token y restauración de TTL normal (20/12/2026)
+
+Se modificó temporalmente `AUTH_TOKEN_TTL_SECONDS` en el `.env` local a 5 segundos, se reinició el backend y se ejecutó `Test-SapoTokenExpiry` con `admin.demo`. Resultado observado:
+
+| Comprobación | Resultado |
+|---|---:|
+| TTL devuelto por login | 5 segundos |
+| Token antes de caducar | HTTP 200 |
+| Token después de esperar 7 segundos | HTTP 401 |
+
+Después se restauró `AUTH_TOKEN_TTL_SECONDS=900` en el `.env` local. La segunda ejecución mostró:
+
+| Comprobación | Resultado |
+|---|---:|
+| TTL devuelto por login | 900 segundos |
+| Token antes de caducar | HTTP 200 |
+| Token después de esperar 7 segundos | HTTP 200 |
+
+La segunda respuesta confirma que el backend activo ya carga la duración normal de 900 segundos. La contraseña y los tokens no se muestran ni se guardan en la documentación. No es necesario repetir la prueba de expiración.
+
+**Estado:** caducidad verificada con token real y configuración normal de 900 segundos restaurada. Pendiente únicamente la prueba de revocación por incremento de `auth_version` y revisión final de criterios de aceptación.
