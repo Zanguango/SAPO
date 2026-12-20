@@ -841,3 +841,12 @@ Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql` a 
 - No concede permisos a `sapo_app`, ni contiene credenciales o hashes reales.
 
 **Estado:** plantilla creada y versionada, todavía no ejecutada. Los hashes deben generarse localmente a partir de contraseñas elegidas por el usuario; se pegarán en una copia de trabajo local del SQL y no se compartirán ni se guardarán en GitHub. Antes de ejecutar la plantilla se volverá a revisar su contenido y la conexión/rol de pgAdmin.
+
+
+### 19.5. Incidencia en la utilidad local de generación de hashes (20/12/2026)
+
+La primera función PowerShell propuesta para generar hashes utilizó `node -e` con JavaScript multilínea pasado como argumento. En Windows PowerShell 5.1, el argumento llegó a Node truncado/alterado y produjo `SyntaxError: Invalid or unexpected token`.
+
+La operación falló antes de generar el hash; no se debe utilizar ningún contenido que hubiera previamente en el portapapeles. No se ejecutó SQL ni se insertaron cuentas.
+
+**Corrección:** sustituir la técnica `node -e` multilínea por un archivo JavaScript temporal sin secretos, fuera del repositorio, y pasar la contraseña enmascarada a través de `Process.StandardInput`. El archivo temporal solo contiene lógica de hashing, no credenciales. La contraseña y el hash se mantienen en el equipo local; el hash se copia al portapapeles y se introduce únicamente en una copia local no versionada de la plantilla SQL.
