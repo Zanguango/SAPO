@@ -455,3 +455,21 @@ La consulta posterior a `pg_database` devolvió ambas bases y confirmó `datallo
 El bloqueo evita nuevas conexiones durante el cambio de nombres. Las bases histórica y auxiliares no se modificaron. La sesión administrativa de mantenimiento permanece conectada a `postgres`.
 
 **Estado:** ambas bases objetivo están bloqueadas temporalmente para nuevas conexiones; todavía no se ha ejecutado ningún renombrado. Siguiente paso: renombrar primero la base pre-JSONB a `sapo_db_pre_jsonb_20261220` y verificar el nombre antes de renombrar la copia JSONB a `sapo_db`.
+
+
+### 13.4. Primer renombrado completado (20/12/2026)
+
+Desde la conexión de mantenimiento `postgres/postgres@PostgreSQL 18` se ejecutó correctamente:
+
+```sql
+ALTER DATABASE sapo_db
+RENAME TO sapo_db_pre_jsonb_20261220;
+```
+
+pgAdmin mostró `ALTER DATABASE` y `Query returned successfully`. La consulta posterior a `pg_database` devolvió las dos bases que deben quedar para el siguiente paso:
+- `sapo_db_pre_jsonb_20261220` con `datallowconn = false`.
+- `sapo_db_jsonb_prueba_20261218` con `datallowconn = false`.
+
+La base con el nombre original `sapo_db` ya no aparece en el resultado, confirmando el primer renombrado. No se modificaron la base histórica ni las bases auxiliares.
+
+**Estado:** primer renombrado completado; la copia JSONB conserva todavía su nombre temporal y sigue sin aceptar conexiones. Siguiente paso: renombrar `sapo_db_jsonb_prueba_20261218` a `sapo_db`, manteniéndola bloqueada hasta verificar su identidad.
