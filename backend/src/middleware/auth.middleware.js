@@ -1,3 +1,4 @@
+const pool = require("../config/database");
 const authRepository = require("../repositories/auth.repository");
 const { verifyAccessToken } = require("../services/token.service");
 
@@ -15,7 +16,7 @@ async function requireAuthentication(req, res, next) {
     try {
         const tokenPayload = verifyAccessToken(match[1]);
         const principal = await authRepository.getUserPrincipal(
-            require("../config/database"),
+            pool,
             tokenPayload.sub
         );
 
