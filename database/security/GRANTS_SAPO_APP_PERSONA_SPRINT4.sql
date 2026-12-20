@@ -104,6 +104,9 @@ BEGIN
         'sapo_app', pg_get_serial_sequence('public.persona', 'id_persona'), 'USAGE'
     )
     OR has_table_privilege(
+        'sapo_app', 'public.persona', 'UPDATE'
+    )
+    OR has_table_privilege(
         'sapo_app', 'public.persona', 'DELETE'
     )
     THEN
