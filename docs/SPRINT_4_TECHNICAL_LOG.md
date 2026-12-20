@@ -944,3 +944,18 @@ Ambas pruebas demuestran que:
 En la parte superior de la captura aparece además un intento previo que terminó en HTTP 401. Como no se documentó si la contraseña se introdujo mal deliberadamente o fue un intento inicial incorrecto, no se computa como prueba formal de rechazo de credenciales. Se probará de forma controlada una contraseña incorrecta en el siguiente paso.
 
 **Estado:** login correcto y endpoint de identidad protegida verificados para ADMINISTRADOR y AGENTE. SAPO-004 sigue abierta hasta probar de forma explícita credenciales incorrectas, bloqueo temporal, cuenta inactiva y los casos de token inválido/caducado. SAPO-005 sigue pendiente de autorización efectiva por rol en rutas de negocio.
+
+
+## 22. Prueba negativa de credenciales y recuperación de login (20/12/2026)
+
+La captura de PowerShell muestra:
+- Una petición de login a `admin.demo` con credencial incorrecta: HTTP 401.
+- Una petición de login a `agente.demo` con credencial incorrecta: HTTP 401.
+- Otra petición de login a `admin.demo` con credencial incorrecta: HTTP 401.
+- Posteriormente, `admin.demo` se autenticó correctamente: `Login=ok`, perfil `ADMINISTRADOR`, token Bearer con 900 segundos y `GET /api/auth/me=ok`.
+
+La captura demuestra el rechazo de credenciales incorrectas mediante respuesta genérica HTTP 401 y que la cuenta ADMINISTRADOR pudo volver a iniciar sesión correctamente después de los rechazos. La prueba no se usa como prueba del umbral de bloqueo: no se controló de forma aislada un conjunto exacto de cinco fallos consecutivos, y el intento previo visto en otra captura no debe mezclarse con este ensayo.
+
+El intento incorrecto con `agente.demo` puede haber dejado un contador de fallo. Antes de continuar se consultarán `intentos_fallidos` y `bloqueado_hasta` para ambas cuentas. Si AGENTE conserva un fallo, se efectuará un login correcto para restablecerlo. No se realizará todavía el ensayo de cinco fallos ni se marcarán como probados los 15 minutos de bloqueo.
+
+**Estado:** rechazo de contraseña incorrecta verificado (HTTP 401); recuperación de login correcto demostrada para ADMINISTRADOR. La comprobación del restablecimiento del contador y el ensayo de bloqueo temporal siguen pendientes.
