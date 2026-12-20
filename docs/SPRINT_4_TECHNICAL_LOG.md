@@ -716,3 +716,47 @@ En la captura posterior, el usuario ejecutó localmente:
 La terminal muestra `injected env (10) from .env` y `S.A.P.O. API escuchando en el puerto 3000`. La captura no expone el nuevo valor generado.
 
 **Verificación pendiente:** la captura no demuestra por sí sola que el valor del portapapeles se haya pegado y guardado específicamente en `AUTH_TOKEN_SECRET` dentro de `backend/.env`. No se da por completada la rotación hasta que el usuario confirme ese paso. El secreto anterior visible en una captura debe considerarse comprometido y no reutilizarse. No se registra ningún valor de secreto en este documento.
+
+
+## 19. Diagnóstico de usuarios y estructura organizativa para cuentas ficticias (20/12/2026)
+
+La consulta de solo lectura ejecutada en pgAdmin sobre la nueva `sapo_db` devolvió:
+
+| Dato | Resultado |
+|---|---:|
+| Usuarios | 0 |
+| Usuarios activos | 0 |
+| Perfiles asignados | 0 |
+| Perfiles vigentes | 0 |
+| Pertenencias organizativas vigentes | 0 |
+| Adscripciones a unidad vigentes | 0 |
+
+Perfiles activos ya existentes:
+- id 1 — `ADMINISTRADOR`
+- id 2 — `SUPERVISOR`
+- id 3 — `AGENTE`
+
+Organización ficticia activa:
+- id 1 — `ORGANIZACION DEMO SAPO`
+
+Unidades ficticias activas:
+- id 1 — `DIRECCION GENERAL`
+- id 2 — `SEGURIDAD CIUDADANA`
+- id 3 — `INVESTIGACION`
+
+No se deben duplicar los perfiles, la organización ni las unidades; se reutilizarán los registros existentes. Para la prueba se propone una cuenta `ADMINISTRADOR` y una cuenta `AGENTE`; el agente se adscribirá a la organización ficticia 1 y a la unidad activa `SEGURIDAD CIUDADANA` (id 2), creando primero la pertenencia y después la adscripción y la asignación del perfil. El trigger de `HISTORIAL_PERFIL_USUARIO` exige pertenencia y unidad vigentes para AGENTE/SUPERVISOR. ADMINISTRADOR no está sujeto a esa condición específica.
+
+### 19.1. Comprobación local de secreto
+
+La consola PowerShell cargó 10 variables desde `.env` y la comprobación local devolvió:
+- `secretConfigured: true`
+- `secretBytes: 64`
+
+No se imprimió el valor del secreto. La captura muestra que el backend recibió SIGINT y cerró el servidor antes de realizar esta comprobación; por tanto, el servidor debe volver a arrancarse después de terminar la configuración local. No se almacena el secreto en este registro.
+
+### 19.2. Preparación de pruebas de cuentas
+
+- [ ] Preparar un procedimiento SQL administrativo, transaccional y protegido para provisionar dos cuentas ficticias con hashes scrypt generados localmente.
+- [ ] Usar identificadores ficticios y correos reservados bajo `example.invalid`.
+- [ ] No introducir contraseñas ni hashes reales en GitHub, en el chat ni en capturas.
+- [ ] Probar login válido/incorrecto y bloqueo de cuenta sobre la base JSONB.
