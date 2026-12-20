@@ -441,3 +441,17 @@ El usuario desconectó desde pgAdmin la conexión registrada de la aplicación q
 La captura de pgAdmin muestra la conexión de mantenimiento en `postgres` como `postgres`, la consulta ejecutada correctamente y el resultado vacío. No fue necesario terminar sesiones mediante SQL.
 
 **Estado:** requisito de cero sesiones superado para iniciar el intercambio de nombres. Los renombrados siguen pendientes; no se ha ejecutado aún ningún `ALTER DATABASE`.
+
+
+### 13.3. Bloqueo temporal de conexiones para el intercambio (20/12/2026)
+
+Desde Query Tool conectado a `postgres` como `postgres`, se ejecutaron correctamente:
+
+- `ALTER DATABASE sapo_db WITH ALLOW_CONNECTIONS false;`
+- `ALTER DATABASE sapo_db_jsonb_prueba_20261218 WITH ALLOW_CONNECTIONS false;`
+
+La consulta posterior a `pg_database` devolvió ambas bases y confirmó `datallowconn = false` en los dos casos. pgAdmin indicó ejecución correcta y dos filas afectadas.
+
+El bloqueo evita nuevas conexiones durante el cambio de nombres. Las bases histórica y auxiliares no se modificaron. La sesión administrativa de mantenimiento permanece conectada a `postgres`.
+
+**Estado:** ambas bases objetivo están bloqueadas temporalmente para nuevas conexiones; todavía no se ha ejecutado ningún renombrado. Siguiente paso: renombrar primero la base pre-JSONB a `sapo_db_pre_jsonb_20261220` y verificar el nombre antes de renombrar la copia JSONB a `sapo_db`.
