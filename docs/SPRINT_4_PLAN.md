@@ -172,9 +172,8 @@ Evidencia funcional:
 - En `agente.demo`, cinco intentos incorrectos consecutivos produjeron HTTP 401 y la base confirmó `intentos_fallidos=5`, `bloqueado_hasta` informado y `bloqueo_vigente=TRUE`, con aproximadamente 14,7 minutos restantes.
 
 Pendiente para cerrar SAPO-004:
-1. Probar que incluso la contraseña correcta es rechazada durante el bloqueo.
-2. Restablecer administrativamente la cuenta demo tras el ensayo, verificando `intentos_fallidos=0` y `bloqueado_hasta=NULL`.
-3. Probar token ausente, manipulado/caducado y cuenta inactiva/revocación.
-4. Ejecutar cualquier prueba adicional prevista por los criterios de aceptación y documentar evidencia.
+1. Restablecer administrativamente la cuenta demo tras el ensayo, verificando `intentos_fallidos=0` y `bloqueado_hasta=NULL`.
+2. Probar token ausente, manipulado/caducado y cuenta inactiva/revocación.
+3. Ejecutar cualquier prueba adicional prevista por los criterios de aceptación y documentar evidencia.
 
 SAPO-005 continúa pendiente: se debe implementar y probar autorización efectiva por rol en endpoints de negocio (acceso permitido para el perfil autorizado y denegado para el otro). La autenticación y la devolución de perfiles no acreditan todavía autorización por rol.
