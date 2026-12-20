@@ -6,7 +6,7 @@
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
 > **Capacidad propuesta:** 16 horas en ocho jornadas de trabajo de aproximadamente 2 h; 01/01 y 06/01, fines de semana, sin sesiones planificadas.  
-> **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado; las conexiones permanecen temporalmente deshabilitadas hasta completar las comprobaciones posteriores.
+> **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend Node.js todavía debe probarse.
 
 ## 1. Objetivo del Sprint
 
