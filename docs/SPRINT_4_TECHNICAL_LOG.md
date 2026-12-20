@@ -1002,7 +1002,7 @@ Consulta de solo lectura ejecutada inmediatamente después en `sapo_db`:
 
 La evidencia confirma que el quinto intento activa un bloqueo de aproximadamente 15 minutos. El ensayo se realizó sobre `agente.demo`; la cuenta `admin.demo` no se utilizó ni se modificó durante esta prueba.
 
-**Estado:** umbral y duración del bloqueo temporal verificados en aplicación y base de datos. Para cerrar la prueba completa falta comprobar que una contraseña correcta durante el bloqueo sigue siendo rechazada y después retirar el bloqueo de la cuenta demo mediante una operación administrativa limitada de limpieza, dejando ambos contadores a cero y confirmando que el agente vuelve a iniciar sesión.
+**Estado:** umbral y duración del bloqueo temporal verificados en aplicación y base de datos. La contraseña correcta durante el bloqueo también fue rechazada (sección 22.4) y la limpieza y recuperación de la cuenta se completaron (sección 22.5).
 
 
 ### 22.4. Rechazo de contraseña correcta durante un bloqueo activo (20/12/2026)
@@ -1014,7 +1014,7 @@ Después de activar el bloqueo por cinco fallos para `agente.demo`, el usuario r
 
 No se incrementó el contador durante la petición con contraseña correcta, ni se eliminó el bloqueo. Esto demuestra que una contraseña correcta no permite eludir el bloqueo vigente.
 
-**Estado:** umbral de cinco fallos, duración aproximada de 15 minutos y rechazo incluso de la contraseña correcta durante el bloqueo, todos verificados. Siguiente paso: restablecer de forma administrativa y limitada únicamente la cuenta ficticia `agente.demo`, comprobar contador cero/bloqueo NULL y hacer un login correcto de recuperación.
+**Estado:** umbral de cinco fallos, duración aproximada de 15 minutos y rechazo incluso de la contraseña correcta durante el bloqueo, todos verificados. La cuenta fue posteriormente restablecida y el login correcto de recuperación se completó en la sección 22.5.
 
 ### 22.5. Limpieza del bloqueo y recuperación final de la cuenta AGENTE (20/12/2026)
 
@@ -1037,3 +1037,18 @@ A continuación, el usuario ejecutó `Test-SapoLogin "agente.demo"` con la contr
 - `UsuarioMe = agente.demo`.
 
 **Resultado:** ciclo completo de bloqueo y recuperación superado. Ambas cuentas quedan activas, desbloqueadas y con contador cero. El ensayo no dejó cuentas de demostración bloqueadas.
+
+### 22.6. Validación HTTP de tokens válidos, ausentes y manipulados (20/12/2026)
+
+El usuario ejecutó la función PowerShell local `Test-SapoTokenValidation`, autenticándose como `admin.demo`. El token y la contraseña no se imprimieron en la terminal.
+
+Resultado observado:
+| Caso | HTTP |
+|---|---:|
+| Token válido en `GET /api/auth/me` | 200 |
+| Cabecera Authorization ausente | 401 |
+| Firma del token manipulada | 401 |
+
+La comprobación confirma que el middleware acepta un Bearer válido, exige autenticación y verifica la firma antes de permitir el acceso. La firma alterada se rechaza sin revelar información adicional.
+
+**Pendiente SAPO-004:** comprobar caducidad mediante token real de corta duración y revocación mediante discrepancia de `auth_version` (y, si los criterios lo requieren, cuenta inactiva). No se debe cambiar el código del verificador ni debilitar la validación para facilitar estos ensayos.
