@@ -375,3 +375,17 @@ El trabajo de Sprint 3 se concentró intensivamente entre el 15 y el 18/12 y per
 | Primera convocatoria | — | — | 03/02/2027 |
 
 La revisión anticipada del 14/01 se mantiene dentro del Sprint 5. El periodo originalmente aprobado de Sprint 3 (15–28/12) queda registrado como antecedente y no debe confundirse con el periodo operativo revisado. Las fechas de GitHub Projects requieren actualización independiente; la modificación de esta documentación no cambia automáticamente el campo Iteration del tablero.
+
+## 17. Estado del Sprint 4 y registro de dedicación — 20/12/2026
+
+Esta actualización complementa los estados históricos de los apartados 15 y 16. El estado operativo vigente del Sprint 4 se mantiene en los documentos específicos de la iteración:
+
+- Plan y distribución de sesiones: `docs/SPRINT_4_PLAN.md`.
+- Registro diario de horas efectivas, cronología y evidencias: `docs/SPRINT_4_WORKLOG.md`.
+- Registro técnico y decisiones de base de datos: `docs/SPRINT_4_TECHNICAL_LOG.md`.
+
+El 20/12/2026 el responsable comunica 6 horas de trabajo efectivo. La jornada incluye adopción verificada de la copia JSONB como `sapo_db`, autenticación y pruebas de seguridad con cuentas ficticias, primera matriz/middleware de autorización, primera API protegida de personas y actualización local del repositorio. La batería unitaria completa ejecutada tras el pull pasó con **16/16 pruebas, 0 fallos**.
+
+La API inicial de personas está incorporada en `main` y sus cinco pruebas de validación están aprobadas. Aún no se ha ejecutado el script de privilegios de PERSONA ni se han acreditado pruebas HTTP/persistencia contra PostgreSQL. SAPO-006/007 no se marcan Done. SAPO-005 tampoco se cierra: falta demostrar por HTTP una operación real permitida y otra denegada por perfil.
+
+La propuesta de Sprint 4 conserva una capacidad estimada de 16 horas. Tras registrar las 6 horas efectivas del 20/12, se distribuyen 10 horas previstas entre ocho sesiones breves del 21–24 y 28–31/12. No se imputan horas ficticias por historia ni se exige prolongar jornadas para encajar el alcance. La planificación sigue pendiente de aprobación docente.
