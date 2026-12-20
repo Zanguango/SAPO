@@ -159,7 +159,7 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 
 **Límite del prototipo:** datos exclusivamente ficticios, sin conexión con sistemas reales ni despliegue en producción.
 
-**Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog recogerá la dedicación real y cualquier ajuste de alcance durante la ejecución.
+**Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog `docs/SPRINT_4_WORKLOG.md` recoge la dedicación real y se actualizará al cierre de cada jornada con cualquier ajuste de alcance.
 
 
 ## 11. Estado comprobado de autenticación (20/12/2026)
