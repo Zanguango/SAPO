@@ -3,7 +3,7 @@
 **Última actualización:** 20/12/2026  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
 **Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
-**Base objetivo de desarrollo:** `sapo_db_jsonb_prueba_20261218`, pendiente de permisos y pruebas de adopción. El diagnóstico de `sapo_db` que aparece más abajo es histórico/pre-adopción y no representa el entorno objetivo del Sprint 4.
+**Base de desarrollo adoptada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). Actualmente `ALLOW_CONNECTIONS` sigue en FALSE mientras se completan las verificaciones posteriores al intercambio.
 
 Este documento conserva las decisiones y comprobaciones técnicas del Sprint 4 para que el trabajo pueda retomarse en el Sprint 5 sin reconstruir el contexto a partir de conversaciones. Se actualizará conforme se implementen y prueben los cambios.
 
@@ -473,3 +473,25 @@ pgAdmin mostró `ALTER DATABASE` y `Query returned successfully`. La consulta po
 La base con el nombre original `sapo_db` ya no aparece en el resultado, confirmando el primer renombrado. No se modificaron la base histórica ni las bases auxiliares.
 
 **Estado:** primer renombrado completado; la copia JSONB conserva todavía su nombre temporal y sigue sin aceptar conexiones. Siguiente paso: renombrar `sapo_db_jsonb_prueba_20261218` a `sapo_db`, manteniéndola bloqueada hasta verificar su identidad.
+
+
+## 14. Estado operativo vigente tras el intercambio de nombres (20/12/2026)
+
+Esta sección prevalece sobre los estados pendientes o nombres temporales descritos en las secciones anteriores, que se conservan como registro cronológico de cómo se realizaron las operaciones.
+
+**Estado actual confirmado mediante la consulta a `pg_database`:**
+
+| Nombre actual | Contenido/función | Acepta conexiones |
+|---|---|---:|
+| `sapo_db` | Copia migrada JSONB, antes `sapo_db_jsonb_prueba_20261218` | FALSE |
+| `sapo_db_pre_jsonb_20261220` | Base anterior pre-JSONB, antes `sapo_db` | FALSE |
+| `sapo_db_original_20261128` | Base histórica | FALSE |
+| `sapo_db_seeds_prueba` | Base auxiliar de pruebas de seeds | TRUE |
+| `sapo_db_seeds_vacia` | Base auxiliar vacía para seeds | TRUE |
+
+La nueva `sapo_db` procede del backup completo de 18/12/2026 restaurado y migrado a JSONB. El 20/12 se generó además el backup externo `sapo_db_jsonb_pre_adopcion_20261220.backup` (172 KB, pg_dump completado correctamente).
+
+**Importante:** aunque los nombres están intercambiados y los permisos mínimos de autenticación fueron concedidos y verificados antes del renombrado, todavía no se han habilitado conexiones a la nueva `sapo_db`, no se ha probado la conexión del backend después del cambio de nombre y no se ha realizado el diagnóstico posterior de estructura/permisos usando el nuevo nombre. El siguiente paso es habilitar solo `sapo_db`, conectar con pgAdmin y verificar 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de `sapo_app`. La base pre-JSONB permanecerá bloqueada como respaldo de comparación.
+
+La configuración local del backend usa por defecto `DB_NAME=sapo_db`, por lo que, tras habilitar y verificar la nueva base, ese nombre volverá a apuntar al esquema JSONB sin necesidad de modificar el archivo privado `.env`. No se ha comprobado todavía la conexión real de Node.js tras el cambio.
+
