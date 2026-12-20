@@ -76,7 +76,7 @@ Los primeros cuatro puntos de infraestructura reflejan la línea base de partida
 - Comprobación local real del pool Node.js el 20/12/2026: `database_name=sapo_db`, `connected_user=sapo_app`, `current_schema=public`, `server_version=18.7`.
 - La API tiene `GET /api/health`, `GET /api/health/database`, `POST /api/auth/login` y `GET /api/auth/me`.
 - Se ha implementado autenticación Bearer en `POST /api/auth/login` y `GET /api/auth/me`, con hashes scrypt, bloqueo, expiración y revocación por `auth_version`. Las pruebas unitarias originales (6/6) y las comprobaciones HTTP documentadas están superadas.
-- Se ha añadido una matriz de permisos y el middleware `requirePermission`; aún no está conectado a rutas de negocio porque estas todavía no existen en la API.
+- Se ha añadido una matriz de permisos y el middleware `requirePermission`. El 20/12/2026 se integraron rutas protegidas de personas (`/api/personas`) con autenticación y permisos `persona:read`/`persona:write`; falta verificar las respuestas HTTP y la persistencia en `sapo_db`.
 
 No se deben compartir ni versionar archivos `.env`, contraseñas, tokens, credenciales de prueba o hashes reales.
 
@@ -1132,3 +1132,21 @@ Tras actualizar el repositorio con `git pull origin main`, se ejecutó en `backe
 Los cinco casos nuevos de autorización que aparecen en verde son: ADMINISTRADOR permitido para escritura de organización; AGENTE denegado con HTTP 403 para esa operación; ambos perfiles permitidos para lectura de personas; petición sin identidad rechazada con HTTP 401; y permiso desconocido rechazado al construir el middleware. También se mantienen en verde las seis pruebas de hash de contraseña y firma/formato/caducidad de token.
 
 Esta evidencia acredita el comportamiento unitario de la política y del middleware. No acredita todavía su montaje en endpoints de negocio porque la API aún no contiene esas rutas; SAPO-005 permanece abierta hasta su integración y comprobación HTTP.
+
+## 14. Inicio de SAPO-006 y SAPO-007: API protegida de personas (20/12/2026)
+
+Se revisaron las issues #6 y #7 y el SQL canónico `database/schema/SAPO_SCHEMA.sql`. La tabla `PERSONA` tiene identificador `BIGINT GENERATED ALWAYS AS IDENTITY`, DNI obligatorio de hasta 20 caracteres, nombre obligatorio de hasta 100, apellidos obligatorios de hasta 150, campos opcionales de nacimiento/contacto/domicilio/observaciones, estado activo y fechas de creación/modificación. La unicidad normalizada del DNI se aplica con el índice `uq_persona_dni_normalizado` sobre `UPPER(BTRIM(dni))`. La base impide modificar el DNI mediante operaciones ordinarias.
+
+Se añadieron a `main`:
+- `backend/src/validators/person.validator.js`: validación de campos permitidos, obligatoriedad, límites, fecha calendario y formato básico de email; rechaza campos internos o desconocidos.
+- `backend/src/repositories/person.repository.js`: consultas parametrizadas para listado, búsqueda exacta por DNI normalizado, detalle por ID y alta.
+- `backend/src/controllers/person.controller.js`: respuestas HTTP controladas, 404 para persona inexistente, 409 para DNI duplicado y 400 para validaciones.
+- `backend/src/routes/person.routes.js`: protege el router con `requireAuthentication` y los permisos `persona:read`/`persona:write`.
+- `backend/src/app.js`: monta el router en `/api/personas`.
+- `backend/test/person.validator.test.js`: cinco pruebas unitarias de validación añadidas; todavía no ejecutadas localmente.
+- `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`: script transaccional y acotado a `sapo_db`, con SELECT por columnas, INSERT por columnas y USAGE de la secuencia identity de PERSONA; sin UPDATE, DELETE ni permisos sobre usuarios/historiales.
+- `docs/PERSON_API_DESIGN_SPRINT4.md`: contrato de los endpoints y procedimiento de privilegios.
+
+Endpoints previstos: `GET /api/personas` (máximo 100 personas activas), `GET /api/personas?dni=...` (búsqueda exacta normalizada), `GET /api/personas/:id` (ficha) y `POST /api/personas` (alta). Los dos perfiles de demostración pueden leer y crear personas conforme a la matriz UI aprobada para el diseño.
+
+**Estado:** implementación incorporada a GitHub, pendiente de actualización local, ejecución de las pruebas (16 totales esperadas si todo está correcto), aplicación manual del script de privilegios como `postgres` en la base activa `sapo_db` y comprobación HTTP/persistencia con datos exclusivamente ficticios. No se ha ejecutado ningún INSERT en PERSONA ni se ha modificado la base de datos. SAPO-006/007 no se marcan Done.
