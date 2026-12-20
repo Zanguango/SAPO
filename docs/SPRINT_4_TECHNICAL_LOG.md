@@ -923,3 +923,24 @@ La verificación coincide con el resultado inicial de pgAdmin (dos filas) y con 
 ### 20.3. Limpieza y confidencialidad
 
 La copia privada local y el buffer no guardado de pgAdmin contienen hashes de las cuentas demo. No deben guardarse en el repositorio ni subirse a GitHub. Tras confirmar que no se necesitan para otra operación, eliminar la copia privada de `%TEMP%` y cerrar el Query Tool/descartar cambios del buffer sensible, sin modificar la base de datos. Conservar las contraseñas ficticias localmente para pruebas HTTP; no compartirlas en el chat ni incluirlas en capturas.
+
+
+## 21. Pruebas HTTP de login y perfil autenticado con las dos cuentas demo (20/12/2026)
+
+El usuario ejecutó localmente la función PowerShell `Test-SapoLogin` contra la API activa en `http://localhost:3000` para ambas cuentas ficticias, sin mostrar contraseñas ni tokens.
+
+Resultado de la captura:
+| Cuenta | POST /api/auth/login | Perfil devuelto | Tipo | Expiración | GET /api/auth/me |
+|---|---|---|---|---:|---|
+| `admin.demo` | `ok` | `ADMINISTRADOR` | Bearer | 900 s | `ok`, mismo usuario |
+| `agente.demo` | `ok` | `AGENTE` | Bearer | 900 s | `ok`, mismo usuario |
+
+Ambas pruebas demuestran que:
+- El backend acepta las credenciales de las cuentas provisionadas.
+- El token de acceso se firma y puede utilizarse como Bearer.
+- El endpoint protegido `GET /api/auth/me` valida el token y recupera la identidad/roles actuales desde PostgreSQL.
+- Los perfiles devueltos coinciden con las asignaciones vigentes verificadas en la base.
+
+En la parte superior de la captura aparece además un intento previo que terminó en HTTP 401. Como no se documentó si la contraseña se introdujo mal deliberadamente o fue un intento inicial incorrecto, no se computa como prueba formal de rechazo de credenciales. Se probará de forma controlada una contraseña incorrecta en el siguiente paso.
+
+**Estado:** login correcto y endpoint de identidad protegida verificados para ADMINISTRADOR y AGENTE. SAPO-004 sigue abierta hasta probar de forma explícita credenciales incorrectas, bloqueo temporal, cuenta inactiva y los casos de token inválido/caducado. SAPO-005 sigue pendiente de autorización efectiva por rol en rutas de negocio.
