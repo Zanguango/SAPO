@@ -541,7 +541,7 @@ Se abrió un Query Tool nuevo conectado a `sapo_db/postgres@PostgreSQL 18` y se 
 
 La consulta terminó correctamente en 43 ms y devolvió una fila. La evidencia confirma que el nombre `sapo_db` identifica la base JSONB después del intercambio y que los privilegios de autenticación se conservaron tras el renombrado.
 
-**Estado de adopción:** base JSONB adoptada y verificada por pgAdmin. No se ha probado todavía la conexión real de Node.js ni la operativa completa de la aplicación con `sapo_app`. La base pre-JSONB y la base histórica permanecen con `ALLOW_CONNECTIONS false`.
+**Estado de adopción:** base JSONB adoptada y verificada por pgAdmin. La base pre-JSONB y la base histórica permanecen con `ALLOW_CONNECTIONS false`. La conexión real de Node.js se ha comprobado después mediante `GET /api/health/database`, con respuesta HTTP 200 y `database.status = connected` (ver sección 15.2). La prueba confirma conectividad con la base configurada en el `.env` local; el nombre efectivo de la base se debe explicitar en una verificación posterior, porque este endpoint solo devuelve el estado conectado.
 
 
 
@@ -566,3 +566,24 @@ http://localhost:3000/api/health/database
 ```
 
 El servidor sí estaba iniciado, pero la conectividad PostgreSQL desde Node.js queda pendiente de una petición a la URL exacta. Resultado esperado: HTTP 200 con `status: ok` y `database.status: connected`; si PostgreSQL no está disponible o el usuario/contraseña de `.env` no son válidos, el controlador devolverá HTTP 503 con `Base de datos no disponible`. No compartir ni subir el contenido de `.env`.
+
+
+### 15.2. Conexión PostgreSQL desde Node.js confirmada (20/12/2026)
+
+Tras corregir la URL de la primera petición, el usuario abrió exactamente `http://localhost:3000/api/health/database`. La respuesta del navegador fue:
+
+```json
+{
+  "status": "ok",
+  "service": "sapo-api",
+  "database": {
+    "status": "connected"
+  }
+}
+```
+
+Esto confirma que el backend Express, mediante el pool PostgreSQL configurado en el archivo local `.env`, ejecutó satisfactoriamente la consulta de salud de base de datos. El servidor escucha en el puerto 3000 y dotenv cargó seis variables desde `.env`.
+
+La ruta de salud no devuelve `current_database()`; por tanto, el resultado confirma conexión con la base indicada por la configuración local, pero no identifica por sí mismo el nombre de la base. La configuración de código tiene `DB_NAME=sapo_db` como valor por defecto; no se ha compartido ni inspeccionado el contenido privado del `.env`. No se han publicado secretos.
+
+**Estado:** conectividad PostgreSQL desde Node.js verificada. La infraestructura está preparada para empezar la implementación de SAPO-004, manteniendo pendiente una comprobación explícita de la identidad de la base efectiva del pool. Las historias #4 y #5 continúan abiertas; el health check no equivale a login implementado.
