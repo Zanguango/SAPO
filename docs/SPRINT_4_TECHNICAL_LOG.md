@@ -875,3 +875,14 @@ La comprobación local de `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` d
 En la captura de pgAdmin, los hashes generados están en la pestaña antigua `PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql*` (buffer modificado y no guardado), mientras que el archivo local privado fue copiado desde la plantilla canónica con sus dos marcadores originales. Por tanto, los hashes todavía no se han transferido a la copia local correcta.
 
 No guardar la pestaña antigua, no ejecutar SQL y no insertar cuentas. La siguiente acción es copiar las dos declaraciones con hash desde el buffer antiguo al archivo temporal privado `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql`, validar de nuevo que aparecen exactamente dos hashes compatibles y que no quedan marcadores, y ejecutar solo tras revisión.
+
+
+### 19.8. Validación correcta de la copia privada SQL (20/12/2026)
+
+Se verificó localmente el archivo temporal de provisión con PowerShell. Resultado:
+- `HashesValidos = 2`
+- `MarcadoresPendientes = False`
+
+La captura de pgAdmin muestra abierta la pestaña `PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql*` (archivo canónico, sin sufijo `.template`) y las dos variables `v_hash_admin` y `v_hash_agent` con hashes scrypt. El asterisco indica modificaciones no guardadas en el editor; se mantiene así para evitar que los hashes se guarden en el archivo versionado. La conexión superior es `sapo_db/postgres@PostgreSQL 18`.
+
+**Resultado:** archivo correcto seleccionado, dos hashes con formato válido y ningún marcador pendiente. La revisión de preparación queda superada. El SQL aún no se ha ejecutado y no se han insertado usuarios. Ejecutar una única vez y no repetir si termina con COMMIT.
