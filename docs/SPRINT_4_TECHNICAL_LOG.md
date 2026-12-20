@@ -100,7 +100,7 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: primera capa implementada en `backend/src/security/permissions.js` y `backend/src/middleware/authorization.middleware.js`, con cinco pruebas unitarias añadidas en `backend/test/authorization.middleware.test.js`. La política distingue ADMINISTRADOR y AGENTE según `UI_FLOWS_AND_FIELDS.md`. Las cinco nuevas pruebas unitarias se ejecutaron localmente el 20/12/2026 y pasaron 5/5, formando una batería total de 11/11 (0 fallos). Sigue faltando conectar `requirePermission` a rutas de negocio reales. La incompatibilidad entre la matriz (operaciones solo ADMINISTRADOR) y el alcance seleccionado del Sprint 4 se explica en `docs/AUTHORIZATION_DESIGN_SPRINT4.md`; SAPO-005 permanece abierta.
+Estado técnico actualizado al 20/12/2026: matriz y middleware implementados; cinco pruebas unitarias de autorización superadas. El middleware ya está integrado en las rutas iniciales `/api/personas` (`persona:read` y `persona:write`). La batería completa local pasó 16/16. Falta ejecutar pruebas HTTP de estas rutas contra PostgreSQL y demostrar una operación de negocio real permitida a ADMINISTRADOR y denegada a AGENTE; por ello SAPO-005 permanece abierta. La dependencia de alcance se explica en `docs/AUTHORIZATION_DESIGN_SPRINT4.md`.
 
 ## 4. Decisiones y restricciones vigentes
 
@@ -1117,36 +1117,42 @@ Como base reutilizable se añadieron:
 
 Estos archivos se añadieron a `main`, pero las cinco pruebas nuevas todavía no se han ejecutado en el equipo local y el middleware aún no está conectado a endpoints de negocio. Por tanto, SAPO-005 permanece abierta y no se declara Done. No se creó un endpoint ficticio para simular una operación de negocio.
 
-## 13. Resultado de la batería unitaria de autorización (20/12/2026)
+## 23. Ejecución local de la batería unitaria completa (20/12/2026)
 
-Tras actualizar el repositorio con `git pull origin main`, se ejecutó en `backend` el comando `npm.cmd test`. La captura local confirma:
+Después de incorporar al repositorio la API inicial de personas y actualizar el árbol local con `git pull origin main`, se ejecutó `npm.cmd test` desde la carpeta `backend`.
 
 | Métrica | Resultado |
 |---|---:|
-| Pruebas | 11 |
-| Aprobadas | 11 |
+| Pruebas | 16 |
+| Aprobadas | 16 |
 | Fallidas | 0 |
 | Omitidas | 0 |
 | Canceladas | 0 |
 
-Los cinco casos nuevos de autorización que aparecen en verde son: ADMINISTRADOR permitido para escritura de organización; AGENTE denegado con HTTP 403 para esa operación; ambos perfiles permitidos para lectura de personas; petición sin identidad rechazada con HTTP 401; y permiso desconocido rechazado al construir el middleware. También se mantienen en verde las seis pruebas de hash de contraseña y firma/formato/caducidad de token.
+Las 16 pruebas corresponden a seis pruebas de hashes de contraseña/tokens, cinco pruebas de política/middleware de autorización y cinco pruebas de validación de datos de persona.
 
-Esta evidencia acredita el comportamiento unitario de la política y del middleware. No acredita todavía su montaje en endpoints de negocio porque la API aún no contiene esas rutas; SAPO-005 permanece abierta hasta su integración y comprobación HTTP.
+**Interpretación:** el resultado confirma que las pruebas unitarias existentes y añadidas pasan en el entorno local. No equivale a una prueba HTTP/integración de la API de personas ni acredita privilegios SQL o persistencia en PostgreSQL.
 
-## 14. Inicio de SAPO-006 y SAPO-007: API protegida de personas (20/12/2026)
+## 24. API inicial de personas incorporada a `main` (20/12/2026)
 
-Se revisaron las issues #6 y #7 y el SQL canónico `database/schema/SAPO_SCHEMA.sql`. La tabla `PERSONA` tiene identificador `BIGINT GENERATED ALWAYS AS IDENTITY`, DNI obligatorio de hasta 20 caracteres, nombre obligatorio de hasta 100, apellidos obligatorios de hasta 150, campos opcionales de nacimiento/contacto/domicilio/observaciones, estado activo y fechas de creación/modificación. La unicidad normalizada del DNI se aplica con el índice `uq_persona_dni_normalizado` sobre `UPPER(BTRIM(dni))`. La base impide modificar el DNI mediante operaciones ordinarias.
+Se revisaron las issues #6 y #7 y el SQL canónico `database/schema/SAPO_SCHEMA.sql`. La tabla `PERSONA` tiene identificador `BIGINT GENERATED ALWAYS AS IDENTITY`, DNI obligatorio de hasta 20 caracteres, nombre obligatorio de hasta 100, apellidos obligatorios de hasta 150, campos opcionales de nacimiento/contacto/domicilio/observaciones, estado activo y fechas de creación/modificación. La unicidad normalizada del DNI se aplica con el índice `uq_persona_dni_normalizado` sobre `UPPER(BTRIM(dni))`.
 
-Se añadieron a `main`:
-- `backend/src/validators/person.validator.js`: validación de campos permitidos, obligatoriedad, límites, fecha calendario y formato básico de email; rechaza campos internos o desconocidos.
+Se incorporaron:
+- `backend/src/validators/person.validator.js`: campos permitidos, obligatoriedad, límites, fecha calendario y formato básico de email; rechaza campos internos o desconocidos.
 - `backend/src/repositories/person.repository.js`: consultas parametrizadas para listado, búsqueda exacta por DNI normalizado, detalle por ID y alta.
-- `backend/src/controllers/person.controller.js`: respuestas HTTP controladas, 404 para persona inexistente, 409 para DNI duplicado y 400 para validaciones.
-- `backend/src/routes/person.routes.js`: protege el router con `requireAuthentication` y los permisos `persona:read`/`persona:write`.
-- `backend/src/app.js`: monta el router en `/api/personas`.
-- `backend/test/person.validator.test.js`: cinco pruebas unitarias de validación añadidas; todavía no ejecutadas localmente.
-- `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`: script transaccional y acotado a `sapo_db`, con SELECT por columnas, INSERT por columnas y USAGE de la secuencia identity de PERSONA; sin UPDATE, DELETE ni permisos sobre usuarios/historiales.
+- `backend/src/controllers/person.controller.js`: respuestas 400/404/409 controladas.
+- `backend/src/routes/person.routes.js`: autenticación obligatoria y permisos `persona:read`/`persona:write`.
+- `backend/src/app.js`: router montado en `/api/personas`.
+- `backend/test/person.validator.test.js`: cinco pruebas unitarias que forman parte de las 16 aprobadas.
+- `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`: script acotado a `sapo_db`, con SELECT por columnas, INSERT por columnas y USAGE de la secuencia identity de PERSONA, sin UPDATE ni DELETE.
 - `docs/PERSON_API_DESIGN_SPRINT4.md`: contrato de los endpoints y procedimiento de privilegios.
 
-Endpoints previstos: `GET /api/personas` (máximo 100 personas activas), `GET /api/personas?dni=...` (búsqueda exacta normalizada), `GET /api/personas/:id` (ficha) y `POST /api/personas` (alta). Los dos perfiles de demostración pueden leer y crear personas conforme a la matriz UI aprobada para el diseño.
+Endpoints: `GET /api/personas`, `GET /api/personas?dni=...`, `GET /api/personas/:id` y `POST /api/personas`.
 
-**Estado:** implementación incorporada a GitHub, pendiente de actualización local, ejecución de las pruebas (16 totales esperadas si todo está correcto), aplicación manual del script de privilegios como `postgres` en la base activa `sapo_db` y comprobación HTTP/persistencia con datos exclusivamente ficticios. No se ha ejecutado ningún INSERT en PERSONA ni se ha modificado la base de datos. SAPO-006/007 no se marcan Done.
+**Estado:** código y pruebas unitarias incorporados a GitHub y actualizados localmente; 16/16 pruebas superadas. El script de permisos de PERSONA todavía no se ha ejecutado. Quedan pendientes las pruebas HTTP/persistencia con datos exclusivamente ficticios; no se ha ejecutado un INSERT en PERSONA ni se declara SAPO-006/007 completada.
+
+## 25. Dedicación efectiva y distribución del trabajo (20/12/2026)
+
+El responsable comunica **6 horas de trabajo efectivo** realizadas durante esta jornada. Se registra la cifra agregada, sin atribución horaria artificial por historia o tarea, porque no existe un desglose fiable por actividad.
+
+El plan propone una capacidad total de 16 horas. Para repartir el trabajo restante y evitar nuevas jornadas intensivas, quedan 10 horas previstas, distribuidas entre las ocho sesiones de 21–24 y 28–31/12. La planificación detallada y el registro diario están en `docs/SPRINT_4_WORKLOG.md`. La cifra restante es una previsión de capacidad, no una garantía de que todo el alcance pueda terminarse; si las pruebas revelan más trabajo, se revisará la estimación y el alcance.
