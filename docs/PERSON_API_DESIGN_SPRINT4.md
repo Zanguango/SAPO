@@ -1,0 +1,56 @@
+# API de personas — Sprint 4 (S.A.P.O.)
+
+**Historias relacionadas:** SAPO-006 (#6) y SAPO-007 (#7).  
+**Fecha:** 20/12/2026.  
+**Estado:** implementación inicial incorporada a `main`; pendiente de ejecutar pruebas locales, aplicar privilegios mínimos en `sapo_db` y hacer pruebas HTTP con cuentas ficticias.
+
+## 1. Endpoints
+
+Todos los endpoints requieren `Authorization: Bearer <token>` y comprueban el permiso en backend.
+
+| Método | Ruta | Permiso | Resultado |
+|---|---|---|---|
+| GET | `/api/personas` | `persona:read` | Listado de personas activas, máximo 100, con campos de resumen. |
+| GET | `/api/personas?dni=DEMO-001` | `persona:read` | Búsqueda exacta por DNI normalizado; devuelve lista vacía si no existe. |
+| GET | `/api/personas/:id` | `persona:read` | Ficha detallada por identificador de registro. |
+| POST | `/api/personas` | `persona:write` | Alta de persona ficticia. |
+
+Los perfiles ADMINISTRADOR y AGENTE tienen estos permisos según la matriz de diseño vigente. El alta no acepta campos internos como `id_persona` ni `activo`: PostgreSQL genera el identificador y establece el estado inicial.
+
+## 2. Validación y persistencia
+
+La validación de entrada se realiza en `backend/src/validators/person.validator.js`:
+- DNI obligatorio, hasta 20 caracteres.
+- Nombre obligatorio, hasta 100 caracteres.
+- Apellidos obligatorios, hasta 150 caracteres.
+- Fecha de nacimiento opcional, estrictamente `YYYY-MM-DD` y fecha de calendario válida.
+- Teléfono opcional, hasta 30 caracteres.
+- Email opcional, hasta 254 caracteres y validación básica de formato.
+- Domicilio y observaciones opcionales.
+- Rechazo de campos desconocidos para evitar asignación masiva.
+
+El repositorio usa consultas parametrizadas. La unicidad normalizada de DNI se deja también a PostgreSQL mediante `uq_persona_dni_normalizado`; el conflicto se traduce a HTTP 409. Los registros archivados no aparecen en listado, búsqueda ni ficha ordinaria.
+
+## 3. Permisos de base de datos
+
+El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`:
+- aborta si no se ejecuta conectado a `sapo_db`;
+- concede SELECT únicamente sobre columnas de PERSONA que usa la API;
+- concede INSERT únicamente sobre los campos proporcionados por el cliente;
+- no concede UPDATE, DELETE ni privilegios sobre tablas de usuarios o historiales;
+- verifica los privilegios antes de confirmar la transacción.
+
+El script debe ejecutarse manualmente en pgAdmin como `postgres`, conectado a `sapo_db`, después de revisar el archivo. No se debe ejecutar sobre las bases histórica, pre-JSONB o de pruebas. No se ejecuta automáticamente desde Node.js.
+
+## 4. Pruebas y estado
+
+Se añade `backend/test/person.validator.test.js` con cinco casos:
+1. entrada válida y normalización de espacios;
+2. campos obligatorios;
+3. campos desconocidos y asignación masiva;
+4. fechas imposibles o con formato no admitido;
+5. formato de email y longitudes máximas.
+
+La ejecución local debe confirmar 16 pruebas totales (las 11 existentes más estas 5). Después se probarán los endpoints HTTP con las cuentas ficticias `admin.demo` y `agente.demo`, además de una petición sin token y otra con DNI duplicado. Las pruebas manuales de alta usarán exclusivamente datos ficticios.
+
+**Límite:** SAPO-006/007 no se consideran completadas hasta superar pruebas HTTP contra la base activa y verificar persistencia, búsqueda, duplicados, errores y permisos. La implementación de personas no cierra SAPO-005: ADMINISTRADOR y AGENTE comparten los permisos de este circuito según la matriz actual.
