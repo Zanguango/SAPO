@@ -323,3 +323,20 @@ El archivo está fuera de la carpeta del repositorio `SAPO`; no se ha versionado
 **Alcance de la evidencia:** la operación de `pg_dump` terminó correctamente y Windows muestra el archivo esperado y su tamaño. Todavía no se ha realizado una restauración de prueba independiente de este nuevo backup; por ello se registra como backup generado correctamente, no como restauración verificada.
 
 No se han renombrado bases ni se han concedido permisos durante esta operación.
+
+
+## 11. Preparación de permisos mínimos de autenticación (20/12/2026)
+
+Se creó y verificó en GitHub el script `database/security/GRANTS_SAPO_APP_AUTH_SPRINT4.sql`.
+
+El script está limitado por una guarda a la base `sapo_db_jsonb_prueba_20261218`; aborta si se ejecuta en otra base. Concede a `sapo_app` únicamente:
+- SELECT por columnas de `USUARIO` para identificar la cuenta por username/email, verificar el hash y consultar estado de autenticación.
+- UPDATE por columnas de `USUARIO` para mantener los intentos fallidos, el bloqueo temporal y la fecha de modificación.
+- SELECT por columnas de `PERFIL` y `HISTORIAL_PERFIL_USUARIO` para recuperar las asignaciones vigentes y evaluar autorización.
+
+No concede INSERT en `USUARIO` ni en `HISTORIAL_PERFIL_USUARIO`; el alta inicial de cuentas ficticias se hará mediante provisión administrativa controlada. Tampoco concede privilegios globales ni de administración. Los permisos de las historias de personas e incidencias se añadirán de forma incremental, con el alcance de cada historia.
+
+**Estado:** archivo creado y recuperado de GitHub para comprobar su contenido; todavía NO se ha ejecutado en PostgreSQL. Los privilegios efectivos de `sapo_app` en la copia siguen sin cambios hasta que se ejecute y verifique el script.
+
+- Script: [GRANTS_SAPO_APP_AUTH_SPRINT4.sql](../database/security/GRANTS_SAPO_APP_AUTH_SPRINT4.sql)
+- Commit de creación: `b7f41eaa7a32f13613cc34e16edddd3ba089bc10`.
