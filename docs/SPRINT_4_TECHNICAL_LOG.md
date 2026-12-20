@@ -618,3 +618,46 @@ La consola confirmó también que dotenv cargó seis variables desde el `.env` l
 - [ ] Pruebas de autenticación con usuarios ficticios (SAPO-004).
 - [ ] Pruebas de autorización por perfil (SAPO-005).
 
+
+
+## 17. Primera implementación backend de SAPO-004 (20/12/2026)
+
+Se incorporó a `main` una primera implementación del flujo de autenticación, sin añadir dependencias externas:
+
+- Hash/verificación de contraseña con scrypt de Node.js (N=32768, r=8, p=1, salt 16 bytes, clave derivada 64 bytes).
+- Token de acceso JWT HS256 firmado con `node:crypto`, con emisor/audiencia, `sub`, `auth_version`, `iat`, `exp` y `jti`; duración por defecto 15 minutos y máximo 60 minutos.
+- Login por username/email con consultas parametrizadas.
+- Respuesta uniforme 401 para credenciales incorrectas, cuenta inactiva o bloqueada.
+- Bloqueo de cuenta tras cinco intentos fallidos durante 15 minutos por defecto, con operación transaccional y bloqueo de fila.
+- Middleware Bearer que valida firma, expiración, estado actual de la cuenta y versión de autenticación; recupera los perfiles vigentes desde PostgreSQL.
+- `POST /api/auth/login` y `GET /api/auth/me` (protegido).
+- Respuestas de autenticación con `Cache-Control: no-store` y middleware de error que no expone trazas ni configuración.
+- Pruebas unitarias nativas de Node para password hashing y tokens; script `npm test` añadido. No se han incorporado dependencias nuevas al `package.json`.
+
+Archivos principales:
+- `backend/src/services/password.service.js`
+- `backend/src/services/token.service.js`
+- `backend/src/repositories/auth.repository.js`
+- `backend/src/services/auth.service.js`
+- `backend/src/middleware/auth.middleware.js`
+- `backend/src/controllers/auth.controller.js`
+- `backend/src/routes/auth.routes.js`
+- `backend/test/password.service.test.js`
+- `backend/test/token.service.test.js`
+- `docs/AUTHENTICATION_DESIGN_SPRINT4.md`
+
+Configuración local nueva (no versionada): `AUTH_TOKEN_SECRET`, `AUTH_TOKEN_TTL_SECONDS` (900), `AUTH_MAX_FAILED_ATTEMPTS` (5) y `AUTH_LOCK_DURATION_MINUTES` (15). El secreto debe generarse localmente con al menos 32 bytes aleatorios y añadirse únicamente a `backend/.env`; nunca compartirlo ni subirlo al repositorio.
+
+**Estado:** archivos de implementación y pruebas creados en GitHub. Todavía no se han ejecutado las pruebas unitarias en el equipo local ni las pruebas HTTP con cuentas ficticias. SAPO-004 permanece abierta y no se marca como completada. SAPO-005 (autorización por perfiles) sigue pendiente de su middleware/criterios específicos y pruebas diferenciadas.
+
+### 17.1. Comandos locales de verificación
+
+Usar PowerShell con `npm.cmd`:
+```powershell
+Set-Location 'C:\\NACHO\\VIU\\2026-2027\\47GIIN\\SAPO'
+git pull origin main
+Set-Location backend
+npm.cmd test
+```
+
+Antes de iniciar la API para probar login, generar un secreto local y añadirlo a `backend/.env`. No pegar ese secreto en el chat ni incluirlo en capturas o commits.
