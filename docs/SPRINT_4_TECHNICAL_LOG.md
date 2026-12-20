@@ -300,3 +300,26 @@ El intercambio todavía **no se ha ejecutado**. Requiere detener el backend y cu
 |---|---|---|
 | 20/12/2026 | Diagnóstico directo de la copia JSONB: 25 tablas, 191 columnas, migración verificada, catálogos 3/1/7 y privilegios incompletos de `sapo_app`. | CSV de pgAdmin `data-1797768300314.csv` y captura de pgAdmin; no se versionan los ficheros de exportación. |
 | 20/12/2026 | Decisión de planificación de usar la copia JSONB para el Sprint 4; intercambio de nombres pendiente de permisos y pruebas. | Actualización del plan `SPRINT_4_PLAN.md` y este registro técnico. |
+
+
+## 10. Backup previo a la adopción de la base JSONB (20/12/2026)
+
+Se generó en pgAdmin 4 un backup completo de la base `sapo_db_jsonb_prueba_20261218`, antes de preparar el intercambio de nombres.
+
+| Dato | Resultado observado |
+|---|---|
+| Base respaldada | `sapo_db_jsonb_prueba_20261218` |
+| Servidor | PostgreSQL 18, localhost:5432 |
+| Herramienta | `pg_dump` ejecutado por pgAdmin 4 |
+| Formato | Custom |
+| Archivo | `sapo_db_jsonb_pre_adopcion_20261220.backup` |
+| Ruta local | `C:\\NACHO\\VIU\\2026-2027\\47GIIN\\SAPO_BACKUPS\\sapo_db_jsonb_pre_adopcion_20261220.backup` |
+| Tamaño mostrado por Windows | 172 KB |
+| Estado de pgAdmin | `Successfully completed` |
+| Contenido observado en el log | Incluye `public.auditoria_campo` y las tablas principales de la aplicación |
+
+El archivo está fuera de la carpeta del repositorio `SAPO`; no se ha versionado ni subido a GitHub.
+
+**Alcance de la evidencia:** la operación de `pg_dump` terminó correctamente y Windows muestra el archivo esperado y su tamaño. Todavía no se ha realizado una restauración de prueba independiente de este nuevo backup; por ello se registra como backup generado correctamente, no como restauración verificada.
+
+No se han renombrado bases ni se han concedido permisos durante esta operación.
