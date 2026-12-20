@@ -415,3 +415,18 @@ La conexión de diagnóstico estaba correctamente establecida en `postgres` como
 **Decisión operativa:** no ejecutar todavía los renombrados porque ambas bases objetivo mantienen sesiones abiertas (dos en la anterior y una en la copia JSONB). No se ha terminado ninguna sesión ni se ha alterado `datallowconn`. El siguiente paso consiste en identificar pid, aplicación cliente, usuario y estado de las conexiones de ambas bases; después se cerrarán las pestañas/servicios correspondientes y se repetirá el conteo hasta obtener cero sesiones.
 
 La base histórica y las dos bases auxiliares aparecen sin sesiones en este diagnóstico. No se modificarán.
+
+
+### 13.1. Identificación de las tres sesiones abiertas
+
+La consulta a `pg_stat_activity` del 20/12/2026 identificó las conexiones con estos datos no sensibles:
+
+| PID | Base | Rol de conexión | Aplicación | Estado | Espera |
+|---:|---|---|---|---|---|
+| 3864 | `sapo_db` | `sapo_app` | pgAdmin 4 - DB:sapo_db | idle | ClientRead |
+| 5196 | `sapo_db` | `postgres` | pgAdmin 4 - DB:sapo_db | idle | ClientRead |
+| 5952 | `sapo_db_jsonb_prueba_20261218` | `postgres` | pgAdmin 4 - DB:sapo_db_jsonb_prueba_20261218 | idle | ClientRead |
+
+Las tres conexiones proceden de localhost (`::1`) y son sesiones de cliente PostgreSQL en estado idle; no se estaba ejecutando ninguna consulta en el instante del diagnóstico. El resultado apunta a Query Tools/conexiones de pgAdmin aún abiertos.
+
+No se ejecutó `pg_terminate_backend` ni se cerró ninguna sesión desde SQL. Próxima acción: cerrar ordenadamente los Query Tools o desconectar el servidor registrado con `sapo_app`, y repetir el conteo antes de renombrar.
