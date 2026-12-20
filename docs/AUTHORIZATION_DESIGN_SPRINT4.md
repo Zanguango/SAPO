@@ -66,3 +66,13 @@ npm.cmd test
 ```
 
 La prueba de autorización añade cinco casos a la batería nativa de Node: ADMINISTRADOR permitido, AGENTE denegado para escritura de organización, ambos perfiles permitidos para lectura de personas, identidad ausente y permiso desconocido.
+
+## 6. Integración inicial en rutas de personas (20/12/2026)
+
+Se ha montado el middleware en las primeras rutas de negocio reales:
+- `GET /api/personas` y `GET /api/personas/:id`: `requireAuthentication` + `requirePermission("persona:read")`.
+- `POST /api/personas`: `requireAuthentication` + `requirePermission("persona:write")`.
+
+ADMINISTRADOR y AGENTE están autorizados en esas operaciones según la matriz de diseño. Esta integración no demuestra todavía la diferencia de permisos entre los perfiles porque el diseño concede ambas operaciones a los dos. La política ADMINISTRADOR-only para organización/reportes/estadística está preparada, pero esos endpoints no forman parte del alcance de Sprint 4.
+
+Las rutas y el acceso a base de datos se han incorporado a GitHub, pero faltan pruebas HTTP locales y verificación de privilegios. SAPO-005 no se considera finalizada hasta demostrar en una operación real del alcance un permiso concedido a un perfil y denegado al otro.
