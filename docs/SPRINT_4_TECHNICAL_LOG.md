@@ -100,7 +100,7 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: primera capa implementada en `backend/src/security/permissions.js` y `backend/src/middleware/authorization.middleware.js`, con cinco pruebas unitarias añadidas en `backend/test/authorization.middleware.test.js`. La política distingue ADMINISTRADOR y AGENTE según `UI_FLOWS_AND_FIELDS.md`. Falta ejecutar localmente estas nuevas pruebas y conectar `requirePermission` a rutas de negocio reales. La incompatibilidad entre la matriz (operaciones solo ADMINISTRADOR) y el alcance seleccionado del Sprint 4 se explica en `docs/AUTHORIZATION_DESIGN_SPRINT4.md`; SAPO-005 permanece abierta.
+Estado técnico: primera capa implementada en `backend/src/security/permissions.js` y `backend/src/middleware/authorization.middleware.js`, con cinco pruebas unitarias añadidas en `backend/test/authorization.middleware.test.js`. La política distingue ADMINISTRADOR y AGENTE según `UI_FLOWS_AND_FIELDS.md`. Las cinco nuevas pruebas unitarias se ejecutaron localmente el 20/12/2026 y pasaron 5/5, formando una batería total de 11/11 (0 fallos). Sigue faltando conectar `requirePermission` a rutas de negocio reales. La incompatibilidad entre la matriz (operaciones solo ADMINISTRADOR) y el alcance seleccionado del Sprint 4 se explica en `docs/AUTHORIZATION_DESIGN_SPRINT4.md`; SAPO-005 permanece abierta.
 
 ## 4. Decisiones y restricciones vigentes
 
@@ -147,9 +147,11 @@ Pendiente para completar SAPO-004 y SAPO-005:
 - [x] Diagnosticar usuarios, perfiles, organización y unidades en `sapo_db`.
 - [x] Provisionar cuentas ficticias ADMINISTRADOR y AGENTE mediante transacción controlada.
 - [x] Probar login correcto/incorrecto, restablecimiento de intentos, bloqueo temporal tras cinco fallos, rechazo incluso con contraseña correcta mientras está bloqueada y recuperación posterior.
-- [ ] Probar token ausente, manipulado/caducado y revocación por `auth_version`/usuario inactivo.
-- [ ] Implementar middleware de autorización por rol y comprobar al menos una petición permitida y otra denegada.
-- [ ] No cerrar las issues #4 y #5 hasta completar y evidenciar todos sus criterios de aceptación.
+- [x] Probar token ausente, manipulado/caducado y revocación por `auth_version`.
+- [x] Implementar matriz y middleware de autorización por rol y verificar concesión/denegación en pruebas unitarias.
+- [ ] Integrar autorización con operaciones HTTP de negocio reales y demostrar una operación permitida y otra denegada entre perfiles; SAPO-005 sigue abierta.
+- [ ] Revisar y cerrar la issue #4, cuyos criterios técnicos están cubiertos por evidencia.
+- [ ] No cerrar la issue #5 hasta integrar la autorización en operaciones HTTP reales y evidenciar permisos diferenciados.
 
 ## 7. Registro de cambios
 
@@ -1114,3 +1116,19 @@ Como base reutilizable se añadieron:
 - `docs/AUTHORIZATION_DESIGN_SPRINT4.md`: matriz, componentes, límites y dependencia de planificación.
 
 Estos archivos se añadieron a `main`, pero las cinco pruebas nuevas todavía no se han ejecutado en el equipo local y el middleware aún no está conectado a endpoints de negocio. Por tanto, SAPO-005 permanece abierta y no se declara Done. No se creó un endpoint ficticio para simular una operación de negocio.
+
+## 13. Resultado de la batería unitaria de autorización (20/12/2026)
+
+Tras actualizar el repositorio con `git pull origin main`, se ejecutó en `backend` el comando `npm.cmd test`. La captura local confirma:
+
+| Métrica | Resultado |
+|---|---:|
+| Pruebas | 11 |
+| Aprobadas | 11 |
+| Fallidas | 0 |
+| Omitidas | 0 |
+| Canceladas | 0 |
+
+Los cinco casos nuevos de autorización que aparecen en verde son: ADMINISTRADOR permitido para escritura de organización; AGENTE denegado con HTTP 403 para esa operación; ambos perfiles permitidos para lectura de personas; petición sin identidad rechazada con HTTP 401; y permiso desconocido rechazado al construir el middleware. También se mantienen en verde las seis pruebas de hash de contraseña y firma/formato/caducidad de token.
+
+Esta evidencia acredita el comportamiento unitario de la política y del middleware. No acredita todavía su montaje en endpoints de negocio porque la API aún no contiene esas rutas; SAPO-005 permanece abierta hasta su integración y comprobación HTTP.
