@@ -66,14 +66,17 @@ El diagnóstico de columnas no sustituye la comprobación de claves, índices, r
 
 ## 2. Contexto de código verificado en `main`
 
+Los primeros cuatro puntos de infraestructura reflejan la línea base de partida del 18/12/2026; la implementación de autenticación añadida el 20/12 está descrita en la sección 17.
+
 - Backend CommonJS con Node.js y Express 5.
 - Dependencias declaradas: `dotenv`, `express` y `pg`.
 - El pool PostgreSQL se crea en `backend/src/config/database.js`.
 - La configuración de `backend/src/config/env.js` carga `backend/.env`.
 - El valor por defecto de `DB_NAME` es `sapo_db`; el valor por defecto de `DB_USER` es `sapo_app`.
 - Comprobación local real del pool Node.js el 20/12/2026: `database_name=sapo_db`, `connected_user=sapo_app`, `current_schema=public`, `server_version=18.7`.
-- La API tiene los endpoints técnicos `GET /api/health` y `GET /api/health/database`.
-- No se ha verificado todavía un mecanismo de autenticación o autorización implementado en el backend.
+- La API tiene `GET /api/health`, `GET /api/health/database`, `POST /api/auth/login` y `GET /api/auth/me`.
+- Se ha incorporado una primera implementación de autenticación Bearer; sus pruebas locales y de integración están pendientes.
+- La autorización por permisos/roles para las operaciones de negocio corresponde a SAPO-005 y todavía no está completada.
 
 No se deben compartir ni versionar archivos `.env`, contraseñas, tokens, credenciales de prueba o hashes reales.
 
@@ -87,7 +90,7 @@ Criterios registrados en la issue:
 - Las credenciales inválidas se rechazan con una respuesta controlada.
 - Las contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
 
-Estado técnico: en preparación para implementación. La tabla `USUARIO` dispone de `password_hash`, `intentos_fallidos`, `bloqueado_hasta` y `auth_version`. Antes de preparar las pruebas se comprobará el recuento actual de usuarios en la base JSONB adoptada.
+Estado técnico: primera implementación backend incorporada en `main` el 20/12/2026; ejecución local de pruebas y pruebas HTTP con cuentas ficticias pendientes. La tabla `USUARIO` dispone de `password_hash`, `intentos_fallidos`, `bloqueado_hasta` y `auth_version`. El recuento de usuarios/asignaciones de la base JSONB adoptada debe consultarse antes de provisionar cuentas.
 
 ### SAPO-005 — Permisos según perfil (#5)
 
@@ -97,13 +100,13 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: pendiente de implementación. Existen los perfiles activos ADMINISTRADOR, AGENTE y SUPERVISOR. El estado actual de las asignaciones deberá comprobarse en `sapo_db` antes de provisionar las cuentas ficticias.
+Estado técnico: pendiente de implementación específica. El middleware de autenticación ya recupera los perfiles vigentes, pero aún no existe el middleware de autorización por rol ni las pruebas que demuestren dos permisos diferenciados. Existen los perfiles ADMINISTRADOR, AGENTE y SUPERVISOR; las cuentas ficticias y sus asignaciones deben comprobarse/provisionarse antes de validar SAPO-005.
 
 ## 4. Decisiones y restricciones vigentes
 
 1. El trabajo inicial de autenticación y permisos se desarrollará sobre la estructura actual de `sapo_db`.
-2. No ejecutar el esquema canónico ni la migración JSONB sobre `sapo_db` durante el Sprint 4.
-3. No crear usuarios ni asignaciones hasta verificar restricciones, índices, triggers y permisos efectivos de la conexión de aplicación.
+2. La migración JSONB ya se aplicó en la copia restaurada y esta fue adoptada como `sapo_db` durante el Sprint 4. No volver a ejecutar el esquema completo ni la migración JSONB sobre la base adoptada.
+3. La estructura, las restricciones, los índices, los triggers y los permisos mínimos de autenticación se han diagnosticado; las cuentas ficticias se provisionarán de forma administrativa y controlada, siguiendo los triggers y dependencias de historiales.
 4. Las cuentas y datos utilizados para demostrar el prototipo serán exclusivamente ficticios.
 5. Las contraseñas se almacenarán como hashes con un mecanismo adecuado; nunca en texto plano.
 6. Las credenciales de prueba se crearán mediante un procedimiento controlado que no incorpore secretos al repositorio.
@@ -112,17 +115,16 @@ Estado técnico: pendiente de implementación. Existen los perfiles activos ADMI
 
 ## 5. Relación con la migración del Sprint 5
 
-La base activa `sapo_db` no debe confundirse con la copia de ensayo `sapo_db_jsonb_prueba_20261218`. El ensayo local de 18/12/2026 aplicó la migración JSONB únicamente sobre la copia restaurada; no promovió esa copia a base activa.
+La adopción de JSONB se completó el 20/12/2026 durante Sprint 4. La copia restaurada `sapo_db_jsonb_prueba_20261218` fue renombrada a `sapo_db`; la base anterior se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. La nueva `sapo_db` ya fue comprobada desde pgAdmin y desde el pool de Node.js.
 
-La actualización de la base activa sigue reservada a una tarea técnica independiente del Sprint 5. Antes de cambiar la conexión de la aplicación se deberá documentar y ejecutar, como mínimo:
+**No se debe repetir en Sprint 5 la migración de snapshots JSONB ni volver a ejecutar el esquema completo sobre la base adoptada.** Sprint 5 deberá centrarse en la implementación funcional que aproveche `AUDITORIA_CAMPO` (por ejemplo, escritura transaccional de cambios por campo), transiciones auditadas, proceso automático de avisos y pruebas de recuperación pendientes.
 
-1. Diagnóstico de versión y esquema de origen.
-2. Backup completo y comprobación de que puede restaurarse.
-3. Restauración aislada y verificación de recuentos/catálogos.
-4. Aplicación de la migración correspondiente solo sobre la copia.
-5. Verificación estructural, de integridad, de datos y de funcionamiento del backend.
-6. Decisión explícita de promoción/cambio de conexión.
-7. Procedimiento probado de reversión y conservación de la base histórica.
+La adopción no elimina la necesidad de:
+1. Conservar los backups previos y mantener la base pre-JSONB bloqueada como referencia.
+2. Documentar la estrategia de backup periódico y retención.
+3. Completar una restauración de prueba independiente del backup pre-adopción del 20/12.
+4. Probar procedimientos de recuperación en una base aislada antes de cualquier operación destructiva.
+5. No tocar `sapo_db_pre_jsonb_20261220` ni `sapo_db_original_20261128` durante el desarrollo ordinario.
 
 Referencias:
 - [Ensayo local de normalización JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md)
@@ -133,14 +135,20 @@ Referencias:
 
 ## 6. Próximas comprobaciones
 
-Antes de implementar el login:
+Infraestructura y diseño de autenticación ya verificados:
+- [x] Comprobar restricciones, índices y triggers de usuario/perfil en la base anterior y contrastar el SQL canónico.
+- [x] Confirmar el rol real del pool y sus permisos mínimos sobre la nueva `sapo_db`.
+- [x] Definir hash de contraseña, token con caducidad/revocación y política de intentos fallidos.
+- [x] Implementar una primera versión de los endpoints de login y perfil protegido.
 
-- [ ] Comprobar claves primarias/foráneas, restricciones e índices de las tres tablas.
-- [ ] Comprobar triggers y funciones asociados a usuarios e historial de perfiles.
-- [ ] Confirmar el usuario de PostgreSQL que utiliza realmente el backend y sus permisos mínimos.
-- [ ] Definir estrategia de hash de contraseñas, expiración/revocación de sesión y política de intentos fallidos.
-- [ ] Preparar un alta controlada de cuentas ficticias ADMINISTRADOR y AGENTE, sin credenciales versionadas.
-- [ ] Añadir pruebas que cubran credenciales válidas/incorrectas, usuario inactivo, bloqueo y permisos insuficientes.
+Pendiente para completar SAPO-004 y SAPO-005:
+- [ ] Ejecutar localmente `npm.cmd test` después de actualizar el repositorio.
+- [ ] Generar `AUTH_TOKEN_SECRET` solo en el `.env` local.
+- [ ] Comprobar el número actual de usuarios e historiales en la nueva `sapo_db`.
+- [ ] Preparar altas ficticias de ADMINISTRADOR y AGENTE de forma administrativa, respetando los triggers de pertenencia/unidad.
+- [ ] Probar login correcto/incorrecto, usuario inactivo, bloqueo temporal, token ausente/caducado y revocación por `auth_version`.
+- [ ] Implementar middleware de autorización por rol y comprobar al menos una petición permitida y otra denegada.
+- [ ] No cerrar las issues #4 y #5 hasta completar y evidenciar todos sus criterios de aceptación.
 
 ## 7. Registro de cambios
 
