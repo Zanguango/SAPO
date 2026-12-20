@@ -1074,3 +1074,14 @@ Después se restauró `AUTH_TOKEN_TTL_SECONDS=900` en el `.env` local. La segund
 La segunda respuesta confirma que el backend activo ya carga la duración normal de 900 segundos. La contraseña y los tokens no se muestran ni se guardan en la documentación. No es necesario repetir la prueba de expiración.
 
 **Estado:** caducidad verificada con token real y configuración normal de 900 segundos restaurada. Pendiente únicamente la prueba de revocación por incremento de `auth_version` y revisión final de criterios de aceptación.
+
+
+### 22.8. Incremento de auth_version y nuevo login (20/12/2026)
+
+La evidencia aportada muestra:
+1. Se emitió para `admin.demo` un token Bearer con duración declarada de 900 segundos; una petición a `GET /api/auth/me` antes de modificar la versión devolvió HTTP 200. El token quedó guardado temporalmente en una variable de PowerShell.
+2. En pgAdmin, conectado a `sapo_db` como `postgres`, se ejecutó una transacción que incrementó `public.usuario.auth_version` para la cuenta activa `admin.demo`; la pestaña Messages devolvió `COMMIT` y ejecución satisfactoria.
+3. Posteriormente, `Test-SapoLogin "admin.demo"` completó un login nuevo: `Login=ok`, perfil ADMINISTRADOR, Bearer, TTL 900 y `GET /api/auth/me=ok`.
+4. Se eliminó la variable `SapoRevocationToken` de la sesión PowerShell.
+
+**Limitación de evidencia:** las capturas aportadas no muestran el resultado de ejecutar `Test-SapoRevokedToken` con el token anterior entre el COMMIT de revocación y el nuevo login. La variable que contenía el token antiguo ya se eliminó. Por tanto, se acredita el incremento de `auth_version` y el login posterior con token nuevo, pero todavía no se acredita observacionalmente que el token antiguo reciba HTTP 401. Para cerrar la prueba se debe repetir un ciclo controlado: emitir token y verificar 200; incrementar de nuevo `auth_version` para `admin.demo`; comprobar el token conservado en memoria y esperar HTTP 401; realizar login nuevo y verificar 200. No se debe mostrar ni copiar el token.
