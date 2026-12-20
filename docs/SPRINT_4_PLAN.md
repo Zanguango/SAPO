@@ -188,4 +188,6 @@ Quedan pendientes la caducidad real y la revocación por cambio de `auth_version
 Caducidad de token verificada el 20/12/2026: con TTL temporal de 5 segundos, `GET /api/auth/me` devolvió 200 antes de expirar y 401 tras esperar 7 segundos. Se restauró `AUTH_TOKEN_TTL_SECONDS=900`; el token volvió a permanecer válido tras 7 segundos (200). Queda pendiente comprobar revocación por `auth_version`/estado.
 
 
-Nota de evidencia sobre revocación (20/12/2026): se incrementó `auth_version` para `admin.demo` mediante transacción confirmada y después se obtuvo un login nuevo correcto. Falta repetir el ensayo de forma observable conservando el token previo en memoria hasta comprobar explícitamente que `GET /api/auth/me` lo rechaza con HTTP 401; la captura no mostró esa petición y la variable del token antiguo ya se eliminó.
+Revocación por `auth_version` verificada el 20/12/2026: se emitió un token y se comprobó HTTP 200; tras incrementar `auth_version` en PostgreSQL (`UPDATE 1`), el token antiguo recibió HTTP 401; un login nuevo de `admin.demo` devolvió Login y `/api/auth/me` correctos. La variable antigua se eliminó de PowerShell.
+
+Prueba de revocación completada: `admin.demo` obtuvo un token válido (200); PostgreSQL incrementó `auth_version` (`UPDATE 1`); la petición con el token previo respondió 401; un nuevo login y `/api/auth/me` funcionaron (200). Se eliminó el token previo de la memoria de PowerShell.
