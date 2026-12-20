@@ -210,3 +210,11 @@ Matriz relevante:
 Resultado local confirmado el 20/12/2026: tras `git pull origin main`, `npm.cmd test` finalizó con 11 pruebas, 11 aprobadas, 0 fallidas, 0 omitidas. Las pruebas nuevas demuestran la política unitaria; no sustituyen las pruebas HTTP en rutas de negocio. Después de crear endpoints, cada ruta protegida deberá combinar `requireAuthentication` y el permiso específico correspondiente, y se deberá realizar una prueba HTTP permitida/denegada entre perfiles.
 
 El 20/12/2026 se ejecutó localmente `npm.cmd test` tras actualizar `main`: 11 pruebas aprobadas, 0 fallidas, 0 omitidas. La autorización se ha probado unitariamente, pero la integración HTTP con operaciones de negocio reales queda pendiente. SAPO-005 no se declara completada.
+
+## 12. Inicio del circuito de personas (20/12/2026)
+
+Se incorporó la primera versión de los endpoints protegidos de personas para avanzar SAPO-006 y SAPO-007. La definición de rutas y validaciones está en `docs/PERSON_API_DESIGN_SPRINT4.md`. La API ofrece listado, búsqueda exacta por DNI normalizado, detalle por ID y alta, con autenticación y permisos en backend.
+
+Se añadió `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` para conceder a `sapo_app` exclusivamente SELECT sobre columnas utilizadas, INSERT sobre campos introducidos por el usuario y USAGE sobre la secuencia identity de PERSONA. El script aborta fuera de `sapo_db` y verifica privilegios; todavía no se ha ejecutado.
+
+Antes de probar los endpoints: actualizar `main`, ejecutar `npm.cmd test` (16 pruebas esperadas), revisar y ejecutar el script de privilegios en pgAdmin como `postgres` conectado a `sapo_db`, reiniciar el backend si es necesario y realizar pruebas HTTP con datos ficticios. No crear registros reales, no ejecutar scripts de esquema y no modificar las bases históricas.
