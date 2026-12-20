@@ -35,6 +35,12 @@ function readRequired(name, defaultValue) {
     return value;
 }
 
+const tokenTtlSeconds = readPositiveInteger("AUTH_TOKEN_TTL_SECONDS", 900);
+
+if (tokenTtlSeconds > 3600) {
+    throw new Error("AUTH_TOKEN_TTL_SECONDS no puede superar 3600 segundos.");
+}
+
 const config = Object.freeze({
     port: readPositiveInteger("PORT", 3000),
 
@@ -48,7 +54,7 @@ const config = Object.freeze({
 
     auth: Object.freeze({
         tokenSecret: process.env.AUTH_TOKEN_SECRET?.trim() ?? "",
-        tokenTtlSeconds: readPositiveInteger("AUTH_TOKEN_TTL_SECONDS", 900),
+        tokenTtlSeconds,
         maxFailedAttempts: readPositiveInteger("AUTH_MAX_FAILED_ATTEMPTS", 5),
         lockDurationMinutes: readPositiveInteger("AUTH_LOCK_DURATION_MINUTES", 15)
     })
