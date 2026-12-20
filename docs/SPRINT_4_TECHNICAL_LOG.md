@@ -75,8 +75,8 @@ Los primeros cuatro puntos de infraestructura reflejan la línea base de partida
 - El valor por defecto de `DB_NAME` es `sapo_db`; el valor por defecto de `DB_USER` es `sapo_app`.
 - Comprobación local real del pool Node.js el 20/12/2026: `database_name=sapo_db`, `connected_user=sapo_app`, `current_schema=public`, `server_version=18.7`.
 - La API tiene `GET /api/health`, `GET /api/health/database`, `POST /api/auth/login` y `GET /api/auth/me`.
-- Se ha incorporado una primera implementación de autenticación Bearer; sus pruebas locales y de integración están pendientes.
-- La autorización por permisos/roles para las operaciones de negocio corresponde a SAPO-005 y todavía no está completada.
+- Se ha implementado autenticación Bearer en `POST /api/auth/login` y `GET /api/auth/me`, con hashes scrypt, bloqueo, expiración y revocación por `auth_version`. Las pruebas unitarias originales (6/6) y las comprobaciones HTTP documentadas están superadas.
+- Se ha añadido una matriz de permisos y el middleware `requirePermission`; aún no está conectado a rutas de negocio porque estas todavía no existen en la API.
 
 No se deben compartir ni versionar archivos `.env`, contraseñas, tokens, credenciales de prueba o hashes reales.
 
@@ -90,7 +90,7 @@ Criterios registrados en la issue:
 - Las credenciales inválidas se rechazan con una respuesta controlada.
 - Las contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
 
-Estado técnico: primera implementación backend incorporada en `main`; pruebas unitarias locales 6/6 superadas. Cuentas ficticias provisionadas y verificadas; login HTTP y `GET /api/auth/me` exitosos para ADMINISTRADOR y AGENTE. Credenciales incorrectas devuelven 401; cinco fallos consecutivos activan bloqueo de 15 minutos, y contraseña correcta durante el bloqueo sigue devolviendo 401. La limpieza administrativa de la cuenta AGENTE y la recuperación posterior ya se han completado. Pendientes: token ausente/manipulado/caducado, usuario inactivo/revocación y repaso final de criterios de aceptación.
+Estado técnico: criterios de aceptación de la issue cubiertos por evidencia: login válido para ADMINISTRADOR y AGENTE; credenciales inválidas con HTTP 401; contraseñas almacenadas como hashes scrypt y nunca en texto plano; `GET /api/auth/me` protegido con HTTP 401 sin token; tokens manipulados y caducados rechazados; bloqueo temporal y recuperación verificados; revocación por `auth_version` verificada con token antiguo HTTP 401 y nuevo login HTTP 200. Las seis pruebas unitarias originales se ejecutaron localmente con 6/6 correctas. La issue #4 sigue abierta en GitHub a la espera de revisión/cierre por el responsable; no se ha cerrado automáticamente.
 
 ### SAPO-005 — Permisos según perfil (#5)
 
@@ -100,13 +100,13 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: pendiente de implementación específica. El middleware de autenticación ya recupera los perfiles vigentes y se dispone de las cuentas ficticias ADMINISTRADOR y AGENTE, pero aún no existe el middleware de autorización por rol ni pruebas de dos permisos diferenciados.
+Estado técnico: primera capa implementada en `backend/src/security/permissions.js` y `backend/src/middleware/authorization.middleware.js`, con cinco pruebas unitarias añadidas en `backend/test/authorization.middleware.test.js`. La política distingue ADMINISTRADOR y AGENTE según `UI_FLOWS_AND_FIELDS.md`. Falta ejecutar localmente estas nuevas pruebas y conectar `requirePermission` a rutas de negocio reales. La incompatibilidad entre la matriz (operaciones solo ADMINISTRADOR) y el alcance seleccionado del Sprint 4 se explica en `docs/AUTHORIZATION_DESIGN_SPRINT4.md`; SAPO-005 permanece abierta.
 
 ## 4. Decisiones y restricciones vigentes
 
 1. El trabajo inicial de autenticación y permisos se desarrollará sobre la estructura actual de `sapo_db`.
 2. La migración JSONB ya se aplicó en la copia restaurada y esta fue adoptada como `sapo_db` durante el Sprint 4. No volver a ejecutar el esquema completo ni la migración JSONB sobre la base adoptada.
-3. La estructura, las restricciones, los índices, los triggers y los permisos mínimos de autenticación se han diagnosticado; las cuentas ficticias se provisionarán de forma administrativa y controlada, siguiendo los triggers y dependencias de historiales.
+3. La estructura, las restricciones, los índices, los triggers y los permisos mínimos de autenticación se han diagnosticado; las cuentas ficticias `admin.demo` y `agente.demo` ya se provisionaron y verificaron de forma controlada, siguiendo los triggers y dependencias de historiales.
 4. Las cuentas y datos utilizados para demostrar el prototipo serán exclusivamente ficticios.
 5. Las contraseñas se almacenarán como hashes con un mecanismo adecuado; nunca en texto plano.
 6. Las credenciales de prueba se crearán mediante un procedimiento controlado que no incorpore secretos al repositorio.
@@ -1098,3 +1098,19 @@ La segunda ejecución del ciclo de revocación aporta la evidencia que faltaba:
 Esto demuestra la invalidación inmediata del token previo al cambiar `auth_version`, y que la cuenta puede autenticarse de nuevo y obtener una sesión vigente. La prueba se realizó sin imprimir ni compartir los tokens.
 
 **Estado:** revocación por `auth_version` verificada. La suite de autenticación cubre hashes, login, errores de credenciales, contadores y bloqueo temporal, tokens válidos/ausentes/manipulados/caducados y revocación. Antes de declarar SAPO-004 completada, contrastar esta evidencia con todos los criterios de aceptación literales de la historia y comprobar que la issue y el plan de pruebas los recogen. La comprobación de cuenta inactiva queda pendiente solo si forma parte de los criterios de aceptación de SAPO-004.
+
+### 22.10. Revisión de criterios oficiales SAPO-004 y comienzo de SAPO-005 (20/12/2026)
+
+Se consultó la issue #4 en GitHub. Sus criterios son: (1) usuario de prueba válido puede autenticarse; (2) credenciales inválidas se rechazan con respuesta controlada; (3) contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
+
+La evidencia acumulada cubre esos tres criterios: login de ambos perfiles; rechazo HTTP 401; scrypt en el almacenamiento; `GET /api/auth/me` protegido y pruebas HTTP de token ausente, manipulado y caducado; bloqueo y revocación también comprobados. Por contenido de criterios, SAPO-004 está técnicamente cubierta; la issue #4 permanece OPEN en GitHub y no se ha cerrado por esta actualización documental.
+
+Para SAPO-005, se inspeccionó la matriz de permisos del diseño de Sprint 3. ADMINISTRADOR y AGENTE comparten las operaciones de personas e incidencias; la diferencia de permisos está en escritura de datos generales de organización, reportes y estadística. La planificación actual de Sprint 4 deja fuera SAPO-017, SAPO-020, SAPO-021 y SAPO-022, por lo que todavía no existe una operación de negocio del alcance seleccionado que permita demostrar una denegación HTTP entre ambos perfiles.
+
+Como base reutilizable se añadieron:
+- `backend/src/security/permissions.js`: matriz explícita de permisos para ADMINISTRADOR y AGENTE.
+- `backend/src/middleware/authorization.middleware.js`: middleware `requirePermission`, que responde 401 sin identidad y 403 con `Acceso denegado` cuando el rol no dispone del permiso.
+- `backend/test/authorization.middleware.test.js`: cinco pruebas unitarias para concesión, denegación, identidad ausente y permisos desconocidos.
+- `docs/AUTHORIZATION_DESIGN_SPRINT4.md`: matriz, componentes, límites y dependencia de planificación.
+
+Estos archivos se añadieron a `main`, pero las cinco pruebas nuevas todavía no se han ejecutado en el equipo local y el middleware aún no está conectado a endpoints de negocio. Por tanto, SAPO-005 permanece abierta y no se declara Done. No se creó un endpoint ficticio para simular una operación de negocio.
