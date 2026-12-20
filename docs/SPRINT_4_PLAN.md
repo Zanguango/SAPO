@@ -34,7 +34,7 @@ A 18/12/2026, el repositorio contiene:
 
 La organización ficticia y los siete tipos de incidente existentes en los catálogos se reutilizan como datos de referencia. No se volverá a ejecutar la carga #51 en la base activa ni se fijarán manualmente valores de columnas identity.
 
-**Diagnóstico para cuentas de prueba (20/12/2026):** `sapo_db` tiene 0 usuarios y 0 historiales/asignaciones. Existen los tres perfiles activos (ADMINISTRADOR, SUPERVISOR y AGENTE), la organización activa `ORGANIZACION DEMO SAPO` y tres unidades activas: DIRECCION GENERAL, SEGURIDAD CIUDADANA e INVESTIGACION. La provisión de prueba prevista es `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE); este último tendrá pertenencia a la organización demo y adscripción a SEGURIDAD CIUDADANA. La plantilla transaccional está versionada en `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql`, aún no ejecutada. Los hashes se generan localmente y nunca se guardan en GitHub.
+**Diagnóstico para cuentas de prueba (20/12/2026):** `sapo_db` tiene 0 usuarios y 0 historiales/asignaciones. Existen los tres perfiles activos (ADMINISTRADOR, SUPERVISOR y AGENTE), la organización activa `ORGANIZACION DEMO SAPO` y tres unidades activas: DIRECCION GENERAL, SEGURIDAD CIUDADANA e INVESTIGACION. La provisión de prueba prevista es `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE); este último tendrá pertenencia a la organización demo y adscripción a SEGURIDAD CIUDADANA. La plantilla transaccional está versionada en `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`, aún no ejecutada. Los hashes se generan localmente y nunca se guardan en GitHub.
 
 ## 3. Sprint Backlog propuesto
 
