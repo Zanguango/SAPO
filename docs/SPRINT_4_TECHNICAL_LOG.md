@@ -659,7 +659,7 @@ Archivos principales:
 
 Configuración local nueva (no versionada): `AUTH_TOKEN_SECRET`, `AUTH_TOKEN_TTL_SECONDS` (900), `AUTH_MAX_FAILED_ATTEMPTS` (5) y `AUTH_LOCK_DURATION_MINUTES` (15). El secreto debe generarse localmente con al menos 32 bytes aleatorios y añadirse únicamente a `backend/.env`; nunca compartirlo ni subirlo al repositorio.
 
-**Estado:** archivos de implementación y pruebas creados en GitHub. Todavía no se han ejecutado las pruebas unitarias en el equipo local ni las pruebas HTTP con cuentas ficticias. SAPO-004 permanece abierta y no se marca como completada. SAPO-005 (autorización por perfiles) sigue pendiente de su middleware/criterios específicos y pruebas diferenciadas.
+**Estado en el momento de esta anotación inicial:** archivos de implementación y pruebas creados en GitHub; quedaban pendientes las pruebas locales y HTTP. Esta anotación es histórica y queda actualizada por las secciones 23–25, que documentan la posterior ejecución local y el avance de las rutas de personas.
 
 ### 17.1. Comandos locales de verificación
 
@@ -1115,7 +1115,7 @@ Como base reutilizable se añadieron:
 - `backend/test/authorization.middleware.test.js`: cinco pruebas unitarias para concesión, denegación, identidad ausente y permisos desconocidos.
 - `docs/AUTHORIZATION_DESIGN_SPRINT4.md`: matriz, componentes, límites y dependencia de planificación.
 
-Estos archivos se añadieron a `main`, pero las cinco pruebas nuevas todavía no se han ejecutado en el equipo local y el middleware aún no está conectado a endpoints de negocio. Por tanto, SAPO-005 permanece abierta y no se declara Done. No se creó un endpoint ficticio para simular una operación de negocio.
+En el punto temporal de esta anotación, los archivos acababan de añadirse a `main` y aún no se habían ejecutado las cinco pruebas nuevas ni conectado el middleware. Este estado inicial queda superado por las secciones 23–25: posteriormente se pasó la batería de 16/16 y se integró el middleware en las rutas de personas. SAPO-005 sigue abierta porque falta una prueba HTTP diferenciada por perfil. No se creó un endpoint ficticio.
 
 ## 23. Ejecución local de la batería unitaria completa (20/12/2026)
 
