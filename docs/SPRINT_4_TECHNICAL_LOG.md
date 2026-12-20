@@ -700,7 +700,7 @@ El comando `npm.cmd` se mantiene como convención para PowerShell en este equipo
 
 ### 18.1. Rotación preventiva del secreto de token
 
-La captura de terminal de esta sesión muestra el valor del secreto aleatorio que se generó mediante consola. Por prudencia, ese valor no debe utilizarse como secreto definitivo. El usuario debe generar un secreto nuevo, copiarlo directamente al `.env` local sin mostrarlo en capturas ni compartirlo, y reiniciar el backend para que cargue el nuevo valor. No se registra ni se versiona el secreto visible ni el nuevo.
+La captura de terminal de esta sesión muestra el valor del secreto aleatorio que se generó mediante consola. Por prudencia, ese valor no debe utilizarse como secreto definitivo. El usuario generó un nuevo secreto, lo copió al portapapeles y posteriormente comprobó la configuración local con un proceso Node independiente. La salida fue `secretConfigured: true` y `secretBytes: 64`; dotenv cargó diez variables del `.env`. El usuario confirmó que el servidor que permanece activo está en otra ventana; la señal de detención mostrada en la captura correspondía a una ejecución anterior. No se registra ni se versiona el secreto visible ni el nuevo.
 
 **Alcance:** las seis pruebas unitarias no requieren ni demuestran conexión real de login contra cuentas de base de datos. Quedan pendientes las pruebas de integración/HTTP con usuarios ficticios y de middleware de autenticación.
 
@@ -777,3 +777,67 @@ Características de seguridad:
 
 **Estado:** script creado en GitHub; todavía NO se ha ejecutado. Para usarlo, generar dos hashes scrypt localmente mediante `backend/src/services/password.service.js` y sustituir los marcadores solo en la copia local del SQL/Query Tool. No subir cambios con hashes ni compartirlos.
 
+
+
+## 19. Comprobación del secreto local y diagnóstico de datos para cuentas ficticias (20/12/2026)
+
+### 19.1. Configuración de secreto y estado del servidor
+
+El usuario confirmó que el backend sigue ejecutándose en otra ventana de PowerShell; el mensaje de detención/SIGINT visible en una captura anterior pertenecía a una ejecución previa y no representa el estado actual del servidor.
+
+En una consola PowerShell independiente se importó `backend/src/config/env.js` y se comprobó la configuración sin imprimir el secreto. Resultado observado:
+- `secretConfigured: true`
+- `secretBytes: 64`
+- dotenv cargó diez variables desde `.env`.
+
+La longitud supera el mínimo de 32 bytes exigido por el servicio de tokens. El valor real no se incluye en el repositorio ni en este registro.
+
+### 19.2. Diagnóstico de solo lectura de datos para provisionar usuarios
+
+La consulta ejecutada sobre la base adoptada `sapo_db` devolvió:
+
+| Dato | Resultado |
+|---|---:|
+| Usuarios | 0 |
+| Usuarios activos | 0 |
+| Asignaciones de perfil | 0 |
+| Asignaciones de perfil vigentes | 0 |
+| Pertenencias organizativas vigentes | 0 |
+| Adscripciones a unidad vigentes | 0 |
+
+Perfiles activos:
+- id 1: `ADMINISTRADOR`.
+- id 2: `SUPERVISOR`.
+- id 3: `AGENTE`.
+
+Organización activa:
+- id 1: `ORGANIZACION DEMO SAPO`.
+
+Unidades activas de dicha organización:
+- id 1: `DIRECCION GENERAL`.
+- id 2: `SEGURIDAD CIUDADANA`.
+- id 3: `INVESTIGACION`.
+
+No se creó ni modificó ningún registro en este diagnóstico.
+
+### 19.3. Reglas de provisión de perfiles
+
+El SQL canónico establece:
+- Todo nuevo historial debe nacer abierto (`fecha_fin IS NULL`).
+- La asignación `ADMINISTRADOR` solo necesita un perfil activo y un periodo abierto; la función de validación no exige pertenencia ni adscripción organizativa para ese código.
+- Las asignaciones `AGENTE` y `SUPERVISOR` requieren una pertenencia organizativa vigente y una adscripción a unidad vigente.
+- El trigger de historial de unidad exige que la unidad esté activa y pertenezca a la misma organización que la pertenencia.
+
+Por tanto, el usuario ficticio ADMINISTRADOR puede recibir su historial de perfil directamente. Para AGENTE, el orden transaccional correcto es: alta de usuario, historial de pertenencia a `ORGANIZACION DEMO SAPO`, historial de unidad en `SEGURIDAD CIUDADANA` (id observado 2), e historial de perfil AGENTE. Se conservarán los IDs generados por identity; no se fijarán manualmente.
+
+### 19.4. Plantilla de provisión controlada creada
+
+Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.template.sql` a GitHub. La plantilla:
+- Solo permite ejecutarse en `sapo_db` como `postgres`.
+- Comprueba que aún no existan usuarios.
+- Resuelve perfiles, organización y unidad por su código/nombre y estado activo.
+- Exige hashes con el formato y parámetros scrypt definidos en el servicio.
+- Crea las cuentas ficticias `admin.demo` y `agente.demo`, con sus historiales correspondientes, dentro de una transacción.
+- No concede permisos a `sapo_app`, ni contiene credenciales o hashes reales.
+
+**Estado:** plantilla creada y versionada, todavía no ejecutada. Los hashes deben generarse localmente a partir de contraseñas elegidas por el usuario; se pegarán en una copia de trabajo local del SQL y no se compartirán ni se guardarán en GitHub. Antes de ejecutar la plantilla se volverá a revisar su contenido y la conexión/rol de pgAdmin.
