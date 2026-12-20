@@ -2,7 +2,7 @@
 
 **Historia:** SAPO-005 (#5).  
 **Fecha:** 20/12/2026.  
-**Estado:** matriz de permisos y middleware inicial implementados y cubiertos por pruebas unitarias; pendiente su integración en rutas de negocio reales.
+**Estado:** matriz y middleware implementados; cinco pruebas unitarias de autorización superadas como parte de una batería total de 16/16. Integración inicial en rutas reales de personas completada; pendientes las pruebas HTTP de integración y una operación real con diferencia de permisos entre perfiles.
 
 ## 1. Fuente de la política
 
@@ -43,19 +43,17 @@ Un permiso no definido provoca un error al construir el middleware, para evitar 
 
 ## 4. Integración con rutas y limitación actual
 
-La API actual contiene endpoints técnicos y autenticación (`/api/health`, `/api/auth/login`, `/api/auth/me`). Aún no hay endpoints de negocio para personas, incidencias, organización, reportes o estadística. Por eso el middleware y la política se implementan ahora como base reutilizable y se prueban unitariamente, pero todavía no se han conectado a operaciones de negocio HTTP.
+La primera integración en rutas de negocio reales se ha realizado en el router de personas:
+- `GET /api/personas` y `GET /api/personas/:id`: `requireAuthentication` + `requirePermission("persona:read")`.
+- `POST /api/personas`: `requireAuthentication` + `requirePermission("persona:write")`.
 
-La aceptación completa de SAPO-005 exige conectar cada endpoint de negocio a `requireAuthentication` y al permiso concreto correspondiente, y demostrar al menos una operación permitida y otra denegada por perfil mediante HTTP. No se creará un endpoint ficticio de administración solo para aparentar el cumplimiento.
+ADMINISTRADOR y AGENTE tienen permiso sobre esas operaciones según la matriz de diseño. Por tanto, esta integración acredita que las rutas exigen identidad y pasan por el permiso de operación, pero no genera por sí misma una denegación diferenciada entre perfiles.
 
-### Dependencia de planificación que debe resolverse
+La matriz reserva a ADMINISTRADOR la escritura de datos generales de organización, reportes y estadística. Esas operaciones corresponden a historias fuera del alcance seleccionado de Sprint 4. Para completar SAPO-005 habrá que:
+1. incorporar y probar una operación real del alcance a la que solo acceda ADMINISTRADOR, previa revisión formal de alcance y estimación; o
+2. completar más adelante la autorización HTTP cuando se desarrollen organización/reportes/estadística.
 
-La matriz de diseño diferencia ADMINISTRADOR y AGENTE en las operaciones de escritura de datos generales de organización, reportes y estadística. Sin embargo, la planificación de Sprint 4 deja fuera SAPO-017, SAPO-020, SAPO-021 y SAPO-022; las historias SAPO-006/007/012/013/014/016 permiten las mismas operaciones a ambos perfiles.
-
-Por tanto, el middleware puede prepararse y probarse en este sprint, pero para demostrar una denegación HTTP de negocio según perfil será necesario:
-1. integrar la política cuando se implementen las operaciones reales de organización/reportes/estadística; o
-2. revisar formalmente el alcance de Sprint 4 e incorporar una operación real de solo ADMINISTRADOR, con su estimación y criterios, sin crear una ruta artificial.
-
-Hasta resolver esa dependencia y conectar los middleware a endpoints, SAPO-005 permanece abierta.
+No se creará un endpoint ficticio de administración solo para aparentar el cumplimiento. Hasta demostrar por HTTP una petición permitida y otra denegada por perfil en una operación real, SAPO-005 permanece abierta.
 
 ## 5. Ejecución de pruebas
 
@@ -65,7 +63,7 @@ Desde `backend`, en Windows PowerShell:
 npm.cmd test
 ```
 
-La prueba de autorización añade cinco casos a la batería nativa de Node: ADMINISTRADOR permitido, AGENTE denegado para escritura de organización, ambos perfiles permitidos para lectura de personas, identidad ausente y permiso desconocido.
+La prueba de autorización añade cinco casos a la batería nativa de Node: ADMINISTRADOR permitido, AGENTE denegado para escritura de organización, ambos perfiles permitidos para lectura de personas, identidad ausente y permiso desconocido. El 20/12/2026 se ejecutó localmente la batería completa y pasó con 16 pruebas, 16 aprobadas y 0 fallos. Las cinco pruebas de autorización son unitarias; no sustituyen la comprobación HTTP de un endpoint de negocio.
 
 ## 6. Integración inicial en rutas de personas (20/12/2026)
 
@@ -75,4 +73,4 @@ Se ha montado el middleware en las primeras rutas de negocio reales:
 
 ADMINISTRADOR y AGENTE están autorizados en esas operaciones según la matriz de diseño. Esta integración no demuestra todavía la diferencia de permisos entre los perfiles porque el diseño concede ambas operaciones a los dos. La política ADMINISTRADOR-only para organización/reportes/estadística está preparada, pero esos endpoints no forman parte del alcance de Sprint 4.
 
-Las rutas y el acceso a base de datos se han incorporado a GitHub, pero faltan pruebas HTTP locales y verificación de privilegios. SAPO-005 no se considera finalizada hasta demostrar en una operación real del alcance un permiso concedido a un perfil y denegado al otro.
+Las rutas se han incorporado a GitHub y sus pruebas unitarias forman parte del resultado 16/16. Faltan pruebas HTTP locales y verificación de los privilegios SQL de PERSONA. SAPO-005 no se considera finalizada hasta demostrar en una operación real del alcance un permiso concedido a un perfil y denegado al otro.
