@@ -2,15 +2,16 @@
 
 **Última actualización:** 20/12/2026  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
-**Estado de este registro:** línea base técnica inicial; no acredita por sí sola el cierre de historias.
+**Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
+**Base objetivo de desarrollo:** `sapo_db_jsonb_prueba_20261218`, pendiente de permisos y pruebas de adopción. El diagnóstico de `sapo_db` que aparece más abajo es histórico/pre-adopción y no representa el entorno objetivo del Sprint 4.
 
 Este documento conserva las decisiones y comprobaciones técnicas del Sprint 4 para que el trabajo pueda retomarse en el Sprint 5 sin reconstruir el contexto a partir de conversaciones. Se actualizará conforme se implementen y prueben los cambios.
 
 ## 1. Línea base de la base de datos
 
-### 1.1. Diagnóstico de solo lectura del 20/12/2026
+### 1.1. Diagnóstico pre-adopción de la base anterior del 20/12/2026
 
-La exportación de resultados de pgAdmin confirma:
+La exportación inicial de pgAdmin sobre la base pre-JSONB `sapo_db` confirma estos datos históricos. Se conserva el resultado para trazabilidad y comparación, pero no se utiliza como diagnóstico de la base objetivo JSONB:
 
 | Dato | Resultado |
 |---|---|
@@ -230,3 +231,72 @@ Por ello, no se debe crear directamente una asignación de perfil AGENTE/SUPERVI
 |---|---|---|
 | 20/12/2026 | Auditoría de restricciones, índices y triggers de USUARIO/PERFIL/HISTORIAL_PERFIL_USUARIO; detección de privilegios insuficientes para `sapo_app`. | CSV de diagnóstico de pgAdmin; resumen sin datos personales reflejado en este documento. |
 | 20/12/2026 | Comparación con SQL canónico y script de migración JSONB: sin cambios de autenticación/perfiles; migración limitada a AUDITORIA y EJECUCION_PROCESO. | `database/schema/SAPO_SCHEMA.sql`, `database/migrations/20261218_normalizar_jsonb_auditoria.sql` y `docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md`. |
+
+
+## 9. Evaluación de la base JSONB como entorno de desarrollo y decisión de adopción (20/12/2026)
+
+### 9.1. Resultado del diagnóstico directo sobre la copia migrada
+
+La consulta de solo lectura ejecutada en pgAdmin sobre `sapo_db_jsonb_prueba_20261218` devolvió:
+
+| Comprobación | Resultado |
+|---|---|
+| Base consultada | `sapo_db_jsonb_prueba_20261218` |
+| Usuario de conexión del diagnóstico | `postgres` |
+| PostgreSQL | 18.7 |
+| Tablas | 25 |
+| Columnas | 191 |
+| `AUDITORIA_CAMPO` existe | Sí |
+| `AUDITORIA.valores_anteriores` eliminada | Sí |
+| `AUDITORIA.valores_nuevos` eliminada | Sí |
+| `EJECUCION_PROCESO.resultado` eliminada | Sí |
+| Perfiles | 3 |
+| Organizaciones | 1 |
+| Tipos de incidente | 7 |
+
+El resultado confirma que la copia mantiene la estructura de destino de la migración JSONB y los catálogos principales. La copia procede del backup completo de `sapo_db` del 18/12/2026; el informe de ensayo documenta la comparación de recuentos en las 24 tablas compartidas y de 20 filas de catálogo seleccionadas. No se ha realizado una comparación fila a fila de todas las tablas.
+
+### 9.2. Privilegios de `sapo_app` en la copia JSONB
+
+La consulta directa a la copia JSONB confirmó:
+- `CONNECT` sobre la base: TRUE.
+- `USAGE` sobre el esquema `public`: TRUE.
+- `SELECT` sobre `PERFIL`, `USUARIO`, `HISTORIAL_PERFIL_USUARIO` y `PERSONA`: FALSE.
+- `INSERT` sobre `USUARIO`, `HISTORIAL_PERFIL_USUARIO` y `PERSONA`: FALSE.
+- `UPDATE` sobre `USUARIO`: FALSE.
+
+**Conclusión:** la copia migrada no está todavía preparada para que la aplicación la utilice con el rol `sapo_app`. No se han concedido permisos durante los diagnósticos. Antes de cambiar el nombre o la configuración operativa se debe definir una matriz de privilegios mínimos, conceder solo los necesarios y comprobarlos de nuevo sobre la propia copia.
+
+### 9.3. Decisión de continuidad: no repetir el desarrollo ni la migración
+
+Se adopta como decisión de planificación que el Sprint 4 utilice la copia migrada JSONB como entorno objetivo, una vez superadas las comprobaciones de permisos y conexión. No se continuará desarrollando nuevas funcionalidades sobre la base pre-JSONB.
+
+El trabajo de base de datos previo en `sapo_db` no se considera perdido ni debe repetirse: la copia JSONB se restauró desde un backup completo de dicha base. Los datos y cambios locales existentes a 18/12/2026 forman parte de la copia, y el ensayo verificó recuentos de las 24 tablas compartidas y catálogos seleccionados. Los diagnósticos pre-adopción realizados el 20/12 sobre `sapo_db` se conservan como evidencia histórica, pero no se contabilizan como implementación funcional del Sprint 4 ni como trabajo de desarrollo sobre la base objetivo.
+
+### 9.4. Intercambio de nombres previsto, todavía no ejecutado
+
+Para mantener la configuración ordinaria de la aplicación con `DB_NAME=sapo_db` y evitar ambigüedades entre la base antigua y la migrada, se propone el siguiente intercambio lógico de nombres:
+
+1. Renombrar la base pre-JSONB `sapo_db` a `sapo_db_pre_jsonb_20261220`.
+2. Renombrar la copia migrada `sapo_db_jsonb_prueba_20261218` a `sapo_db`.
+3. Mantener intacta `sapo_db_original_20261128` como histórico.
+4. Mantener sin cambios las bases auxiliares `sapo_db_seeds_prueba` y `sapo_db_seeds_vacia`.
+
+El intercambio todavía **no se ha ejecutado**. Requiere detener el backend y cualquier sesión conectada a ambas bases, comprobar backup y recuperación, confirmar los permisos de `sapo_app` en la copia, ejecutar los renombrados con un rol administrador y verificar después la conexión real de la aplicación. La configuración privada `.env` no se subirá a GitHub.
+
+### 9.5. Trabajo pendiente antes de adoptar la base
+
+- [ ] Definir matriz de privilegios mínimos de `sapo_app` por historia/operación.
+- [ ] Aplicar los GRANT mínimos sobre la copia JSONB, sin usar el superusuario desde el backend.
+- [ ] Confirmar permisos requeridos en `USUARIO`, `PERFIL`, `HISTORIAL_PERFIL_USUARIO`, historiales organizativos y `PERSONA`; ampliar después solo cuando la implementación lo requiera.
+- [ ] Confirmar que la aplicación local puede conectarse a la copia con `sapo_app`.
+- [ ] Verificar estructura y catálogos después del cambio de nombres.
+- [ ] Ejecutar pruebas de humo de conexión y lectura sin modificar datos.
+- [ ] Registrar el nombre final de la base operativa, el identificador de backup y el procedimiento de recuperación.
+
+### 9.6. Registro de cambios añadido
+
+| Fecha | Cambio | Evidencia |
+|---|---|---|
+| 20/12/2026 | Diagnóstico directo de la copia JSONB: 25 tablas, 191 columnas, migración verificada, catálogos 3/1/7 y privilegios incompletos de `sapo_app`. | CSV de pgAdmin `data-1797768300314.csv` y captura de pgAdmin; no se versionan los ficheros de exportación. |
+| 20/12/2026 | Decisión de planificación de usar la copia JSONB para el Sprint 4; intercambio de nombres pendiente de permisos y pruebas. | Actualización del plan `SPRINT_4_PLAN.md` y este registro técnico. |
