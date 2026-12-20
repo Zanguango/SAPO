@@ -355,3 +355,42 @@ La captura de pgAdmin del 20/12/2026 muestra:
 
 No se concedieron privilegios sobre las tablas de personas/incidentes en esta fase, ni permisos INSERT sobre usuarios/historial de perfiles. Los permisos posteriores se diseñarán al implementar esas operaciones.
 
+
+
+## 12. Verificación independiente de privilegios y preparación del intercambio (20/12/2026)
+
+Se ejecutó una segunda consulta de solo lectura directamente en `sapo_db_jsonb_prueba_20261218`, conectando como `postgres`. El CSV exportado y la captura de pgAdmin muestran:
+
+| Privilegio comprobado para `sapo_app` | Resultado |
+|---|---|
+| CONNECT a la base | TRUE |
+| USAGE en esquema `public` | TRUE |
+| SELECT de `USUARIO.username` | TRUE |
+| SELECT de `USUARIO.password_hash` | TRUE |
+| UPDATE de `USUARIO.intentos_fallidos` | TRUE |
+| UPDATE de `USUARIO.bloqueado_hasta` | TRUE |
+| SELECT de `PERFIL.codigo` | TRUE |
+| SELECT de `HISTORIAL_PERFIL_USUARIO.id_usuario` | TRUE |
+| INSERT de `USUARIO.username` | FALSE |
+
+La salida también confirma que la sesión de diagnóstico utilizó la base JSONB y el rol administrativo `postgres`. El resultado es coherente con la matriz de mínimo privilegio del script.
+
+**Conclusión:** los privilegios de base de datos necesarios para la fase inicial de autenticación están aplicados y verificados de forma independiente. La ausencia de INSERT en USUARIO es intencionada; la provisión de cuentas de prueba seguirá siendo una operación administrativa separada. No se han concedido aún los permisos para las historias de personas/incidentes.
+
+### 12.1. Estado de adopción
+
+Quedan satisfechos:
+- Backup completo de la copia JSONB generado el 20/12/2026, archivo externo al repositorio, 172 KB mostrados por Windows y operación `pg_dump` completada correctamente.
+- Permisos mínimos de autenticación concedidos y verificados.
+- Comparación estructural de tablas de autenticación con el SQL canónico sin diferencias identificadas.
+- La copia JSONB mantiene 25 tablas/191 columnas, `AUDITORIA_CAMPO` y los catálogos principales.
+
+Quedan pendientes:
+- Cerrar Query Tools/sesiones y detener el backend antes del intercambio.
+- Renombrar la base pre-JSONB `sapo_db` a `sapo_db_pre_jsonb_20261220`.
+- Renombrar `sapo_db_jsonb_prueba_20261218` a `sapo_db`.
+- Rehabilitar conexiones en ambas bases después del cambio.
+- Verificar nombres, permisos de conexión y estructura después del intercambio.
+- Cambiar/probar la conexión de backend solo después de comprobar el resultado.
+
+**No se ha ejecutado ningún renombrado todavía.** El CSV y la captura de esta verificación se mantienen como evidencia de conversación; no se suben al repositorio. La conclusión y los valores agregados quedan registrados aquí.
