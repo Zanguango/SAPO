@@ -703,3 +703,16 @@ El comando `npm.cmd` se mantiene como convención para PowerShell en este equipo
 La captura de terminal de esta sesión muestra el valor del secreto aleatorio que se generó mediante consola. Por prudencia, ese valor no debe utilizarse como secreto definitivo. El usuario debe generar un secreto nuevo, copiarlo directamente al `.env` local sin mostrarlo en capturas ni compartirlo, y reiniciar el backend para que cargue el nuevo valor. No se registra ni se versiona el secreto visible ni el nuevo.
 
 **Alcance:** las seis pruebas unitarias no requieren ni demuestran conexión real de login contra cuentas de base de datos. Quedan pendientes las pruebas de integración/HTTP con usuarios ficticios y de middleware de autenticación.
+
+
+### 18.1. Generación de un nuevo secreto y reinicio del servidor (20/12/2026)
+
+En la captura posterior, el usuario ejecutó localmente:
+- Generación de un nuevo valor mediante `randomBytes(48).toString('base64url')`.
+- Copia directa al portapapeles con `Set-Clipboard`.
+- Eliminación de la variable temporal de PowerShell con `Remove-Variable`.
+- Arranque del backend con `npm.cmd run dev`.
+
+La terminal muestra `injected env (10) from .env` y `S.A.P.O. API escuchando en el puerto 3000`. La captura no expone el nuevo valor generado.
+
+**Verificación pendiente:** la captura no demuestra por sí sola que el valor del portapapeles se haya pegado y guardado específicamente en `AUTH_TOKEN_SECRET` dentro de `backend/.env`. No se da por completada la rotación hasta que el usuario confirme ese paso. El secreto anterior visible en una captura debe considerarse comprometido y no reutilizarse. No se registra ningún valor de secreto en este documento.
