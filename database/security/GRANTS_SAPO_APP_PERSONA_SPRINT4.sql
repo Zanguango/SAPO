@@ -56,6 +56,21 @@ GRANT SELECT (
 )
 ON TABLE public.persona TO sapo_app;
 
+-- La API no proporciona identificadores. Se concede USAGE solo sobre la
+-- secuencia identity de PERSONA para permitir el valor generado por PostgreSQL.
+DO $grant_identity$
+DECLARE
+    v_sequence TEXT := pg_get_serial_sequence('public.persona', 'id_persona');
+BEGIN
+    IF v_sequence IS NULL THEN
+        RAISE EXCEPTION
+            'No se encontró la secuencia identity de public.persona.id_persona.';
+    END IF;
+
+    EXECUTE format('GRANT USAGE ON SEQUENCE %s TO sapo_app', v_sequence);
+END;
+$grant_identity$;
+
 GRANT INSERT (
     dni,
     nombre,
@@ -84,6 +99,9 @@ BEGIN
     )
     OR NOT has_column_privilege(
         'sapo_app', 'public.persona', 'apellidos', 'INSERT'
+    )
+    OR NOT has_sequence_privilege(
+        'sapo_app', pg_get_serial_sequence('public.persona', 'id_persona'), 'USAGE'
     )
     OR has_table_privilege(
         'sapo_app', 'public.persona', 'DELETE'
