@@ -1,6 +1,7 @@
 const express = require("express");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
+const personRoutes = require("./routes/person.routes");
 
 const app = express();
 
@@ -9,6 +10,7 @@ app.use(express.json({ limit: "10kb" }));
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/personas", personRoutes);
 
 app.use((req, res) => {
     res.status(404).json({
