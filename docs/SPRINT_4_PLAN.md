@@ -186,3 +186,6 @@ Pruebas de tokens HTTP ya realizadas con `admin.demo`:
 Quedan pendientes la caducidad real y la revocación por cambio de `auth_version`/estado.
 
 Caducidad de token verificada el 20/12/2026: con TTL temporal de 5 segundos, `GET /api/auth/me` devolvió 200 antes de expirar y 401 tras esperar 7 segundos. Se restauró `AUTH_TOKEN_TTL_SECONDS=900`; el token volvió a permanecer válido tras 7 segundos (200). Queda pendiente comprobar revocación por `auth_version`/estado.
+
+
+Nota de evidencia sobre revocación (20/12/2026): se incrementó `auth_version` para `admin.demo` mediante transacción confirmada y después se obtuvo un login nuevo correcto. Falta repetir el ensayo de forma observable conservando el token previo en memoria hasta comprobar explícitamente que `GET /api/auth/me` lo rechaza con HTTP 401; la captura no mostró esa petición y la variable del token antiguo ya se eliminó.
