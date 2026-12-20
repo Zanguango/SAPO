@@ -483,7 +483,7 @@ Esta sección prevalece sobre los estados pendientes o nombres temporales descri
 
 | Nombre actual | Contenido/función | Acepta conexiones |
 |---|---|---:|
-| `sapo_db` | Copia migrada JSONB, antes `sapo_db_jsonb_prueba_20261218` | FALSE |
+| `sapo_db` | Copia migrada JSONB, antes `sapo_db_jsonb_prueba_20261218` | TRUE |
 | `sapo_db_pre_jsonb_20261220` | Base anterior pre-JSONB, antes `sapo_db` | FALSE |
 | `sapo_db_original_20261128` | Base histórica | FALSE |
 | `sapo_db_seeds_prueba` | Base auxiliar de pruebas de seeds | TRUE |
@@ -491,7 +491,7 @@ Esta sección prevalece sobre los estados pendientes o nombres temporales descri
 
 La nueva `sapo_db` procede del backup completo de 18/12/2026 restaurado y migrado a JSONB. El 20/12 se generó además el backup externo `sapo_db_jsonb_pre_adopcion_20261220.backup` (172 KB, pg_dump completado correctamente).
 
-**Importante:** aunque los nombres están intercambiados y los permisos mínimos de autenticación fueron concedidos y verificados antes del renombrado, todavía no se han habilitado conexiones a la nueva `sapo_db`, no se ha probado la conexión del backend después del cambio de nombre y no se ha realizado el diagnóstico posterior de estructura/permisos usando el nuevo nombre. El siguiente paso es habilitar solo `sapo_db`, conectar con pgAdmin y verificar 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de `sapo_app`. La base pre-JSONB permanecerá bloqueada como respaldo de comparación.
+**Estado posterior verificado el 20/12/2026:** se habilitaron conexiones únicamente en la nueva `sapo_db` y se abrió una conexión de pgAdmin a `sapo_db` como `postgres`. El diagnóstico posterior al renombrado confirmó 25 tablas/191 columnas, `AUDITORIA_CAMPO`, retirada de las columnas anteriores, tres perfiles, una organización y siete tipos de incidente. También confirmó CONNECT, lectura de hash y perfiles y actualización de intentos para `sapo_app`; la inserción directa en `USUARIO` sigue denegada. La base pre-JSONB y la histórica continúan bloqueadas. La prueba de conexión del backend Node.js permanece pendiente.
 
 La configuración local del backend usa por defecto `DB_NAME=sapo_db`, por lo que, tras habilitar y verificar la nueva base, ese nombre volverá a apuntar al esquema JSONB sin necesidad de modificar el archivo privado `.env`. No se ha comprobado todavía la conexión real de Node.js tras el cambio.
 
@@ -513,3 +513,33 @@ La consulta posterior a `pg_database` mostró:
 pgAdmin indicó ejecución correcta (42 ms) y la consulta de verificación devolvió tres filas. La base pre-JSONB y la histórica continúan inaccesibles para conexiones nuevas; no se modificaron.
 
 **Estado:** la nueva `sapo_db` ya acepta conexiones. Falta abrir una conexión nueva a este nombre y comprobar que el esquema JSONB, los catálogos y los privilegios de `sapo_app` se conservan tras el renombrado. La prueba de conexión del backend Node.js permanece pendiente.
+
+
+### 14.2. Verificación posterior al renombrado: identidad, esquema y permisos (20/12/2026)
+
+Se abrió un Query Tool nuevo conectado a `sapo_db/postgres@PostgreSQL 18` y se ejecutó el diagnóstico completo previsto para la adopción. El CSV resultante confirma:
+
+| Comprobación | Resultado |
+|---|---:|
+| `current_database()` | `sapo_db` |
+| Usuario de diagnóstico | `postgres` |
+| PostgreSQL | 18.7 |
+| Tablas | 25 |
+| Columnas | 191 |
+| `AUDITORIA_CAMPO` existe | TRUE |
+| Snapshot anterior retirado | TRUE |
+| Snapshot nuevo retirado | TRUE |
+| `EJECUCION_PROCESO.resultado` retirado | TRUE |
+| Perfiles | 3 |
+| Organizaciones | 1 |
+| Tipos de incidente | 7 |
+| `sapo_app` CONNECT | TRUE |
+| `sapo_app` SELECT de `USUARIO.password_hash` | TRUE |
+| `sapo_app` UPDATE de `USUARIO.intentos_fallidos` | TRUE |
+| `sapo_app` SELECT de `PERFIL.codigo` | TRUE |
+| `sapo_app` INSERT de `USUARIO` | FALSE |
+
+La consulta terminó correctamente en 43 ms y devolvió una fila. La evidencia confirma que el nombre `sapo_db` identifica la base JSONB después del intercambio y que los privilegios de autenticación se conservaron tras el renombrado.
+
+**Estado de adopción:** base JSONB adoptada y verificada por pgAdmin. No se ha probado todavía la conexión real de Node.js ni la operativa completa de la aplicación con `sapo_app`. La base pre-JSONB y la base histórica permanecen con `ALLOW_CONNECTIONS false`.
+
