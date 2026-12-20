@@ -156,3 +156,14 @@ Queda pendiente:
 - Implementar después los controles de autorización de SAPO-005.
 
 Ninguna historia se considera terminada hasta que sus criterios de aceptación y pruebas estén demostrados.
+
+
+## 9. Provisión de cuentas ficticias
+
+La base de desarrollo confirmada `sapo_db` contiene inicialmente cero usuarios y cero historiales. Ya existen tres perfiles activos, una organización ficticia activa y tres unidades ficticias activas.
+
+Se preparó `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`, con marcadores para dos hashes scrypt generados localmente. El script crea:
+- `admin.demo` con `ADMINISTRADOR`, sin adscripción organizativa requerida por los triggers.
+- `agente.demo` con `AGENTE`, después de crear su pertenencia a `ORGANIZACION DEMO SAPO` y adscripción a `SEGURIDAD CIUDADANA`.
+
+El script tiene guarda de base/rol, precondiciones de tablas vacías, validación de formato del hash y transacción atómica. No contiene contraseñas ni hashes reales y no se ha ejecutado todavía. El usuario elegirá dos contraseñas ficticias distintas y generará los hashes en su equipo local; esos valores no se compartirán ni versionarán.
