@@ -543,3 +543,26 @@ La consulta terminó correctamente en 43 ms y devolvió una fila. La evidencia c
 
 **Estado de adopción:** base JSONB adoptada y verificada por pgAdmin. No se ha probado todavía la conexión real de Node.js ni la operativa completa de la aplicación con `sapo_app`. La base pre-JSONB y la base histórica permanecen con `ALLOW_CONNECTIONS false`.
 
+
+
+## 15. Arranque del backend en Windows/PowerShell y particularidad de npm (20/12/2026)
+
+Se intentó ejecutar el backend desde PowerShell en Windows. El comando `npm` a secas presenta el bloqueo habitual de PowerShell al intentar ejecutar el wrapper `npm.ps1` debido a la política de ejecución configurada en el equipo. El usuario utilizó `npm.cmd run dev`, que sí se ejecutó correctamente.
+
+La terminal mostró:
+- `injected env (6) from .env`: dotenv cargó seis variables desde el archivo local `.env`.
+- `S.A.P.O. API escuchando en el puerto 3000`: el servidor Express inició correctamente.
+
+**Convención operativa para este entorno:** indicar siempre `npm.cmd` en los comandos de PowerShell (por ejemplo, `npm.cmd install`, `npm.cmd run dev`, `npm.cmd test`). No es necesario modificar la política de ejecución para continuar con el proyecto. Como alternativa opcional, el usuario puede evaluar `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, pero no se ha ejecutado ni cambiado la política de Windows.
+
+### 15.1. Primera petición HTTP: URL incorrecta
+
+La captura del navegador muestra una petición a una URL que contiene caracteres adicionales después de la ruta `/api/health/database` (incluye `**` y un parámetro de seguimiento), y el backend respondió `404 Ruta no encontrada`. Este resultado no demuestra un fallo de PostgreSQL: la ruta solicitada no coincide exactamente con la ruta registrada.
+
+La dirección correcta para la prueba es:
+
+```text
+http://localhost:3000/api/health/database
+```
+
+El servidor sí estaba iniciado, pero la conectividad PostgreSQL desde Node.js queda pendiente de una petición a la URL exacta. Resultado esperado: HTTP 200 con `status: ok` y `database.status: connected`; si PostgreSQL no está disponible o el usuario/contraseña de `.env` no son válidos, el controlador devolverá HTTP 503 con `Base de datos no disponible`. No compartir ni subir el contenido de `.env`.
