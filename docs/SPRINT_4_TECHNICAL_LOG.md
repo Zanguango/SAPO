@@ -1084,4 +1084,17 @@ La evidencia aportada muestra:
 3. Posteriormente, `Test-SapoLogin "admin.demo"` completó un login nuevo: `Login=ok`, perfil ADMINISTRADOR, Bearer, TTL 900 y `GET /api/auth/me=ok`.
 4. Se eliminó la variable `SapoRevocationToken` de la sesión PowerShell.
 
-**Limitación de evidencia:** las capturas aportadas no muestran el resultado de ejecutar `Test-SapoRevokedToken` con el token anterior entre el COMMIT de revocación y el nuevo login. La variable que contenía el token antiguo ya se eliminó. Por tanto, se acredita el incremento de `auth_version` y el login posterior con token nuevo, pero todavía no se acredita observacionalmente que el token antiguo reciba HTTP 401. Para cerrar la prueba se debe repetir un ciclo controlado: emitir token y verificar 200; incrementar de nuevo `auth_version` para `admin.demo`; comprobar el token conservado en memoria y esperar HTTP 401; realizar login nuevo y verificar 200. No se debe mostrar ni copiar el token.
+**Resultado confirmado en la repetición documentada en la sección 22.9:** el token anterior recibió HTTP 401 después de incrementar `auth_version`; el login nuevo funcionó y la variable con el token antiguo se eliminó.
+
+### 22.9. Verificación explícita de revocación de token antiguo (20/12/2026)
+
+La segunda ejecución del ciclo de revocación aporta la evidencia que faltaba:
+1. `New-SapoRevocationToken` autenticó `admin.demo`, guardó el token solo en memoria de PowerShell y verificó `GET /api/auth/me = HTTP 200` antes de revocar.
+2. En pgAdmin se ejecutó el incremento de `auth_version` para `admin.demo`; Messages mostró `UPDATE 1`.
+3. Se ejecutó `Test-SapoRevokedToken` usando el token conservado en memoria; resultado visible: `HTTP 401`.
+4. Se ejecutó un nuevo `Test-SapoLogin "admin.demo"`; resultado: `Login=ok`, perfil ADMINISTRADOR, Bearer, TTL 900 y `EndpointMe=ok`.
+5. Se eliminó la variable global `SapoRevocationToken` de la sesión PowerShell.
+
+Esto demuestra la invalidación inmediata del token previo al cambiar `auth_version`, y que la cuenta puede autenticarse de nuevo y obtener una sesión vigente. La prueba se realizó sin imprimir ni compartir los tokens.
+
+**Estado:** revocación por `auth_version` verificada. La suite de autenticación cubre hashes, login, errores de credenciales, contadores y bloqueo temporal, tokens válidos/ausentes/manipulados/caducados y revocación. Antes de declarar SAPO-004 completada, contrastar esta evidencia con todos los criterios de aceptación literales de la historia y comprobar que la issue y el plan de pruebas los recogen. La comprobación de cuenta inactiva queda pendiente solo si forma parte de los criterios de aceptación de SAPO-004.
