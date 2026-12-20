@@ -90,7 +90,7 @@ Criterios registrados en la issue:
 - Las credenciales inválidas se rechazan con una respuesta controlada.
 - Las contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
 
-Estado técnico: primera implementación backend incorporada en `main` el 20/12/2026; ejecución local de pruebas y pruebas HTTP con cuentas ficticias pendientes. La tabla `USUARIO` dispone de `password_hash`, `intentos_fallidos`, `bloqueado_hasta` y `auth_version`. El recuento de usuarios/asignaciones de la base JSONB adoptada debe consultarse antes de provisionar cuentas.
+Estado técnico: primera implementación backend incorporada en `main`; pruebas unitarias locales 6/6 superadas. Cuentas ficticias provisionadas y verificadas; login HTTP y `GET /api/auth/me` exitosos para ADMINISTRADOR y AGENTE. Credenciales incorrectas devuelven 401; cinco fallos consecutivos activan bloqueo de 15 minutos, y contraseña correcta durante el bloqueo sigue devolviendo 401. La limpieza administrativa de la cuenta AGENTE y la recuperación posterior ya se han completado. Pendientes: token ausente/manipulado/caducado, usuario inactivo/revocación y repaso final de criterios de aceptación.
 
 ### SAPO-005 — Permisos según perfil (#5)
 
@@ -100,7 +100,7 @@ Criterios registrados en la issue:
 - Los permisos se verifican en el servidor para cada operación protegida.
 - Un perfil sin permiso recibe acceso denegado.
 
-Estado técnico: pendiente de implementación específica. El middleware de autenticación ya recupera los perfiles vigentes, pero aún no existe el middleware de autorización por rol ni las pruebas que demuestren dos permisos diferenciados. Existen los perfiles ADMINISTRADOR, AGENTE y SUPERVISOR; las cuentas ficticias y sus asignaciones deben comprobarse/provisionarse antes de validar SAPO-005.
+Estado técnico: pendiente de implementación específica. El middleware de autenticación ya recupera los perfiles vigentes y se dispone de las cuentas ficticias ADMINISTRADOR y AGENTE, pero aún no existe el middleware de autorización por rol ni pruebas de dos permisos diferenciados.
 
 ## 4. Decisiones y restricciones vigentes
 
@@ -142,11 +142,12 @@ Infraestructura y diseño de autenticación ya verificados:
 - [x] Implementar una primera versión de los endpoints de login y perfil protegido.
 
 Pendiente para completar SAPO-004 y SAPO-005:
-- [ ] Ejecutar localmente `npm.cmd test` después de actualizar el repositorio.
-- [ ] Generar `AUTH_TOKEN_SECRET` solo en el `.env` local.
-- [ ] Comprobar el número actual de usuarios e historiales en la nueva `sapo_db`.
-- [ ] Preparar altas ficticias de ADMINISTRADOR y AGENTE de forma administrativa, respetando los triggers de pertenencia/unidad.
-- [ ] Probar login correcto/incorrecto, usuario inactivo, bloqueo temporal, token ausente/caducado y revocación por `auth_version`.
+- [x] Ejecutar localmente `npm.cmd test`: 6/6 pruebas unitarias superadas.
+- [x] Configurar `AUTH_TOKEN_SECRET` solo en `.env` local; comprobados 64 bytes sin revelar su valor.
+- [x] Diagnosticar usuarios, perfiles, organización y unidades en `sapo_db`.
+- [x] Provisionar cuentas ficticias ADMINISTRADOR y AGENTE mediante transacción controlada.
+- [x] Probar login correcto/incorrecto, restablecimiento de intentos, bloqueo temporal tras cinco fallos, rechazo incluso con contraseña correcta mientras está bloqueada y recuperación posterior.
+- [ ] Probar token ausente, manipulado/caducado y revocación por `auth_version`/usuario inactivo.
 - [ ] Implementar middleware de autorización por rol y comprobar al menos una petición permitida y otra denegada.
 - [ ] No cerrar las issues #4 y #5 hasta completar y evidenciar todos sus criterios de aceptación.
 
@@ -1014,3 +1015,25 @@ Después de activar el bloqueo por cinco fallos para `agente.demo`, el usuario r
 No se incrementó el contador durante la petición con contraseña correcta, ni se eliminó el bloqueo. Esto demuestra que una contraseña correcta no permite eludir el bloqueo vigente.
 
 **Estado:** umbral de cinco fallos, duración aproximada de 15 minutos y rechazo incluso de la contraseña correcta durante el bloqueo, todos verificados. Siguiente paso: restablecer de forma administrativa y limitada únicamente la cuenta ficticia `agente.demo`, comprobar contador cero/bloqueo NULL y hacer un login correcto de recuperación.
+
+### 22.5. Limpieza del bloqueo y recuperación final de la cuenta AGENTE (20/12/2026)
+
+Una vez probado que el bloqueo impedía el acceso incluso con la contraseña correcta, se ejecutó en pgAdmin sobre `sapo_db` el bloque transaccional limitado a `agente.demo`. El UPDATE requería que la cuenta estuviera activa, tuviera cinco intentos fallidos y un `bloqueado_hasta` todavía futuro; se comprobó `ROW_COUNT = 1` y la transacción terminó con `COMMIT` (66 ms).
+
+La consulta posterior de solo lectura devolvió:
+
+| Cuenta | intentos_fallidos | bloqueado_hasta | activo |
+|---|---:|---|---:|
+| `admin.demo` | 0 | NULL | TRUE |
+| `agente.demo` | 0 | NULL | TRUE |
+
+A continuación, el usuario ejecutó `Test-SapoLogin "agente.demo"` con la contraseña correcta. Resultado visible:
+- `Login = ok`.
+- `Usuario = agente.demo`.
+- `Perfil = AGENTE`.
+- `TokenType = Bearer`.
+- `ExpiraEn = 900`.
+- `EndpointMe = ok`.
+- `UsuarioMe = agente.demo`.
+
+**Resultado:** ciclo completo de bloqueo y recuperación superado. Ambas cuentas quedan activas, desbloqueadas y con contador cero. El ensayo no dejó cuentas de demostración bloqueadas.
