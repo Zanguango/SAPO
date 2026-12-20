@@ -760,3 +760,20 @@ No se imprimió el valor del secreto. La captura muestra que el backend recibió
 - [ ] Usar identificadores ficticios y correos reservados bajo `example.invalid`.
 - [ ] No introducir contraseñas ni hashes reales en GitHub, en el chat ni en capturas.
 - [ ] Probar login válido/incorrecto y bloqueo de cuenta sobre la base JSONB.
+
+
+### 19.3. Script de provisión de cuentas demo preparado (20/12/2026)
+
+Se creó `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql` y se verificó en GitHub. Contiene únicamente marcadores, nunca hashes ni contraseñas reales.
+
+Características de seguridad:
+- Solo permite ejecutarse en `sapo_db` y como `postgres`.
+- Exige que `USUARIO`, `HISTORIAL_PERFIL_USUARIO`, `HISTORIAL_PERTENENCIA_ORGANIZATIVA` e `HISTORIAL_UNIDAD_USUARIO` estén vacías.
+- Valida que ambos hashes coincidan con el formato scrypt generado por el servicio del backend.
+- Crea `admin.demo@example.invalid` con perfil ADMINISTRADOR.
+- Crea `agente.demo@example.invalid`, después la pertenencia a `ORGANIZACION DEMO SAPO`, la adscripción a `SEGURIDAD CIUDADANA` y finalmente el perfil AGENTE.
+- Reutiliza los perfiles, organización y unidad existentes; no inserta catálogos ni modifica datos previos.
+- Toda la operación es transaccional; una excepción cancela la provisión completa.
+
+**Estado:** script creado en GitHub; todavía NO se ha ejecutado. Para usarlo, generar dos hashes scrypt localmente mediante `backend/src/services/password.service.js` y sustituir los marcadores solo en la copia local del SQL/Query Tool. No subir cambios con hashes ni compartirlos.
+
