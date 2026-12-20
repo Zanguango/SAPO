@@ -430,3 +430,14 @@ La consulta a `pg_stat_activity` del 20/12/2026 identificó las conexiones con e
 Las tres conexiones proceden de localhost (`::1`) y son sesiones de cliente PostgreSQL en estado idle; no se estaba ejecutando ninguna consulta en el instante del diagnóstico. El resultado apunta a Query Tools/conexiones de pgAdmin aún abiertos.
 
 No se ejecutó `pg_terminate_backend` ni se cerró ninguna sesión desde SQL. Próxima acción: cerrar ordenadamente los Query Tools o desconectar el servidor registrado con `sapo_app`, y repetir el conteo antes de renombrar.
+
+
+### 13.2. Cierre ordenado de sesiones y verificación previa al intercambio (20/12/2026)
+
+El usuario desconectó desde pgAdmin la conexión registrada de la aplicación que seguía abierta. Después cerró los Query Tools de las dos bases y ejecutó desde `postgres/postgres@PostgreSQL 18` la consulta agregada de `pg_stat_activity`.
+
+**Resultado:** Data Output mostró cero filas para el filtro de `sapo_db` y `sapo_db_jsonb_prueba_20261218`. Dado que la consulta agrupa únicamente las sesiones encontradas, cero filas significa que ambas bases tenían cero sesiones activas en el momento de la verificación.
+
+La captura de pgAdmin muestra la conexión de mantenimiento en `postgres` como `postgres`, la consulta ejecutada correctamente y el resultado vacío. No fue necesario terminar sesiones mediante SQL.
+
+**Estado:** requisito de cero sesiones superado para iniciar el intercambio de nombres. Los renombrados siguen pendientes; no se ha ejecutado aún ningún `ALTER DATABASE`.
