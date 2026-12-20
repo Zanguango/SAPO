@@ -1,0 +1,101 @@
+-- S.A.P.O. — Permisos mínimos de aplicación para PERSONA (Sprint 4)
+-- Fecha: 20/12/2026
+--
+-- EJECUCION:
+--   Conectar en pgAdmin como postgres a la base activa sapo_db.
+--   Ejecutar este script una sola vez. No ejecutarlo sobre las bases
+--   históricas o de prueba.
+--
+-- SEGURIDAD:
+--   * Guarda de base de datos: aborta fuera de sapo_db.
+--   * No crea, modifica ni elimina filas.
+--   * No concede UPDATE, DELETE ni privilegios globales.
+--   * Solo habilita lectura de campos de PERSONA y alta de personas.
+--   * El ID y el estado activo los determina PostgreSQL.
+--   * No afecta a USUARIO, PERFIL ni historiales de asignación.
+
+BEGIN;
+
+DO $preflight$
+BEGIN
+    IF current_database() <> 'sapo_db' THEN
+        RAISE EXCEPTION
+            'Ejecución cancelada: conecta a sapo_db. Base actual: %',
+            current_database();
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_roles WHERE rolname = 'sapo_app'
+    ) THEN
+        RAISE EXCEPTION
+            'Ejecución cancelada: no existe el rol sapo_app.';
+    END IF;
+
+    IF to_regclass('public.persona') IS NULL THEN
+        RAISE EXCEPTION
+            'Ejecución cancelada: no existe public.persona.';
+    END IF;
+END;
+$preflight$;
+
+GRANT USAGE ON SCHEMA public TO sapo_app;
+
+GRANT SELECT (
+    id_persona,
+    dni,
+    nombre,
+    apellidos,
+    fecha_nacimiento,
+    telefono,
+    email,
+    domicilio,
+    observaciones,
+    activo,
+    fecha_creacion,
+    fecha_modificacion
+)
+ON TABLE public.persona TO sapo_app;
+
+GRANT INSERT (
+    dni,
+    nombre,
+    apellidos,
+    fecha_nacimiento,
+    telefono,
+    email,
+    domicilio,
+    observaciones
+)
+ON TABLE public.persona TO sapo_app;
+
+DO $verify$
+BEGIN
+    IF NOT has_column_privilege(
+        'sapo_app', 'public.persona', 'id_persona', 'SELECT'
+    )
+    OR NOT has_column_privilege(
+        'sapo_app', 'public.persona', 'dni', 'SELECT'
+    )
+    OR NOT has_column_privilege(
+        'sapo_app', 'public.persona', 'observaciones', 'SELECT'
+    )
+    OR NOT has_column_privilege(
+        'sapo_app', 'public.persona', 'dni', 'INSERT'
+    )
+    OR NOT has_column_privilege(
+        'sapo_app', 'public.persona', 'apellidos', 'INSERT'
+    )
+    OR has_table_privilege(
+        'sapo_app', 'public.persona', 'DELETE'
+    )
+    THEN
+        RAISE EXCEPTION
+            'Verificación fallida: privilegios PERSONA incompletos o excesivos.';
+    END IF;
+
+    RAISE NOTICE
+        'Permisos mínimos de PERSONA concedidos y verificados para sapo_app en sapo_db.';
+END;
+$verify$;
+
+COMMIT;
