@@ -44,6 +44,13 @@ const config = Object.freeze({
         name: readRequired("DB_NAME", "sapo_db"),
         user: readRequired("DB_USER", "sapo_app"),
         password: process.env.DB_PASSWORD ?? ""
+    }),
+
+    auth: Object.freeze({
+        tokenSecret: process.env.AUTH_TOKEN_SECRET?.trim() ?? "",
+        tokenTtlSeconds: readPositiveInteger("AUTH_TOKEN_TTL_SECONDS", 900),
+        maxFailedAttempts: readPositiveInteger("AUTH_MAX_FAILED_ATTEMPTS", 5),
+        lockDurationMinutes: readPositiveInteger("AUTH_LOCK_DURATION_MINUTES", 15)
     })
 });
 
