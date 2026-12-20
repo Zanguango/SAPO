@@ -149,3 +149,84 @@ Antes de implementar el login:
 | 20/12/2026 | Revisión del código de conexión/configuración y del estado de las issues #4 y #5. | `backend/src/config/env.js`, `backend/src/config/database.js`, `backend/src/app.js`; issues #4 y #5 abiertas. |
 
 **Nota de alcance:** la línea base anterior describe únicamente los elementos comprobados. No afirma que la autenticación, las pruebas del backend o la migración a `AUDITORIA_CAMPO` estén implementadas.
+
+
+## 8. Segundo diagnóstico y contraste con la versión JSONB (20/12/2026)
+
+Se recibió y revisó la exportación CSV de pgAdmin generada sobre la base activa `sapo_db`. La consulta fue de solo lectura y cubrió perfiles, restricciones, índices, triggers y privilegios del rol de aplicación.
+
+### 8.1. Resultado observado en `sapo_db`
+
+**Perfiles:** continúan activos los tres perfiles base:
+- `ADMINISTRADOR`, id observado 1.
+- `SUPERVISOR`, id observado 2.
+- `AGENTE`, id observado 3.
+
+**Restricciones observadas:**
+- `USUARIO`: PK; CHECK de intentos fallidos no negativos; CHECK de `auth_version >= 1`; validación de username y email sin espacios exteriores ni cadenas vacías; NOT NULL de los campos obligatorios.
+- `PERFIL`: PK; UNIQUE de `codigo`; CHECK de código en mayúsculas y sin espacios exteriores; NOT NULL de sus campos obligatorios.
+- `HISTORIAL_PERFIL_USUARIO`: PK; FK a `USUARIO` y `PERFIL`; CHECK de fechas (`fecha_fin` NULL o posterior a `fecha_inicio`); restricción EXCLUDE GiST para impedir solapamientos de periodos del mismo usuario y perfil; NOT NULL de campos obligatorios.
+
+**Índices observados (7):**
+- Claves primarias de las tres tablas.
+- UNIQUE de `PERFIL.codigo`.
+- Índices únicos normalizados `uq_usuario_username_normalizado` y `uq_usuario_email_normalizado`.
+- Índice GiST `ex_hist_perfil_periodo`.
+
+**Triggers observados (6):**
+- `trg_alta_historial_perfil`: los nuevos periodos deben nacer abiertos.
+- `trg_validar_alta_perfil_usuario`: valida perfil activo y requisitos asociados al perfil.
+- `trg_proteger_historial_perfil`: protege el historial frente a borrado y modificaciones históricas.
+- `trg_proteger_perfil`: impide eliminar físicamente perfiles y modificar su código; protege los perfiles base y evita archivar perfiles con asignaciones vigentes.
+- `trg_bloquear_delete_usuario`: impide el borrado físico de usuarios.
+- `trg_proteger_archivado_usuario`: impide archivar usuarios que mantengan asignaciones/avisos en gestión o historiales abiertos.
+
+### 8.2. Privilegios observados del rol `sapo_app`
+
+El rol existe, no es superusuario, no puede crear bases ni roles y tiene `USAGE` sobre el esquema `public`. Sin embargo, la consulta devuelve:
+
+- `USUARIO`: sin `SELECT`, `INSERT` ni `UPDATE`.
+- `HISTORIAL_PERFIL_USUARIO`: sin `SELECT` ni `INSERT`.
+
+**Bloqueo identificado:** con los privilegios observados, el backend conectado como `sapo_app` no podrá consultar usuarios ni sus perfiles, ni registrar las asignaciones necesarias para las cuentas de prueba. No se han concedido privilegios ni cambiado roles durante el diagnóstico. Deben definirse y probarse los permisos mínimos antes de ejecutar la autenticación.
+
+La salida no incluyó comprobación de privilegios sobre `PERFIL`, `HISTORIAL_PERTENENCIA_ORGANIZATIVA` ni `HISTORIAL_UNIDAD_USUARIO`; quedan pendientes de diagnóstico si la implementación necesita consultarlos.
+
+### 8.3. Comparación con el SQL canónico actualizado y la migración JSONB
+
+Se contrastaron las definiciones de `USUARIO`, `PERFIL` y `HISTORIAL_PERFIL_USUARIO`, sus restricciones, índices y triggers observados en `sapo_db` con `database/schema/SAPO_SCHEMA.sql` y con el contenido de `database/migrations/20261218_normalizar_jsonb_auditoria.sql`.
+
+**Resultado de la comparación:** no se identifican cambios de estructura o reglas de autenticación/perfiles en esas tres tablas entre la base activa examinada y el SQL canónico actualizado. Se mantienen los campos de autenticación, las claves/índices normalizados, las reglas de periodos, los triggers de protección y las validaciones de asignación de perfiles.
+
+La migración JSONB del 18/12/2026 no contiene operaciones sobre `USUARIO`, `PERFIL` ni `HISTORIAL_PERFIL_USUARIO`. Sus cambios son:
+- Crear `AUDITORIA_CAMPO` para almacenar una fila por campo modificado, con valores JSONB escalares e indicadores de presencia.
+- Trasladar a esa tabla el contenido de `AUDITORIA.valores_anteriores` y `AUDITORIA.valores_nuevos`, comprobando recuentos y valores.
+- Eliminar esas dos columnas antiguas de `AUDITORIA`.
+- Eliminar `EJECUCION_PROCESO.resultado`, previa comprobación de que no haya resultados no nulos.
+
+Por tanto, el ensayo JSONB no aporta nuevos campos, usuarios, credenciales, asignaciones ni permisos de aplicación. La copia `sapo_db_jsonb_prueba_20261218` fue restaurada desde la base de origen y recibió esa migración; el script no modifica los privilegios del rol `sapo_app`. No obstante, los privilegios de la copia migrada no se han consultado directamente y no se presentan como verificados: deberán comprobarse allí antes de promoverla como base de trabajo.
+
+### 8.4. Reglas de negocio que condicionan el alta de usuarios de prueba
+
+La función canónica `fn_validar_alta_perfil_usuario()`, activada por `trg_validar_alta_perfil_usuario`, exige que:
+- todo nuevo periodo de perfil se inserte abierto (`fecha_fin IS NULL`);
+- el perfil referenciado exista y esté activo;
+- para `AGENTE` y `SUPERVISOR`, exista una pertenencia organizativa vigente para la fecha de inicio;
+- para `AGENTE` y `SUPERVISOR`, exista además una adscripción a unidad vigente y coherente con la pertenencia organizativa.
+
+Por ello, no se debe crear directamente una asignación de perfil AGENTE/SUPERVISOR sin preparar antes los historiales organizativo y de unidad exigidos por los triggers. El perfil ADMINISTRADOR no activa esas dos comprobaciones específicas en la función, aunque sigue sujeto a las FK, fechas, periodos y demás restricciones.
+
+### 8.5. Consecuencias para Sprint 4 y Sprint 5
+
+1. La implementación de #4 y #5 puede trabajar sobre el esquema actual: no necesita esperar a la migración JSONB.
+2. Antes de probar el login, habrá que preparar usuarios ficticios mediante un procedimiento controlado y seguro.
+3. Para el perfil AGENTE habrá que preparar también la pertenencia organizativa y la unidad, además del historial de perfil.
+4. Debe resolverse el acceso de mínimo privilegio para `sapo_app`; no se concederán permisos amplios ni se utilizará el superusuario como sustituto de la configuración de aplicación.
+5. La migración del Sprint 5 seguirá siendo independiente. Esta comparación no sustituye el diagnóstico de privilegios de la copia migrada, ni el backup, restauración, pruebas y reversión que requiere su eventual promoción.
+
+### 8.6. Registro de cambios añadido
+
+| Fecha | Cambio | Evidencia |
+|---|---|---|
+| 20/12/2026 | Auditoría de restricciones, índices y triggers de USUARIO/PERFIL/HISTORIAL_PERFIL_USUARIO; detección de privilegios insuficientes para `sapo_app`. | CSV de diagnóstico de pgAdmin; resumen sin datos personales reflejado en este documento. |
+| 20/12/2026 | Comparación con SQL canónico y script de migración JSONB: sin cambios de autenticación/perfiles; migración limitada a AUDITORIA y EJECUCION_PROCESO. | `database/schema/SAPO_SCHEMA.sql`, `database/migrations/20261218_normalizar_jsonb_auditoria.sql` y `docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md`. |
