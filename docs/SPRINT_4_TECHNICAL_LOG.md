@@ -394,3 +394,24 @@ Quedan pendientes:
 - Cambiar/probar la conexión de backend solo después de comprobar el resultado.
 
 **No se ha ejecutado ningún renombrado todavía.** El CSV y la captura de esta verificación se mantienen como evidencia de conversación; no se suben al repositorio. La conclusión y los valores agregados quedan registrados aquí.
+
+
+## 13. Diagnóstico de sesiones antes del intercambio de nombres (20/12/2026)
+
+Se ejecutó desde la base administrativa `postgres`, con el rol `postgres`, una consulta de solo lectura a `pg_database` y `pg_stat_activity`.
+
+Resultado:
+
+| Base | Acepta conexiones | Sesiones activas |
+|---|---:|---:|
+| `sapo_db` (pre-JSONB) | TRUE | 2 |
+| `sapo_db_jsonb_prueba_20261218` (JSONB) | TRUE | 1 |
+| `sapo_db_original_20261128` (histórica) | FALSE | 0 |
+| `sapo_db_seeds_prueba` | TRUE | 0 |
+| `sapo_db_seeds_vacia` | TRUE | 0 |
+
+La conexión de diagnóstico estaba correctamente establecida en `postgres` como `postgres`.
+
+**Decisión operativa:** no ejecutar todavía los renombrados porque ambas bases objetivo mantienen sesiones abiertas (dos en la anterior y una en la copia JSONB). No se ha terminado ninguna sesión ni se ha alterado `datallowconn`. El siguiente paso consiste en identificar pid, aplicación cliente, usuario y estado de las conexiones de ambas bases; después se cerrarán las pestañas/servicios correspondientes y se repetirá el conteo hasta obtener cero sesiones.
+
+La base histórica y las dos bases auxiliares aparecen sin sesiones en este diagnóstico. No se modificarán.
