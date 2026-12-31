@@ -111,7 +111,7 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 
 - [x] Entregar el Informe 03 el 19/12/2026 con el periodo operativo revisado de Sprint 3: 15–19/12/2026. Se conserva constancia de que la planificación inicialmente aprobada cubría 15–28/12/2026 y de que el adelanto fue decisión del responsable.
 - [x] Incorporar en el mismo PDF la planificación detallada de Sprint 4, empezando en una página nueva: 20/12/2026–02/01/2027, 16 h, ocho historias y tres tareas técnicas.
-- [ ] Verificar/actualizar el campo Iteration de GitHub Projects para reflejar Sprint 3 (15–19/12/2026), Sprint 4 (20/12/2026–02/01/2027) y Sprint 5 (03/01/2027–16/01/2027). La documentación no acredita que el tablero se haya sincronizado; no se da por hecho.
+- [x] Verificar/actualizar el campo Iteration de GitHub Projects para reflejar Sprint 3 (15–19/12/2026), Sprint 4 (20/12/2026–02/01/2027) y Sprint 5 (03/01/2027–16/01/2027). El responsable confirmó que ajustó las fechas de iteración y asignó a Sprint 4 las ocho historias #4, #5, #6, #7, #12, #13, #14 y #16. Las candidatas de Sprint 5 permanecen sin asignar; no se infiere que estén comprometidas.
 - [ ] Confirmar que el texto de entrega enviado incluye enlaces al repositorio, GitHub Projects, PDF y vídeo accesible. El PDF contiene referencias del proyecto, pero no se conserva aquí el texto exacto del mensaje de entrega.
 - [ ] El tiempo real de la revisión/entrega del 19/12 no quedó cronometrado ni confirmado. No se inventa una cifra retrospectiva; el worklog conserva esa limitación.
 - [x] El vídeo de cierre quedó grabado y publicado: https://youtu.be/4fx3AdXBrGM. El enlace se incorporó al PDF final entregado.
