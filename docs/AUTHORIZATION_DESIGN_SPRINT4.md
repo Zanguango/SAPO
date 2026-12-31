@@ -2,7 +2,7 @@
 
 **Historia:** SAPO-005 (#5).  
 **Fecha:** 20/12/2026.  
-**Estado:** matriz y middleware implementados; cinco pruebas unitarias de autorización superadas como parte de una batería total de 16/16. Integración inicial en rutas reales de personas completada; pendientes las pruebas HTTP de integración y una operación real con diferencia de permisos entre perfiles.
+**Estado al 31/12/2026:** matriz y middleware implementados; cinco pruebas unitarias de autorización superadas dentro de la batería total 16/16. Las rutas de PERSONA se probaron por HTTP: autenticación obligatoria y validaciones negativas superadas (incluidas respuestas 401 sin token). Sigue pendiente una operación real que demuestre una diferencia de permisos entre ADMINISTRADOR y AGENTE; las rutas actuales de PERSONA conceden a ambos los mismos permisos.
 
 ## 1. Fuente de la política
 
