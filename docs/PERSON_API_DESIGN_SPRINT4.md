@@ -2,7 +2,7 @@
 
 **Historias relacionadas:** SAPO-006 (#6) y SAPO-007 (#7).  
 **Fecha:** 20/12/2026.  
-**Estado al 31/12/2026:** implementación inicial incorporada a `main`; batería unitaria 16/16 y privilegios mínimos de `sapo_app` aplicados/verificados en `sapo_db` con COMMIT. Pendientes las pruebas HTTP y de persistencia con cuentas ficticias.
+**Estado al cierre del 31/12/2026:** implementación inicial incorporada a `main`; batería unitaria 16/16; privilegios mínimos de `sapo_app` aplicados/verificados en `sapo_db` con COMMIT; health check, login y consultas HTTP con ambos perfiles correctos; 7/7 pruebas HTTP negativas/de validación superadas. Pendientes alta válida, persistencia, búsqueda de un registro existente y conflicto por duplicado.
 
 ## 1. Endpoints
 
@@ -51,6 +51,6 @@ Se añade `backend/test/person.validator.test.js` con cinco casos:
 4. fechas imposibles o con formato no admitido;
 5. formato de email y longitudes máximas.
 
-El 20/12/2026, después de `git pull origin main`, se ejecutó `npm.cmd test`: 16 pruebas, 16 aprobadas, 0 fallidas, 0 omitidas y 0 canceladas. Las cinco pruebas de esta historia cubren el validador; no prueban por sí solas el acceso HTTP ni la persistencia. El 31/12/2026 se ejecutó correctamente `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en `sapo_db` como `postgres`; Messages confirmó el NOTICE de permisos verificados y `COMMIT`. Los privilegios mínimos requeridos para la API ya están aplicados. El siguiente paso es probar endpoints con las cuentas ficticias `admin.demo` y `agente.demo`, además de petición sin token, DNI duplicado, datos inválidos e identificador inexistente. Las altas manuales usarán exclusivamente datos ficticios.
+El 20/12/2026, después de `git pull origin main`, se ejecutó `npm.cmd test`: 16 pruebas, 16 aprobadas, 0 fallidas, 0 omitidas y 0 canceladas. Las cinco pruebas de esta historia cubren el validador; no prueban por sí solas el acceso HTTP ni la persistencia. El 31/12/2026 se ejecutó correctamente `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en `sapo_db` como `postgres`; Messages confirmó el NOTICE de permisos verificados y `COMMIT`. Los privilegios mínimos requeridos para la API ya están aplicados. Las pruebas HTTP de petición sin token, DNI vacío, ID inválido/inexistente y altas inválidas ya se ejecutaron con los resultados documentados. El siguiente paso es comprobar que el DNI ficticio elegido no existe, ejecutar una alta válida, recuperar el registro y probar el rechazo de duplicado. Las altas manuales usarán exclusivamente datos ficticios.
 
 **Estado actualizado 31/12/2026:** permisos mínimos de `sapo_app` aplicados y verificados en `sapo_db` con COMMIT. **Límite:** SAPO-006/007 no se consideran completadas hasta superar pruebas HTTP contra la base activa y verificar persistencia, búsqueda, duplicados, errores y autenticación. La implementación de personas no cierra SAPO-005: ADMINISTRADOR y AGENTE comparten los permisos de este circuito según la matriz actual.
