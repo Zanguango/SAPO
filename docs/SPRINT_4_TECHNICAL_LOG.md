@@ -2,7 +2,7 @@
 
 **Última actualización:** 31/12/2026
 
-> **Corte vigente al cierre del 31/12/2026:** los apartados históricos que indiquen que los GRANTS de PERSONA no se habían ejecutado o que faltaban todas las pruebas HTTP quedan superados por los apartados 29 y 27, respectivamente. El estado consolidado vigente es: GRANTS ejecutados y verificados; health check correcto; login y consulta con ADMINISTRADOR y AGENTE; 7/7 pruebas HTTP negativas/de validación superadas. No se ha insertado ninguna persona. Para las horas, prevalece el worklog: 9 h acumuladas.  
+> **Corte vigente al cierre del 31/12/2026:** los apartados históricos que indiquen que los GRANTS de PERSONA no se habían ejecutado o que faltaban todas las pruebas HTTP quedan superados por los apartados 29 y 28, respectivamente. El estado consolidado vigente es: GRANTS ejecutados y verificados; health check correcto; login y consulta con ADMINISTRADOR y AGENTE; 7/7 pruebas HTTP negativas/de validación superadas. No se ha insertado ninguna persona. Para las horas, prevalece el worklog: 9 h acumuladas.  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
 **Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
 **Base de desarrollo adoptada y verificada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). `ALLOW_CONNECTIONS` está habilitado (TRUE); la base anterior `sapo_db_pre_jsonb_20261220` y la histórica `sapo_db_original_20261128` siguen bloqueadas (FALSE). pgAdmin y el pool de Node.js han confirmado que la aplicación conecta a `sapo_db` como `sapo_app`, esquema `public`, PostgreSQL 18.7.
@@ -1209,7 +1209,7 @@ El bloque `DO $verify$` terminó sin excepción. En el contexto del script esto 
 
 **Conclusión:** los privilegios mínimos de `sapo_app` sobre PERSONA están aplicados y confirmados en `sapo_db`. No se concede UPDATE ni DELETE. No se han insertado personas de prueba ni realizado todavía pruebas HTTP/persistencia; la API de personas sigue pendiente de validación de integración.
 
-## 26. Verificación de permisos mínimos de PERSONA y primeras pruebas HTTP (31/12/2026)
+## 27. Verificación de permisos mínimos de PERSONA y primeras pruebas HTTP (31/12/2026)
 
 ### 26.1. Concesión de privilegios mínimos
 
@@ -1271,7 +1271,7 @@ Por tanto, SAPO-005 y las historias de personas afectadas permanecen abiertas ha
 | 31/12/2026 | Login y consulta de personas correctos con ADMINISTRADOR y AGENTE; ambos obtienen lista vacía. | Capturas de PowerShell de las pruebas de `admin.demo` y `agente.demo`. |
 
 
-## 27. Pruebas HTTP de autenticación y validación de PERSONA (31/12/2026)
+## 28. Pruebas HTTP de autenticación y validación de PERSONA (31/12/2026)
 
 Tras confirmar los privilegios mínimos de PERSONA y la conectividad del backend, se ejecutaron desde PowerShell las siguientes comprobaciones HTTP:
 
