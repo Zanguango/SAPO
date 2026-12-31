@@ -2,7 +2,7 @@
 
 **Historias relacionadas:** SAPO-006 (#6) y SAPO-007 (#7).  
 **Fecha:** 20/12/2026.  
-**Estado:** implementación inicial incorporada a `main`; las cinco pruebas unitarias del validador han pasado (batería completa: 16/16). Pendientes la aplicación de privilegios mínimos en `sapo_db` y las pruebas HTTP/persistencia con cuentas ficticias.
+**Estado al 31/12/2026:** implementación inicial incorporada a `main`; batería unitaria 16/16 y privilegios mínimos de `sapo_app` aplicados/verificados en `sapo_db` con COMMIT. Pendientes las pruebas HTTP y de persistencia con cuentas ficticias.
 
 ## 1. Endpoints
 
