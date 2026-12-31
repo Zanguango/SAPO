@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad estimada original:** 16 horas. Situación real al 31/12/2026: 6 horas efectivas confirmadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada hoy. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva disponible.  
+> **Capacidad estimada original:** 16 horas. Situación real al cierre del 31/12/2026: **9 horas efectivas** (6 h el 20/12 y 3 h el 31/12); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.  
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -132,10 +132,10 @@ El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas 
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| El backend parte solo de endpoints técnicos y no existe frontend implementado. | Alto | Mantener una interfaz mínima sin frameworks ni componentes innecesarios; priorizar un recorrido completo sobre el acabado visual. |
-| Autenticación/perfiles dependen de USUARIO, PERFIL e HISTORIAL_PERFIL_USUARIO. | Alto | Validar primero el esquema de la base activa y preparar dos cuentas ficticias; no asumir que los catálogos implican usuarios ya creados. |
+| El frontend sigue sin implementar y el objetivo de flujo completo supera el avance funcional acreditado a 31/12. | Alto | No presentar el objetivo como logrado; priorizar primero alta/persistencia de PERSONA y después revisar capacidad antes de abordar incidencias o interfaz. |
+| La autorización diferenciada entre perfiles no se ha demostrado por HTTP. | Alto | No inventar endpoints; identificar una operación real del alcance con permisos distintos o trasladar la evidencia a la iteración en la que exista esa operación. |
 | Las horas son limitadas para ocho historias y una interfaz. | Alto | Mantener 16 h como capacidad máxima propuesta; recortar primero acabado visual, no las validaciones de seguridad ni los criterios de aceptación. |
-| La API de personas está montada, pero el script de privilegios de PERSONA aún no se ha ejecutado y faltan pruebas HTTP/integración. | Alto | Revisar y ejecutar únicamente el script acotado a `sapo_db`, verificar privilegios mínimos y probar con datos ficticios; no modificar bases de referencia. |
+| La API de personas tiene pruebas HTTP negativas, pero falta demostrar alta válida, persistencia, búsqueda y duplicado. | Alto | Antes de insertar, comprobar que el DNI ficticio no existe; ejecutar una única alta, recuperar el registro y probar el conflicto de duplicado. |
 | El flujo principal puede revelar defectos de modelo o integridad. | Medio | Utilizar datos ficticios de prueba y registrar cualquier cambio de esquema por separado, con justificación y pruebas. |
 
 ## 9. Preparación de la revisión anticipada del 14/01/2027
