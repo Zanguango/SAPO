@@ -5,7 +5,8 @@
 **Autor:** Ignacio Teruel Cuartero  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO)  
 **Tablero:** [SAPO – Gestión del proyecto](https://github.com/users/Zanguango/projects/1)  
-**Versión:** 1.4 — 28 de noviembre de 2026
+**Versión:** 1.5 — 18 de diciembre de 2026  
+**Última actualización:** registro del cierre interno de SAPO-031 y SAPO-032; sin cambios en los criterios de aceptación ni en el alcance de las 32 historias.
 
 > **Naturaleza del proyecto.** S.A.P.O. es un prototipo académico de un escenario simulado y utiliza exclusivamente datos ficticios. No se conecta con sistemas policiales, judiciales ni administrativos reales. «Avanzado» alude a la integración funcional, no a inteligencia artificial ni a capacidades predictivas. El resultado es un prototipo en entorno de desarrollo o demostración, no un sistema de producción.
 
