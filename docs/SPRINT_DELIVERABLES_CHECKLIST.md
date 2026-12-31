@@ -93,7 +93,7 @@ Los artefactos se seleccionan según las necesidades del incremento; no se gener
 | `docs/SPRINT_N_WORKLOG.md` | Cronología de ejecución, horas reales/retrospectivas, evidencias y problemas. | Práctica interna de trazabilidad recomendada para cada sprint. |
 | `docs/SPRINT_N_CLOSURE_REPORT.md` | Resumen Markdown trazable del cierre y enlaces; no sustituye al PDF. | Práctica interna de consistencia documental. |
 | PDF de informe de cierre + plan siguiente | Informe VIU y planificación detallada del siguiente sprint en una página nueva. | Una entrega al finalizar cada sprint. |
-| Guion del vídeo | Pantallas, locución y tiempos, preparación y comprobación técnica. | Material interno de apoyo; debe incorporar comandos y consultas exactas cuando se muestre terminal o base de datos. |
+| Guion del vídeo | Pantallas, locución y tiempos, preparación y comprobación técnica. | Material privado de trabajo: conservar fuera de GitHub y no subir, sincronizar ni versionar. Debe incorporar comandos y consultas exactas cuando se muestre terminal o base de datos. |
 
 ## 7. Norma adicional para los guiones de vídeo
 
@@ -126,3 +126,8 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - Aplicación y directrices de continuidad en [PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
 **Criterio de aplicación:** las casillas de las secciones 1 y 3 reflejan lo que la documentación académica exige. Los registros Markdown y el guion técnico son prácticas internas de S.A.P.O. para mejorar la trazabilidad; no se presentan como formatos obligatorios impuestos por la Universidad.
+
+
+## 10. Privacidad de los materiales internos
+
+Los guiones de vídeo y los documentos internos de trabajo preparados con ChatGPT son privados. No se guardarán, subirán, sincronizarán ni versionarán en este repositorio. Los registros técnicos y entregables académicos que formen parte del proyecto sí pueden mantenerse en GitHub, siempre que no incluyan secretos, credenciales, tokens, datos reales ni borradores privados. El material privado se conserva en las notas locales del responsable o en la conversación, fuera del repositorio.
