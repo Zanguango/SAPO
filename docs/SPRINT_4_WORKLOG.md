@@ -16,10 +16,10 @@
 | 28/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
 | 29/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
 | 30/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 31/12/2026 | 1 h (previsión inicial para hoy) | Sesión en curso; horas efectivas pendientes de cierre | Registrar al finalizar la sesión |
-| **Total confirmado al iniciar hoy** | **6 h efectivas acumuladas; 0 h del 21 al 30/12; 1 h prevista para la sesión de hoy** | No computar previsiones no realizadas | |
+| 31/12/2026 | **2 h efectivas** | Jornada realizada y cerrada | GRANTS mínimos de PERSONA aplicados y verificados; health check HTTP de PostgreSQL correcto; login y consulta de personas comprobados con ADMINISTRADOR y AGENTE. |
+| **Total efectivo acumulado al cierre del 31/12** | **8 h efectivas** | 6 h el 20/12 + 2 h el 31/12; 0 h del 21 al 30/12 | |
 
-Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La sesión del 31/12 está en curso y su dedicación se añadirá al cerrar el trabajo.
+Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 2 horas efectivas declaradas por el responsable. El acumulado del Sprint asciende a 8 horas efectivas.
 
 Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. Se trabajará hoy dentro de la disponibilidad real y se reducirá el alcance si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
 
@@ -64,7 +64,7 @@ Las previsiones originales de los días 21–30 no se realizaron y no se traslad
 
 ## Próxima sesión prevista
 
-Sesión del 31/12/2026: revisar por última vez `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`, confirmar en pgAdmin la conexión `sapo_db/postgres`, ejecutarlo una sola vez si las guardas y privilegios son correctos, verificar los GRANT y después probar por HTTP las rutas de listado/búsqueda/detalle/alta con datos ficticios. Continuar solo con lo que permita el tiempo disponible; el resto pasa al siguiente periodo/iteración con trazabilidad.
+Siguiente sesión: comprobar una operación HTTP realmente restringida por perfil, usando únicamente un endpoint administrativo que exista en el código y sin inventar rutas; después continuar con las pruebas de personas (validación, alta y persistencia) solo cuando el caso de permisos esté claro. No se han insertado personas en la sesión del 31/12.
 
 ## Regla de continuidad diaria
 
@@ -77,7 +77,7 @@ Al terminar cada jornada:
 - no subir guiones de vídeo, contraseñas, tokens, hashes reales ni documentos privados de trabajo al repositorio.
 ## Corte de continuidad — jueves 31/12/2026
 
-El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión de hoy es de 6 horas. La previsión inicial de una hora para hoy se mantiene solo como referencia; la dedicación real se anotará al terminar.
+El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 2 horas efectivas adicionales, por lo que el acumulado asciende a 8 horas.
 
 El repositorio `main` no muestra commits de implementación posteriores al bloque de cambios del 20/12; esta observación solo describe el historial remoto consultado y no demuestra que no haya existido trabajo local no publicado. Antes de cerrar retrospectivamente los días 21–30, reconciliar con el usuario las horas y las actividades realmente realizadas.
 
@@ -91,7 +91,16 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 
 **Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y comenzar la verificación HTTP de la API. Las horas efectivas se registrarán cuando el responsable cierre la sesión; no se imputan por adelantado.
 
-**Evidencias al cierre:** pendiente de completar.
+**Dedicación efectiva:** 2 horas, declaradas por el responsable al cierre de la jornada.
+
+**Trabajo realizado y evidencias:**
+1. Se ejecutó correctamente `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin, conectado a `sapo_db` como `postgres`. La salida mostró el NOTICE de permisos mínimos concedidos y verificados, `COMMIT` y ejecución correcta (42 ms).
+2. Se comprobó `GET http://localhost:3000/api/health/database`: respuesta HTTP satisfactoria, `status: ok` y `database.status: connected`.
+3. Se probó el login de `admin.demo` y su consulta de personas: resultado correcto, perfil ADMINISTRADOR y cero personas devueltas.
+4. Se probó el login de `agente.demo` y su consulta de personas: resultado correcto, perfil AGENTE y cero personas devueltas.
+5. Se confirmó que el resultado vacío (`count: 0`, `items: []`) es una respuesta correcta; no se insertaron personas ni se alteraron datos de negocio.
+
+**Límites:** estas comprobaciones acreditan conexión, autenticación y consulta HTTP de personas con ambos perfiles. No demuestran todavía una operación denegada por perfil ni la diferencia efectiva de permisos entre ADMINISTRADOR y AGENTE; SAPO-005 continúa abierta. Tampoco se ha probado el alta/persistencia de PERSONA.
 
 ### Incidencia de la sesión 31/12/2026 — primer intento de GRANTS PERSONA
 
