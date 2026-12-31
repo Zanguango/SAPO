@@ -92,3 +92,11 @@ El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` sigue sin evid
 **Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y comenzar la verificación HTTP de la API. Las horas efectivas se registrarán cuando el responsable cierre la sesión; no se imputan por adelantado.
 
 **Evidencias al cierre:** pendiente de completar.
+
+### Incidencia de la sesión 31/12/2026 — primer intento de GRANTS PERSONA
+
+- `git pull origin main` terminó correctamente y descargó la documentación/SQL revisados.
+- Al ejecutar `GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin conectado a `sapo_db/postgres`, apareció SQLSTATE `25P02`.
+- Se localizó y corrigió un defecto del script: `has_any_column_privilege` no acepta `DELETE` como privilegio de columna. La versión corregida conserva la comprobación de DELETE a nivel de tabla y de UPDATE a nivel de tabla/columna.
+- Commit de corrección: `3e910e822c682570e57de774141fee0f1feaf1da`.
+- **Resultado de ejecución:** no satisfactorio en el primer intento; los permisos no se consideran aplicados. Pendiente limpiar la transacción con `ROLLBACK`, descargar la versión corregida y reejecutarla. Las horas efectivas de la sesión de hoy se anotarán al cierre.
