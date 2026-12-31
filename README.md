@@ -21,6 +21,9 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Wireframes de baja fidelidad de las 14 vistas](docs/UI_WIREFRAMES.md)
 - [Diseño de salidas de reportes y estadística](docs/UI_REPORT_OUTPUTS.md)
 - [Registro diario Sprint 3](docs/SPRINT_3_WORKLOG.md)
+- [Planificación Sprint 4](docs/SPRINT_4_PLAN.md)
+- [Registro diario Sprint 4](docs/SPRINT_4_WORKLOG.md)
+- [Registro técnico Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md)
 - [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Vídeo de cierre Sprint 1](https://youtu.be/2A_PbxtvO3E)
 - [Vídeo de cierre Sprint 2](https://youtu.be/IDmnbNqbtD4)
@@ -90,7 +93,7 @@ La planificación original de Sprint 3 (16 h: SAPO-031 8 h y SAPO-032 8 h) fue a
 - [SAPO-031 (#52)](https://github.com/Zanguango/SAPO/issues/52): cerrada internamente. Matriz de 25 relaciones/191 columnas, justificación de 1FN–3FN por relación, migración JSONB versionada, CI #36 y ensayo local en copia restaurada. [Matriz de normalización](docs/NORMALIZATION_MATRIX.md) · [Informe de ensayo local](docs/MIGRACION_NORMALIZACION_JSONB_COPIA.md).
 - [SAPO-032 (#53)](https://github.com/Zanguango/SAPO/issues/53): cerrada internamente. 28 vistas inventariadas, 14 modeladas (50,0 %), flujos, 14 wireframes y salidas de dos informes y una estadística. [Inventario](docs/UI_SCREEN_INVENTORY.md) · [Wireframes](docs/UI_WIREFRAMES.md) · [Salidas](docs/UI_REPORT_OUTPUTS.md).
 
-**Preparación del cierre del Sprint 3:** [borrador interno del informe 03](docs/SPRINT_3_CLOSURE_REPORT.md) y [borrador del guion del vídeo](docs/SPRINT_3_VIDEO_SCRIPT.md). El Informe 03 se entregará el 19/12/2026; el vídeo deberá quedar enlazado si forma parte del mismo envío.
+**Cierre del Sprint 3:** el Informe 03 y el vídeo se entregaron el 19/12/2026. El PDF final y el guion privado se conservaron fuera del repositorio. Vídeo: [cierre Sprint 3](https://youtu.be/4fx3AdXBrGM).
 
 **Planificación de Sprint 4:** [SPRINT_4_PLAN.md](docs/SPRINT_4_PLAN.md), 16 h y ocho historias para implementar el primer flujo funcional de extremo a extremo; sincronizar el campo Sprint de GitHub Projects.
 
