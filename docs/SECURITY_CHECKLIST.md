@@ -14,17 +14,17 @@
 - [x] La arquitectura prevé autenticación en el backend.
 - [x] La autorización se comprobará en el servidor para cada operación protegida.
 
-**Propuesta de perfiles para el modelado de interfaces (T2, 18/12/2026):** utilizar `ADMINISTRADOR` y `AGENTE` como los dos perfiles de prueba con permisos diferenciados. `SUPERVISOR` se conserva en el modelo global, pero no se selecciona para el mínimo de la interfaz. Esta propuesta está documentada en `docs/UI_FLOWS_AND_FIELDS.md`; no significa que la autenticación o la autorización estén implementadas ni sustituye la decisión de implementación de SAPO-005.
-- [ ] Implementar el almacenamiento seguro de contraseñas mediante hash adecuado cuando se construya el backend.
-- [ ] Implementar comprobaciones de autenticación, expiración y revocación de sesión según el mecanismo seleccionado.
+**Perfiles de prueba implementados:** `ADMINISTRADOR` y `AGENTE`; `SUPERVISOR` se conserva en el modelo global. La matriz/middleware están implementados. Ambos perfiles comparten los permisos de PERSONA; falta demostrar por HTTP una operación real permitida a uno y denegada al otro para cerrar SAPO-005.
+- [x] Almacenar contraseñas como hash scrypt; no se almacenan en texto plano.
+- [x] Implementar y probar login, autenticación Bearer, expiración y revocación de sesión; evidencia técnica y pruebas registradas en `docs/SPRINT_4_TECHNICAL_LOG.md`.
 
 ## 3. Validación y persistencia
 
 - [x] La arquitectura separa controladores, servicios y repositorios.
 - [x] Las entradas deberán validarse en el servidor antes de ejecutar operaciones.
 - [x] Las consultas a PostgreSQL deberán utilizar parámetros, no concatenación directa de entradas.
-- [ ] Implementar y probar las validaciones de los endpoints cuando exista el backend.
-- [ ] Probar restricciones, claves foráneas y transacciones en los flujos funcionales.
+- [x] Implementar validación de servidor para PERSONA y probar casos HTTP negativos (ID inválido/inexistente, DNI vacío, alta sin obligatorios y campo no permitido); faltan pruebas de alta válida/persistencia y duplicado.
+- [ ] Probar restricciones, claves foráneas y transacciones en los flujos funcionales completos.
 
 ## 4. Secretos y configuración
 
@@ -34,7 +34,8 @@
 - [x] Crear el rol de inicio de sesión `sapo_app` con atributos administrativos desactivados, sin membresías heredadas; conceder `CONNECT` sobre `sapo_db` y `USAGE` sobre `public`, y verificar la autenticación independiente desde pgAdmin (T4, 04/12/2026).
 - [x] Configurar y probar el backend Node.js para que utilice `sapo_app` y no el propietario de la base ni un superusuario (T5, 04/12/2026); la conexión por pool se verificó contra `sapo_db`.
 - [ ] No conceder `TRUNCATE`, `ALTER`, `DROP` ni privilegios de administración del esquema al usuario de ejecución; separar las credenciales de migración de las credenciales de la aplicación.
-- [ ] No conceder privilegios `DELETE` sobre tablas cuya política de conservación sea archivo lógico; las operaciones de retirada deben usar el campo `activo` y sus reglas de negocio.
+- [x] En PERSONA, el script de privilegios mínimos verifica que `sapo_app` no tiene `DELETE` ni `UPDATE` sobre la tabla/columnas protegidas.
+- [ ] Revisar el mismo criterio para el resto de entidades cuando se habiliten sus operaciones.
 
 ## 5. Auditoría mínima, errores y registros
 
@@ -44,7 +45,7 @@
 - [ ] Evitar exponer trazas, consultas SQL, contraseñas o configuración interna en las respuestas de la API.
 - [ ] Evitar registrar credenciales, tokens o datos de autenticación en logs.
 - [x] En el endpoint técnico de estado PostgreSQL, limitar el registro de fallos al código de error y devolver HTTP 503 con mensaje genérico, sin consultas, trazas, credenciales ni configuración interna (T5–T6, 04/12/2026).
-- [ ] Añadir pruebas para solicitudes inválidas y accesos no autorizados.
+- [x] Probar por HTTP solicitudes inválidas y rutas de PERSONA sin token (401); falta demostrar denegación 403 diferenciada por perfil en una operación real.
 - [ ] Verificar la creación de eventos de auditoría en las operaciones del prototipo.
 - [ ] Si en una evolución se incorpora la consulta del histórico completo (SAPO-024, Futuro), comprobar la autorización de los perfiles permitidos en backend.
 
@@ -63,4 +64,4 @@
 
 ## 8. Alcance de esta checklist
 
-Las casillas marcadas reflejan decisiones de diseño y controles documentados; no significan que las medidas técnicas estén implementadas. El registro mínimo de acciones relevantes forma parte del incremento práctico; la consulta del histórico completo de auditoría (SAPO-024) queda fuera del 20 % y se conserva como evolución futura. La propuesta incluye una prueba de copia/restauración en una base aislada; no se requiere una solución empresarial de backup automatizado. La definición detallada de este alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+Las casillas marcadas reflejan controles implementados y evidencias concretas; las notas delimitan los casos todavía no cubiertos. La autorización diferenciada entre perfiles, las pruebas de persistencia y la auditoría funcional siguen pendientes. El registro mínimo de acciones relevantes forma parte del incremento práctico; la consulta del histórico completo de auditoría (SAPO-024) queda fuera del 20 % y se conserva como evolución futura. La propuesta incluye una prueba de copia/restauración en una base aislada; no se requiere una solución empresarial de backup automatizado. La definición detallada de este alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
