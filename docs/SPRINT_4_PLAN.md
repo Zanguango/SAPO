@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad propuesta:** 16 horas en total. El 20/12/2026 ya se han realizado 6 horas efectivas; las 10 horas previstas restantes se distribuyen entre ocho sesiones breves de 1 h–1 h 30 min (21–24 y 28–31/12), para evitar concentrar el trabajo. 01/01, 06/01 y fines de semana quedan sin sesiones.  
+> **Capacidad estimada original:** 16 horas. Situación real al 31/12/2026: 6 horas efectivas confirmadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada hoy. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva disponible.  
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -98,22 +98,23 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario de trabajo propuesto
 
-El responsable comunicó 6 horas efectivas el domingo 20/12/2026. A fecha de 31/12/2026, no se han comunicado en esta conversación las dedicaciones efectivas de los días 21–30/12; se mantienen pendientes de confirmar, no se contabilizan como cero ni como realizadas. La sesión del 31/12 figuraba con una previsión de 1 hora y deberá registrarse al cierre. Véase `docs/SPRINT_4_WORKLOG.md`.
+El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 horas efectivas y ninguna actividad en esas fechas. El total efectivo confirmado al comenzar la sesión del 31/12 es de 6 horas (20/12). La previsión inicial de una hora para hoy no se contabilizará hasta el cierre. Véase `docs/SPRINT_4_WORKLOG.md`.
 
-| Fecha | Dedicación prevista | Trabajo previsto |
+| Fecha | Dedicación efectiva | Trabajo / estado real |
 |---|---:|---|
-| Domingo 20/12/2026 | **6 h realizadas** | Adopción de base JSONB, autenticación y cuentas demo, matriz de autorización, primera implementación de personas y ejecución de tests (16/16). |
-| Lunes 21/12/2026 | 1 h 30 min | Revisar el script de privilegios de PERSONA, aplicarlo en `sapo_db` y probar las rutas de listado/búsqueda/detalle/alta si las verificaciones pasan. |
-| Martes 22/12/2026 | 1 h 30 min | Completar pruebas HTTP de personas: validación, DNI duplicado, identificador inexistente y acceso sin token; corregir incidencias. |
-| Miércoles 23/12/2026 | 1 h 30 min | Revisar reglas y catálogos de INCIDENTE; implementar la primera parte del alta (#12). |
-| Jueves 24/12/2026 | 1 h | Completar y probar el alta de incidencia con datos ficticios. |
-| Lunes 28/12/2026 | 1 h | Implementar el vínculo persona-incidencia (#13), respetando estados y unicidad. |
-| Martes 29/12/2026 | 1 h 15 min | Completar pruebas de asociación y comenzar listado/detalle de incidencias (#14). |
-| Miércoles 30/12/2026 | 1 h 15 min | Completar #14 y avanzar la ficha integrada (#16). |
-| Jueves 31/12/2026 | 1 h | T2/T3: interfaz mínima, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
-| **Total** | **6 h realizadas + 10 h previstas = 16 h** | |
+| Domingo 20/12/2026 | **6 h** | Adopción base JSONB, autenticación, cuentas demo, autorización inicial, API de personas y batería unitaria 16/16. |
+| 21/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 22/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 23/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 24/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 25–27/12/2026 | 0 h | Sin sesiones planificadas. |
+| 28/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 29/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| 30/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
+| Jueves 31/12/2026 | Pendiente de cierre | Sesión reanudada: permisos mínimos de PERSONA y pruebas HTTP si el tiempo disponible lo permite. |
+| **Total al iniciar 31/12** | **6 h efectivas confirmadas** | Las previsiones no realizadas se cancelan; no se trasladan como deuda. |
 
-La distribución diaria fue una previsión revisada el 20/12. Al corte del 31/12, las sesiones del 21–30 requieren reconciliación con las horas y tareas reales comunicadas por el responsable; no deben interpretarse como jornadas no trabajadas. El worklog mantiene separadas horas efectivas y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada.
+El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas del 21 al 30/12 y sesión reanudada el 31/12. No se arrastran las previsiones no realizadas. El worklog separa hechos y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada y se trasladará al siguiente periodo con su evidencia.
 
 ## 7. Definition of Done propuesta
 
@@ -198,6 +199,6 @@ SAPO-006/007 permanecen abiertas hasta que se complete la prueba de integración
 
 ## 13. Registro diario y redistribución
 
-El responsable comunica 6 horas efectivas realizadas el 20/12/2026. No existe desglose fiable por historia; no se inventa una distribución horaria por ticket. La capacidad de 16 horas de la propuesta deja 10 horas previstas, distribuidas en ocho sesiones breves entre el 21–24 y el 28–31/12.
+El responsable comunica 6 horas efectivas el 20/12/2026 y confirma que no pudo trabajar del 21 al 30/12 (0 horas efectivas). No existe desglose fiable por historia; no se inventa una distribución horaria por ticket. La estimación original de 16 horas queda como previsión no alcanzada, no como deuda. La sesión de reanudación es el 31/12; se anotará el tiempo real al cerrarla.
 
 El detalle de actividades, evidencias y previsiones está en `docs/SPRINT_4_WORKLOG.md`. Las diez horas restantes son una previsión, no un compromiso de terminar criterios sin pruebas; se revisará el alcance si las dependencias requieren más esfuerzo.
