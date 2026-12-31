@@ -710,7 +710,7 @@ La captura de terminal de esta sesión muestra el valor del secreto aleatorio qu
 **Alcance:** las seis pruebas unitarias no requieren ni demuestran conexión real de login contra cuentas de base de datos. Quedan pendientes las pruebas de integración/HTTP con usuarios ficticios y de middleware de autenticación.
 
 
-### 18.1. Generación de un nuevo secreto y reinicio del servidor (20/12/2026)
+### 18.2. Generación de un nuevo secreto y reinicio del servidor (20/12/2026)
 
 En la captura posterior, el usuario ejecutó localmente:
 - Generación de un nuevo valor mediante `randomBytes(48).toString('base64url')`.
@@ -784,9 +784,9 @@ Características de seguridad:
 
 
 
-## 19. Comprobación del secreto local y diagnóstico de datos para cuentas ficticias (20/12/2026)
+#### 19.4.4. Comprobación del secreto local y diagnóstico de datos para cuentas ficticias (20/12/2026)
 
-### 19.1. Configuración de secreto y estado del servidor
+##### 19.4.4.1. Configuración de secreto y estado del servidor
 
 El usuario confirmó que el backend sigue ejecutándose en otra ventana de PowerShell; el mensaje de detención/SIGINT visible en una captura anterior pertenecía a una ejecución previa y no representa el estado actual del servidor.
 
@@ -797,7 +797,7 @@ En una consola PowerShell independiente se importó `backend/src/config/env.js` 
 
 La longitud supera el mínimo de 32 bytes exigido por el servicio de tokens. El valor real no se incluye en el repositorio ni en este registro.
 
-### 19.2. Diagnóstico de solo lectura de datos para provisionar usuarios
+##### 19.4.4.2. Diagnóstico de solo lectura de datos para provisionar usuarios
 
 La consulta ejecutada sobre la base adoptada `sapo_db` devolvió:
 
@@ -825,7 +825,7 @@ Unidades activas de dicha organización:
 
 No se creó ni modificó ningún registro en este diagnóstico.
 
-### 19.3. Reglas de provisión de perfiles
+##### 19.4.4.3. Reglas de provisión de perfiles
 
 El SQL canónico establece:
 - Todo nuevo historial debe nacer abierto (`fecha_fin IS NULL`).
@@ -835,7 +835,7 @@ El SQL canónico establece:
 
 Por tanto, el usuario ficticio ADMINISTRADOR puede recibir su historial de perfil directamente. Para AGENTE, el orden transaccional correcto es: alta de usuario, historial de pertenencia a `ORGANIZACION DEMO SAPO`, historial de unidad en `SEGURIDAD CIUDADANA` (id observado 2), e historial de perfil AGENTE. Se conservarán los IDs generados por identity; no se fijarán manualmente.
 
-### 19.4. Plantilla de provisión controlada creada
+#### 19.4.4. Plantilla de provisión controlada creada
 
 Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql` a GitHub. La plantilla:
 - Solo permite ejecutarse en `sapo_db` como `postgres`.
@@ -848,7 +848,7 @@ Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql` a GitHub. L
 **Estado:** plantilla SQL canónica creada y versionada, todavía no ejecutada. Los hashes se generan localmente a partir de contraseñas ficticias elegidas por el usuario y se pegarán en una copia local privada del SQL, nunca en el archivo versionado.
 
 
-### 19.5. Incidencia en la utilidad local de generación de hashes (20/12/2026)
+#### 19.4.5. Incidencia en la utilidad local de generación de hashes (20/12/2026)
 
 La primera función PowerShell propuesta para generar hashes utilizó `node -e` con JavaScript multilínea pasado como argumento. En Windows PowerShell 5.1, el argumento llegó a Node truncado/alterado y produjo `SyntaxError: Invalid or unexpected token`.
 
@@ -857,7 +857,7 @@ La operación falló antes de generar el hash; no se debe utilizar ningún conte
 **Corrección:** sustituir la técnica `node -e` multilínea por un archivo JavaScript temporal sin secretos, fuera del repositorio, y pasar la contraseña enmascarada a través de `Process.StandardInput`. El archivo temporal solo contiene lógica de hashing, no credenciales. La contraseña y el hash se mantienen en el equipo local; el hash se copia al portapapeles y se introduce únicamente en una copia local no versionada de la plantilla SQL.
 
 
-### 19.6. Hashes generados; selección de archivo SQL y retirada de plantilla duplicada (20/12/2026)
+#### 19.4.6. Hashes generados; selección de archivo SQL y retirada de plantilla duplicada (20/12/2026)
 
 La segunda utilidad PowerShell 5.1 funcionó. La captura confirma:
 - Hash de `admin.demo` generado y copiado al portapapeles.
@@ -871,7 +871,7 @@ En una captura de pgAdmin se observó que el editor abierto era `PROVISIONAR_CUE
 En aquella fase todavía no se había ejecutado SQL. Las cadenas de la captura eran hashes, no contraseñas en texto claro; no se incluyen en el repositorio ni se reproducen en esta documentación. La provisión se completó más adelante según la sección 20.
 
 
-### 19.7. Primera validación del archivo local de provisión (20/12/2026)
+#### 19.4.7. Primera validación del archivo local de provisión (20/12/2026)
 
 La comprobación local de `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` devolvió:
 - `HashesValidos = 0`
@@ -882,7 +882,7 @@ En esa primera comprobación, el archivo temporal privado `%TEMP%\PROVISIONAR_CU
 No guardar la pestaña antigua, no ejecutar SQL y no insertar cuentas. La siguiente acción es copiar las dos declaraciones con hash desde el buffer antiguo al archivo temporal privado `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql`, validar de nuevo que aparecen exactamente dos hashes compatibles y que no quedan marcadores, y ejecutar solo tras revisión.
 
 
-### 19.8. Validación correcta de la copia privada SQL (20/12/2026)
+#### 19.4.8. Validación correcta de la copia privada SQL (20/12/2026)
 
 Se verificó localmente el archivo temporal de provisión con PowerShell. Resultado:
 - `HashesValidos = 2`
@@ -1207,11 +1207,11 @@ Query returned successfully in 42 msec.
 
 El bloque `DO $verify$` terminó sin excepción. En el contexto del script esto verifica: privilegios SELECT de las columnas requeridas; INSERT de los campos permitidos; USAGE sobre la secuencia identity de `PERSONA.id_persona`; ausencia de UPDATE a nivel de tabla o columna y ausencia de DELETE a nivel de tabla.
 
-**Conclusión:** los privilegios mínimos de `sapo_app` sobre PERSONA están aplicados y confirmados en `sapo_db`. No se concede UPDATE ni DELETE. No se han insertado personas de prueba ni realizado todavía pruebas HTTP/persistencia; la API de personas sigue pendiente de validación de integración.
+**Conclusión:** los privilegios mínimos de `sapo_app` sobre PERSONA están aplicados y confirmados en `sapo_db`. No se concede UPDATE ni DELETE. En ese corte todavía no se habían realizado pruebas HTTP de personas; la validación posterior del mismo día se recoge en las secciones 30 y 31. La alta válida y su persistencia continúan pendientes.
 
 ## 30. Verificación de permisos mínimos de PERSONA y primeras pruebas HTTP (31/12/2026)
 
-### 26.1. Concesión de privilegios mínimos
+### 30.1. Concesión de privilegios mínimos
 
 Tras el primer intento fallido documentado en la incidencia de esta jornada, se corrigió la comprobación de privilegios del script y se volvió a ejecutar la versión corregida de `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin, conectado a `sapo_db` como `postgres`.
 
@@ -1222,7 +1222,7 @@ La captura final de pgAdmin muestra:
 
 **Resultado:** la transacción terminó correctamente y el propio bloque de verificación del script confirmó los privilegios mínimos definidos para la API de PERSONA. El primer intento con SQLSTATE `25P02` queda como incidencia corregida; no debe interpretarse como el resultado final.
 
-### 26.2. Conectividad HTTP del backend
+### 30.2. Conectividad HTTP del backend
 
 Con el backend iniciado en una ventana de PowerShell, se consultó:
 
@@ -1237,7 +1237,7 @@ La respuesta observada fue:
 
 La primera petición se intentó antes de arrancar el backend y falló con “No es posible conectar con el servidor remoto”. Tras iniciar el servidor se repitió la misma petición y respondió correctamente. La incidencia fue de orden de ejecución, no un fallo persistente de PostgreSQL.
 
-### 26.3. Login y consulta HTTP de personas con los dos perfiles
+### 30.3. Login y consulta HTTP de personas con los dos perfiles
 
 Se ejecutaron las pruebas locales de PowerShell contra la API:
 
@@ -1248,7 +1248,7 @@ Se ejecutaron las pruebas locales de PowerShell contra la API:
 
 La respuesta vacía de AGENTE es válida: el endpoint respondió con `status: ok`, sin error y sin registros. No se insertó ninguna persona ni se modificaron datos de negocio durante estas comprobaciones.
 
-### 26.4. Alcance y pendientes
+### 30.4. Alcance y pendientes
 
 Estas evidencias acreditan:
 - ejecución correcta de los privilegios mínimos de PERSONA en la base activa;
@@ -1258,11 +1258,13 @@ Estas evidencias acreditan:
 No acreditan todavía:
 - una operación HTTP denegada a un perfil y permitida a otro;
 - la diferencia efectiva de permisos por perfil exigida para cerrar SAPO-005;
-- alta, persistencia, búsqueda por DNI, duplicados ni validaciones HTTP de PERSONA.
+- alta válida, persistencia, búsqueda por DNI existente ni duplicados.
+
+Las pruebas HTTP de validación de entradas se documentan en la sección 31, posterior cronológicamente a este primer corte.
 
 Por tanto, SAPO-005 y las historias de personas afectadas permanecen abiertas hasta completar sus criterios y pruebas de aceptación. No se insertarán datos reales; cualquier alta de prueba utilizará exclusivamente datos ficticios.
 
-### 26.5. Registro de cambios
+### 30.5. Registro de cambios
 
 | Fecha | Cambio | Evidencia |
 |---|---|---|
