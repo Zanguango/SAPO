@@ -3,7 +3,7 @@
 **Fecha:** 20/12/2026  
 **Historias relacionadas:** SAPO-004 (#4) y, como siguiente ampliación, SAPO-005 (#5).  
 **Base de datos:** `sapo_db` (esquema JSONB adoptado).  
-**Estado:** primera implementación de SAPO-004 preparada en backend; pendiente de ejecutar pruebas locales e integración con cuentas ficticias.
+**Estado al cierre del 31/12/2026:** SAPO-004 implementada y técnicamente respaldada por pruebas unitarias y HTTP; cuentas ficticias `admin.demo` y `agente.demo` provisionadas y verificadas. Los criterios descritos en la issue #4 disponen de evidencia; la issue sigue OPEN hasta revisión/cierre formal.
 
 ## 1. Objetivo y alcance
 
@@ -147,13 +147,11 @@ Set-Location 'C:\NACHO\VIU\2026-2027\47GIIN\SAPO\backend'
 npm.cmd test
 ```
 
-Resultado local de primera batería: `npm.cmd test` ejecutado el 20/12/2026, 6 pruebas superadas, 0 fallidas. El secreto se ha comprobado localmente como configurado (64 bytes), sin mostrar su valor.
+Resultado local de primera batería: `npm.cmd test` ejecutado el 20/12/2026, 6 pruebas de autenticación/hash/token superadas, 0 fallidas. El secreto se comprobó localmente como configurado (64 bytes), sin mostrar su valor.
 
-Queda pendiente:
-- Provisionar de forma administrativa dos cuentas ficticias con hashes scrypt generados localmente.
-- Probar login válido, contraseña incorrecta, bloqueo, token válido, token ausente/caducado y usuario inactivo.
-- Añadir pruebas de integración/HTTP del controlador, repositorio, transacciones y middleware.
-- Implementar después los controles de autorización de SAPO-005.
+**Verificaciones posteriores con cuentas ficticias (20/12/2026):** login correcto e incorrecto; bloqueo temporal tras cinco intentos fallidos; rechazo durante el bloqueo y recuperación posterior; token válido, ausente, manipulado y caducado; revocación del token anterior al incrementar `auth_version` y nuevo login satisfactorio. Las pruebas se realizaron sin imprimir ni compartir contraseñas o tokens.
+
+**Estado:** los tres criterios descritos en SAPO-004 cuentan con evidencia técnica: usuario válido, rechazo controlado de credenciales incorrectas y contraseñas no almacenadas en texto plano/rutas protegidas autenticadas. La issue #4 permanece OPEN para revisión/cierre formal. La autorización diferenciada por perfil es SAPO-005 y conserva su propio pendiente.
 
 Ninguna historia se considera terminada hasta que sus criterios de aceptación y pruebas estén demostrados.
 
@@ -166,4 +164,4 @@ Se preparó `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql`, con marcad
 - `admin.demo` con `ADMINISTRADOR`, sin adscripción organizativa requerida por los triggers.
 - `agente.demo` con `AGENTE`, después de crear su pertenencia a `ORGANIZACION DEMO SAPO` y adscripción a `SEGURIDAD CIUDADANA`.
 
-El script tiene guarda de base/rol, precondiciones de tablas vacías, validación de formato del hash y transacción atómica. No contiene contraseñas ni hashes reales y no se ha ejecutado todavía. El usuario elegirá dos contraseñas ficticias distintas y generará los hashes en su equipo local; esos valores no se compartirán ni versionarán.
+El script tiene guarda de base/rol, precondiciones de tablas vacías, validación de formato del hash y transacción atómica. Se utilizó el 20/12/2026 para provisionar las cuentas ficticias `admin.demo` y `agente.demo`, con sus perfiles vigentes y la adscripción organizativa requerida para AGENTE. Las credenciales y hashes se generaron localmente y no se incorporaron a GitHub ni a este documento.
