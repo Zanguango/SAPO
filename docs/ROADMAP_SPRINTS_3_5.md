@@ -1,6 +1,6 @@
 # Calendario y hoja de ruta de los Sprints 3–5 — S.A.P.O.
 
-**Revisión:** 18/12/2026 (reajuste de calendario)  
+**Revisión:** 31/12/2026 (reajuste de calendario y estado real de Sprint 4)  
 **Entrega anticipada para revisión del profesor:** 14/01/2027  
 **Primera convocatoria / entrega oficial final:** 03/02/2027  
 **Herramienta de seguimiento:** https://github.com/users/Zanguango/projects/1
@@ -123,3 +123,17 @@ El Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará operativamen
 | Primera convocatoria | — | — | 03/02/2027 |
 
 La revisión anticipada del 14/01 ocurre durante Sprint 5. Sprint 4 mantiene 14 días naturales, al igual que Sprint 5. La propuesta de Sprint 4 tiene 16 h y ocho historias, y permanece pendiente de aprobación. Estas fechas documentales no cambian por sí solas el campo Iteration de GitHub Projects: ese calendario del tablero debe actualizarse por separado para mantener la sincronización.
+
+
+## 9. Estado real de Sprint 4 — corte 31/12/2026
+
+Esta actualización complementa la hoja de ruta original. Para las horas y evidencias detalladas prevalecen `SPRINT_4_WORKLOG.md` y `SPRINT_4_TECHNICAL_LOG.md`.
+
+- Dedicación acumulada: **9 horas efectivas** (6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12).
+- El script de privilegios mínimos de PERSONA se ejecutó correctamente en `sapo_db`; el backend confirmó conectividad PostgreSQL y el login/consulta HTTP funcionaron con ADMINISTRADOR y AGENTE.
+- Las siete comprobaciones HTTP negativas y de validación terminaron con los códigos esperados (401, 400 y 404). No se insertaron personas ni se modificaron datos de negocio.
+- SAPO-004 dispone de evidencia técnica y permanece abierta hasta revisión/cierre formal. SAPO-005 sigue pendiente de una prueba HTTP de autorización diferenciada por perfil. SAPO-006/007 siguen abiertas hasta probar alta válida, persistencia, búsqueda y duplicado. SAPO-012/013/014/016 no tienen implementación funcional acreditada todavía.
+- La interfaz web aún no está implementada; `frontend/css` y `frontend/js` contienen únicamente `.gitkeep`. Las pruebas unitarias están en `backend/test`; los directorios raíz `tests/unit` y `tests/integration` siguen vacíos.
+- La planificación Sprint 4 continúa pendiente de aprobación docente. Las horas estimadas inicialmente (16 h) no son deuda ni justifican cerrar historias incompletas.
+
+La migración JSONB **ya se adoptó en Sprint 4**: no debe volver a presentarse como tarea futura de Sprint 5. El foco de Sprint 5 deberá ser el trabajo funcional pendiente que aproveche el esquema adoptado —auditoría transaccional, transiciones auditadas, automatización, reportes, estadística y pruebas de recuperación— según capacidad y planificación aprobada.
