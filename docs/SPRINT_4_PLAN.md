@@ -1,7 +1,7 @@
 # Propuesta de planificación del Sprint 4 — S.A.P.O.
 
-> **Estado: planificación de trabajo preparada por el responsable para comunicar en el Informe 03 y reflejar en GitHub Projects.**  
-> Esta planificación sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog; las fechas y la asignación del campo Sprint del tablero deben sincronizarse con este documento.  
+> **Estado: planificación de trabajo preparada para comunicar en el Informe 03; el responsable confirmó su sincronización con GitHub Projects. La planificación sigue pendiente de aprobación docente.**  
+> Esta planificación sustituye como candidato de trabajo al listado amplio de 17 historias incluido inicialmente en la hoja de ruta. No modifica el Product Backlog. El responsable confirmó que actualizó las fechas de iteración y asignó a Sprint 4 las ocho historias #4, #5, #6, #7, #12, #13, #14 y #16; las candidatas de Sprint 5 permanecen sin asignar.  
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
@@ -160,7 +160,7 @@ La entrega anticipada es un hito de revisión, no una nueva convocatoria ni una 
 
 **Límite del prototipo:** datos exclusivamente ficticios, sin conexión con sistemas reales ni despliegue en producción.
 
-**Criterio de estado:** la planificación se comunica con el Informe 03. El campo Sprint/Iteration de GitHub Projects debe actualizarse para reflejar las fechas 20/12/2026–02/01/2027. El worklog `docs/SPRINT_4_WORKLOG.md` recoge la dedicación real y se actualizará al cierre de cada jornada con cualquier ajuste de alcance.
+**Criterio de estado:** la planificación se comunicó con el Informe 03 y el responsable confirmó la actualización del campo Sprint/Iteration de GitHub Projects para reflejar el calendario revisado y las ocho historias seleccionadas. La planificación continúa pendiente de aprobación docente. El worklog `docs/SPRINT_4_WORKLOG.md` recoge la dedicación real y los ajustes de alcance.
 
 
 ## 11. Estado comprobado de autenticación (20/12/2026)
