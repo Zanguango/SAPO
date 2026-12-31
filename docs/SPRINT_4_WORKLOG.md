@@ -83,7 +83,7 @@ El repositorio `main` no muestra commits de implementación posteriores al bloqu
 
 ### Próxima tarea técnica conocida
 
-El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` sigue sin evidencia de ejecución. Se ha reforzado su comprobación de privilegios para detectar también permisos UPDATE/DELETE concedidos a nivel de columna. El siguiente paso es confirmar si el script ya se ejecutó en pgAdmin sobre `sapo_db`; si no, revisarlo y ejecutarlo conectado como `postgres`, y después probar por HTTP los endpoints de personas.
+Esta anotación refleja el estado anterior al primer intento y queda superada por el resultado posterior documentado más abajo.
 
 ## Jornada 31/12/2026 — sesión reanudada
 
@@ -100,3 +100,11 @@ El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` sigue sin evid
 - Se localizó y corrigió un defecto del script: `has_any_column_privilege` no acepta `DELETE` como privilegio de columna. La versión corregida conserva la comprobación de DELETE a nivel de tabla y de UPDATE a nivel de tabla/columna.
 - Commit de corrección: `3e910e822c682570e57de774141fee0f1feaf1da`.
 - **Resultado de ejecución:** no satisfactorio en el primer intento; los permisos no se consideran aplicados. Pendiente limpiar la transacción con `ROLLBACK`, descargar la versión corregida y reejecutarla. Las horas efectivas de la sesión de hoy se anotarán al cierre.
+
+### Resultado de GRANTS PERSONA — 31/12/2026
+
+- Tras corregir el defecto del primer intento, se ejecutó la versión corregida de `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin, conectado a `sapo_db` como `postgres`.
+- La pestaña Messages muestra: `NOTICE: Permisos mínimos de PERSONA concedidos y verificados para sapo_app en sapo_db.`, seguido de `COMMIT` y `Query returned successfully in 42 msec.`
+- **Resultado:** ejecución satisfactoria y transacción confirmada. La propia verificación `DO $verify$` del script comprobó los privilegios de lectura/alta requeridos, el uso de la secuencia identity y la ausencia de `UPDATE` (tabla/columna) y `DELETE` (tabla).
+- No se ha insertado todavía ninguna persona de prueba ni se han ejecutado aún pruebas HTTP de los endpoints. El siguiente paso es verificar las rutas con las cuentas ficticias y datos no reales.
+- La captura de pgAdmin aportada por el responsable en esta conversación constituye la evidencia visual de Messages; no se ha subido ninguna captura privada al repositorio.
