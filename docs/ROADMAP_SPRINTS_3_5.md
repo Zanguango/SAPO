@@ -77,7 +77,7 @@ Sprint 5 termina el 16/01/2027, con entrega de su informe prevista para el 17/01
 
 El Sprint 2 tuvo una estimación aprobada de 14 horas. Para su cierre se utilizó una aproximación retrospectiva de 7 horas para SAPO-002 y 5 horas para la tarea técnica #51, porque no se registró el tiempo de forma contemporánea. Este dato sirve como referencia de capacidad observada, no como límite obligatorio.
 
-Sprint 4 tiene un alcance inicial acotado de 16 h y un primer flujo vertical. El principal riesgo se desplaza a Sprint 5, que concentra migración controlada de base de datos, transición/auditoría, automatización, reportes, estadística, pruebas y restauración. La revisión del 14/01 debe reflejar con transparencia el estado real y el trabajo que continúe pendiente.
+Sprint 4 se planificó inicialmente con 16 h; al cierre del 31/12 se han registrado 9 h efectivas y quedan pendientes partes sustanciales del flujo funcional. El principal riesgo se desplaza a Sprint 5, que concentra transición/auditoría, automatización, reportes, estadística, pruebas funcionales y restauración. La migración JSONB ya se adoptó en Sprint 4 y no debe volver a planificarse como migración futura. La revisión del 14/01 debe reflejar con transparencia el estado real y el trabajo que continúe pendiente.
 
 ## 7. Sincronización con GitHub Projects
 
