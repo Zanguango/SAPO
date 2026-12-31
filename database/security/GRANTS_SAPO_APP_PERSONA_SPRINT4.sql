@@ -1,5 +1,6 @@
 -- S.A.P.O. — Permisos mínimos de aplicación para PERSONA (Sprint 4)
--- Fecha: 20/12/2026
+-- Fecha de elaboración: 20/12/2026
+-- Última revisión de seguridad: 31/12/2026
 --
 -- EJECUCION:
 --   Conectar en pgAdmin como postgres a la base activa sapo_db.
