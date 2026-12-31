@@ -106,7 +106,13 @@ BEGIN
     OR has_table_privilege(
         'sapo_app', 'public.persona', 'UPDATE'
     )
+    OR has_any_column_privilege(
+        'sapo_app', 'public.persona', 'UPDATE'
+    )
     OR has_table_privilege(
+        'sapo_app', 'public.persona', 'DELETE'
+    )
+    OR has_any_column_privilege(
         'sapo_app', 'public.persona', 'DELETE'
     )
     THEN
