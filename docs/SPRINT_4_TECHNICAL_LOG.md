@@ -1156,3 +1156,13 @@ Endpoints: `GET /api/personas`, `GET /api/personas?dni=...`, `GET /api/personas/
 El responsable comunica **6 horas de trabajo efectivo** realizadas durante esta jornada. Se registra la cifra agregada, sin atribución horaria artificial por historia o tarea, porque no existe un desglose fiable por actividad.
 
 El plan propone una capacidad total de 16 horas. Para repartir el trabajo restante y evitar nuevas jornadas intensivas, quedan 10 horas previstas, distribuidas entre las ocho sesiones de 21–24 y 28–31/12. La planificación detallada y el registro diario están en `docs/SPRINT_4_WORKLOG.md`. La cifra restante es una previsión de capacidad, no una garantía de que todo el alcance pueda terminarse; si las pruebas revelan más trabajo, se revisará la estimación y el alcance.
+
+## 26. Corte de continuidad a 31/12/2026
+
+En la comprobación del repositorio remoto realizada el 31/12/2026, el bloque más reciente de commits de implementación y documentación identificado corresponde al 20/12/2026. No se observan commits posteriores en el historial consultado. Esto no demuestra ausencia de trabajo local no publicado ni permite imputar horas a los días posteriores.
+
+El worklog y el plan han sido ajustados para marcar las jornadas 21–30/12 como pendientes de reconciliación de dedicación y actividades. La hora prevista para 31/12 también debe convertirse en dedicación real solo cuando el responsable confirme el cierre de la jornada.
+
+El código de personas revisado en `main` corresponde al SQL canónico: `PERSONA` contiene `id_persona` identity, `dni`, `nombre`, `apellidos`, fecha de nacimiento, teléfono, email, domicilio, observaciones, `activo`, `fecha_creacion` y `fecha_modificacion`, con índice único `uq_persona_dni_normalizado` sobre `UPPER(BTRIM(dni))`. Las consultas y las columnas de respuesta de la API corresponden a ese diseño.
+
+Se reforzó `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` para verificar que `sapo_app` no tenga privilegios `UPDATE` ni `DELETE` ni a nivel de tabla ni a nivel de columna. Sigue siendo necesario confirmar si se ha ejecutado manualmente en `sapo_db`; no existe evidencia aportada de su ejecución ni de pruebas HTTP/persistencia de la API de personas.
