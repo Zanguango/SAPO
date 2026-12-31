@@ -28,7 +28,7 @@ La distribución es una hoja de ruta de trabajo, no sustituye la aprobación de 
 | Iteración | Historias propuestas | Foco |
 |---|---|---|
 | Sprint 3 | #52 SAPO-031; #53 SAPO-032 | Cerrar el diseño previo a la construcción: normalización 1FN–3FN e interfaces/salidas. |
-| Sprint 4 | Propuesta inicial de 18/12: #4 SAPO-004; #5 SAPO-005; #6 SAPO-006; #7 SAPO-007; #12 SAPO-012; #13 SAPO-013; #14 SAPO-014; #16 SAPO-016 | Primer flujo funcional vertical: autenticación/permisos, alta y consulta de personas, alta de incidencias, vinculación y consulta/ficha integrada. 16 h planificadas para comunicar en el Informe 03; ver `SPRINT_4_PLAN.md`. Sincronizar fechas y asignaciones en GitHub Projects. |
+| Sprint 4 | Propuesta inicial de 18/12: #4 SAPO-004; #5 SAPO-005; #6 SAPO-006; #7 SAPO-007; #12 SAPO-012; #13 SAPO-013; #14 SAPO-014; #16 SAPO-016 | Primer flujo funcional vertical: autenticación/permisos, alta y consulta de personas, alta de incidencias, vinculación y consulta/ficha integrada. 16 h planificadas para comunicar en el Informe 03; ver `SPRINT_4_PLAN.md`. El responsable confirmó la sincronización de fechas y la asignación de estas ocho historias en GitHub Projects. |
 | Sprint 5 | Candidatas: #8 SAPO-008; #15 SAPO-015; #17 SAPO-017; #18 SAPO-018; #19 SAPO-019; #20 SAPO-020; #41 SAPO-021; #42 SAPO-022; #43 SAPO-023; #47 SAPO-027; #49 SAPO-029 | Completar actualización de personas, transiciones auditadas, organización, automatización, reportes, estadística, auditoría mínima y validación/restauración. Requiere estimación de capacidad y planificación propia; no es compromiso aún. |
 
 SAPO-010 (consulta de antecedentes) sigue siendo de alcance condicionado y no se programa salvo que el flujo implementado demuestre que es necesaria. Las historias Futuro no se trasladan a estos sprints.
@@ -81,12 +81,13 @@ Sprint 4 se planificó inicialmente con 16 h; al cierre del 31/12 se han registr
 
 ## 7. Sincronización con GitHub Projects
 
-La persona responsable debe mantener en el tablero:
+**Estado comprobado al 31/12/2026:** el responsable confirmó que actualizó en GitHub Projects las fechas de las iteraciones y asignó a Sprint 4 las ocho historias #4, #5, #6, #7, #12, #13, #14 y #16. Las candidatas de Sprint 5 permanecen sin asignar; no se consideran comprometidas hasta aprobar su planificación.
+
+El tablero debe conservar:
 - Sprint 3: 15–19/12/2026 (cierre anticipado; periodo original 15–28/12).
 - Sprint 4: 20/12/2026–02/01/2027.
 - Sprint 5: 03/01/2027–16/01/2027.
 - #52 y #53 corresponden al Sprint 3; ambas issues se cerraron internamente el 18/12/2026 tras completar sus criterios y evidencias. La valoración docente del incremento sigue pendiente.
-- Las historias de Sprint 4 y Sprint 5 se asignarán formalmente tras preparar y validar sus planificaciones; el mapa de esta hoja de ruta no sustituye esa decisión.
 - #2 y #51 en Sprint 2, ambas en Finalizado.
 - Estados alineados con los resultados reales y las evidencias de cada historia/tarea.
 
