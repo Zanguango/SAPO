@@ -136,16 +136,11 @@ La comparación de compatibilidad previa y los detalles del ensayo se encuentran
 
 ## 9. Datos iniciales y reproducibilidad
 
-El diseño del esquema y los datos de demostración se gestionan por separado. El esquema SQL canónico incluye los tres perfiles base, los cuatro estados de incidente y las cinco transiciones de estado. No incorpora registros iniciales de ORGANIZACION ni TIPO_INCIDENTE. La organización y los siete tipos de incidente existen en la base activa `sapo_db`; la recuperación de su procedencia y la definición de una carga reproducible se mantienen en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). La comparación técnica de la tarea #56 confirmó la coincidencia inicial de las 24 tablas, 187 columnas, 31 claves foráneas y 71 índices, y documentó las diferencias en restricciones CHECK, triggers y funciones. La migración incremental se validó en una copia restaurada que posteriormente se activó como `sapo_db`. La instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.
+El diseño del esquema y los datos de demostración se gestionan por separado. El esquema SQL canónico incluye los tres perfiles base, los cuatro estados de incidente y las cinco transiciones de estado. No incorpora registros iniciales de ORGANIZACION ni TIPO_INCIDENTE. La base activa `sapo_db` contiene una organización ficticia y siete tipos de incidente. La tarea técnica [#51](https://github.com/Zanguango/SAPO/issues/51) se cerró el 14/12/2026 tras incorporar una carga reproducible e idempotente para esos catálogos y validarla en copias aisladas, tanto con datos como con solo estructura. La procedencia histórica original no pudo recuperarse; la reproducción equivalente, sus precondiciones y los resultados de validación están documentados en [docs/SEEDS_CATALOGOS_VALIDATION.md](SEEDS_CATALOGOS_VALIDATION.md) y [database/seeds/README.md](../database/seeds/README.md). No volver a insertar manualmente esos registros ni recrear la base activa para reconstruirlos.
 
-Los registros existentes de organización y tipos de incidente no deben insertarse de nuevo ni debe recrearse la base hasta localizar su procedencia o preparar una carga equivalente que:
-- use datos exclusivamente ficticios;
-- respete claves y restricciones;
-- no escriba manualmente identificadores de identidad;
-- pueda repetirse sin duplicar registros;
-- se pruebe primero en una base aislada.
+La carga versionada utiliza exclusivamente datos ficticios, resuelve los registros por claves de negocio/códigos, respeta las claves y restricciones, no fija manualmente identificadores identity y puede repetirse sin duplicar registros. Su validación se realizó primero en bases aisladas. La comparación técnica de la tarea #56 confirmó la línea base inicial de 24 tablas, 187 columnas, 31 claves foráneas y 71 índices, y documentó las diferencias en restricciones CHECK, triggers y funciones. La migración incremental se validó en una copia restaurada que posteriormente se activó como `sapo_db`; la instancia histórica no se modificó y se conserva como `sapo_db_original_20261128`.
 
-La estrategia y la tarea pendiente están en [database/seeds/README.md](../database/seeds/README.md) y en la [tarea técnica #51](https://github.com/Zanguango/SAPO/issues/51). Las decisiones de alcance y continuidad se consolidan en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+Las decisiones de alcance y continuidad se consolidan en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
 ## 10. Revisión del diseño y contraste con la instancia local
 
