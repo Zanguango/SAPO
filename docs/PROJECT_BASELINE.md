@@ -3,7 +3,7 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 18/12/2026  
+**Revisión de coherencia:** 31/12/2026  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
@@ -395,3 +395,47 @@ La propuesta de Sprint 4 conserva una capacidad estimada de 16 horas. Tras regis
 El responsable confirma que no pudo trabajar del 21 al 30/12/2026. Por tanto, el calendario efectivo es: 6 horas realizadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada el 31/12, con dedicación aún pendiente de cierre. La previsión inicial de 16 horas no se trata como obligación ni como deuda horaria. Las historias incompletas se trasladarán con su estado y evidencia reales.
 
 El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` todavía no se ha ejecutado en `sapo_db`; no existe evidencia de ejecución en la conversación y el responsable confirma que no lo ha hecho. La siguiente sesión debe revisar el script, verificar pgAdmin conectado como `postgres` a `sapo_db`, conceder únicamente los privilegios mínimos de PERSONA y realizar pruebas HTTP con datos ficticios. No ejecutar el script sobre ninguna base histórica o de pruebas.
+
+## 19. Estado consolidado y corrección de continuidad — 31/12/2026
+
+Esta sección prevalece sobre las fotografías anteriores de Sprint 4 contenidas en los apartados 17 y 18 y sobre cualquier frase histórica que describa como pendiente una operación que ya se ha ejecutado. Los apartados anteriores se conservan como trazabilidad temporal, no como estado vigente.
+
+### 19.1. Calendario y dedicación real
+
+- Sprint 4: 20/12/2026–02/01/2027; su planificación continúa como propuesta pendiente de aprobación docente.
+- 20/12: 6 horas efectivas.
+- 21–30/12: 0 horas efectivas y sin actividad, según confirmación del responsable.
+- 31/12: 3 horas efectivas.
+- **Acumulado real: 9 horas efectivas** (6 h + 3 h). La capacidad original de 16 h era una estimación, no una deuda horaria.
+
+El detalle diario y las evidencias están en `docs/SPRINT_4_WORKLOG.md`.
+
+### 19.2. Estado técnico verificado al cierre
+
+- La base de desarrollo activa es `sapo_db`, correspondiente a la copia JSONB adoptada el 20/12/2026; el registro técnico recoge 25 tablas/191 columnas. Las bases `sapo_db_pre_jsonb_20261220` y `sapo_db_original_20261128` se conservan como referencias separadas.
+- La autenticación y la API inicial de PERSONA están implementadas en el backend. Las cuentas de demostración son ficticias y sus secretos no se versionan.
+- El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` se ejecutó correctamente en pgAdmin, conectado a `sapo_db` como `postgres`. El resultado mostró NOTICE de permisos mínimos concedidos y verificados, `COMMIT` y ejecución correcta. El primer intento fallido por SQLSTATE 25P02 queda documentado como incidencia corregida.
+- `GET /api/health/database` respondió correctamente con `status=ok` y `database.status=connected`.
+- Login y consulta HTTP de personas funcionaron con `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE); ambos obtuvieron una lista vacía. No se insertaron personas.
+- Se superaron 7/7 pruebas HTTP: listado y detalle sin token (401); ID mal formado (400); ID inexistente (404); DNI vacío (400); alta sin obligatorios (400); alta con campo no permitido (400).
+- La batería unitaria anterior fue de 16/16. No confundir las pruebas unitarias con las pruebas HTTP.
+
+### 19.3. Estado de historias
+
+- **SAPO-004 (#4):** evidencia técnica disponible para los criterios descritos; issue todavía OPEN, pendiente de revisión/cierre formal.
+- **SAPO-005 (#5):** OPEN. Falta demostrar por HTTP una operación real del alcance permitida a un perfil y denegada a otro. Las rutas de PERSONA comparten permisos entre ADMINISTRADOR y AGENTE y no demuestran esa diferencia.
+- **SAPO-006/#6 y SAPO-007/#7:** OPEN. Hay endpoints y validaciones iniciales, pero faltan alta válida con datos ficticios, persistencia, consulta de un registro existente y conflicto por DNI duplicado. Las siete pruebas HTTP realizadas no insertaron datos.
+- **SAPO-012/#12, SAPO-013/#13, SAPO-014/#14 y SAPO-016/#16:** OPEN y sin implementación funcional acreditada a este corte; dependen de incidencias y asociaciones todavía no construidas.
+
+No se deben cerrar historias por el mero hecho de que sus endpoints respondan a casos negativos. Los criterios completos y la evidencia deben estar satisfechos.
+
+### 19.4. Estructura, pruebas y privacidad
+
+- El frontend aún no contiene implementación funcional: `frontend/css` y `frontend/js` conservan solo `.gitkeep`.
+- Las carpetas superiores `tests/unit` y `tests/integration` conservan solo `.gitkeep`; las pruebas unitarias existentes están bajo `backend/test`.
+- La rama `main` contiene los registros de Sprint 4 y los scripts SQL técnicos necesarios. No se identifican archivos de guion o script de vídeo en el árbol actual.
+- Los guiones y documentos internos privados preparados con ChatGPT no deben subirse, sincronizarse ni incorporarse al repositorio. La eliminación de `docs/SPRINT_3_VIDEO_SCRIPT.md` de `main` no reescribió el historial Git; el contenido puede seguir recuperable desde commits antiguos.
+
+### 19.5. Continuidad inmediata
+
+Siguiente secuencia recomendada: comprobar que el DNI ficticio elegido no existe; ejecutar una única alta válida de PERSONA; recuperar el registro y verificar persistencia; probar el rechazo de duplicado; después revisar el endpoint real que permita demostrar autorización diferenciada. No insertar datos reales ni inventar endpoints para satisfacer SAPO-005.
