@@ -434,7 +434,7 @@ No se deben cerrar historias por el mero hecho de que sus endpoints respondan a 
 - El frontend aún no contiene implementación funcional: `frontend/css` y `frontend/js` conservan solo `.gitkeep`.
 - Las carpetas superiores `tests/unit` y `tests/integration` conservan solo `.gitkeep`; las pruebas unitarias existentes están bajo `backend/test`.
 - La rama `main` contiene los registros de Sprint 4 y los scripts SQL técnicos necesarios. No se identifican archivos de guion o script de vídeo en el árbol actual.
-- Los guiones y documentos internos privados preparados con ChatGPT no deben subirse, sincronizarse ni incorporarse al repositorio. La eliminación de `docs/SPRINT_3_VIDEO_SCRIPT.md` de `main` no reescribió el historial Git; el contenido puede seguir recuperable desde commits antiguos.
+- Los guiones y documentos internos privados preparados con ChatGPT no deben subirse, sincronizarse ni incorporarse al repositorio. Los archivos internos `docs/SPRINT_3_VIDEO_SCRIPT.md` y `docs/SPRINT_3_CLOSURE_REPORT.md` se eliminaron de `main`; la eliminación no reescribió el historial Git y sus contenidos pueden seguir recuperables desde commits antiguos.
 
 ### 19.5. Continuidad inmediata
 
