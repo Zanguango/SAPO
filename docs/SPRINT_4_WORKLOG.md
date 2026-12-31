@@ -16,10 +16,10 @@
 | 28/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
 | 29/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
 | 30/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 31/12/2026 | **2 h efectivas** | Jornada realizada y cerrada | GRANTS mínimos de PERSONA aplicados y verificados; health check HTTP de PostgreSQL correcto; login y consulta de personas comprobados con ADMINISTRADOR y AGENTE. |
-| **Total efectivo acumulado al cierre del 31/12** | **8 h efectivas** | 6 h el 20/12 + 2 h el 31/12; 0 h del 21 al 30/12 | |
+| 31/12/2026 | **3 h efectivas** | Jornada realizada y cerrada | GRANTS mínimos de PERSONA aplicados y verificados; health check, login y consultas HTTP con ambos perfiles; 7/7 pruebas HTTP negativas y de validación superadas. |
+| **Total efectivo acumulado al cierre del 31/12** | **9 h efectivas** | 6 h el 20/12 + 3 h el 31/12; 0 h del 21 al 30/12 | |
 
-Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 2 horas efectivas declaradas por el responsable. El acumulado del Sprint asciende a 8 horas efectivas.
+Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 3 horas efectivas declaradas por el responsable (2 h comunicadas previamente y 1 h adicional al cierre). El acumulado del Sprint asciende a 9 horas efectivas.
 
 Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. Se trabajará hoy dentro de la disponibilidad real y se reducirá el alcance si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
 
@@ -64,7 +64,7 @@ Las previsiones originales de los días 21–30 no se realizaron y no se traslad
 
 ## Próxima sesión prevista
 
-Siguiente sesión: comprobar una operación HTTP realmente restringida por perfil, usando únicamente un endpoint administrativo que exista en el código y sin inventar rutas; después continuar con las pruebas de personas (validación, alta y persistencia) solo cuando el caso de permisos esté claro. No se han insertado personas en la sesión del 31/12.
+Siguiente sesión: comprobar una operación HTTP realmente restringida por perfil solo si existe un endpoint real en el alcance; continuar después con alta ficticia y persistencia de PERSONA. No se han insertado personas en la sesión del 31/12.
 
 ## Regla de continuidad diaria
 
@@ -77,7 +77,7 @@ Al terminar cada jornada:
 - no subir guiones de vídeo, contraseñas, tokens, hashes reales ni documentos privados de trabajo al repositorio.
 ## Corte de continuidad — jueves 31/12/2026
 
-El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 2 horas efectivas adicionales, por lo que el acumulado asciende a 8 horas.
+El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 3 horas efectivas, por lo que el acumulado asciende a 9 horas.
 
 El repositorio `main` no muestra commits de implementación posteriores al bloque de cambios del 20/12; esta observación solo describe el historial remoto consultado y no demuestra que no haya existido trabajo local no publicado. Antes de cerrar retrospectivamente los días 21–30, reconciliar con el usuario las horas y las actividades realmente realizadas.
 
@@ -91,7 +91,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 
 **Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y comenzar la verificación HTTP de la API. Las horas efectivas se registrarán cuando el responsable cierre la sesión; no se imputan por adelantado.
 
-**Dedicación efectiva:** 2 horas, declaradas por el responsable al cierre de la jornada.
+**Dedicación efectiva:** 3 horas en total, declaradas por el responsable (2 h registradas durante la sesión y 1 h adicional al cierre).
 
 **Trabajo realizado y evidencias:**
 1. Se ejecutó correctamente `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin, conectado a `sapo_db` como `postgres`. La salida mostró el NOTICE de permisos mínimos concedidos y verificados, `COMMIT` y ejecución correcta (42 ms).
@@ -117,3 +117,24 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 - **Resultado:** ejecución satisfactoria y transacción confirmada. La propia verificación `DO $verify$` del script comprobó los privilegios de lectura/alta requeridos, el uso de la secuencia identity y la ausencia de `UPDATE` (tabla/columna) y `DELETE` (tabla).
 - No se ha insertado todavía ninguna persona de prueba ni se han ejecutado aún pruebas HTTP de los endpoints. El siguiente paso es verificar las rutas con las cuentas ficticias y datos no reales.
 - La captura de pgAdmin aportada por el responsable en esta conversación constituye la evidencia visual de Messages; no se ha subido ninguna captura privada al repositorio.
+
+
+### Continuación y cierre de la jornada 31/12/2026 — pruebas HTTP de personas
+
+**Dedicación adicional al último corte:** 1 hora efectiva declarada por el responsable. La jornada completa del 31/12 queda en **3 horas efectivas** y el acumulado del Sprint 4 en **9 horas efectivas** (6 h del 20/12 + 3 h del 31/12).
+
+**Pruebas realizadas desde PowerShell contra `http://localhost:3000/api/personas`:**
+
+| Prueba | HTTP observado | Esperado | Resultado |
+|---|---:|---:|---|
+| Listado sin autenticación | 401 | 401 | Correcto |
+| Consulta por ID sin autenticación | 401 | 401 | Correcto |
+| ID con formato inválido, autenticado | 400 | 400 | Correcto |
+| ID inexistente, autenticado | 404 | 404 | Correcto |
+| Parámetro DNI vacío, autenticado | 400 | 400 | Correcto |
+| Alta sin campos obligatorios | 400 | 400 | Correcto |
+| Alta con campo no permitido | 400 | 400 | Correcto |
+
+**Resultado:** 7/7 comprobaciones HTTP superadas. Las pruebas de alta fueron rechazadas por validación; no se insertaron personas ni se modificaron datos de negocio durante esta tanda. La autenticación se realizó con la cuenta ficticia `admin.demo`; no se registran contraseñas, tokens ni secretos.
+
+**Límites y siguiente paso:** queda pendiente la primera alta válida con datos íntegramente ficticios, previa comprobación de que el identificador de prueba no exista, seguida de consulta/persistencia y prueba de duplicado. SAPO-005 continúa abierta: estas pruebas verifican autenticación y validación, pero no una denegación HTTP diferenciada entre ADMINISTRADOR y AGENTE. La captura de PowerShell aportada en la conversación es la evidencia visual de los resultados; no se suben capturas ni secretos al repositorio.
