@@ -835,7 +835,7 @@ El SQL canónico establece:
 
 Por tanto, el usuario ficticio ADMINISTRADOR puede recibir su historial de perfil directamente. Para AGENTE, el orden transaccional correcto es: alta de usuario, historial de pertenencia a `ORGANIZACION DEMO SAPO`, historial de unidad en `SEGURIDAD CIUDADANA` (id observado 2), e historial de perfil AGENTE. Se conservarán los IDs generados por identity; no se fijarán manualmente.
 
-#### 19.4.4. Plantilla de provisión controlada creada
+#### 19.4.5. Plantilla de provisión controlada creada
 
 Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql` a GitHub. La plantilla:
 - Solo permite ejecutarse en `sapo_db` como `postgres`.
@@ -848,7 +848,7 @@ Se añadió `database/security/PROVISIONAR_CUENTAS_DEMO_SPRINT4.sql` a GitHub. L
 **Estado:** plantilla SQL canónica creada y versionada, todavía no ejecutada. Los hashes se generan localmente a partir de contraseñas ficticias elegidas por el usuario y se pegarán en una copia local privada del SQL, nunca en el archivo versionado.
 
 
-#### 19.4.5. Incidencia en la utilidad local de generación de hashes (20/12/2026)
+#### 19.4.6. Incidencia en la utilidad local de generación de hashes (20/12/2026)
 
 La primera función PowerShell propuesta para generar hashes utilizó `node -e` con JavaScript multilínea pasado como argumento. En Windows PowerShell 5.1, el argumento llegó a Node truncado/alterado y produjo `SyntaxError: Invalid or unexpected token`.
 
@@ -857,7 +857,7 @@ La operación falló antes de generar el hash; no se debe utilizar ningún conte
 **Corrección:** sustituir la técnica `node -e` multilínea por un archivo JavaScript temporal sin secretos, fuera del repositorio, y pasar la contraseña enmascarada a través de `Process.StandardInput`. El archivo temporal solo contiene lógica de hashing, no credenciales. La contraseña y el hash se mantienen en el equipo local; el hash se copia al portapapeles y se introduce únicamente en una copia local no versionada de la plantilla SQL.
 
 
-#### 19.4.6. Hashes generados; selección de archivo SQL y retirada de plantilla duplicada (20/12/2026)
+#### 19.4.7. Hashes generados; selección de archivo SQL y retirada de plantilla duplicada (20/12/2026)
 
 La segunda utilidad PowerShell 5.1 funcionó. La captura confirma:
 - Hash de `admin.demo` generado y copiado al portapapeles.
@@ -871,7 +871,7 @@ En una captura de pgAdmin se observó que el editor abierto era `PROVISIONAR_CUE
 En aquella fase todavía no se había ejecutado SQL. Las cadenas de la captura eran hashes, no contraseñas en texto claro; no se incluyen en el repositorio ni se reproducen en esta documentación. La provisión se completó más adelante según la sección 20.
 
 
-#### 19.4.7. Primera validación del archivo local de provisión (20/12/2026)
+#### 19.4.8. Primera validación del archivo local de provisión (20/12/2026)
 
 La comprobación local de `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql` devolvió:
 - `HashesValidos = 0`
@@ -882,7 +882,7 @@ En esa primera comprobación, el archivo temporal privado `%TEMP%\PROVISIONAR_CU
 No guardar la pestaña antigua, no ejecutar SQL y no insertar cuentas. La siguiente acción es copiar las dos declaraciones con hash desde el buffer antiguo al archivo temporal privado `%TEMP%\\PROVISIONAR_CUENTAS_DEMO_SPRINT4.local.sql`, validar de nuevo que aparecen exactamente dos hashes compatibles y que no quedan marcadores, y ejecutar solo tras revisión.
 
 
-#### 19.4.8. Validación correcta de la copia privada SQL (20/12/2026)
+#### 19.4.9. Validación correcta de la copia privada SQL (20/12/2026)
 
 Se verificó localmente el archivo temporal de provisión con PowerShell. Resultado:
 - `HashesValidos = 2`
