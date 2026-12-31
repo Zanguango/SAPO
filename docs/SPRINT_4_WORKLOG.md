@@ -21,7 +21,7 @@
 
 Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. No se dispone de un cronometraje desglosado por historia o tarea; por integridad, no se distribuyen artificialmente entre SAPO-004, SAPO-005, SAPO-006, SAPO-007 y las tareas técnicas. Cuando exista una medición fiable por actividad, se añadirá sin alterar retrospectivamente esta cifra agregada.
 
-La distribución de las diez horas restantes es orientativa y sirve para evitar jornadas intensivas. Se podrá mover trabajo entre días si una dependencia lo exige; no se debe prolongar una sesión para forzar el cumplimiento de la previsión. Si la capacidad real no permite completar todos los criterios, se revisará el alcance y se documentará, sin omitir pruebas ni declarar historias Done prematuramente.
+La distribución de diez horas fue una previsión original, no trabajo realizado. A fecha de 31/12, las previsiones de los días 21–30 ya han transcurrido y no pueden seguir tratándose como horas futuras; sus resultados y dedicaciones efectivas deben reconciliarse con el responsable. No se prolongarán jornadas para cumplir retrospectivamente la estimación ni se marcarán historias Done sin evidencia.
 
 ## Jornada 20/12/2026 — 6 horas efectivas
 
