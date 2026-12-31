@@ -9,19 +9,19 @@
 | Fecha | Dedicación efectiva / prevista | Estado | Evidencia |
 |---|---:|---|---|
 | Domingo 20/12/2026 | **6 h** | Realizada; dedicación comunicada por el responsable | Captura local de `npm.cmd test`: 16 pruebas aprobadas, 0 fallidas. Cambios y documentación versionados en `main`. |
-| 21/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 22/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 23/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 24/12/2026 | 1 h (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 28/12/2026 | 1 h (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 29/12/2026 | 1 h 15 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 30/12/2026 | 1 h 15 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
-| 31/12/2026 | 1 h (previsión para hoy) | Sesión prevista; dedicación efectiva pendiente de cierre | — |
-| **Total de planificación original** | **6 h confirmadas + 9 h de previsión en días ya transcurridos + 1 h prevista para hoy** | No sumar las previsiones pasadas como tiempo efectivo | |
+| 21/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 22/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 23/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 24/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 28/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 29/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 30/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 31/12/2026 | 1 h (previsión inicial para hoy) | Sesión en curso; horas efectivas pendientes de cierre | Registrar al finalizar la sesión |
+| **Total confirmado al iniciar hoy** | **6 h efectivas acumuladas; 0 h del 21 al 30/12; 1 h prevista para la sesión de hoy** | No computar previsiones no realizadas | |
 
-Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. No se dispone de un cronometraje desglosado por historia o tarea; por integridad, no se distribuyen artificialmente entre SAPO-004, SAPO-005, SAPO-006, SAPO-007 y las tareas técnicas. Cuando exista una medición fiable por actividad, se añadirá sin alterar retrospectivamente esta cifra agregada.
+Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La sesión del 31/12 está en curso y su dedicación se añadirá al cerrar el trabajo.
 
-La distribución de diez horas fue una previsión original, no trabajo realizado. A fecha de 31/12, las previsiones de los días 21–30 ya han transcurrido y no pueden seguir tratándose como horas futuras; sus resultados y dedicaciones efectivas deben reconciliarse con el responsable. No se prolongarán jornadas para cumplir retrospectivamente la estimación ni se marcarán historias Done sin evidencia.
+Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. Se trabajará hoy dentro de la disponibilidad real y se reducirá el alcance si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
 
 ## Jornada 20/12/2026 — 6 horas efectivas
 
@@ -64,7 +64,7 @@ La distribución de diez horas fue una previsión original, no trabajo realizado
 
 ## Próxima sesión prevista
 
-Comenzar con una comprobación de estado y revisión del script de privilegios de PERSONA. Después de aplicarlo y verificarlo, realizar pruebas HTTP controladas de listado, búsqueda, detalle y alta con datos exclusivamente ficticios, incluida la respuesta por DNI duplicado y la petición sin token. Continuar con el circuito de incidencias solo cuando el bloque de personas tenga resultados reproducibles.
+Sesión del 31/12/2026: revisar por última vez `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`, confirmar en pgAdmin la conexión `sapo_db/postgres`, ejecutarlo una sola vez si las guardas y privilegios son correctos, verificar los GRANT y después probar por HTTP las rutas de listado/búsqueda/detalle/alta con datos ficticios. Continuar solo con lo que permita el tiempo disponible; el resto pasa al siguiente periodo/iteración con trazabilidad.
 
 ## Regla de continuidad diaria
 
@@ -77,10 +77,18 @@ Al terminar cada jornada:
 - no subir guiones de vídeo, contraseñas, tokens, hashes reales ni documentos privados de trabajo al repositorio.
 ## Corte de continuidad — jueves 31/12/2026
 
-El último día con dedicación efectiva confirmada en esta conversación es el 20/12/2026 (6 h). No se dispone todavía de información aportada por el responsable sobre las jornadas del 21 al 30/12. Esas filas se marcan como **pendientes de confirmar**, no como cero horas ni como trabajo realizado. El 31/12 figuraba en la planificación original con una previsión de 1 hora; registrar la cifra efectiva al terminar la sesión.
+El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión de hoy es de 6 horas. La previsión inicial de una hora para hoy se mantiene solo como referencia; la dedicación real se anotará al terminar.
 
 El repositorio `main` no muestra commits de implementación posteriores al bloque de cambios del 20/12; esta observación solo describe el historial remoto consultado y no demuestra que no haya existido trabajo local no publicado. Antes de cerrar retrospectivamente los días 21–30, reconciliar con el usuario las horas y las actividades realmente realizadas.
 
 ### Próxima tarea técnica conocida
 
 El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` sigue sin evidencia de ejecución. Se ha reforzado su comprobación de privilegios para detectar también permisos UPDATE/DELETE concedidos a nivel de columna. El siguiente paso es confirmar si el script ya se ejecutó en pgAdmin sobre `sapo_db`; si no, revisarlo y ejecutarlo conectado como `postgres`, y después probar por HTTP los endpoints de personas.
+
+## Jornada 31/12/2026 — sesión reanudada
+
+**Estado al inicio:** trabajo reanudado tras diez días sin actividad (21–30/12: 0 h efectivas, confirmado por el responsable).
+
+**Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y comenzar la verificación HTTP de la API. Las horas efectivas se registrarán cuando el responsable cierre la sesión; no se imputan por adelantado.
+
+**Evidencias al cierre:** pendiente de completar.
