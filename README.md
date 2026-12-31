@@ -47,23 +47,24 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 
 El incremento académico, aproximadamente el 20 % del producto, incluye el circuito personas–incidencias, autenticación y permisos básicos, CRUD mínimo de datos generales de la organización, proceso automático de seguimiento sin duplicados, dos reportes, una estadística, auditoría mínima, pruebas y verificación básica de copia/restauración. Algunas funcionalidades se implementarán en sprints posteriores; eso no las convierte en alcance futuro fuera de la asignatura. La matriz completa está en [docs/PROJECT_BASELINE.md](docs/PROJECT_BASELINE.md).
 
-## Tecnologías previstas
+## Tecnologías
 
 - Backend: JavaScript, Node.js y Express (API REST).
 - Frontend: HTML, CSS y JavaScript.
 - Base de datos: PostgreSQL.
 - Arquitectura: cliente-servidor por capas.
 
-## Estructura inicial
+## Estructura del proyecto
 
-- `backend/src`: configuración, controladores, middleware, repositorios, rutas y servicios de la futura API.
-- `frontend`: recursos CSS y JavaScript de la interfaz web.
+- `backend/src`: configuración, controladores, middleware, repositorios, rutas y servicios. La autenticación y la API inicial de PERSONA están implementadas; el resto de los módulos de negocio sigue pendiente.
+- `backend/test`: pruebas unitarias actuales de autenticación, autorización y validación de personas.
+- `frontend`: recursos CSS y JavaScript previstos para la interfaz web; a 31/12/2026 las carpetas contienen únicamente `.gitkeep`.
 - `database/schema`: contiene `SAPO_SCHEMA.sql`, esquema canónico validado desde una base PostgreSQL 18.7 vacía mediante GitHub Actions. La base activa `sapo_db` procede de una restauración a la que se aplicó y verificó la migración incremental versionada; el esquema canónico completo no se ejecutó directamente sobre la instancia histórica.
 - `database/seeds`: scripts versionados para cargar ORGANIZACION y TIPO_INCIDENTE, con ejecución idempotente y validación en copias aisladas.
-- `tests`: pruebas unitarias y de integración.
-- `docs`: backlog, planificación y documentación técnica.
+- `tests`: directorios reservados para pruebas unitarias y de integración de nivel de proyecto; a 31/12/2026 contienen únicamente `.gitkeep`.
+- `docs`: backlog, planificación, registros de sprint y documentación técnica.
 
-La estructura es preparatoria: las carpetas no implican que las capas o funcionalidades estén implementadas.
+La existencia de una carpeta no acredita una funcionalidad. El estado implementado y las limitaciones vigentes se detallan en «Estado actual — 31/12/2026».
 
 ## Estado histórico (14/12/2026)
 
