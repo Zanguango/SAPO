@@ -331,7 +331,7 @@ A partir del Sprint 3, cada iteración conservará:
 - registro de trabajo `docs/SPRINT_N_WORKLOG.md`, con cronología, evidencias, resultados y horas reales o aproximación retrospectiva explícita;
 - resumen de cierre `docs/SPRINT_N_CLOSURE_REPORT.md`;
 - PDF de cierre VIU con portada e índice, informe de avances/problemas/plan siguiente, vídeo, porcentaje global, validación y DoD, e incorporación de la planificación del sprint siguiente en página nueva;
-- guion de vídeo con parte técnica y funcional, y anexo de comandos/consultas cuando se demuestre terminal o base de datos.
+- guion de vídeo privado, con parte técnica y funcional y anexo de comandos/consultas cuando se demuestre terminal o base de datos; se conserva fuera del repositorio y no se versiona.
 
 La planificación y el informe PDF son las entregas académicas descritas por la Universidad. Los registros Markdown y la checklist son prácticas internas de trazabilidad para mantener coherencia y facilitar el informe final. El Sprint 2 ya cuenta con plan, worklog, resumen de cierre, PDF con planificación propuesta del Sprint 3, vídeo y evidencias enlazadas.
 
