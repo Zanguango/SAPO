@@ -125,7 +125,7 @@ El Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará operativamen
 La revisión anticipada del 14/01 ocurre durante Sprint 5. Sprint 4 mantiene 14 días naturales, al igual que Sprint 5. La propuesta de Sprint 4 tiene 16 h y ocho historias, y permanece pendiente de aprobación. Estas fechas documentales no cambian por sí solas el campo Iteration de GitHub Projects: ese calendario del tablero debe actualizarse por separado para mantener la sincronización.
 
 
-## 9. Estado real de Sprint 4 — corte 31/12/2026
+## 11. Estado real de Sprint 4 — corte 31/12/2026
 
 Esta actualización complementa la hoja de ruta original. Para las horas y evidencias detalladas prevalecen `SPRINT_4_WORKLOG.md` y `SPRINT_4_TECHNICAL_LOG.md`.
 
