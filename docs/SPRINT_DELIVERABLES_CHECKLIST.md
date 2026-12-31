@@ -107,15 +107,17 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - Soluciones conocidas a problemas del entorno (por ejemplo, usar `npm.cmd` si PowerShell bloquea `npm.ps1`).
 - No modificar políticas de seguridad de Windows solo para facilitar la grabación; preferir el ejecutable `.cmd` cuando sea suficiente.
 
-## 9. Control específico del reajuste de calendario — 19/12/2026
+## 9. Control específico del reajuste de calendario — estado revisado 31/12/2026
 
-- [ ] Entregar el Informe 03 el 19/12/2026 con el periodo operativo revisado de Sprint 3: 15–19/12/2026. Mantener constancia de que la planificación inicialmente aprobada cubría 15–28/12/2026 y de que el adelanto fue decisión del responsable.
-- [ ] Incorporar en el mismo PDF la planificación detallada de Sprint 4, empezando en una página nueva: 20/12/2026–02/01/2027, 16 h, ocho historias y tres tareas técnicas.
-- [ ] Actualizar el campo Iteration de GitHub Projects para reflejar Sprint 3 (15–19/12/2026), Sprint 4 (20/12/2026–02/01/2027) y Sprint 5 (03/01/2027–16/01/2027). Comprobar que las fechas del tablero y de los documentos coinciden.
-- [ ] Añadir al texto de entrega enlaces al repositorio, GitHub Projects, PDF y vídeo accesible de máximo cinco minutos.
-- [ ] Registrar en el worklog el tiempo real de la revisión/entrega del 19/12; no completar esa cifra antes de realizar la sesión.
-- [ ] No declarar como grabado ni publicado el vídeo hasta disponer de su enlace real. Si no está listo a la hora de generar el documento, dejar claramente identificado el campo pendiente y completar la entrega conforme al canal/indicación del profesor.
-- [ ] La declaración de uso de IA se reserva para la memoria final y no se añade a este informe de sprint.
+- [x] Entregar el Informe 03 el 19/12/2026 con el periodo operativo revisado de Sprint 3: 15–19/12/2026. Se conserva constancia de que la planificación inicialmente aprobada cubría 15–28/12/2026 y de que el adelanto fue decisión del responsable.
+- [x] Incorporar en el mismo PDF la planificación detallada de Sprint 4, empezando en una página nueva: 20/12/2026–02/01/2027, 16 h, ocho historias y tres tareas técnicas.
+- [ ] Verificar/actualizar el campo Iteration de GitHub Projects para reflejar Sprint 3 (15–19/12/2026), Sprint 4 (20/12/2026–02/01/2027) y Sprint 5 (03/01/2027–16/01/2027). La documentación no acredita que el tablero se haya sincronizado; no se da por hecho.
+- [ ] Confirmar que el texto de entrega enviado incluye enlaces al repositorio, GitHub Projects, PDF y vídeo accesible. El PDF contiene referencias del proyecto, pero no se conserva aquí el texto exacto del mensaje de entrega.
+- [ ] El tiempo real de la revisión/entrega del 19/12 no quedó cronometrado ni confirmado. No se inventa una cifra retrospectiva; el worklog conserva esa limitación.
+- [x] El vídeo de cierre quedó grabado y publicado: https://youtu.be/4fx3AdXBrGM. El enlace se incorporó al PDF final entregado.
+- [x] La declaración de uso de IA se reserva para la memoria final y no se añade automáticamente a cada informe de sprint.
+
+Las casillas pendientes requieren verificación con el tablero o con el justificante/mensaje de entrega; no se marcan por inferencia.
 
 ## 8. Referencias oficiales
 
