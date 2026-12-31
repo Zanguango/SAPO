@@ -9,15 +9,15 @@
 | Fecha | Dedicación efectiva / prevista | Estado | Evidencia |
 |---|---:|---|---|
 | Domingo 20/12/2026 | **6 h** | Realizada; dedicación comunicada por el responsable | Captura local de `npm.cmd test`: 16 pruebas aprobadas, 0 fallidas. Cambios y documentación versionados en `main`. |
-| 21/12/2026 | 1 h 30 min (previsión) | Pendiente | — |
-| 22/12/2026 | 1 h 30 min (previsión) | Pendiente | — |
-| 23/12/2026 | 1 h 30 min (previsión) | Pendiente | — |
-| 24/12/2026 | 1 h (previsión) | Pendiente | — |
-| 28/12/2026 | 1 h (previsión) | Pendiente | — |
-| 29/12/2026 | 1 h 15 min (previsión) | Pendiente | — |
-| 30/12/2026 | 1 h 15 min (previsión) | Pendiente | — |
-| 31/12/2026 | 1 h (previsión) | Pendiente | — |
-| **Total** | **6 h realizadas + 10 h previstas = 16 h** | | |
+| 21/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 22/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 23/12/2026 | 1 h 30 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 24/12/2026 | 1 h (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 28/12/2026 | 1 h (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 29/12/2026 | 1 h 15 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 30/12/2026 | 1 h 15 min (previsión original) | Día transcurrido; dedicación efectiva no comunicada | Pendiente de confirmar |
+| 31/12/2026 | 1 h (previsión para hoy) | Sesión prevista; dedicación efectiva pendiente de cierre | — |
+| **Total de planificación original** | **6 h confirmadas + 9 h de previsión en días ya transcurridos + 1 h prevista para hoy** | No sumar las previsiones pasadas como tiempo efectivo | |
 
 Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. No se dispone de un cronometraje desglosado por historia o tarea; por integridad, no se distribuyen artificialmente entre SAPO-004, SAPO-005, SAPO-006, SAPO-007 y las tareas técnicas. Cuando exista una medición fiable por actividad, se añadirá sin alterar retrospectivamente esta cifra agregada.
 
@@ -75,3 +75,12 @@ Al terminar cada jornada:
 - separar pruebas unitarias de pruebas HTTP/integración;
 - actualizar el total acumulado y las previsiones restantes;
 - no subir guiones de vídeo, contraseñas, tokens, hashes reales ni documentos privados de trabajo al repositorio.
+## Corte de continuidad — jueves 31/12/2026
+
+El último día con dedicación efectiva confirmada en esta conversación es el 20/12/2026 (6 h). No se dispone todavía de información aportada por el responsable sobre las jornadas del 21 al 30/12. Esas filas se marcan como **pendientes de confirmar**, no como cero horas ni como trabajo realizado. El 31/12 figuraba en la planificación original con una previsión de 1 hora; registrar la cifra efectiva al terminar la sesión.
+
+El repositorio `main` no muestra commits de implementación posteriores al bloque de cambios del 20/12; esta observación solo describe el historial remoto consultado y no demuestra que no haya existido trabajo local no publicado. Antes de cerrar retrospectivamente los días 21–30, reconciliar con el usuario las horas y las actividades realmente realizadas.
+
+### Próxima tarea técnica conocida
+
+El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` sigue sin evidencia de ejecución. Se ha reforzado su comprobación de privilegios para detectar también permisos UPDATE/DELETE concedidos a nivel de columna. El siguiente paso es confirmar si el script ya se ejecutó en pgAdmin sobre `sapo_db`; si no, revisarlo y ejecutarlo conectado como `postgres`, y después probar por HTTP los endpoints de personas.
