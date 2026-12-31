@@ -123,7 +123,7 @@ El Informe 03 se entregará el 19/12/2026 y el Sprint 3 se cerrará operativamen
 | Consolidación final | 18/01/2027 | 02/02/2027 | Paquete final para convocatoria |
 | Primera convocatoria | — | — | 03/02/2027 |
 
-La revisión anticipada del 14/01 ocurre durante Sprint 5. Sprint 4 mantiene 14 días naturales, al igual que Sprint 5. La propuesta de Sprint 4 tiene 16 h y ocho historias, y permanece pendiente de aprobación. Estas fechas documentales no cambian por sí solas el campo Iteration de GitHub Projects: ese calendario del tablero debe actualizarse por separado para mantener la sincronización.
+La revisión anticipada del 14/01 ocurre durante Sprint 5. Sprint 4 mantiene 14 días naturales, al igual que Sprint 5. La propuesta de Sprint 4 tiene 16 h y ocho historias, y permanece pendiente de aprobación. **Nota histórica del 18/12/2026:** estas fechas documentales no cambiaban por sí solas el campo Iteration de GitHub Projects y todavía requerían sincronización. Esa actualización se confirmó posteriormente por el responsable y queda registrada en el apartado 7 (estado comprobado al 31/12/2026).
 
 
 ## 11. Estado real de Sprint 4 — corte 31/12/2026
