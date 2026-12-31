@@ -1189,4 +1189,20 @@ Durante el primer intento de ejecutar `database/security/GRANTS_SAPO_APP_PERSONA
 
 El 31/12/2026 se corrigió el script en `main` (commit `3e910e822c682570e57de774141fee0f1feaf1da`): se eliminó la comprobación de DELETE a nivel de columna y se conserva la comprobación `has_table_privilege(..., 'DELETE')`, junto con comprobaciones a nivel de tabla y columna para UPDATE.
 
-El primer intento no debe considerarse exitoso. Al fallar el bloque DO de verificación dentro de la transacción explícita, los GRANT anteriores quedan sin COMMIT; debe ejecutarse `ROLLBACK;` en la pestaña/conexión afectada, actualizar el repositorio y volver a abrir/ejecutar la versión corregida una única vez. No consta todavía una ejecución satisfactoria de los GRANT ni verificación final de privilegios.
+El primer intento no debe considerarse exitoso: el bloque DO de verificación abortó la transacción y no confirmó los GRANT. Posteriormente se limpió la transacción y se ejecutó la versión corregida, con resultado satisfactorio documentado en la sección 29.
+
+## 29. Ejecución satisfactoria de privilegios mínimos PERSONA (31/12/2026)
+
+El responsable ejecutó en pgAdmin la versión corregida de `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`, con la conexión visible `sapo_db/postgres@PostgreSQL 18`.
+
+Resultado visible en la pestaña Messages:
+
+```text
+NOTICE: Permisos mínimos de PERSONA concedidos y verificados para sapo_app en sapo_db.
+COMMIT
+Query returned successfully in 42 msec.
+```
+
+El bloque `DO $verify$` terminó sin excepción. En el contexto del script esto verifica: privilegios SELECT de las columnas requeridas; INSERT de los campos permitidos; USAGE sobre la secuencia identity de `PERSONA.id_persona`; ausencia de UPDATE a nivel de tabla o columna y ausencia de DELETE a nivel de tabla.
+
+**Conclusión:** los privilegios mínimos de `sapo_app` sobre PERSONA están aplicados y confirmados en `sapo_db`. No se concede UPDATE ni DELETE. No se han insertado personas de prueba ni realizado todavía pruebas HTTP/persistencia; la API de personas sigue pendiente de validación de integración.
