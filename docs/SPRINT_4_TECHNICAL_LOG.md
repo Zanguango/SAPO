@@ -1267,3 +1267,26 @@ Por tanto, SAPO-005 y las historias de personas afectadas permanecen abiertas ha
 | 31/12/2026 | Concesión y verificación de privilegios mínimos de PERSONA para `sapo_app` en `sapo_db`. | Captura de pgAdmin: NOTICE, COMMIT y ejecución correcta en 42 ms. |
 | 31/12/2026 | Health check HTTP confirma conexión del backend con PostgreSQL. | Captura de PowerShell: `status=ok`, `database.status=connected`. |
 | 31/12/2026 | Login y consulta de personas correctos con ADMINISTRADOR y AGENTE; ambos obtienen lista vacía. | Capturas de PowerShell de las pruebas de `admin.demo` y `agente.demo`. |
+
+
+## 27. Pruebas HTTP de autenticación y validación de PERSONA (31/12/2026)
+
+Tras confirmar los privilegios mínimos de PERSONA y la conectividad del backend, se ejecutaron desde PowerShell las siguientes comprobaciones HTTP:
+
+| Prueba | HTTP observado | Interpretación |
+|---|---:|---|
+| `GET /api/personas` sin token | 401 | La ruta exige autenticación. |
+| `GET /api/personas/1` sin token | 401 | El detalle también exige autenticación. |
+| `GET /api/personas/abc` con ADMINISTRADOR | 400 | Se rechaza el identificador con formato inválido. |
+| `GET /api/personas/1` con ADMINISTRADOR | 404 | Se responde persona no encontrada para el ID consultado. |
+| `GET /api/personas?dni=` con ADMINISTRADOR | 400 | Se rechaza el parámetro DNI vacío. |
+| `POST /api/personas` con cuerpo vacío `{}` | 400 | Se rechaza la ausencia de campos obligatorios. |
+| `POST /api/personas` con campo adicional no permitido | 400 | Se rechazan propiedades fuera del contrato de entrada. |
+
+**Resultado:** 7/7 pruebas HTTP superadas con los códigos esperados. Se usó la cuenta ficticia `admin.demo` para los casos autenticados. Las dos peticiones POST se rechazaron antes de llegar al repositorio; no se insertaron filas ni se modificaron datos de negocio.
+
+Estas pruebas complementan, pero no sustituyen, las 16 pruebas unitarias 16/16 del 20/12/2026. Acreditan controles HTTP de autenticación, formato de ID, parámetros y validación de entrada. No acreditan todavía una alta válida/persistencia, búsqueda de una persona existente, conflicto por DNI duplicado ni denegación HTTP diferenciada por perfil.
+
+**Siguiente paso:** antes de insertar, comprobar que el DNI ficticio elegido no existe; después ejecutar una única alta ficticia, recuperar el registro y comprobar el comportamiento de duplicado. Mantener el uso exclusivo de datos ficticios.
+
+**Dedicación:** el responsable añadió 1 hora efectiva al cierre de la jornada del 31/12/2026. La dedicación total del día queda en 3 horas (2 h registradas previamente + 1 h adicional), y el total acumulado del Sprint 4 asciende a 9 horas (6 h del 20/12 + 3 h del 31/12). El detalle horario agregado queda en `docs/SPRINT_4_WORKLOG.md`; no se distribuyen horas artificialmente entre historias.
