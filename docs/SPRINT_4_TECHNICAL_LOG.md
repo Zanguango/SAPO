@@ -1,6 +1,6 @@
 # Registro técnico del Sprint 4 — S.A.P.O.
 
-**Última actualización:** 20/12/2026  
+**Última actualización:** 31/12/2026  
 **Estado de planificación:** propuesta pendiente de revisión docente.  
 **Estado de este registro:** línea base técnica y trazabilidad de decisiones; no acredita por sí sola el cierre de historias.  
 **Base de desarrollo adoptada y verificada:** `sapo_db`, renombrada el 20/12/2026 desde `sapo_db_jsonb_prueba_20261218`. Su esquema es JSONB (25 tablas/191 columnas). `ALLOW_CONNECTIONS` está habilitado (TRUE); la base anterior `sapo_db_pre_jsonb_20261220` y la histórica `sapo_db_original_20261128` siguen bloqueadas (FALSE). pgAdmin y el pool de Node.js han confirmado que la aplicación conecta a `sapo_db` como `sapo_app`, esquema `public`, PostgreSQL 18.7.
