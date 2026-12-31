@@ -389,3 +389,9 @@ El 20/12/2026 el responsable comunica 6 horas de trabajo efectivo. La jornada in
 La API inicial de personas está incorporada en `main` y sus cinco pruebas de validación están aprobadas. Aún no se ha ejecutado el script de privilegios de PERSONA ni se han acreditado pruebas HTTP/persistencia contra PostgreSQL. SAPO-006/007 no se marcan Done. SAPO-005 tampoco se cierra: falta demostrar por HTTP una operación real permitida y otra denegada por perfil.
 
 La propuesta de Sprint 4 conserva una capacidad estimada de 16 horas. Tras registrar las 6 horas efectivas del 20/12, se distribuyen 10 horas previstas entre ocho sesiones breves del 21–24 y 28–31/12. No se imputan horas ficticias por historia ni se exige prolongar jornadas para encajar el alcance. La planificación sigue pendiente de aprobación docente.
+
+## 18. Corrección de dedicación real del Sprint 4 — 31/12/2026
+
+El responsable confirma que no pudo trabajar del 21 al 30/12/2026. Por tanto, el calendario efectivo es: 6 horas realizadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada el 31/12, con dedicación aún pendiente de cierre. La previsión inicial de 16 horas no se trata como obligación ni como deuda horaria. Las historias incompletas se trasladarán con su estado y evidencia reales.
+
+El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` todavía no se ha ejecutado en `sapo_db`; no existe evidencia de ejecución en la conversación y el responsable confirma que no lo ha hecho. La siguiente sesión debe revisar el script, verificar pgAdmin conectado como `postgres` a `sapo_db`, conceder únicamente los privilegios mínimos de PERSONA y realizar pruebas HTTP con datos ficticios. No ejecutar el script sobre ninguna base histórica o de pruebas.
