@@ -1206,3 +1206,64 @@ Query returned successfully in 42 msec.
 El bloque `DO $verify$` terminó sin excepción. En el contexto del script esto verifica: privilegios SELECT de las columnas requeridas; INSERT de los campos permitidos; USAGE sobre la secuencia identity de `PERSONA.id_persona`; ausencia de UPDATE a nivel de tabla o columna y ausencia de DELETE a nivel de tabla.
 
 **Conclusión:** los privilegios mínimos de `sapo_app` sobre PERSONA están aplicados y confirmados en `sapo_db`. No se concede UPDATE ni DELETE. No se han insertado personas de prueba ni realizado todavía pruebas HTTP/persistencia; la API de personas sigue pendiente de validación de integración.
+
+## 26. Verificación de permisos mínimos de PERSONA y primeras pruebas HTTP (31/12/2026)
+
+### 26.1. Concesión de privilegios mínimos
+
+Tras el primer intento fallido documentado en la incidencia de esta jornada, se corrigió la comprobación de privilegios del script y se volvió a ejecutar la versión corregida de `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` en pgAdmin, conectado a `sapo_db` como `postgres`.
+
+La captura final de pgAdmin muestra:
+- Aviso: `Permisos mínimos de PERSONA concedidos y verificados para sapo_app en sapo_db.`
+- `COMMIT`.
+- `Query returned successfully` (42 ms).
+
+**Resultado:** la transacción terminó correctamente y el propio bloque de verificación del script confirmó los privilegios mínimos definidos para la API de PERSONA. El primer intento con SQLSTATE `25P02` queda como incidencia corregida; no debe interpretarse como el resultado final.
+
+### 26.2. Conectividad HTTP del backend
+
+Con el backend iniciado en una ventana de PowerShell, se consultó:
+
+```text
+GET http://localhost:3000/api/health/database
+```
+
+La respuesta observada fue:
+- `status: ok`
+- `service: sapo-api`
+- `database.status: connected`
+
+La primera petición se intentó antes de arrancar el backend y falló con “No es posible conectar con el servidor remoto”. Tras iniciar el servidor se repitió la misma petición y respondió correctamente. La incidencia fue de orden de ejecución, no un fallo persistente de PostgreSQL.
+
+### 26.3. Login y consulta HTTP de personas con los dos perfiles
+
+Se ejecutaron las pruebas locales de PowerShell contra la API:
+
+| Cuenta ficticia | Perfil observado | Login | Consulta de personas | Resultado |
+|---|---|---|---|---|
+| `admin.demo` | `ADMINISTRADOR` | Correcto | Correcta; `TotalPersonas = 0` | Correcto |
+| `agente.demo` | `AGENTE` | Correcto | Correcta; `count = 0`, `items = []` | Correcto |
+
+La respuesta vacía de AGENTE es válida: el endpoint respondió con `status: ok`, sin error y sin registros. No se insertó ninguna persona ni se modificaron datos de negocio durante estas comprobaciones.
+
+### 26.4. Alcance y pendientes
+
+Estas evidencias acreditan:
+- ejecución correcta de los privilegios mínimos de PERSONA en la base activa;
+- backend iniciado y conexión PostgreSQL confirmada por HTTP;
+- login y consulta de personas funcionales para ADMINISTRADOR y AGENTE.
+
+No acreditan todavía:
+- una operación HTTP denegada a un perfil y permitida a otro;
+- la diferencia efectiva de permisos por perfil exigida para cerrar SAPO-005;
+- alta, persistencia, búsqueda por DNI, duplicados ni validaciones HTTP de PERSONA.
+
+Por tanto, SAPO-005 y las historias de personas afectadas permanecen abiertas hasta completar sus criterios y pruebas de aceptación. No se insertarán datos reales; cualquier alta de prueba utilizará exclusivamente datos ficticios.
+
+### 26.5. Registro de cambios
+
+| Fecha | Cambio | Evidencia |
+|---|---|---|
+| 31/12/2026 | Concesión y verificación de privilegios mínimos de PERSONA para `sapo_app` en `sapo_db`. | Captura de pgAdmin: NOTICE, COMMIT y ejecución correcta en 42 ms. |
+| 31/12/2026 | Health check HTTP confirma conexión del backend con PostgreSQL. | Captura de PowerShell: `status=ok`, `database.status=connected`. |
+| 31/12/2026 | Login y consulta de personas correctos con ADMINISTRADOR y AGENTE; ambos obtienen lista vacía. | Capturas de PowerShell de las pruebas de `admin.demo` y `agente.demo`. |
