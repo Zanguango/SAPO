@@ -1182,3 +1182,11 @@ El responsable aclara que no pudo realizar trabajo alguno entre el 21 y el 30 de
 La estimación inicial de 16 horas era una previsión de capacidad. Las 10 horas previstas para los días 21–31 no se consideran horas realizadas ni deuda que deba recuperarse; el trabajo se ajustará a la disponibilidad real y las historias incompletas continuarán en el siguiente periodo/iteración si fuera necesario.
 
 **Siguiente dependencia técnica confirmada:** el script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` no se ha ejecutado. El responsable confirma que no le consta haberlo hecho y no existe resultado de ejecución en la conversación. El script fue revisado el 31/12 y reforzado para comprobar también privilegios `UPDATE`/`DELETE` a nivel de tabla y columna. La ejecución permanece pendiente de revisión final y confirmación de conexión `sapo_db/postgres` en pgAdmin.
+
+## 28. Corrección del script de privilegios PERSONA (31/12/2026)
+
+Durante el primer intento de ejecutar `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql`, pgAdmin mostró SQLSTATE `25P02` (transacción abortada). La causa identificada en la revisión del script fue una comprobación inválida: `has_any_column_privilege(..., 'DELETE')`. PostgreSQL permite comprobar privilegios de columna solo para SELECT, INSERT, UPDATE y REFERENCES; DELETE es un privilegio de tabla. Referencia: documentación oficial de PostgreSQL 18, tabla 9.72, funciones de comprobación de privilegios.
+
+El 31/12/2026 se corrigió el script en `main` (commit `3e910e822c682570e57de774141fee0f1feaf1da`): se eliminó la comprobación de DELETE a nivel de columna y se conserva la comprobación `has_table_privilege(..., 'DELETE')`, junto con comprobaciones a nivel de tabla y columna para UPDATE.
+
+El primer intento no debe considerarse exitoso. Al fallar el bloque DO de verificación dentro de la transacción explícita, los GRANT anteriores quedan sin COMMIT; debe ejecutarse `ROLLBACK;` en la pestaña/conexión afectada, actualizar el repositorio y volver a abrir/ejecutar la versión corregida una única vez. No consta todavía una ejecución satisfactoria de los GRANT ni verificación final de privilegios.
