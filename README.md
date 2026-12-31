@@ -62,7 +62,9 @@ El incremento académico, aproximadamente el 20 % del producto, incluye el circu
 
 La estructura es preparatoria: las carpetas no implican que las capas o funcionalidades estén implementadas.
 
-## Estado (14/12/2026)
+## Estado histórico (14/12/2026)
+
+> Este apartado conserva la fotografía histórica del proyecto a 14/12/2026. Para el estado vigente, consultar «Estado actual — 31/12/2026» al final de este README y los registros específicos de Sprint 4.
 
 Las historias SAPO-001, SAPO-003, SAPO-028 y SAPO-030 del Sprint 1 aparecen cerradas como `Done` en GitHub Projects. El informe de cierre del Sprint 1 y la planificación de Sprint 2 se presentaron el 29/11/2026 y fueron evaluados el 01/12/2026 con resultado **APROBADO**. El profesor consideró correctos los avances presentados en el documento y en el vídeo, y correcta la planificación de la siguiente iteración.
 
@@ -105,3 +107,30 @@ El Sprint 3 se dedicó a diseño y normalización; no implementó CRUD ni nuevas
 El SQL canónico contiene 25 tablas/191 columnas; la base activa de desarrollo sapo_db conserva 24 tablas/187 columnas y no recibió la migración JSONB. La copia sapo_db_jsonb_prueba_20261218 fue migrada y verificada, pero no se ha promovido a base activa. La instancia histórica sapo_db_original_20261128 permanece sin modificar.
 
 El cierre operativo de Sprint 3 se adelanta al 19/12/2026 porque el trabajo se concentró intensivamente y las dos historias comprometidas finalizaron antes de lo previsto; se aprovecha ese adelanto para iniciar Sprint 4 el 20/12. La duración efectiva de Sprint 3 es de 5 días naturales, frente a los 14 días del periodo inicialmente aprobado, por lo que se documenta como una excepción puntual y no como pauta futura. No consta aprobación docente específica del adelanto. Sprint 4 queda del 20/12/2026 al 02/01/2027 y Sprint 5 del 03/01/2027 al 16/01/2027; la revisión anticipada del 14/01 se mantiene dentro de Sprint 5. El informe VIU debe integrar la planificación siguiente en página nueva, validación/DoD y avance global explicado; el vídeo no debe superar cinco minutos. La memoria final incorporará la declaración de uso de IA conforme a la guía VIU; no se añadirá por defecto a cada informe de sprint.
+
+
+## Estado actual — 31/12/2026
+
+La fuente de continuidad vigente para Sprint 4 es:
+- [Planificación Sprint 4](docs/SPRINT_4_PLAN.md) — periodo 20/12/2026–02/01/2027; propuesta pendiente de aprobación docente.
+- [Registro diario Sprint 4](docs/SPRINT_4_WORKLOG.md) — **9 horas efectivas acumuladas**: 6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12.
+- [Registro técnico Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md) — decisiones, pruebas y límites de la implementación.
+
+### Incremento técnico comprobado
+
+- La base de desarrollo activa es `sapo_db`, correspondiente a la copia JSONB adoptada el 20/12/2026. El esquema documentado es de 25 tablas y 191 columnas. Las bases de referencia `sapo_db_pre_jsonb_20261220` y `sapo_db_original_20261128` se conservan separadas y bloqueadas para nuevas conexiones, según el registro técnico.
+- El backend Node.js/Express dispone de autenticación Bearer y una API inicial protegida de PERSONA.
+- El script de privilegios mínimos `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` se ejecutó correctamente en `sapo_db` como `postgres`; la verificación confirmó permisos de lectura/alta y ausencia de UPDATE/DELETE sobre PERSONA para `sapo_app`.
+- El health check HTTP confirmó conexión con PostgreSQL. Las cuentas ficticias `admin.demo` (ADMINISTRADOR) y `agente.demo` (AGENTE) iniciaron sesión y consultaron el listado de personas correctamente; el resultado fue vacío.
+- Se superaron 7/7 comprobaciones HTTP de autenticación y validación: dos 401 sin token, 400 por ID inválido, 404 por ID inexistente, 400 por DNI vacío y dos 400 por altas inválidas. No se insertaron personas ni se modificaron datos de negocio.
+- La batería unitaria de 16/16 corresponde a la ejecución del 20/12; no debe confundirse con las siete comprobaciones HTTP del 31/12.
+
+### Estado de historias y límites
+
+Las issues #4–#7, #12–#14 y #16 continúan abiertas en GitHub. SAPO-004 dispone de evidencia técnica de sus criterios descritos, pero requiere revisión/cierre formal. SAPO-005 sigue pendiente de una prueba HTTP real que demuestre una operación de negocio permitida y otra denegada por perfil. SAPO-006/007 no se consideran completadas: faltan alta válida, persistencia, búsqueda de persona existente y prueba de duplicado. Las historias de incidencias y ficha integrada todavía no se han implementado.
+
+El frontend continúa sin archivos funcionales: las carpetas `frontend/css` y `frontend/js` solo contienen marcadores `.gitkeep`. Las carpetas raíz `tests/unit` y `tests/integration` también siguen vacías; las pruebas unitarias actuales están en `backend/test`.
+
+El Sprint 3 fue entregado el 19/12/2026, incluido el vídeo de cierre [https://youtu.be/4fx3AdXBrGM](https://youtu.be/4fx3AdXBrGM). Este enlace acredita el recurso de entrega, no una calificación docente.
+
+**Privacidad:** los guiones y documentos internos de trabajo preparados con ChatGPT son privados y no deben subirse ni sincronizarse con GitHub. En el árbol actual de `main` no aparece ningún archivo de guion o script de vídeo de Sprint 3. La eliminación de `docs/SPRINT_3_VIDEO_SCRIPT.md` se hizo en la rama principal, pero el contenido puede seguir recuperable desde el historial Git de commits anteriores; no se ha reescrito ese historial.
