@@ -10,7 +10,7 @@
 ## 2. Identidad y acceso
 
 - [x] El modelo global contempla tres perfiles base protegidos: `ADMINISTRADOR`, `SUPERVISOR` y `AGENTE`.
-- [x] La implementación práctica exige como mínimo dos perfiles de prueba con permisos diferenciados; la selección concreta de esos dos perfiles se fijará al planificar SAPO-005.
+- [ ] Demostrar por HTTP al menos dos perfiles de prueba con permisos diferenciados. La matriz/middleware están implementados, pero falta una operación real que permita verificar la concesión a un perfil y la denegación al otro.
 - [x] La arquitectura prevé autenticación en el backend.
 - [x] La autorización se comprobará en el servidor para cada operación protegida.
 
