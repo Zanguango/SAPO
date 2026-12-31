@@ -21,7 +21,7 @@
 
 Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 3 horas efectivas declaradas por el responsable (2 h comunicadas previamente y 1 h adicional al cierre). El acumulado del Sprint asciende a 9 horas efectivas.
 
-Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. Se trabajará hoy dentro de la disponibilidad real y se reducirá el alcance si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
+Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. La jornada del 31/12 está cerrada con 3 horas efectivas; cualquier trabajo pendiente se abordará en una sesión posterior y el alcance se reducirá si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
 
 ## Jornada 20/12/2026 — 6 horas efectivas
 
@@ -89,7 +89,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 
 **Estado al inicio:** trabajo reanudado tras diez días sin actividad (21–30/12: 0 h efectivas, confirmado por el responsable).
 
-**Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y comenzar la verificación HTTP de la API. Las horas efectivas se registrarán cuando el responsable cierre la sesión; no se imputan por adelantado.
+**Objetivo de la sesión:** ejecutar de forma segura la concesión mínima de permisos de PERSONA en `sapo_db` y verificar por HTTP la conectividad, autenticación y validación de la API. La jornada quedó cerrada con las 3 horas efectivas declaradas en este registro.
 
 **Dedicación efectiva:** 3 horas en total, declaradas por el responsable (2 h registradas durante la sesión y 1 h adicional al cierre).
 
