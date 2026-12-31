@@ -201,4 +201,4 @@ SAPO-006/007 permanecen abiertas hasta que se complete la prueba de integración
 
 El responsable comunica 6 horas efectivas el 20/12/2026 y confirma que no pudo trabajar del 21 al 30/12 (0 horas efectivas). No existe desglose fiable por historia; no se inventa una distribución horaria por ticket. La estimación original de 16 horas queda como previsión no alcanzada, no como deuda. La sesión de reanudación es el 31/12; se anotará el tiempo real al cerrarla.
 
-El detalle de actividades, evidencias y previsiones está en `docs/SPRINT_4_WORKLOG.md`. Las diez horas restantes son una previsión, no un compromiso de terminar criterios sin pruebas; se revisará el alcance si las dependencias requieren más esfuerzo.
+El detalle de actividades, evidencias y previsiones está en `docs/SPRINT_4_WORKLOG.md`. Las diez horas restantes de la previsión original no se realizaron entre el 21 y el 30/12 y quedan canceladas; no se suman al tiempo efectivo ni se consideran deuda. El alcance se ajustará a la capacidad real restante del Sprint.
