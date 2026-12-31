@@ -98,7 +98,7 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario de trabajo propuesto
 
-El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 horas efectivas y ninguna actividad en esas fechas. El total efectivo confirmado al comenzar la sesión del 31/12 es de 6 horas (20/12). La previsión inicial de una hora para hoy no se contabilizará hasta el cierre. Véase `docs/SPRINT_4_WORKLOG.md`.
+El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 horas efectivas y ninguna actividad en esas fechas. El total efectivo confirmado al cierre del 31/12 es de 9 horas (6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12). Véase `docs/SPRINT_4_WORKLOG.md`.
 
 | Fecha | Dedicación efectiva | Trabajo / estado real |
 |---|---:|---|
@@ -111,10 +111,10 @@ El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 hor
 | 28/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
 | 29/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
 | 30/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
-| Jueves 31/12/2026 | Pendiente de cierre | Sesión reanudada: permisos mínimos de PERSONA y pruebas HTTP si el tiempo disponible lo permite. |
-| **Total al iniciar 31/12** | **6 h efectivas confirmadas** | Las previsiones no realizadas se cancelan; no se trasladan como deuda. |
+| Jueves 31/12/2026 | **3 h efectivas** | GRANTS mínimos de PERSONA aplicados; health check, login/consulta con ADMINISTRADOR y AGENTE; 7/7 pruebas HTTP de autenticación/validación superadas. Sin altas ni cambios de datos de negocio. |
+| **Total efectivo al cierre del 31/12** | **9 h** | 6 h el 20/12 + 3 h el 31/12; 0 h del 21 al 30/12. Las previsiones no realizadas se cancelan, no se trasladan como deuda. |
 
-El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas del 21 al 30/12 y sesión reanudada el 31/12. No se arrastran las previsiones no realizadas. El worklog separa hechos y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada y se trasladará al siguiente periodo con su evidencia.
+El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas del 21 al 30/12 y 3 horas efectivas el 31/12. No se arrastran las previsiones no realizadas. El worklog separa hechos y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada y se trasladará al siguiente periodo con su evidencia.
 
 ## 7. Definition of Done propuesta
 
