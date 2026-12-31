@@ -62,9 +62,9 @@ Las previsiones originales de los días 21–30 no se realizaron y no se traslad
 - El resultado es una batería **unitaria**. No prueba por sí solo el acceso HTTP a `/api/personas`, los permisos efectivos del rol `sapo_app` en PERSONA ni la persistencia de registros.
 - El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` queda pendiente de revisión final y ejecución manual como `postgres`, conectado expresamente a `sapo_db`. No ejecutarlo en las bases histórica, pre-JSONB o de pruebas.
 
-## Próxima sesión prevista
+## Próxima sesión prevista (fotografía al cierre del 20/12/2026)
 
-Siguiente sesión: comprobar una operación HTTP realmente restringida por perfil solo si existe un endpoint real en el alcance; continuar después con alta ficticia y persistencia de PERSONA. No se han insertado personas en la sesión del 31/12.
+Esta era la secuencia prevista antes de reanudar el trabajo el 31/12/2026; no describe el estado posterior. El 31/12 se ejecutaron y verificaron los GRANTS mínimos y las pruebas HTTP negativas, tal como se registra en la jornada correspondiente. Aún quedan pendientes el alta ficticia válida, la persistencia, la recuperación/búsqueda del registro y el rechazo de duplicados, además de la prueba HTTP de autorización diferenciada.
 
 ## Regla de continuidad diaria
 
@@ -79,9 +79,9 @@ Al terminar cada jornada:
 
 El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 3 horas efectivas, por lo que el acumulado asciende a 9 horas.
 
-El repositorio `main` no muestra commits de implementación posteriores al bloque de cambios del 20/12; esta observación solo describe el historial remoto consultado y no demuestra que no haya existido trabajo local no publicado. Antes de cerrar retrospectivamente los días 21–30, reconciliar con el usuario las horas y las actividades realmente realizadas.
+En el corte inicial de esta anotación, `main` no mostraba commits de implementación posteriores al bloque del 20/12. Esta observación es una fotografía temporal del momento de consulta, no una afirmación sobre todo el trabajo local. La confirmación posterior del responsable estableció que no hubo actividad ni horas efectivas del 21 al 30/12; la jornada del 31/12 y sus resultados se documentan a continuación.
 
-### Próxima tarea técnica conocida
+### Próxima tarea técnica conocida (estado anterior a la ejecución del 31/12)
 
 Esta anotación refleja el estado anterior al primer intento y queda superada por el resultado posterior documentado más abajo.
 
