@@ -98,7 +98,7 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario de trabajo propuesto
 
-El responsable ha comunicado 6 horas efectivas realizadas el domingo 20/12/2026. Para no concentrar el esfuerzo, se distribuyen las 10 horas previstas restantes en ocho sesiones breves entre el 21–24 y el 28–31/12. No se planifican sesiones el 25/12 (Navidad), fines de semana ni el 01/01 (Año Nuevo). La dedicación futura es una previsión, no tiempo realizado.
+El responsable comunicó 6 horas efectivas el domingo 20/12/2026. A fecha de 31/12/2026, no se han comunicado en esta conversación las dedicaciones efectivas de los días 21–30/12; se mantienen pendientes de confirmar, no se contabilizan como cero ni como realizadas. La sesión del 31/12 figuraba con una previsión de 1 hora y deberá registrarse al cierre. Véase `docs/SPRINT_4_WORKLOG.md`.
 
 | Fecha | Dedicación prevista | Trabajo previsto |
 |---|---:|---|
@@ -113,7 +113,7 @@ El responsable ha comunicado 6 horas efectivas realizadas el domingo 20/12/2026.
 | Jueves 31/12/2026 | 1 h | T2/T3: interfaz mínima, recorrido integrado y evidencias; priorizar correcciones bloqueantes. |
 | **Total** | **6 h realizadas + 10 h previstas = 16 h** | |
 
-La distribución diaria es orientativa y se ha reducido tras registrar las 6 horas efectivas del 20/12. El worklog `docs/SPRINT_4_WORKLOG.md` registrará por separado lo realmente realizado y las previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada; se moverá trabajo o se revisará el alcance sin alargar artificialmente las jornadas.
+La distribución diaria fue una previsión revisada el 20/12. Al corte del 31/12, las sesiones del 21–30 requieren reconciliación con las horas y tareas reales comunicadas por el responsable; no deben interpretarse como jornadas no trabajadas. El worklog mantiene separadas horas efectivas y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada.
 
 ## 7. Definition of Done propuesta
 
