@@ -1155,7 +1155,7 @@ Endpoints: `GET /api/personas`, `GET /api/personas?dni=...`, `GET /api/personas/
 
 El responsable comunica **6 horas de trabajo efectivo** realizadas durante esta jornada. Se registra la cifra agregada, sin atribución horaria artificial por historia o tarea, porque no existe un desglose fiable por actividad.
 
-El plan propone una capacidad total de 16 horas. Para repartir el trabajo restante y evitar nuevas jornadas intensivas, quedan 10 horas previstas, distribuidas entre las ocho sesiones de 21–24 y 28–31/12. La planificación detallada y el registro diario están en `docs/SPRINT_4_WORKLOG.md`. La cifra restante es una previsión de capacidad, no una garantía de que todo el alcance pueda terminarse; si las pruebas revelan más trabajo, se revisará la estimación y el alcance.
+El plan propuso originalmente una capacidad de 16 horas. El responsable confirma el 31/12 que solo se realizaron 6 horas el 20/12 y que no pudo trabajar del 21 al 30/12 (0 horas). La previsión de 10 horas restantes quedó sin realizar y se cancela; no constituye deuda horaria. La sesión se reanuda el 31/12 y el trabajo que no pueda verificarse se trasladará con transparencia al siguiente periodo.
 
 ## 26. Corte de continuidad a 31/12/2026
 
@@ -1166,3 +1166,19 @@ El worklog y el plan han sido ajustados para marcar las jornadas 21–30/12 como
 El código de personas revisado en `main` corresponde al SQL canónico: `PERSONA` contiene `id_persona` identity, `dni`, `nombre`, `apellidos`, fecha de nacimiento, teléfono, email, domicilio, observaciones, `activo`, `fecha_creacion` y `fecha_modificacion`, con índice único `uq_persona_dni_normalizado` sobre `UPPER(BTRIM(dni))`. Las consultas y las columnas de respuesta de la API corresponden a ese diseño.
 
 Se reforzó `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` para verificar que `sapo_app` no tenga privilegios `UPDATE` ni `DELETE` ni a nivel de tabla ni a nivel de columna. Sigue siendo necesario confirmar si se ha ejecutado manualmente en `sapo_db`; no existe evidencia aportada de su ejecución ni de pruebas HTTP/persistencia de la API de personas.
+
+## 27. Corrección del calendario real y reanudación (31/12/2026)
+
+El responsable aclara que no pudo realizar trabajo alguno entre el 21 y el 30 de diciembre de 2026. El calendario efectivo se corrige así:
+
+| Periodo | Dedicación efectiva | Situación |
+|---|---:|---|
+| 20/12/2026 | 6 h | Trabajo realizado y documentado. |
+| 21–24/12/2026 | 0 h | Sin actividad; imposibilidad de trabajar comunicada por el responsable. |
+| 25–27/12/2026 | 0 h | Sin sesiones previstas. |
+| 28–30/12/2026 | 0 h | Sin actividad; imposibilidad de trabajar comunicada por el responsable. |
+| 31/12/2026 | Pendiente de cierre | Sesión reanudada. |
+
+La estimación inicial de 16 horas era una previsión de capacidad. Las 10 horas previstas para los días 21–31 no se consideran horas realizadas ni deuda que deba recuperarse; el trabajo se ajustará a la disponibilidad real y las historias incompletas continuarán en el siguiente periodo/iteración si fuera necesario.
+
+**Siguiente dependencia técnica confirmada:** el script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` no se ha ejecutado. El responsable confirma que no le consta haberlo hecho y no existe resultado de ejecución en la conversación. El script fue revisado el 31/12 y reforzado para comprobar también privilegios `UPDATE`/`DELETE` a nivel de tabla y columna. La ejecución permanece pendiente de revisión final y confirmación de conexión `sapo_db/postgres` en pgAdmin.
