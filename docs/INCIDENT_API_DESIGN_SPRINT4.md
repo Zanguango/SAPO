@@ -31,3 +31,8 @@ La concesión se instala mediante script administrativo transaccional separado d
 - Login/autenticación real del backend con rol sapo_app; verificar que no puede actualizar/borrar catálogos, PERSONA o INCIDENTE ni ejecutar directamente el validador privilegiado.
 - Repetir las pruebas unitarias anteriores y la integración PERSONA para detectar regresión.
 - La vinculación, su archivo lógico y la consulta de incidencias serán historias posteriores; no crear rutas artificiales para SAPO-005.
+
+
+## Resultado de implementación (posterior al diseño)
+
+En clúster independiente PostgreSQL 18.7: 22/22 unitarias, 25/25 comprobaciones de PERSONA y 40/40 de alta de INCIDENCIA (incluye preparación, HTTP, SQL y regresión). Prueba reproducible [incident_http_isolated.cjs](../tests/integration/incident_http_isolated.cjs), [registro técnico 34](SPRINT_4_TECHNICAL_LOG.md#34-sapo-012--diseño-alta-de-incidencias-y-permisos-01012027). El paquete auxiliar de pruebas `embedded-postgres@18.7.0-beta.19` se instaló en una carpeta temporal ajena al repositorio, sin modificar dependencias del backend. SAPO_TEST_PG_MODULE identifica esa carpeta al ejecutar la prueba. No se ha aplicado el script administrativo en Windows, no hay interfaz funcional ni evidencia de cierre formal.

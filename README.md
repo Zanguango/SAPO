@@ -27,6 +27,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Diseño de autenticación Sprint 4](docs/AUTHENTICATION_DESIGN_SPRINT4.md)
 - [Diseño de autorización Sprint 4](docs/AUTHORIZATION_DESIGN_SPRINT4.md)
 - [Diseño de API de personas Sprint 4](docs/PERSON_API_DESIGN_SPRINT4.md)
+- [Diseño de API de alta de incidencias Sprint 4](docs/INCIDENT_API_DESIGN_SPRINT4.md)
 - [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Vídeo de cierre Sprint 1](https://youtu.be/2A_PbxtvO3E)
 - [Vídeo de cierre Sprint 2](https://youtu.be/IDmnbNqbtD4)
@@ -60,11 +61,11 @@ El incremento académico, aproximadamente el 20 % del producto, incluye el circu
 ## Estructura del proyecto
 
 - `backend/src`: configuración, controladores, middleware, repositorios, rutas y servicios. La autenticación y la API inicial de PERSONA están implementadas; el resto de los módulos de negocio sigue pendiente.
-- `backend/test`: pruebas unitarias actuales de autenticación, autorización y validación de personas.
+- `backend/test`: pruebas unitarias de autenticación, autorización y validación de personas e incidencias.
 - `frontend`: recursos CSS y JavaScript previstos para la interfaz web; a 31/12/2026 las carpetas contienen únicamente `.gitkeep`.
 - `database/schema`: contiene `SAPO_SCHEMA.sql`, esquema canónico validado desde una base PostgreSQL 18.7 vacía mediante GitHub Actions. La base activa `sapo_db` procede de una restauración a la que se aplicó y verificó la migración incremental versionada; el esquema canónico completo no se ejecutó directamente sobre la instancia histórica.
 - `database/seeds`: scripts versionados para cargar ORGANIZACION y TIPO_INCIDENTE, con ejecución idempotente y validación en copias aisladas.
-- `tests`: directorios reservados para pruebas unitarias y de integración de nivel de proyecto; a 31/12/2026 contienen únicamente `.gitkeep`.
+- `tests`: pruebas de integración HTTP aisladas de PERSONA e INCIDENTE; las unitarias están en `backend/test`.
 - `docs`: backlog, planificación, registros de sprint y documentación técnica.
 
 La existencia de una carpeta no acredita una funcionalidad. El estado implementado y las limitaciones vigentes se detallan en «Estado actual — 31/12/2026».
@@ -116,7 +117,7 @@ El SQL canónico contiene 25 tablas/191 columnas; la base activa de desarrollo s
 El cierre operativo de Sprint 3 se adelanta al 19/12/2026 porque el trabajo se concentró intensivamente y las dos historias comprometidas finalizaron antes de lo previsto; se aprovecha ese adelanto para iniciar Sprint 4 el 20/12. La duración efectiva de Sprint 3 es de 5 días naturales, frente a los 14 días del periodo inicialmente aprobado, por lo que se documenta como una excepción puntual y no como pauta futura. No consta aprobación docente específica del adelanto. Sprint 4 queda del 20/12/2026 al 02/01/2027 y Sprint 5 del 03/01/2027 al 16/01/2027; la revisión anticipada del 14/01 se mantiene dentro de Sprint 5. El informe VIU debe integrar la planificación siguiente en página nueva, validación/DoD y avance global explicado; el vídeo no debe superar cinco minutos. La memoria final incorporará la declaración de uso de IA conforme a la guía VIU; no se añadirá por defecto a cada informe de sprint.
 
 
-## Estado actual — 31/12/2026
+## Estado de referencia — 31/12/2026
 
 La fuente de continuidad vigente para Sprint 4 es:
 - [Planificación Sprint 4](docs/SPRINT_4_PLAN.md) — periodo 20/12/2026–02/01/2027; propuesta pendiente de aprobación docente.
@@ -140,4 +141,11 @@ El frontend continúa sin archivos funcionales: las carpetas `frontend/css` y `f
 
 El Sprint 3 fue entregado el 19/12/2026, incluido el vídeo de cierre [https://youtu.be/4fx3AdXBrGM](https://youtu.be/4fx3AdXBrGM). Este enlace acredita el recurso de entrega, no una calificación docente.
 
-**Privacidad:** los guiones y documentos internos de trabajo preparados con ChatGPT son privados y no deben subirse ni sincronizarse con GitHub. En el árbol actual de `main` no aparece ningún archivo de guion o script de vídeo de Sprint 3. Los archivos internos `docs/SPRINT_3_VIDEO_SCRIPT.md` y `docs/SPRINT_3_CLOSURE_REPORT.md` se eliminaron de `main`. Sus contenidos pueden seguir recuperables desde el historial Git de commits anteriores; no se ha reescrito ese historial.
+**Privacidad:** los guiones personales de vídeo, tutoriales privados y secretos no se suben a GitHub. Los worklogs, registros técnicos, decisiones y evidencias verificables forman parte de la documentación versionada. En el árbol actual de `main` no aparece ningún archivo de guion o script de vídeo de Sprint 3. Los archivos internos `docs/SPRINT_3_VIDEO_SCRIPT.md` y `docs/SPRINT_3_CLOSURE_REPORT.md` se eliminaron de `main`. Sus contenidos pueden seguir recuperables desde el historial Git de commits anteriores; no se ha reescrito ese historial.
+
+
+## Estado actual — 01/01/2027
+
+- PERSONA: 16/16 comprobaciones HTTP locales adicionales y 25/25 en clúster aislado, evidencias en el registro técnico 32–33. SAPO-004, 006 y 007 pendientes de revisión/cierre formal.
+- INCIDENCIA: diseño [SAPO-012](docs/INCIDENT_API_DESIGN_SPRINT4.md), rutas protegidas GET /api/incidencias/catalogos y POST /api/incidencias, permisos controlados y verificación de 40/40 comprobaciones aisladas. Sin aplicación ni prueba en la base local del responsable. SAPO-012 permanece abierta; interfaz, asociación, consulta de incidencias y ficha integrada siguen pendientes.
+- Batería unitaria actual: 22/22. SAPO-005 continúa sin evidencia de denegación diferenciada por HTTP. La dedicación efectiva declarada sigue siendo 9 h al 31/12; no se contabiliza el trabajo asistido como tiempo del responsable.

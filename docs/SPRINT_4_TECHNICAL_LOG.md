@@ -1379,3 +1379,30 @@ No se cerraron issues ni se modificó GitHub Projects. El estado académico del 
 - SAPO-012/013/014/016 e interfaz: fuera de esta prueba; no se declara avance por estos resultados.
 
 La prueba local se distingue de las 16 unitarias y de las 25 comprobaciones aisladas. No se cerraron issues ni se modificó el tablero. La dedicación efectiva adicional del responsable no se ha cuantificado; el acumulado declarado a 31/12 sigue en 9 horas.
+
+
+## 34. SAPO-012 — diseño, alta de incidencias y permisos (01/01/2027)
+
+### 34.1. Diseño y preensayo de seguridad
+
+Se preparó antes del código [INCIDENT_API_DESIGN_SPRINT4.md](INCIDENT_API_DESIGN_SPRINT4.md), basado en S08, esquema canónico y matriz vigente. Un preensayo en PostgreSQL 18.7 aislado sobre 8398d29 reprodujo SQLSTATE 42501 para un alta de incidencia por sapo_app (FOR SHARE sobre ORGANIZACION) y también para una vinculación persona-incidencia (FOR UPDATE sobre PERSONA) con concesiones de solo lectura y alta. La prueba de vínculo es un hallazgo de diseño para SAPO-013, no su implementación.
+
+Se diseñó un rol dedicado sin login para el validador de alta de INCIDENTE. La función SECURITY DEFINER conserva los bloqueos, usa nombres cualificados y search_path fijo; el rol posee solo privilegios de columnas necesarios y sapo_app no adquiere UPDATE/DELETE ni membresía del rol, ni EXECUTE directo. El script [GRANTS_SAPO_APP_INCIDENTE_SPRINT4.sql](../database/security/GRANTS_SAPO_APP_INCIDENTE_SPRINT4.sql) contiene precondiciones y verificación transaccional. No se modifica la función de vínculos ni se aplica el script a la instalación local hasta la revisión del responsable.
+
+### 34.2. Incremento técnico y resultados observados
+
+Se implementaron GET /api/incidencias/catalogos y POST /api/incidencias con los permisos existentes incident:read y incident:create y validación del contrato. Estado REGISTRADO elegido por el trigger, consultas parametrizadas. Se añadieron seis pruebas unitarias: **22/22** aprobadas, sin fallos. La suite HTTP aislada existente de PERSONA se repitió sobre el nuevo backend: **25/25** comprobaciones correctas.
+
+En [prueba aislada reproducible de INCIDENTE](../tests/integration/incident_http_isolated.cjs), PostgreSQL 18.7 con clúster creado desde cero, cuentas demo efímeras y backend Node.js 24.24.0, se obtuvieron **40/40 comprobaciones superadas**. Se instalaron los scripts versionados de autenticación, PERSONA e INCIDENTE con sus guardas originales, sin usar ningún dato del responsable. Resumen:
+
+| Grupo | Evidencia |
+|---|---|
+| Preparación y guardas | Esquema, AUTH, cuentas y PERSONA; concesión INCIDENTE; negativa fuera de sapo_db y al repetir la instalación |
+| Autenticación | Health 200, login ADMINISTRADOR/AGENTE 200, catálogo y alta sin token 401 |
+| Catálogos | Dos perfiles, solo activos, campos id/nombre |
+| Alta y persistencia | ADMINISTRADOR sin ubicación y AGENTE con ubicación, HTTP 201, IDs distintos, REGISTRADO elegido por servidor y persistencia corroborada por consulta independiente |
+| Validación | 12 rechazos HTTP 400: estado impuesto, campo interno, datos ausentes, fechas/ID inválidos y referencias inexistentes/inactivas; recuento final sin filas adicionales |
+| Seguridad SQL | Sin UPDATE/DELETE en seis tablas; sin membresía, ejecución directa del trigger ni estado impuesto por SQL; UPDATE de catálogo rechazado y conflicto de bloqueo NOWAIT 55P03; rollback del ensayo de bloqueo |
+| Regresión de PERSONA con nueva concesión | Alta 201, lectura 200 y duplicado 409 |
+
+**Límite:** el backend de SAPO-012 queda implementado y acreditado únicamente en el entorno independiente. Falta revisar la concesión con el responsable y probar en sapo_db de desarrollo; S08 no está implementada, no se cierran historias. SAPO-013 necesita diseño específico de su validador de vínculos; no se ha aplicado el candidato en la base activa. Tampoco se implementaron SAPO-014/016 ni se resolvió SAPO-005. La dedicación efectiva del responsable no se ha declarado para el 01/01; no se suman horas asistidas.

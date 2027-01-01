@@ -214,3 +214,8 @@ En un entorno independiente asistido por IA se han superado 16/16 pruebas unitar
 ### Continuación del corte del 01/01/2027 — evidencia local
 
 Se verificó posteriormente la instalación Windows del responsable: 16/16 unitarias y 16/16 comprobaciones HTTP locales adicionales contra `sapo_db`, incluida alta ficticia, persistencia por API, consulta por ID/DNI normalizado y duplicado. [Registro técnico, apartado 33](SPRINT_4_TECHNICAL_LOG.md#33-validación-http-en-la-instalación-windows-del-responsable-01012027). SAPO-006/007 cuentan con evidencia local para revisión/cierre formal; SAPO-004 conserva la evidencia técnica y SAPO-005 no está cerrada. La planificación comunicada no se modifica, la aprobación docente no se presume y no se atribuyen horas de ejecución asistida al responsable.
+
+
+### Continuación del corte del 01/01/2027 — SAPO-012
+
+Backend inicial de alta/catálogos de incidencias implementado y verificado en aislamiento: 22/22 pruebas unitarias, 25/25 regresión PERSONA, 40/40 comprobaciones de integración y SQL. Pendiente aplicar la concesión revisada y acreditar la instalación local, así como implementar S08. SAPO-013/014/016 y SAPO-005 permanecen pendientes; no se sustituye el plan comunicado ni se infiere aprobación o dedicación adicional. Evidencia: [registro técnico, apartado 34](SPRINT_4_TECHNICAL_LOG.md#34-sapo-012--diseño-alta-de-incidencias-y-permisos-01012027).
