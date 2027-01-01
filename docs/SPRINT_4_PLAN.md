@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad estimada original:** 16 horas. Situación real confirmada el 01/01/2027: **13 horas efectivas** (6 h el 20/12, 3 h el 31/12 y 4 h el 01/01); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.  
+> **Capacidad estimada original:** 16 horas. Situación real confirmada el 01/01/2027: **18 horas efectivas declaradas** (6 h el 20/12, 3 h el 31/12 y 9 h el 01/01: 4 h iniciales + 5 h adicionales retrospectivas); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -232,3 +232,8 @@ Con autorización expresa, copia local comprobada y concesión revisada, el back
 ### Corte integrado del 01/01/2027
 
 Se dispone del circuito backend e interfaz mínima del objetivo comprometido, verificado de extremo a extremo en navegador con PostgreSQL 18.7 aislado: 25/25 unitarias y 56/56 verificaciones integradas; regresiones PERSONA y alta INCIDENCIA superadas. Pendiente revisión de la concesión de vínculos, aplicación y demostración local. SAPO-005 sigue sin una operación real diferenciada por perfil. Se preserva el alcance planificado y la aprobación docente pendiente; dedicación efectiva declarada 13 h. [Registro técnico, apartado 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027).
+
+
+### Actualización de dedicación del 01/01/2027 a las 19:05 CET
+
+El responsable declara retrospectivamente 5 h reales adicionales desde el último corte de 4 h. La jornada del 01/01 suma 9 h y el Sprint 4 acumula **18 h declaradas**, 2 h por encima de la estimación original de 16 h. Se mantiene la planificación comunicada y no se presume aprobación docente. El alcance con estimación nominal del tramo posterior es SAPO-013 (1,5 h), SAPO-014 (1,5 h), SAPO-016 (1 h) y T2 (2 h): 6 h; T3 es transversal a toda la iteración (1,5 h), no se duplica. No hay un desglose fiable de las 5 h reales entre tickets. El código está publicado y sincronizado; 25/25 unitarias en Windows y copia previa a vinculación verificada; la concesión y la validación HTTP local siguen pendientes por desconexión del equipo. No se modifican las historias ni el tablero.

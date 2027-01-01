@@ -181,3 +181,18 @@ El responsable comunicó a las 17:52 CET **4 horas efectivas desde la mañana**.
 ### Continuación técnica asistida — circuito integrado (01/01/2027)
 
 Tras la confirmación de 4 h de dedicación del responsable (13 h acumuladas), se diseñó e implementó SAPO-013/014/016 y la interfaz del circuito mínimo. Se aplicó la concesión de vinculación exclusivamente en clúster aislado; se verificaron los bloqueos, mínimo privilegio y archivo lógico. **25/25 unitarias, 25/25 regresión PERSONA, 40/40 regresión alta INCIDENCIA y 56/56 comprobaciones integradas**, de las que seis corresponden al recorrido real en navegador. [Registro técnico, apartado 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027). Pendiente concesión y ejecución Windows y revisión formal. SAPO-005 no cerrada; no se modificaron historias ni tablero. No se añaden horas por el trabajo asistido en segundo plano.
+
+
+### Actualización horaria del responsable — 01/01/2027, 19:05 CET
+
+El responsable comunicó retrospectivamente **5 h reales adicionales** correspondientes al tramo posterior a las 4 h ya declaradas a las 17:52. El registro queda:
+
+| Fecha | Dedicación efectiva declarada |
+|---|---:|
+| 20/12/2026 | 6 h |
+| 21–30/12/2026 | 0 h |
+| 31/12/2026 | 3 h |
+| 01/01/2027 | 9 h (4 h + 5 h) |
+| **Total acumulado** | **18 h** |
+
+La estimación original del Sprint 4 era 16 h; la desviación declarada es +2 h. Las nuevas 5 h se registran como cifra retrospectiva comunicada por el responsable, no como duración deducida de la ejecución asistida, ni repartida por historia. El tramo posterior corresponde al circuito de vinculación/consulta/ficha e interfaz (6 h planificadas nominales; T3 transversal no se vuelve a contar). Se publicó el circuito en main (bb9048d), se sincronizó Windows (25/25 pruebas unitarias) y pgAdmin creó la copia Custom previa a vinculación, con índice comprobado de 352 entradas (189.785 bytes). El script de permisos quedó preparado; no se acredita su aplicación ni el recorrido HTTP local completo debido a desconexión del PC. Se preserva la separación entre resultados ya comprobados y pendientes. No se cambian issues ni tablero.
