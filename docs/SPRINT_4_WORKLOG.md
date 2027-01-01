@@ -138,3 +138,13 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 **Resultado:** 7/7 comprobaciones HTTP superadas. Las pruebas de alta fueron rechazadas por validación; no se insertaron personas ni se modificaron datos de negocio durante esta tanda. La autenticación se realizó con la cuenta ficticia `admin.demo`; no se registran contraseñas, tokens ni secretos.
 
 **Límites y siguiente paso:** queda pendiente la primera alta válida con datos íntegramente ficticios, previa comprobación de que el identificador de prueba no exista, seguida de consulta/persistencia y prueba de duplicado. SAPO-005 continúa abierta: estas pruebas verifican autenticación y validación, pero no una denegación HTTP diferenciada entre ADMINISTRADOR y AGENTE. La captura de PowerShell aportada en la conversación es la evidencia visual de los resultados; no se suben capturas ni secretos al repositorio.
+
+
+## Corte de continuidad — 01/01/2027, ejecución técnica asistida en entorno aislado
+
+- Se reprodujo el estado de `main` en el commit `cd5d96e282f625ff993bc99dd58a54d76ef74588`, sin intervenir en el equipo ni las bases del responsable.
+- Batería unitaria: **16/16**. Prueba de integración independiente con PostgreSQL 18.7 y el backend real: **25/25 comprobaciones** (4 preparación, 16 HTTP, 5 SQL). Alta ficticia 201, persistencia, listado y consulta por ID/DNI, ausencia de coincidencias, rechazo de duplicado 409 y validaciones correctas; UPDATE y DELETE denegados a `sapo_app`.
+- SAPO-006/007: criterios de aceptación acreditados técnicamente en el ensayo aislado, pendientes de revisión formal. SAPO-005: abierta; falta la denegación HTTP entre perfiles sobre una operación real. SAPO-004: conserva evidencias, pendiente cierre formal. No se modificaron historias ni tablero.
+- Evidencia reproducible: [prueba de integración](../tests/integration/person_http_isolated.cjs), commit `fe970871bb9f459e09cd1417ba44c98e6f7da947`; consulta de resultados y límites en [registro técnico, apartado 32](SPRINT_4_TECHNICAL_LOG.md#32-pruebas-independientes-de-integración-persona-01012027).
+
+**Dedicación del responsable:** no declarada para esta fecha. La actividad asistida por IA no constituye horas efectivas atribuibles al responsable y no altera el acumulado confirmado de **9 h al 31/12/2026**. No se ha cerrado una nueva jornada del responsable.
