@@ -91,6 +91,8 @@ async function run(){
  await request('GET','/api/personas/abc',400,agent.accessToken); mark('ID inválido 400');
  await request('GET','/api/personas/999999',404,agent.accessToken); mark('ID inexistente 404');
  await request('GET','/api/personas?dni=',400,agent.accessToken); mark('DNI vacío 400');
+ await request('GET','/api/personas?dni=DEMO%00',400,agent.accessToken); mark('DNI con carácter nulo 400');
+ await request('POST','/api/personas',400,admin.accessToken,{...payload,nombre:'DEMO\0'}); mark('Texto con carácter nulo 400');
  assert.equal((await connection.query('SELECT count(*)::int AS n FROM persona')).rows[0].n,1); mark('Las altas inválidas no persistieron registros');
  const appClient=client(dbname,'sapo_app',appPass); await appClient.connect();
  try{

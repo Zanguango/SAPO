@@ -19,6 +19,11 @@ function optionalText(value, field, errors, maxLength = null) {
         return null;
     }
 
+    if (value.includes("\0")) {
+        errors.push(`${field} no admite caracteres nulos.`);
+        return null;
+    }
+
     const normalized = value.trim();
 
     if (maxLength !== null && normalized.length > maxLength) {

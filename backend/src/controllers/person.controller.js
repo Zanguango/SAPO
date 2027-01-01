@@ -21,10 +21,11 @@ async function list(req, res, next) {
         typeof dni !== "string"
         || dni.trim().length < 1
         || dni.trim().length > 20
+        || dni.includes("\0")
     )) {
         return res.status(400).json({
             status: "error",
-            message: "El parámetro dni debe contener entre 1 y 20 caracteres."
+            message: "El parámetro dni debe contener entre 1 y 20 caracteres y no admitir caracteres nulos."
         });
     }
 

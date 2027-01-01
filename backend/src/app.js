@@ -39,6 +39,13 @@ app.use((error, req, res, next) => {
         });
     }
 
+    if (error?.type === "entity.too.large") {
+        return res.status(413).json({
+            status: "error",
+            message: "El cuerpo JSON supera el límite de 10 KB"
+        });
+    }
+
     const errorCode = error?.code || "SIN_CODIGO";
     console.error(`Error interno de la API. Código: ${errorCode}`);
 

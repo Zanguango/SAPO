@@ -12,6 +12,7 @@ async function login(req, res, next) {
         typeof identifier !== "string"
         || identifier.trim().length < 1
         || identifier.trim().length > 254
+        || identifier.includes("\0")
         || typeof password !== "string"
         || password.length < 1
         || Buffer.byteLength(password, "utf8") > 1024

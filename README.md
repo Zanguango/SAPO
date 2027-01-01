@@ -19,8 +19,9 @@ El código del circuito integrado está sincronizado en el ordenador de desarrol
 
 | Comprobaciones | Entorno | Resultado |
 |---|---|---:|
-| Backend: pruebas unitarias | Windows y copia aislada | 25/25 |
-| PERSONA: integración y SQL | PostgreSQL 18.7 aislado | 25/25 |
+| Backend: pruebas unitarias | Windows, versión inicial | 25/25 |
+| Backend: pruebas de regresión y validación adicional | Copia aislada | 29/29 |
+| PERSONA: integración y SQL | PostgreSQL 18.7 aislado | 27/27 |
 | Alta de INCIDENCIA: integración y SQL | PostgreSQL 18.7 aislado | 40/40 |
 | Circuito integrado, incluida interfaz | PostgreSQL 18.7 aislado y Chromium | 56/56 |
 | PERSONA: HTTP local | Windows, sapo_db | 16/16 |

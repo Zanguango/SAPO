@@ -72,3 +72,13 @@ test("rechaza email inválido y longitudes superiores al esquema", () => {
     assert.ok(result.errors.some(error => error.includes("telefono")));
     assert.ok(result.errors.some(error => error.includes("email")));
 });
+
+
+test("rechaza caracteres nulos en los campos de texto", () => {
+    const base = { dni: "DEMO-NUL", nombre: "Persona", apellidos: "Ficticia" };
+    for (const field of ["dni", "nombre", "apellidos", "telefono", "email", "domicilio", "observaciones"]) {
+        const result = validatePersonInput({ ...base, [field]: "DEMO\0" });
+        assert.equal(result.valid, false);
+        assert.ok(result.errors.some(error => error.includes(field)));
+    }
+});
