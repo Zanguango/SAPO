@@ -152,3 +152,10 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 ### Verificación de continuidad en el ordenador Windows — 01/01/2027
 
 Con acceso concedido por el responsable al equipo local, se verificó un árbol de trabajo limpio y la rama `main`. Se sincronizó mediante `git pull --ff-only origin main` desde `cd5d96e` hasta `b5e7259`, sin conflictos ni cambios locales pendientes. Se ejecutó `npm.cmd test` en el backend instalado (Node.js v26.14.0): **16/16 aprobadas, 0 fallos, 0 omitidas**. Esta comprobación local es unitaria, no acredita alta ni persistencia contra `sapo_db` de desarrollo. No se ejecutó SQL, no se modificaron datos ni se alteraron GitHub Projects o los estados de historias. Dedicación del responsable no declarada; se mantienen las 9 h confirmadas al 31/12.
+
+
+### Validación HTTP local — 01/01/2027
+
+Se completó, con el responsable presente para introducir localmente las credenciales demo, la prueba HTTP del backend en `sapo_db` de su equipo Windows. **16/16 comprobaciones correctas**: conectividad, ambos logins, ausencia de autenticación, alta de un único registro ficticio `DEMO-SAPO-LOCAL-01`, consulta por ID/DNI normalizado, listado con campos permitidos, rechazo de duplicado e entradas inválidas y recuperación final de un único registro. Se conserva el registro ficticio para la demostración. Véase [registro técnico, apartado 33](SPRINT_4_TECHNICAL_LOG.md#33-validación-http-en-la-instalación-windows-del-responsable-01012027).
+
+SAPO-006/007: evidencia técnica local suficiente para proponer cierre formal. SAPO-004: evidencias previas y login local correcto. SAPO-005: permanece abierta hasta la comprobación HTTP de una operación autorizada a un perfil y denegada a otro. Sin cambios en tablero ni historias. Dedicación efectiva del responsable pendiente de declarar; no se añade tiempo al acumulado confirmado de 9 h.
