@@ -148,3 +148,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 - Evidencia reproducible: [prueba de integración](../tests/integration/person_http_isolated.cjs), commit `fe970871bb9f459e09cd1417ba44c98e6f7da947`; consulta de resultados y límites en [registro técnico, apartado 32](SPRINT_4_TECHNICAL_LOG.md#32-pruebas-independientes-de-integración-persona-01012027).
 
 **Dedicación del responsable:** no declarada para esta fecha. La actividad asistida por IA no constituye horas efectivas atribuibles al responsable y no altera el acumulado confirmado de **9 h al 31/12/2026**. No se ha cerrado una nueva jornada del responsable.
+
+### Verificación de continuidad en el ordenador Windows — 01/01/2027
+
+Con acceso concedido por el responsable al equipo local, se verificó un árbol de trabajo limpio y la rama `main`. Se sincronizó mediante `git pull --ff-only origin main` desde `cd5d96e` hasta `b5e7259`, sin conflictos ni cambios locales pendientes. Se ejecutó `npm.cmd test` en el backend instalado (Node.js v26.14.0): **16/16 aprobadas, 0 fallos, 0 omitidas**. Esta comprobación local es unitaria, no acredita alta ni persistencia contra `sapo_db` de desarrollo. No se ejecutó SQL, no se modificaron datos ni se alteraron GitHub Projects o los estados de historias. Dedicación del responsable no declarada; se mantienen las 9 h confirmadas al 31/12.
