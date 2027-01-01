@@ -148,3 +148,8 @@ La revisión de cierre dividió SAPO-005. La nueva historia SAPO-033 (#57) requi
 ### Revisión interna del Sprint 4 — 01/01/2027
 
 Se cerraron SAPO-004, 006, 007, 012, 013, 014, 016 y la parte acreditada de SAPO-005. La parte pendiente se incorpora a Sprint 5 como candidata SAPO-033 (#57), de prioridad Alta y alcance Incremento; queda sin asignación al tablero hasta la planificación del responsable. El alcance del proyecto se mantiene. El Product Backlog contiene 33 historias oficiales y 15 cerradas internamente (45,5 % no ponderado). El [cierre técnico](SPRINT_4_CLOSURE_REPORT.md) detalla las evidencias.
+
+
+### Planificación de continuidad — 01/01/2027
+
+El [plan de Sprint 5](SPRINT_5_PLAN.md) reúne las doce historias abiertas de alcance Incremento, con 22,5 h estimadas y 5,5 h de margen para revisión y corrección (28 h de capacidad orientativa). El objetivo es tener el incremento revisable el 14/01/2027 y cerrar la iteración el 16/01. No se programan las cinco historias de evolución futura ni la consulta condicionada SAPO-010 salvo necesidad justificada. La planificación se acordó internamente, sin aprobación docente confirmada ni modificación automática del tablero.

@@ -81,3 +81,8 @@ El calendario contempla la revisión anticipada recomendada por el profesor el 1
 - [Seguridad y privacidad](docs/SECURITY_CHECKLIST.md).
 
 El repositorio conserva los artefactos de diseño anteriores a la implementación, los registros técnicos y las evidencias verificables. Los secretos y los materiales privados de preparación de las entregas quedan fuera del árbol de trabajo versionado.
+
+
+### Continuidad: Sprint 5
+
+[Planificación Sprint 5](docs/SPRINT_5_PLAN.md): doce historias pendientes del incremento, 22,5 h estimadas y 5,5 h de margen para revisión y correcciones. Planificación interna; asignación en el tablero y aprobación docente pendientes.

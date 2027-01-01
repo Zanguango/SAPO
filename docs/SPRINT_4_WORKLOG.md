@@ -208,3 +208,6 @@ La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de 
 ### Revisión y cierre interno de historias — 01/01/2027
 
 Se verificaron los criterios de las historias del sprint y se cerraron las issues #4, #6, #7, #12, #13, #14 y #16. SAPO-005 se dividió expresamente: se cerró #5 por la matriz y middleware acreditados y se creó SAPO-033 (#57) para el contraste HTTP de una operación exclusiva real. No se amplió el alcance funcional. La revisión del recuento confirmó 15 historias cerradas de 33 (45,5 %). Se conserva la dedicación declarada de 18 h; no se modificaron los campos del tablero. [Cierre técnico Sprint 4](SPRINT_4_CLOSURE_REPORT.md).
+
+
+**Confirmación de dedicación (01/01/2027):** la revisión y cierre realizados al final de la jornada están incluidos en las cinco horas declaradas retrospectivamente; se mantienen 9 h el 01/01 y 18 h acumuladas, sin añadir tiempo.
