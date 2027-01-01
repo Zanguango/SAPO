@@ -227,3 +227,8 @@ Con autorización expresa, copia local comprobada y concesión revisada, el back
 
 
 **Actualización horaria del 01/01 a las 17:52:** el responsable declara 4 h efectivas de la jornada, total 13 h. No se imputan horas adicionales de ejecución asistida ni se altera la planificación comunicada.
+
+
+### Corte integrado del 01/01/2027
+
+Se dispone del circuito backend e interfaz mínima del objetivo comprometido, verificado de extremo a extremo en navegador con PostgreSQL 18.7 aislado: 25/25 unitarias y 56/56 verificaciones integradas; regresiones PERSONA y alta INCIDENCIA superadas. Pendiente revisión de la concesión de vínculos, aplicación y demostración local. SAPO-005 sigue sin una operación real diferenciada por perfil. Se preserva el alcance planificado y la aprobación docente pendiente; dedicación efectiva declarada 13 h. [Registro técnico, apartado 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027).

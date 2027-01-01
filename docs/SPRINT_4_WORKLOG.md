@@ -176,3 +176,8 @@ Se sincronizó el commit 62f2fff en Windows, con 22/22 pruebas unitarias. Tras a
 ### Confirmación horaria del responsable — 01/01/2027
 
 El responsable comunicó a las 17:52 CET **4 horas efectivas desde la mañana**. El acumulado confirmado del Sprint 4 pasa a **13 horas** (6 h del 20/12, 3 h del 31/12 y 4 h del 01/01). No se distribuye esa dedicación entre historias sin medición fiable. El trabajo técnico asistido en segundo plano posterior no se suma automáticamente a las horas del responsable. La previsión inicial de 16 h sigue siendo estimación, no obligación temporal.
+
+
+### Continuación técnica asistida — circuito integrado (01/01/2027)
+
+Tras la confirmación de 4 h de dedicación del responsable (13 h acumuladas), se diseñó e implementó SAPO-013/014/016 y la interfaz del circuito mínimo. Se aplicó la concesión de vinculación exclusivamente en clúster aislado; se verificaron los bloqueos, mínimo privilegio y archivo lógico. **25/25 unitarias, 25/25 regresión PERSONA, 40/40 regresión alta INCIDENCIA y 56/56 comprobaciones integradas**, de las que seis corresponden al recorrido real en navegador. [Registro técnico, apartado 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027). Pendiente concesión y ejecución Windows y revisión formal. SAPO-005 no cerrada; no se modificaron historias ni tablero. No se añaden horas por el trabajo asistido en segundo plano.

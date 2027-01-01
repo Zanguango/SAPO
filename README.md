@@ -28,6 +28,7 @@ S.A.P.O. modela un escenario simulado de registro y consulta de incidencias asoc
 - [Diseño de autorización Sprint 4](docs/AUTHORIZATION_DESIGN_SPRINT4.md)
 - [Diseño de API de personas Sprint 4](docs/PERSON_API_DESIGN_SPRINT4.md)
 - [Diseño de API de alta de incidencias Sprint 4](docs/INCIDENT_API_DESIGN_SPRINT4.md)
+- [Diseño de vinculación, consulta e interfaz Sprint 4](docs/INCIDENT_LINK_QUERY_DESIGN_SPRINT4.md)
 - [Calendario y hoja de ruta Sprints 3–5](docs/ROADMAP_SPRINTS_3_5.md)
 - [Vídeo de cierre Sprint 1](https://youtu.be/2A_PbxtvO3E)
 - [Vídeo de cierre Sprint 2](https://youtu.be/IDmnbNqbtD4)
@@ -147,5 +148,6 @@ El Sprint 3 fue entregado el 19/12/2026, incluido el vídeo de cierre [https://y
 ## Estado actual — 01/01/2027
 
 - PERSONA: 16/16 comprobaciones HTTP locales adicionales y 25/25 en clúster aislado, evidencias en el registro técnico 32–33. SAPO-004, 006 y 007 pendientes de revisión/cierre formal.
-- INCIDENCIA: diseño [SAPO-012](docs/INCIDENT_API_DESIGN_SPRINT4.md), rutas protegidas GET /api/incidencias/catalogos y POST /api/incidencias, permisos controlados y verificación de 40/40 comprobaciones aisladas. La concesión se aplicó posteriormente con autorización y backup local verificado; 17/17 comprobaciones HTTP/SQL en Windows, alta ficticia con estado REGISTRADO y persistencia independiente. SAPO-012 permanece abierta para revisión formal e interfaz S08; asociación, consulta de incidencias y ficha integrada siguen pendientes.
-- Batería unitaria actual: 22/22. SAPO-005 continúa sin evidencia de denegación diferenciada por HTTP. La dedicación efectiva declarada es 13 h al 01/01 (incluidas las 4 h comunicadas ese día); no se contabiliza el trabajo asistido como tiempo del responsable.
+- INCIDENCIA: diseño [SAPO-012](docs/INCIDENT_API_DESIGN_SPRINT4.md), rutas protegidas GET /api/incidencias/catalogos y POST /api/incidencias, permisos controlados y verificación de 40/40 comprobaciones aisladas. La concesión se aplicó posteriormente con autorización y backup local verificado; 17/17 comprobaciones HTTP/SQL en Windows, alta ficticia con estado REGISTRADO y persistencia independiente. SAPO-012 permanece abierta para revisión formal; S08 se incorporó posteriormente en el circuito integrado ensayado en aislamiento.
+- Circuito: SAPO-013/014/016 e interfaz S01–S09 mínima implementados y ensayados en clúster aislado, incluida prueba Chromium de alta, vínculo, ficha y archivo. Pendiente aplicar la concesión controlada y reproducir en Windows.
+- Batería unitaria actual: 25/25, regresiones PERSONA 25/25 e INCIDENTE 40/40, integración completa 56/56 (incluye seis comprobaciones en navegador). SAPO-005 continúa sin evidencia de denegación diferenciada por HTTP. La dedicación efectiva declarada es 13 h al 01/01 (incluidas las 4 h comunicadas ese día); no se contabiliza el trabajo asistido como tiempo del responsable.

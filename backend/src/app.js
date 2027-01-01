@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("node:path");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
 const personRoutes = require("./routes/person.routes");
@@ -13,6 +14,11 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/personas", personRoutes);
 app.use("/api/incidencias", incidentRoutes);
+
+// Interfaz académica de mismo origen; el token permanece en memoria del navegador.
+app.use(express.static(path.resolve(__dirname, "../../frontend"), {
+    setHeaders: res => res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
+}));
 
 app.use((req, res) => {
     res.status(404).json({

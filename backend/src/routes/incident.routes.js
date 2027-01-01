@@ -1,10 +1,13 @@
 const express = require("express");
-const {catalogs, create} = require("../controllers/incident.controller");
+const {catalogs,create,list,detail,link,archive} = require("../controllers/incident.controller");
 const {requireAuthentication} = require("../middleware/auth.middleware");
 const {requirePermission} = require("../middleware/authorization.middleware");
-
 const router = express.Router();
 router.use(requireAuthentication);
 router.get("/catalogos", requirePermission("incident:read"), catalogs);
+router.get("/", requirePermission("incident:read"), list);
+router.get("/:id", requirePermission("incident:read"), detail);
 router.post("/", requirePermission("incident:create"), create);
+router.post("/:id/personas", requirePermission("incident:associate"), link);
+router.patch("/:id/personas/:linkId/archivar", requirePermission("incident:associate"), archive);
 module.exports = router;

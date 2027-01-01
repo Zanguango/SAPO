@@ -26,3 +26,8 @@ La autorización para aplicar el script en sapo_db local se revisará separadame
 ## Interfaz mínima del circuito comprometido
 
 Usar HTML/CSS/JavaScript nativos desde Express (mismo origen), sin dependencias de interfaz ni acceso SQL. Aplicar los flujos y wireframes existentes: login, navegación básica, listado/búsqueda/alta PERSONA, listado/alta/ficha INCIDENCIA y asociación/archivo lógico; mostrar los nombres de catálogos y vínculos y resultado vacío. El token Bearer solo en memoria de la página, cierre de sesión local, volver al login si una operación recibe 401. No exponer claves ni introducir datos reales. Elementos no implementados de S09, como avisos y cambios de estado, no se simulan.
+
+
+## Resultado comprobado en aislamiento
+
+25/25 pruebas unitarias; regresión de PERSONA 25/25, alta de INCIDENCIA 40/40, circuito integrado 56/56 (incluye seis comprobaciones en Chromium). El ensayo utiliza un clúster PostgreSQL 18.7 creado de cero, autenticación real con credenciales aleatorias efímeras y backend Express, no la base activa. Prueba reproducible [integrated_http_isolated.cjs](../tests/integration/integrated_http_isolated.cjs). Las dependencias auxiliares de ensayo se instalan fuera del repositorio: embedded-postgres 18.7.0-beta.19, playwright-core y Chromium. SAPO_TEST_PG_MODULE y, para la prueba en navegador, SAPO_TEST_BROWSER_MODULE/SAPO_TEST_CHROMIUM identifican esos componentes. No se cambiaron dependencias de producción. Véase [registro técnico 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027). No se declara instalada la concesión ni la interfaz verificada en Windows hasta la prueba local. SAPO-005 sigue abierto.
