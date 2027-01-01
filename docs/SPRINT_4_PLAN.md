@@ -219,3 +219,8 @@ Se verificó posteriormente la instalación Windows del responsable: 16/16 unita
 ### Continuación del corte del 01/01/2027 — SAPO-012
 
 Backend inicial de alta/catálogos de incidencias implementado y verificado en aislamiento: 22/22 pruebas unitarias, 25/25 regresión PERSONA, 40/40 comprobaciones de integración y SQL. Pendiente aplicar la concesión revisada y acreditar la instalación local, así como implementar S08. SAPO-013/014/016 y SAPO-005 permanecen pendientes; no se sustituye el plan comunicado ni se infiere aprobación o dedicación adicional. Evidencia: [registro técnico, apartado 34](SPRINT_4_TECHNICAL_LOG.md#34-sapo-012--diseño-alta-de-incidencias-y-permisos-01012027).
+
+
+### Evidencia local posterior del 01/01/2027 — SAPO-012
+
+Con autorización expresa, copia local comprobada y concesión revisada, el backend de alta de incidencias se validó en Windows: 22/22 unitarias y 17/17 comprobaciones HTTP/SQL, con registro ficticio persistido en REGISTRADO. [Registro técnico, apartado 35](SPRINT_4_TECHNICAL_LOG.md#35-sapo-012--concesión-y-alta-validada-en-windows-01012027). SAPO-012 dispone de evidencia técnica local de backend; S08 y revisión formal pendientes. No se modifica la planificación comunicada o el tablero ni se atribuyen horas de IA al responsable.
