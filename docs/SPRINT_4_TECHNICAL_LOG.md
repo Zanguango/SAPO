@@ -1294,3 +1294,50 @@ Estas pruebas complementan, pero no sustituyen, las 16 pruebas unitarias 16/16 d
 **Siguiente paso:** antes de insertar, comprobar que el DNI ficticio elegido no existe; después ejecutar una única alta ficticia, recuperar el registro y comprobar el comportamiento de duplicado. Mantener el uso exclusivo de datos ficticios.
 
 **Dedicación:** el responsable añadió 1 hora efectiva al cierre de la jornada del 31/12/2026. La dedicación total del día queda en 3 horas (2 h registradas previamente + 1 h adicional), y el total acumulado del Sprint 4 asciende a 9 horas (6 h del 20/12 + 3 h del 31/12). El detalle horario agregado queda en `docs/SPRINT_4_WORKLOG.md`; no se distribuyen horas artificialmente entre historias.
+
+
+## 32. Pruebas independientes de integración PERSONA (01/01/2027)
+
+**Origen y alcance:** ejecución asistida por IA, realizada en un entorno Linux aislado distinto del equipo Windows del responsable. Referencia de código ensayada: `cd5d96e282f625ff993bc99dd58a54d76ef74588` (rama `main`). Node.js 24.24.0, PostgreSQL 18.7 real, Express y pg de `backend/package-lock.json`. No se accedió a la base local activa ni a sus copias históricas; no se utilizaron datos, contraseñas ni tokens del responsable. La evidencia se debe revisar por el responsable antes del cierre formal de las historias.
+
+### 32.1. Preparación y reproducibilidad
+
+Se ejecutó `npm ci` y la batería de pruebas unitarias del backend: **16/16 aprobadas, 0 fallos, 0 omitidas**. Se creó un clúster PostgreSQL desde cero, con puerto de loopback y credenciales aleatorias efímeras, mediante el paquete auxiliar de pruebas `embedded-postgres@18.7.0-beta.19` (binario observado: PostgreSQL 18.7). No se añadieron dependencias al backend. Se aplicó el esquema canónico, se creó el rol `sapo_app` de mínimo privilegio y se aplicó el script AUTH en una base aislada con el nombre requerido por su guarda; posteriormente se renombró esa base dentro del clúster desechable a `sapo_db` para ejecutar los scripts canónicos de provisión de cuentas demo y permisos PERSONA, sin alterar sus guardas. Se generó una organización y unidad ficticias mínimas para las cuentas demo. No se usó ningún backup del responsable.
+
+La prueba reproducible queda versionada en [tests/integration/person_http_isolated.cjs](../tests/integration/person_http_isolated.cjs), commit `fe970871bb9f459e09cd1417ba44c98e6f7da947`. En el ensayo Linux, las dependencias del backend se instalaron con `npm ci`; el paquete auxiliar PostgreSQL se instaló en una carpeta temporal ajena al repositorio, y se ejecutó el script desde la raíz con `SAPO_TEST_PG_MODULE` apuntando a esa carpeta. El script inicia el servidor Express en loopback con puerto efímero y lo detiene junto con PostgreSQL al finalizar. No es una instrucción para ejecutar los GRANTS en la base de desarrollo ni sustituye las comprobaciones locales previas. La plataforma Windows no fue ensayada por este script.
+
+### 32.2. Resultados de la última ejecución
+
+**25/25 comprobaciones superadas:** 4 de preparación, 16 HTTP reales y 5 comprobaciones independientes de PostgreSQL. Se distinguen de las 16 pruebas unitarias (no se mezclan las métricas).
+
+| Comprobación | Resultado observado |
+|---|---|
+| Esquema canónico en clúster nuevo | Correcto, PostgreSQL 18.7 |
+| GRANT AUTH, provisión demo y GRANT PERSONA | 3/3 correctos, guardas originales |
+| Health check | HTTP 200; base conectada |
+| Login ADMINISTRADOR y AGENTE | 2/2 HTTP 200; roles vigentes |
+| Login incorrecto / listado sin token | 2/2 HTTP 401 |
+| Búsqueda sin coincidencia | HTTP 200; count 0 |
+| Alta ficticia con campos obligatorios | HTTP 201; ID generado |
+| Persistencia mediante consulta independiente | 1 fila, mismo ID |
+| Detalle por ID como AGENTE | HTTP 200; mismo registro |
+| Búsqueda normalizada por DNI como AGENTE | HTTP 200; 1 coincidencia |
+| Listado ADMINISTRADOR | HTTP 200; solo campos autorizados de resumen |
+| Alta duplicada con DNI en minúscula y espacios | HTTP 409 |
+| Recuento tras duplicado | Sigue existiendo exactamente 1 fila |
+| Alta sin campos obligatorios / con campo prohibido | 2/2 HTTP 400 |
+| ID inválido / inexistente / parámetro DNI vacío | HTTP 400 / 404 / 400 |
+| Recuento tras altas inválidas | Sigue existiendo exactamente 1 fila |
+| Intentos de UPDATE / DELETE con `sapo_app` | 2/2 rechazados por PostgreSQL, SQLSTATE 42501 |
+
+No se guardaron secretos, hashes o tokens en el repositorio. La persona utilizada es un registro inequívocamente ficticio (`DEMO-SAPO-TEST-01`); la base de ensayo se detuvo y eliminó tras la ejecución.
+
+### 32.3. Criterios de aceptación y límites
+
+- **[SAPO-006 (#6)](https://github.com/Zanguango/SAPO/issues/6):** evidencia técnica de alta válida, validación previa a la persistencia, persistencia y unicidad normalizada en el entorno aislado.
+- **[SAPO-007 (#7)](https://github.com/Zanguango/SAPO/issues/7):** evidencia técnica de listado con campos permitidos, detalle por identificador y búsqueda con/sin coincidencias; errores controlados.
+- **[SAPO-004 (#4)](https://github.com/Zanguango/SAPO/issues/4):** se reproduce login correcto e incorrecto y protección de ruta. Las evidencias de bloqueo, caducidad y revocación constan en sesiones anteriores. Pendiente revisión formal.
+- **[SAPO-005 (#5)](https://github.com/Zanguango/SAPO/issues/5):** sigue pendiente una autorización HTTP diferenciada sobre una operación real. Ambos perfiles pueden consultar y crear PERSONA según la matriz de diseño; el rechazo SQL 42501 no equivale al HTTP 403 diferenciado. No se creó endpoint artificial ni se cambió la matriz.
+- SAPO-012/013/014/016 no se prueban en esta ejecución. No existe aún interfaz web funcional acreditada por esta evidencia.
+
+No se cerraron issues ni se modificó GitHub Projects. El estado académico del incremento, la revisión de la DoD y la aprobación docente siguen siendo independientes. No se imputa el tiempo de ejecución asistida por IA al responsable: el total confirmado por él sigue siendo **9 horas al 31/12/2026**; cualquier dedicación adicional requiere su declaración.
