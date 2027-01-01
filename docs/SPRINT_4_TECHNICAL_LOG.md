@@ -1406,3 +1406,34 @@ En [prueba aislada reproducible de INCIDENTE](../tests/integration/incident_http
 | Regresión de PERSONA con nueva concesión | Alta 201, lectura 200 y duplicado 409 |
 
 **Límite:** el backend de SAPO-012 queda implementado y acreditado únicamente en el entorno independiente. Falta revisar la concesión con el responsable y probar en sapo_db de desarrollo; S08 no está implementada, no se cierran historias. SAPO-013 necesita diseño específico de su validador de vínculos; no se ha aplicado el candidato en la base activa. Tampoco se implementaron SAPO-014/016 ni se resolvió SAPO-005. La dedicación efectiva del responsable no se ha declarado para el 01/01; no se suman horas asistidas.
+
+
+## 35. SAPO-012 — concesión y alta validada en Windows (01/01/2027)
+
+**Referencia ensayada:** commit `62f2fff22a443795b154c2e82d8d92ebdfd07687`. El responsable autorizó expresamente la copia de seguridad, concesión y prueba con un único registro ficticio. Se sincronizó `main` mediante fast-forward, con árbol limpio, y se superaron **22/22 pruebas unitarias** en Node.js sobre Windows, sin fallos ni omisiones.
+
+### 35.1. Copia de seguridad y concesión
+
+La conexión CLI como postgres no se completó inicialmente por autenticación; no hubo modificaciones. Se utilizó la conexión guardada de pgAdmin 4 a `sapo_db/postgres@PostgreSQL 18 (localhost:5432)`, sin recuperar ni registrar contraseñas. Se realizó una copia **Custom** fuera del repositorio, en la carpeta local SAPO_BACKUPS: `sapo_db_pre_incidente_20270101_1741_pgadmin.backup` (183.875 bytes). pgAdmin notificó proceso completado y `pg_restore -l` confirmó un índice legible con 326 entradas, incluida la tabla INCIDENTE. SHA-256: `758a81a992817493417e74bdb83d054b379a16f0ee837d476658dab41dbe54be`. No se realizó una restauración de esta copia; no se atribuye esa validación.
+
+El responsable ejecutó en Query Tool el archivo versionado `database/security/GRANTS_SAPO_APP_INCIDENTE_SPRINT4.sql` (blob `6bc36f0e31363607a4daf4dd63912452c41ebff0`) conectado explícitamente a `sapo_db` como postgres. Se verificó el estado posterior mediante una conexión independiente de solo lectura como `sapo_app`: PostgreSQL 18.7, propietario de `fn_validar_alta_incidente` igual a `sapo_incident_validator`, SECURITY DEFINER activo, search_path fijo `pg_catalog, pg_temp`, rol sin login ni superusuario, sin membresía o ejecución directa para sapo_app. Se confirmó ausencia de UPDATE en PERSONA, ORGANIZACION e INCIDENTE y de DELETE en INCIDENTE; INSERT de título permitido, INSERT del estado inicial denegado. Antes de probar el alta había cero incidencias y el registro ficticio no existía. No se accedió a las bases históricas ni se modificaron credenciales.
+
+### 35.2. Validación HTTP/SQL local
+
+**17/17 comprobaciones superadas** mediante autenticación real con cuentas ficticias e introducción local de contraseñas, sin registrar secretos ni tokens:
+
+| Comprobación | Resultado observado |
+|---|---|
+| Health PostgreSQL | 200, conectado |
+| Login ADMINISTRADOR / AGENTE | 200 / 200 |
+| Catálogos sin token | 401 |
+| Catálogos ADMINISTRADOR / AGENTE | 200 / 200; campos ID y nombre |
+| Alta sin token | 401 |
+| Estado impuesto, campos ausentes y fecha inválida | 3 × 400 |
+| Referencia inexistente de organización, tipo y ubicación | 3 × 400 |
+| Recuento tras rechazos | 0 filas nuevas |
+| Alta ficticia ADMINISTRADOR sin ubicación | 201, ID 6, REGISTRADO |
+| Persistencia SQL independiente como sapo_app y recuento final | Misma incidencia, exactamente una nueva fila |
+| Regresión de PERSONA | 200, registro ficticio previo consultable |
+
+Se conserva una incidencia inequívocamente ficticia `DEMO-SAPO-INC-LOCAL-01` (ID 6) para demostrar el circuito. La recuperación independiente comprobó REGISTRADO y ubicación nula. La prueba local con ubicación activa y alta como AGENTE no se repitió para limitar las altas locales; ambos casos están acreditados en aislamiento (sección 34). No se implementó todavía S08 ni asociación, consulta/listado o ficha integrada. Se verifican los criterios técnicos del backend SAPO-012 y queda pendiente su revisión formal y la demostración funcional de interfaz. SAPO-005 continúa sin denegación HTTP diferenciada, SAPO-013/014/016 pendientes. No se cerraron issues ni se modificó el tablero. No se contabiliza tiempo asistido como dedicación del responsable; siguen confirmadas 9 h al 31/12.
