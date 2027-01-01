@@ -1,0 +1,33 @@
+# API de alta de incidencias — S.A.P.O. (Sprint 4)
+
+**Historia:** SAPO-012 (#12). **Diseño:** 01/01/2027. Referencias: [S08](UI_FLOWS_AND_FIELDS.md#s08--formulario-de-registro-de-incidencia), [modelo de datos](DATABASE_DESIGN.md) y [autorización](AUTHORIZATION_DESIGN_SPRINT4.md). Prototipo académico, exclusivamente datos ficticios. El alcance de este diseño es el incremento backend de alta; no acredita aún interfaz S08, asociación, listado/detalle de incidencias ni cierre de historias.
+
+## Contrato de la API
+
+| Método y ruta | Permiso | Resultado |
+|---|---|---|
+| GET /api/incidencias/catalogos | incident:read | 200 con organizaciones, tipos y ubicaciones activas (ID como cadena y nombre) |
+| POST /api/incidencias | incident:create | 201 con item, ID generado por PostgreSQL y estado inicial REGISTRADO |
+
+Ambos permisos están en la matriz vigente para ADMINISTRADOR y AGENTE. Se requiere autenticación. No se altera la política de perfiles ni se considera demostrada SAPO-005.
+
+Cuerpo JSON de POST: titulo (texto no vacío, máximo 200 caracteres), descripcion (texto no vacío), fecha_incidente (fecha/hora ISO 8601 con offset explícito o Z), id_organizacion e id_tipo_incidente (enteros positivos BIGINT, representables como cadena para evitar pérdida de precisión), id_ubicacion opcional (entero positivo o null). Se rechazan campos desconocidos, incluido id_estado_incidente, activo, ID y fechas técnicas. El identificador y el estado los determina la base de datos. El límite global del JSON es 10 KB. El repositorio utiliza parámetros SQL y devuelve exclusivamente campos funcionales del alta.
+
+Los catálogos sirven como fuente de selección de S08; la API vuelve a comprobar referencias incluso si previamente se ofrecieron. Entrada inválida o referencia inexistente/inactiva: 400 controlado. Sin autenticación: 401. Sin permiso: 403. Incidencia interna: 500 genérico. No se devuelven trazas ni SQL. Si falta el estado REGISTRADO activo (invariante interna de configuración), se considera error interno, no dato inválido del cliente.
+
+## Decisión de seguridad previa a la implementación
+
+En un clúster aislado PostgreSQL 18.7 (commit 8398d29) se reprodujo SQLSTATE 42501 al insertar una incidencia como sapo_app con SELECT/INSERT mínimos: el trigger fn_validar_alta_incidente toma FOR SHARE en organización, tipo y ubicación. PostgreSQL exige adicionalmente privilegio UPDATE para bloqueos de filas. El mismo preensayo detectó 42501 en el trigger de vínculos al bloquear PERSONA; esa otra función queda fuera de esta historia.
+
+No se concede UPDATE de catálogos o PERSONA a sapo_app ni se eliminan bloqueos. Se propone un rol dedicado sapo_incident_validator, NOLOGIN, sin membresías para la aplicación ni capacidades administrativas, propietario exclusivamente del trigger de alta. Sus privilegios de columna se limitan a los datos que la función consulta y UPDATE(activo) para los bloqueos; la función no ejecuta UPDATE alguno. Se fija search_path a pg_catalog, pg_temp y se califican las tablas public. Se retira EXECUTE de PUBLIC y se comprueba que sapo_app no tiene EXECUTE directo, CREATE en public, membresía del rol, ni UPDATE/DELETE en catálogos, PERSONA o INCIDENTE. El trigger existente sigue validando y bloqueando filas dentro de la transacción de inserción. El estado REGISTRADO se elige por código y actividad, nunca por ID fijo.
+
+La concesión se instala mediante script administrativo transaccional separado del esquema canónico; solo se admite el nombre sapo_db, rol postgres, instalación controlada y tras revisión expresa. El script debe fallar ante precondiciones no satisfechas; no modifica registros. Las pruebas se ejecutan primero en una instancia desechable del mismo nombre, nunca en la base activa ni en las históricas. La adopción local queda pendiente de revisión.
+
+## Pruebas de aceptación previstas
+
+- Catálogos: solo referencias activas y campos permitidos, ambos perfiles.
+- Alta válida con y sin ubicación: 201, ID generado, estado REGISTRADO persistido.
+- Rechazo de estado impuesto, omisiones, tipos/fechas inválidos, referencias inexistentes/inactivas; ausencia de filas nuevas tras rechazos.
+- Login/autenticación real del backend con rol sapo_app; verificar que no puede actualizar/borrar catálogos, PERSONA o INCIDENTE ni ejecutar directamente el validador privilegiado.
+- Repetir las pruebas unitarias anteriores y la integración PERSONA para detectar regresión.
+- La vinculación, su archivo lógico y la consulta de incidencias serán historias posteriores; no crear rutas artificiales para SAPO-005.
