@@ -204,3 +204,8 @@ SAPO-006/007 permanecen abiertas hasta que se complete la prueba de integración
 Al cierre del 31/12/2026, la dedicación efectiva acumulada es de **9 horas**: 6 h el 20/12 y 3 h el 31/12; del 21 al 30/12 no hubo actividad ni dedicación. No existe desglose fiable por historia o tarea, por lo que no se distribuyen horas artificialmente por ticket. La estimación original de 16 horas queda como previsión no alcanzada, no como deuda. Las 7 horas no realizadas respecto a esa estimación no se imputan ni se arrastran.
 
 El detalle cronológico y las evidencias están en `docs/SPRINT_4_WORKLOG.md` y `docs/SPRINT_4_TECHNICAL_LOG.md`. El estado al cierre distingue las pruebas HTTP negativas ya realizadas de las pruebas de alta válida/persistencia que continúan pendientes. El alcance restante se ajustará a la capacidad real sin cerrar historias incompletas.
+
+
+## Corte de seguimiento del 01/01/2027 (no altera la planificación comunicada)
+
+En un entorno independiente asistido por IA se han superado 16/16 pruebas unitarias y 25/25 comprobaciones de integración/preparación/SQL sobre PostgreSQL 18.7. SAPO-006/007 disponen de evidencia de los criterios de aceptación en ese entorno; falta su revisión formal y la demostración en el entorno de desarrollo del responsable. SAPO-005 continúa abierta y no se acreditan las historias de incidencias ni la interfaz. Véase [registro técnico, apartado 32](SPRINT_4_TECHNICAL_LOG.md#32-pruebas-independientes-de-integración-persona-01012027). Se preserva el alcance planificado, la aprobación docente pendiente, el calendario y las 9 h efectivas confirmadas hasta el 31/12; no se imputan horas de ejecución asistida al responsable.
