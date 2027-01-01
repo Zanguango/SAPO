@@ -209,3 +209,8 @@ El detalle cronológico y las evidencias están en `docs/SPRINT_4_WORKLOG.md` y 
 ## Corte de seguimiento del 01/01/2027 (no altera la planificación comunicada)
 
 En un entorno independiente asistido por IA se han superado 16/16 pruebas unitarias y 25/25 comprobaciones de integración/preparación/SQL sobre PostgreSQL 18.7. SAPO-006/007 disponen de evidencia de los criterios de aceptación en ese entorno; falta su revisión formal y la demostración en el entorno de desarrollo del responsable. SAPO-005 continúa abierta y no se acreditan las historias de incidencias ni la interfaz. Véase [registro técnico, apartado 32](SPRINT_4_TECHNICAL_LOG.md#32-pruebas-independientes-de-integración-persona-01012027). Se preserva el alcance planificado, la aprobación docente pendiente, el calendario y las 9 h efectivas confirmadas hasta el 31/12; no se imputan horas de ejecución asistida al responsable.
+
+
+### Continuación del corte del 01/01/2027 — evidencia local
+
+Se verificó posteriormente la instalación Windows del responsable: 16/16 unitarias y 16/16 comprobaciones HTTP locales adicionales contra `sapo_db`, incluida alta ficticia, persistencia por API, consulta por ID/DNI normalizado y duplicado. [Registro técnico, apartado 33](SPRINT_4_TECHNICAL_LOG.md#33-validación-http-en-la-instalación-windows-del-responsable-01012027). SAPO-006/007 cuentan con evidencia local para revisión/cierre formal; SAPO-004 conserva la evidencia técnica y SAPO-005 no está cerrada. La planificación comunicada no se modifica, la aprobación docente no se presume y no se atribuyen horas de ejecución asistida al responsable.
