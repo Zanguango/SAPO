@@ -11,10 +11,10 @@
 
 - [x] El modelo global contempla tres perfiles base protegidos: `ADMINISTRADOR`, `SUPERVISOR` y `AGENTE`.
 - [ ] Demostrar por HTTP al menos dos perfiles de prueba con permisos diferenciados. La matriz/middleware están implementados, pero falta una operación real que permita verificar la concesión a un perfil y la denegación al otro.
-- [x] La arquitectura prevé autenticación en el backend.
-- [x] La autorización se comprobará en el servidor para cada operación protegida.
+- [x] La autenticación Bearer está implementada en el backend.
+- [x] Las rutas de negocio exigen autenticación y comprueban en servidor el permiso de operación.
 
-**Perfiles de prueba implementados:** `ADMINISTRADOR` y `AGENTE`; `SUPERVISOR` se conserva en el modelo global. La matriz/middleware están implementados. Ambos perfiles comparten los permisos de PERSONA; falta demostrar por HTTP una operación real permitida a uno y denegada al otro para cerrar SAPO-005.
+**Perfiles de prueba implementados:** `ADMINISTRADOR` y `AGENTE`; `SUPERVISOR` se conserva en el modelo global. La matriz/middleware están implementados. Ambos perfiles comparten los permisos de PERSONA, INCIDENCIA y vinculación; falta demostrar por HTTP una operación real permitida a uno y denegada al otro para cerrar SAPO-005.
 - [x] Almacenar contraseñas como hash scrypt; no se almacenan en texto plano.
 - [x] Implementar y probar login, autenticación Bearer, expiración y revocación de sesión; evidencia técnica y pruebas registradas en `docs/SPRINT_4_TECHNICAL_LOG.md`.
 
@@ -23,8 +23,9 @@
 - [x] La arquitectura separa controladores, servicios y repositorios.
 - [x] Las entradas deberán validarse en el servidor antes de ejecutar operaciones.
 - [x] Las consultas a PostgreSQL deberán utilizar parámetros, no concatenación directa de entradas.
-- [x] Implementar validación de servidor para PERSONA y probar casos HTTP negativos (ID inválido/inexistente, DNI vacío, alta sin obligatorios y campo no permitido); faltan pruebas de alta válida/persistencia y duplicado.
-- [ ] Probar restricciones, claves foráneas y transacciones en los flujos funcionales completos.
+- [x] Validación de PERSONA comprobada por HTTP, incluidos alta válida, persistencia, duplicado, entrada inválida, consulta por ID/DNI y resultado vacío.
+- [x] Probar referencias activas, restricciones de la vinculación, duplicados y persistencia en el circuito aislado (56/56 comprobaciones).
+- [ ] Reproducir la vinculación y ficha integrada en la base de desarrollo local y verificar las transacciones de los módulos pendientes.
 
 ## 4. Secretos y configuración
 
@@ -35,7 +36,9 @@
 - [x] Configurar y probar el backend Node.js para que utilice `sapo_app` y no el propietario de la base ni un superusuario (T5, 04/12/2026); la conexión por pool se verificó contra `sapo_db`.
 - [ ] No conceder `TRUNCATE`, `ALTER`, `DROP` ni privilegios de administración del esquema al usuario de ejecución; separar las credenciales de migración de las credenciales de la aplicación.
 - [x] En PERSONA, el script de privilegios mínimos verifica que `sapo_app` no tiene `DELETE` ni `UPDATE` sobre la tabla/columnas protegidas.
-- [ ] Revisar el mismo criterio para el resto de entidades cuando se habiliten sus operaciones.
+- [x] Verificación local de privilegios específicos para alta de INCIDENCIA; ausencia de UPDATE/DELETE general.
+- [x] Ensayo aislado de concesión de vinculación, archivo lógico restringido, roles NOLOGIN, funciones acotadas y bloqueo de filas.
+- [ ] Aplicar y verificar la concesión de vinculación en sapo_db; revisar los privilegios de los módulos posteriores.
 
 ## 5. Auditoría mínima, errores y registros
 
@@ -64,4 +67,4 @@
 
 ## 8. Alcance de esta checklist
 
-Las casillas marcadas reflejan controles implementados y evidencias concretas; las notas delimitan los casos todavía no cubiertos. La autorización diferenciada entre perfiles, las pruebas de persistencia y la auditoría funcional siguen pendientes. El registro mínimo de acciones relevantes forma parte del incremento práctico; la consulta del histórico completo de auditoría (SAPO-024) queda fuera del 20 % y se conserva como evolución futura. La propuesta incluye una prueba de copia/restauración en una base aislada; no se requiere una solución empresarial de backup automatizado. La definición detallada de este alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+Las casillas marcadas reflejan controles implementados y evidencias concretas; las notas delimitan los casos todavía no cubiertos. La autorización HTTP diferenciada por perfil, la validación local integral de la vinculación y la auditoría funcional siguen pendientes. La persistencia de personas y altas de incidencias se verificó localmente; el recorrido integrado se probó en aislamiento. El registro mínimo de acciones relevantes forma parte del incremento práctico; la consulta del histórico completo de auditoría (SAPO-024) queda fuera del 20 % y se conserva como evolución futura. La propuesta incluye una prueba de copia/restauración en una base aislada; no se requiere una solución empresarial de backup automatizado. La definición detallada de este alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).

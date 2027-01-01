@@ -574,3 +574,8 @@ La instrucción histórica de la revisión del 28/11/2026 de conservar abiertas 
 - **SAPO-032 (#53):** cerrada internamente. Se inventariaron 28 vistas y se modelaron 14 (50,0 %), con flujos, roles propuestos, campos, validaciones, 14 wireframes y salidas de dos informes y una estadística.
 
 Ambos cierres son internos y no anticipan una calificación ni aprobación docente. Las dos historias siguen formando parte del total de 32 historias del Product Backlog; las tareas técnicas #51 y #54–#56 no se cuentan como historias.
+
+
+### Estado del Product Backlog — 01/01/2027
+
+La revisión de las issues oficiales confirma siete historias cerradas de las 32 definidas (21,9 % por recuento simple), sin incluir tareas técnicas ni duplicados archivados. Las historias #4–#7, #12–#14 y #16 del Sprint 4 figuran abiertas. La implementación de SAPO-004, 006, 007 y 012 cuenta con evidencia técnica local, y SAPO-013, 014 y 016 con evidencia integrada en un entorno aislado, pendiente de validación integral en Windows. SAPO-005 requiere todavía una operación real diferenciada por perfil. La revisión de criterios de aceptación y la decisión formal sobre el cierre corresponden al cierre de la iteración; no se modifican el alcance ni la prioridad de las historias. La [planificación](SPRINT_4_PLAN.md) y el [registro técnico](SPRINT_4_TECHNICAL_LOG.md) recogen las evidencias del incremento.

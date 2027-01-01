@@ -135,3 +135,8 @@ No se deben renombrar estas bases ni cambiar la conexión de la aplicación como
 - [Registro de trabajo del Sprint 3](SPRINT_3_WORKLOG.md).
 
 Los backups y CSV que contienen datos o metadatos locales se conservan fuera del repositorio. El repositorio documenta los resultados agregados y no incorpora copias de seguridad ni exportaciones de datos de negocio.
+
+
+### Continuidad del modelo — 20/12/2026
+
+El ensayo descrito corresponde al 18/12/2026. La copia normalizada se adoptó como base activa `sapo_db` el 20/12, una vez comprobada su estructura y preservadas las bases anteriores. Este cambio de nombre no modifica los resultados del ensayo ni implica una aprobación docente adicional. El registro de adopción se recoge en [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md) y [SPRINT_4_TECHNICAL_LOG.md](SPRINT_4_TECHNICAL_LOG.md).

@@ -74,3 +74,7 @@ Se ha montado el middleware en las primeras rutas de negocio reales:
 ADMINISTRADOR y AGENTE están autorizados en esas operaciones según la matriz de diseño. Esta integración no demuestra todavía la diferencia de permisos entre los perfiles porque el diseño concede ambas operaciones a los dos. La política ADMINISTRADOR-only para organización/reportes/estadística está preparada, pero esos endpoints no forman parte del alcance de Sprint 4.
 
 Las rutas se han incorporado a GitHub y sus pruebas unitarias forman parte del resultado 16/16. Faltan pruebas HTTP locales y verificación de los privilegios SQL de PERSONA. SAPO-005 no se considera finalizada hasta demostrar en una operación real del alcance un permiso concedido a un perfil y denegado al otro.
+
+## 7. Validación posterior — 01/01/2027
+
+La integración se amplió a `GET /api/incidencias/catalogos`, `POST /api/incidencias`, `GET /api/incidencias`, `GET /api/incidencias/:id`, `POST /api/incidencias/:id/personas` y `PATCH /api/incidencias/:id/personas/:idVinculacion/archivar`, con los permisos definidos en la matriz. Se verificaron ambos perfiles, el rechazo sin identidad y los privilegios SQL de PERSONA y alta de INCIDENCIA en Windows; el recorrido de consulta y vinculación se comprobó en aislamiento. Con 25 pruebas unitarias aprobadas, SAPO-005 mantiene su limitación original: las operaciones expuestas comparten permisos; quedan pendientes la operación exclusiva real y su prueba HTTP con ambos perfiles.

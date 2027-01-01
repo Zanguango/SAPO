@@ -35,7 +35,7 @@ Se verificó la disponibilidad de Node.js v26.14.0 LTS, npm 11.21.3 y Git 2.56.1
 Se implementaron el punto de entrada `src/index.js`, la configuración de Express en `src/app.js`, la ruta técnica `GET /api/health` y su controlador. La aplicación arrancó en modo desarrollo y el endpoint respondió HTTP 200 con estado `ok`.
 
 **Evidencia:** [commit 1ffa215 — inicialización de la API](https://github.com/Zanguango/SAPO/commit/1ffa215b1907e7b1bdd25319d8cc78082865a9d7).  
-**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.2](ENVIRONMENT.md#42-inicializacion-de-la-api-y-prueba-del-endpoint-de-estado--02122026).
+**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.2](ENVIRONMENT.md#42-inicialización-de-la-api-y-prueba-del-endpoint-de-estado--02122026).
 
 ### 03/12/2026 — Configuración externa y protección de secretos
 
@@ -44,7 +44,7 @@ Se incorporó `dotenv@18.0.10` y se centralizó la lectura y validación de la c
 Se volvió a iniciar la API y se comprobó el endpoint HTTP de estado.
 
 **Evidencia:** [commit 9ec60b4 — configuración externa](https://github.com/Zanguango/SAPO/commit/9ec60b4d97b5ecd18cf4c43fbb79bb827f610707).  
-**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.3](ENVIRONMENT.md#43-configuracion-de-variables-de-entorno--03122026).
+**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.3](ENVIRONMENT.md#43-configuración-de-variables-de-entorno--03122026).
 
 ### 04/12/2026 — Rol PostgreSQL de aplicación y privilegios mínimos
 
@@ -52,7 +52,7 @@ Se creó el rol `sapo_app` para separar la conexión de la API de la cuenta admi
 
 Una conexión independiente desde pgAdmin confirmó la identidad de sesión en `sapo_db`, usuario `sapo_app`, esquema `public` y PostgreSQL 18.7. La contraseña se configuró localmente y no se incorporó a la documentación ni al repositorio.
 
-**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.4](ENVIRONMENT.md#44-rol-de-aplicacion-postgresql-y-conexion-independiente--04122026).
+**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.4](ENVIRONMENT.md#44-rol-de-aplicación-postgresql-y-conexión-independiente--04122026).
 
 ### 04/12/2026 — Pool PostgreSQL e integración desde Node.js
 
@@ -61,7 +61,7 @@ Se incorporó `pg@8.23.1` y se configuró un pool compartido en `backend/src/con
 Se implementó el endpoint técnico `GET /api/health/database`. La conexión desde Node.js identificó `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7. El endpoint devolvió HTTP 200 con un estado genérico `connected`, sin exponer los datos internos de conexión.
 
 **Evidencia:** [commit c51c53a — integración del pool PostgreSQL](https://github.com/Zanguango/SAPO/commit/c51c53a400832be5c9a592d0b277a40622130c0c).  
-**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.5](ENVIRONMENT.md#45-pool-postgresql-e-integracion-desde-nodejs--04122026).
+**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.5](ENVIRONMENT.md#45-pool-postgresql-e-integración-desde-nodejs--04122026).
 
 ### 04/12/2026 — Prueba de pérdida de conexión, recuperación y cierre
 
@@ -71,7 +71,7 @@ Para comprobar la recuperación, se retiró la variable temporal, se restauró l
 
 La prueba acredita la recuperación tras restaurar la configuración y reiniciar la API; no demuestra reconexión automática dentro del mismo proceso.
 
-**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.6](ENVIRONMENT.md#46-pruebas-de-fallo-recuperacion-y-cierre-del-pool--04122026).
+**Detalle técnico:** [docs/ENVIRONMENT.md — apartado 4.6](ENVIRONMENT.md#46-pruebas-de-fallo-recuperación-y-cierre-del-pool--04122026).
 
 ### Resultado y límites de SAPO-002
 

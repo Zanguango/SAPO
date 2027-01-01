@@ -1,19 +1,19 @@
 # Entorno de desarrollo — S.A.P.O.
 
-> **Estado actualizado a 31/12/2026:** la base activa `sapo_db` corresponde a la copia JSONB adoptada el 20/12/2026 (25 tablas/191 columnas). El backend Node.js/Express ya incorpora autenticación y API inicial protegida de PERSONA; el health check y la conexión PostgreSQL se verificaron por HTTP. La interfaz frontend sigue sin implementación funcional y los módulos de incidencias, asociación, reportes, estadística y auditoría funcional continúan pendientes. Para la continuidad diaria prevalecen los registros específicos de Sprint 4.
+> **Estado a 01/01/2027:** la base de desarrollo es `sapo_db`, correspondiente a la copia JSONB adoptada el 20/12/2026 (25 tablas y 191 columnas). El backend Node.js/Express incorpora autenticación y operaciones de personas e incidencias. La interfaz mínima y el circuito completo se verificaron en un clúster aislado con Chromium; su validación integral en Windows y la aplicación de la concesión de vinculación siguen pendientes. Los apartados históricos conservan las comprobaciones realizadas en cada fecha.
 
-## 1. Inventario del entorno (base de datos: 28/11/2026; herramientas: 02/12/2026)
+## 1. Inventario del entorno (estado a 01/01/2027)
 
 | Componente | Tecnología | Estado comprobado |
 |---|---|---|
 | Sistema de trabajo | Windows 11 | Entorno local utilizado para el proyecto. |
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
-| Base local | `sapo_db`, esquema `public` | Base activa procedente de la copia migrada. Verificación del 28/11: 24 tablas, 187 columnas, 31 FK, 71 índices, 50 CHECK, 48 triggers y 37 funciones `fn_*`; catálogos: 1 organización, 7 tipos de incidente, 3 perfiles, 4 estados y 5 transiciones. |
-| Backend | JavaScript, Node.js, Express y node-postgres | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0, dotenv 18.0.10 y pg 8.23.1. API HTTP operativa con `GET /api/health` y comprobación de conexión PostgreSQL en `GET /api/health/database`; pool configurado mediante `.env` y rol `sapo_app`. La autenticación y la API inicial de PERSONA están implementadas parcialmente; el frontend y el resto de funcionalidades de negocio siguen pendientes. |
-| Frontend | HTML, CSS y JavaScript | Tecnología prevista; interfaz aún no implementada. |
+| Base local | `sapo_db`, esquema `public` | Base normalizada adoptada el 20/12: 25 tablas y 191 columnas; las bases pre-JSONB e histórica se conservan separadas. El inventario previo a la normalización consta en el apartado 3. |
+| Backend | JavaScript, Node.js, Express y node-postgres | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0, dotenv 18.0.10 y pg 8.23.1. API HTTP operativa con `GET /api/health` y comprobación de conexión PostgreSQL en `GET /api/health/database`; pool configurado mediante `.env` y rol `sapo_app`. Autenticación, alta/consulta PERSONA e INCIDENCIA, vinculación y archivo lógico implementados. Concesión local de vinculación pendiente. |
+| Frontend | HTML, CSS y JavaScript | Interfaz de mismo origen servida por Express, validada en Chromium sobre base aislada. |
 | Control de versiones | Git y GitHub | Git 2.56.1.windows.2 instalado y reconocido desde PowerShell 5.1 el 02/12/2026. Repositorio público disponible en GitHub. |
-| Seguimiento | GitHub Projects | Tablero del proyecto y Sprint 1 configurados. |
+| Seguimiento | GitHub Projects | Tablero público; Sprint 4 asignado y fechas de las iteraciones configuradas. |
 
 Las comprobaciones iniciales de comandos del 26/11/2026 se recogen en el apartado 4; la verificación posterior de Node.js, npm y Git se añade en el apartado 4.1. Que `psql` no se reconozca en CMD en la comprobación inicial no implica que el servidor PostgreSQL no funcione: la conexión con `sapo_db` está confirmada desde pgAdmin 4. La línea base de decisiones y alcance del proyecto se mantiene en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
@@ -22,7 +22,7 @@ Las comprobaciones iniciales de comandos del 26/11/2026 se recogen en el apartad
 El desarrollo y la ejecución del prototipo requieren:
 - PostgreSQL y la base sapo_db.
 - pgAdmin o un cliente PostgreSQL equivalente.
-- Node.js y npm para instalar dependencias y ejecutar la futura API.
+- Node.js y npm para instalar dependencias y ejecutar la API.
 - Git para trabajar con el repositorio.
 - Un navegador web moderno para probar la interfaz.
 
@@ -218,7 +218,7 @@ Desde la carpeta `backend/`, con Node.js y las dependencias instaladas:
 - `npm.cmd run dev`: inicia la API en modo desarrollo mediante `node --watch src/index.js` (comando recomendado en PowerShell para evitar el bloqueo de `npm.ps1`).
 - `npm.cmd start`: inicia la API mediante `node src/index.js` desde PowerShell.
 
-Las rutas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. Además, el backend incorpora autenticación Bearer y una API inicial de PERSONA (`GET` listado/búsqueda, `GET` detalle y `POST` alta) con validación y permisos en servidor. La alta válida/persistencia de PERSONA sigue pendiente de prueba; las APIs de incidencias y el resto de módulos de negocio aún no están implementados. La interfaz web todavía no está implementada.
+Las rutas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. Además, el backend incorpora autenticación Bearer y una API inicial de PERSONA (`GET` listado/búsqueda, `GET` detalle y `POST` alta) con validación y permisos en servidor. La persistencia de PERSONA y alta de INCIDENCIA se verificaron localmente el 01/01. El circuito de consulta, vinculación y ficha con interfaz web está implementado y verificado en aislamiento; falta la concesión y ejecución integral local.
 
 
 ## 9. Nota operativa de PowerShell: npm.ps1 y npm.cmd — 14/12/2026
@@ -270,4 +270,4 @@ Para retirarla en CMD:
 set DB_PORT=
 ```
 
-**Convención para futuras instrucciones de grabación:** indicar la terminal usada y proporcionar comandos con su sintaxis real. No recomendar cambiar `ExecutionPolicy` para resolver este caso cuando `npm.cmd` permite continuar sin modificar la configuración de seguridad.
+La utilización de `npm.cmd` en PowerShell evita modificar la política de ejecución de scripts del sistema. Los comandos de CMD y PowerShell se documentan por separado debido a sus diferencias de sintaxis.

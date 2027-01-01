@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad estimada original:** 16 horas. Situación real confirmada el 01/01/2027: **18 horas efectivas declaradas** (6 h el 20/12, 3 h el 31/12 y 9 h el 01/01: 4 h iniciales + 5 h adicionales retrospectivas); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.
+> **Capacidad estimada original:** 16 horas. Situación real confirmada el 01/01/2027: **18 horas efectivas declaradas** (6 h el 20/12, 3 h el 31/12 y 9 h el 01/01: 4 h iniciales + 5 h adicionales retrospectivas); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. La diferencia entre estimación y dedicación declarada es de +2 h.
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -18,8 +18,7 @@ Este sprint continúa el orden de trabajo indicado por el profesor: diseñar ant
 
 ## 2. Estado técnico de partida y restricciones
 
-A 18/12/2026, el repositorio contiene:
-- Backend Node.js/Express con health checks, autenticación (`POST /api/auth/login`, `GET /api/auth/me`) y, desde el 20/12/2026, una primera API protegida de personas (`GET/POST /api/personas` y consultas por DNI/ID). No existen todavía endpoints de incidencias. El middleware de autenticación y la matriz/middleware de autorización están implementados; las rutas de personas usan los permisos correspondientes.
+El estado de partida del 18/12 incluía el backend Node.js/Express y los endpoints técnicos de salud/conexión. A partir del 20/12 se incorporaron autenticación (`POST /api/auth/login`, `GET /api/auth/me`), la matriz de permisos y una primera API protegida de personas (`GET/POST /api/personas` y consultas por DNI/ID). Los puntos siguientes recogen el estado inicial y las comprobaciones realizadas al comienzo de Sprint 4.
 - `backend/package.json` incluye dotenv, Express y pg; no se han añadido dependencias externas para autenticación/autorización. SAPO-004 cuenta con evidencias HTTP de autenticación, bloqueo, expiración y revocación. Las cinco pruebas de autorización y las cinco de validación de personas se ejecutaron localmente junto con las seis originales: 16/16 aprobadas, 0 fallos.
 - `frontend/` solo contiene directorios `.gitkeep`; no existe todavía una interfaz web implementada.
 - `tests/unit/` y `tests/integration/` están vacíos.
@@ -88,15 +87,15 @@ No se comprometen en esta iteración:
 - #15 · Cambiar estado de incidencia y registrar el evento de auditoría correspondiente.
 - #17 · CRUD mínimo de datos generales de organización.
 - #18–#19 · Detección automática de pendientes y creación de avisos.
-- #20–#21 · Dos reportes.
-- #22 · Estadística agregada.
-- #23 · Auditoría mínima transversal de todas las operaciones.
-- #27 · Campaña completa de pruebas funcionales e integración de todo el incremento.
-- #29 · Prueba final de backup/restauración exigida por el alcance.
+- #20 (SAPO-020) y #41 (SAPO-021) · Dos reportes.
+- #42 (SAPO-022) · Estadística agregada.
+- #43 (SAPO-023) · Auditoría mínima transversal de todas las operaciones.
+- #47 (SAPO-027) · Campaña completa de pruebas funcionales e integración de todo el incremento.
+- #49 (SAPO-029) · Prueba final de copia/restauración exigida por el alcance.
 
 Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser Futuro. Se proponen para Sprint 5, previa estimación y ajuste de capacidad. La estructura JSONB ya estará adoptada como base de trabajo al iniciar las funcionalidades posteriores, por lo que Sprint 5 no deberá repetir esa migración. Podrá centrarse en la implementación de la escritura transaccional de auditoría en `AUDITORIA`/`AUDITORIA_CAMPO`, las transiciones auditadas y el proceso automático, además de las pruebas de backup/restauración que sigan pendientes. La adopción de la copia en Sprint 4 no elimina la obligación de conservar un procedimiento documentado de recuperación y reversión.
 
-## 6. Calendario de trabajo propuesto
+## 6. Calendario y registro de dedicación
 
 El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 horas efectivas y ninguna actividad en esas fechas. El total efectivo confirmado al cierre del 31/12 es de 9 horas (6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12). Véase `docs/SPRINT_4_WORKLOG.md`.
 
@@ -112,9 +111,10 @@ El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 hor
 | 29/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
 | 30/12/2026 | **0 h** | Sin actividad; el responsable no pudo trabajar. |
 | Jueves 31/12/2026 | **3 h efectivas** | GRANTS mínimos de PERSONA aplicados; health check, login/consulta con ADMINISTRADOR y AGENTE; 7/7 pruebas HTTP de autenticación/validación superadas. Sin altas ni cambios de datos de negocio. |
-| **Total efectivo al cierre del 31/12** | **9 h** | 6 h el 20/12 + 3 h el 31/12; 0 h del 21 al 30/12. Las previsiones no realizadas se cancelan, no se trasladan como deuda. |
+| Viernes 01/01/2027 | **9 h declaradas** | 4 h iniciales y 5 h retrospectivas adicionales. Pruebas PERSONA, alta de INCIDENCIA, circuito integrado y preparación de validación local. |
+| **Total efectivo a 01/01** | **18 h** | 6 h el 20/12 + 3 h el 31/12 + 9 h el 01/01. Estimación original: 16 h. |
 
-El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas del 21 al 30/12 y 3 horas efectivas el 31/12. No se arrastran las previsiones no realizadas. El worklog separa hechos y previsiones. Si una historia no cumple todos sus criterios, no se marcará como completada y se trasladará al siguiente periodo con su evidencia.
+El calendario de ejecución registra 6 horas el 20/12, 0 horas del 21 al 30/12, 3 horas el 31/12 y 9 horas declaradas el 01/01. No se dispone de un reparto completo por historia o tarea. Si una historia no cumple todos sus criterios, se revisará su alcance y se dividirán expresamente la parte terminada y la pendiente conforme a las directrices del profesor, previa revisión del responsable.
 
 ## 7. Definition of Done propuesta
 
@@ -128,7 +128,7 @@ El calendario real sustituye a la previsión inicial: 6 horas el 20/12, 0 horas 
 - Se muestran solo datos ficticios.
 - El incremento se demuestra y revisa antes de la entrega del informe de Sprint 4.
 
-## 8. Riesgos y mitigaciones
+## 8. Riesgos y mitigaciones identificados al 31/12 (registro histórico)
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|

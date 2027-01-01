@@ -930,3 +930,8 @@ La revisión acredita las formas normales con respecto al DDL y a las reglas de 
 ---
 
 **Alcance de esta revisión:** la matriz se ha contrastado con las 25 relaciones y sus 191 columnas. Las 25 fichas incluyen atributos, claves, dependencias y justificación separada de 1FN, 2FN y 3FN. Se han contrastado 14 índices únicos explícitos, 6 restricciones UNIQUE y 3 restricciones EXCLUDE. Los valores JSONB de `AUDITORIA_CAMPO` están limitados a escalares; `EJECUCION_PROCESO` ya no contiene `resultado JSONB`. GitHub Actions #36 y el ensayo local en copia restaurada han validado el esquema, la batería de integridad y la migración. La base `sapo_db` y la instancia histórica permanecen sin modificar.
+
+
+### Continuidad del modelo — 20/12/2026
+
+El ensayo descrito corresponde al 18/12/2026. La copia normalizada se adoptó como base activa `sapo_db` el 20/12, una vez comprobada su estructura y preservadas las bases anteriores. Este cambio de nombre no modifica los resultados del ensayo ni implica una aprobación docente adicional. El registro de adopción se recoge en [SPRINT_4_PLAN.md](SPRINT_4_PLAN.md) y [SPRINT_4_TECHNICAL_LOG.md](SPRINT_4_TECHNICAL_LOG.md).

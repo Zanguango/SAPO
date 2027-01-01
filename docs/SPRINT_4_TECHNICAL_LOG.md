@@ -1453,3 +1453,31 @@ Se implementaron listado (máx. 100, búsqueda ID), ficha integrada y rutas de a
 - La primera ejecución de navegador falló al lanzar el binario Chromium del entorno (no disponible); se repitió con binario de ensayo instalado fuera del repositorio y completó 56/56. No se modificaron las dependencias de producción.
 
 SAPO-013/014/016 y el circuito visual disponen de evidencia tecnológica independiente, pendientes de validación local y revisión formal. SAPO-005 no se acredita: ADMINISTRADOR/AGENTE comparten los permisos de las operaciones implementadas; no se fabrica una ruta administrativa fuera de alcance. No se cerraron issues ni se modificó el tablero. Las funciones de otros módulos se mantienen fuera del incremento validado.
+
+## 37. Revisión de coherencia y regresión del repositorio (01/01/2027)
+
+Se revisó el árbol de main sobre el commit `4db17938cc599261952b9a462bd71635a47cadad`: 110 archivos versionados, incluidos 37 documentos Markdown. La revisión contrastó el estado de implementación con la planificación, los registros técnicos, los contratos de las API y las 32 historias oficiales del Product Backlog. Siete historias constan cerradas y las ocho del Sprint 4 continúan abiertas. Las tareas técnicas y las issues duplicadas archivadas quedan excluidas de ese recuento.
+
+### Resultado de las pruebas en entorno aislado
+
+| Batería | Resultado |
+|---|---:|
+| Backend: instalación limpia desde package-lock y pruebas unitarias | 25/25 |
+| PERSONA: preparación, HTTP, persistencia y privilegios | 25/25 |
+| Alta de INCIDENCIA: catálogo, HTTP, SQL y regresión | 40/40 |
+| Consulta, ficha, vinculación, archivo lógico e interfaz en Chromium | 56/56 (6 de navegador) |
+| Esquema SQL canónico y batería estructural/funcional | Correcto, ROLLBACK |
+| Diagnósticos de esquema y copia restaurada | Correctos en base temporal |
+| Carga de catálogos, dos ejecuciones en la base vacía, diagnóstico | 10/10 |
+| Migración JSONB positiva, conservación exacta y protecciones | Correcta |
+| Rechazo de JSON anidado y resultados de ejecución no nulos, sin cambios parciales | Ambos casos correctos |
+
+La regresión se efectuó en clústeres PostgreSQL 18.7 nuevos y separados de la base de desarrollo del responsable. Las dependencias auxiliares de ensayo se instalaron fuera del repositorio. La primera repetición de navegador no pudo iniciarse porque el ejecutable Chromium del entorno no estaba disponible; se recuperó la capacidad de prueba mediante un binario temporal y la batería completa pasó. No se modificaron las dependencias de producción ni se ejecutaron scripts sobre la base local. Las 25 pruebas unitarias se habían comprobado también en Windows.
+
+### Revisión documental y límites pendientes
+
+La documentación de entrada y arquitectura se actualizó para reflejar el incremento real, conservando las fechas y los registros históricos. Se corrigieron cuatro referencias a materiales privados fuera del repositorio y cinco anclas de navegación, así como la correspondencia de las issues de Sprint 5 con los identificadores SAPO. La comprobación de enlaces relativos y anclas no detectó destinos rotos después de la corrección. La inspección del árbol versionado no identificó archivos de credenciales, backups, guiones de vídeo ni coincidencias con los patrones de claves privadas y tokens examinados; esta comprobación no equivale a una auditoría exhaustiva de todo el historial Git.
+
+Se detectaron dos mejoras menores de validación: el validador de PERSONA admite caracteres nulos dentro de texto y una solicitud JSON que supera el límite de 10 KB recibe un 500 genérico. Se trata de casos de entrada inválida que conviene tratar como errores de cliente; no afectan a las pruebas positivas del circuito ni implican exposición de datos. Queda pendiente su corrección y regresión específica. La automatización de GitHub Actions cubre actualmente el esquema y las migraciones, no toda la batería HTTP/SQL del backend; las pruebas funcionales se conservan como scripts reproducibles.
+
+La revisión no sustituye la aplicación de la concesión de vinculación ni la validación integral sobre sapo_db en Windows. El respaldo previo se creó y su índice se verificó; el equipo se desconectó antes de aplicar el script. Se mantiene SAPO-005 abierta hasta demostrar una denegación real diferenciada por perfil. La dedicación declarada a 01/01 asciende a 18 horas; esta revisión no añade tiempo sin nueva declaración.

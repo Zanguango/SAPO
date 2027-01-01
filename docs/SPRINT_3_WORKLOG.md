@@ -37,7 +37,7 @@ La planificación detallada está en [SPRINT_3_PLAN.md](SPRINT_3_PLAN.md). Si la
 | 18/12/2026 | SAPO-032 (#53), T3 adelantada: wireframes de baja fidelidad | 2 h estimadas en la planificación | No desglosado; véase registro conjunto T1–T5 | [UI_WIREFRAMES.md](UI_WIREFRAMES.md): 14 vistas representadas con el marco de navegación y sus controles principales. | Revisión visual y de contenido completada: alineación de los 15 bloques y ajustes de S07, S09, S11, S26, S27 y S28; véase el registro conjunto T1–T5. |
 | 18/12/2026 | SAPO-032 (#53), T4 adelantada: definición de salidas de reportes y estadística | 2 h estimadas en la planificación | No desglosado; véase registro conjunto T1–T5 | [UI_REPORT_OUTPUTS.md](UI_REPORT_OUTPUTS.md): filtros, fuentes, columnas, agrupaciones, detalle, totales, fórmulas y reglas de validación de S26, S27 y S28. | Salidas contrastadas con los wireframes; las pruebas de resultados quedan para la implementación. |
 | 18/12/2026 | SAPO-032 (#53), T5 adelantada: revisión de coherencia de los artefactos | 1 h estimada en la planificación | No desglosado; véase registro conjunto T1–T5 | Contraste de UI_SCREEN_INVENTORY.md, UI_FLOWS_AND_FIELDS.md, UI_WIREFRAMES.md y UI_REPORT_OUTPUTS.md con Product Backlog, PROJECT_BASELINE, ARCHITECTURE, DATABASE_DESIGN y SQL canónico. | Sin ampliaciones de alcance; revisión cruzada y correcciones de coherencia completadas. La decisión de perfiles permanece como propuesta para SAPO-005. |
-| Sábado 19/12/2026 | Revisión final y entrega del Informe 03; cierre administrativo de Sprint 3. | A registrar tras la sesión | Pendiente de registrar | `SPRINT_3_CLOSURE_REPORT.md`, PDF de entrega y enlace del vídeo si está disponible. | No se anticipa el tiempo real. Sprint 4 comienza el 20/12/2026. |
+| Sábado 19/12/2026 | Revisión final y entrega del Informe 03; cierre administrativo de Sprint 3. | A registrar tras la sesión | Pendiente de registrar | Informe de cierre privado, PDF de entrega y enlace del vídeo si está disponible. | No se anticipa el tiempo real. Sprint 4 comienza el 20/12/2026. |
 | **Estimación por historias** |  | **18 h** | **Al menos 14 h registradas al 18/12 (aprox.); sesión de entrega del 19/12 pendiente de registrar** |  |  |
 
 ## 3. Registro de ejecución
@@ -89,8 +89,8 @@ El cierre administrativo y la entrega del Informe 03 se adelantan al 19/12/2026.
 ## 6. Documentación relacionada
 
 - [Planificación del Sprint 3](SPRINT_3_PLAN.md).
-- [Borrador interno del informe de cierre Sprint 3](SPRINT_3_CLOSURE_REPORT.md).
-- [Borrador del guion del vídeo de cierre Sprint 3](SPRINT_3_VIDEO_SCRIPT.md).
+- Borrador interno del informe de cierre Sprint 3 (fuera del repositorio).
+- Guion privado del vídeo de cierre Sprint 3 (fuera del repositorio).
 - [Checklist de entregables por sprint](SPRINT_DELIVERABLES_CHECKLIST.md).
 - [Diseño de datos](DATABASE_DESIGN.md).
 - [Informe del ensayo local de normalización JSONB](MIGRACION_NORMALIZACION_JSONB_COPIA.md).

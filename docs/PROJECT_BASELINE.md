@@ -441,3 +441,11 @@ No se deben cerrar historias por el mero hecho de que sus endpoints respondan a 
 ### 19.5. Continuidad inmediata
 
 Siguiente secuencia recomendada: comprobar que el DNI ficticio elegido no existe; ejecutar una única alta válida de PERSONA; recuperar el registro y verificar persistencia; probar el rechazo de duplicado; después revisar el endpoint real que permita demostrar autorización diferenciada. No insertar datos reales ni inventar endpoints para satisfacer SAPO-005.
+
+## 20. Estado de referencia a 01/01/2027
+
+El incremento de Sprint 4 comprende autenticación, operaciones de alta y consulta de PERSONA, alta y consulta de INCIDENCIA, vinculación y ficha integrada con archivo lógico de asociaciones e interfaz HTML/CSS/JavaScript. La prueba de autorización diferenciada por HTTP de SAPO-005 sigue pendiente: los permisos de los endpoints actuales son comunes a ADMINISTRADOR y AGENTE. No se considera implementada la edición de personas, gestión de organización, cambio de estado auditado, seguimiento, informes, estadística o auditoría transversal.
+
+La base activa es `sapo_db`, procedente de la copia normalizada adoptada el 20/12/2026. La concesión controlada de PERSONA y alta de INCIDENCIA se verificó localmente. El código de consulta/vinculación e interfaz está publicado y sincronizado en Windows (25/25 unitarias); se realizó y verificó una copia de seguridad previa, pero la última concesión y validación integral en la base activa siguen pendientes. Las pruebas independientes de PERSONA (25/25), alta de INCIDENCIA (40/40) y circuito integrado (56/56, seis de navegador) se realizaron en clústeres PostgreSQL 18.7 aislados. Los resultados locales de PERSONA (16/16 HTTP) y alta de INCIDENCIA (17/17 HTTP/SQL) se distinguen de los ensayos aislados.
+
+La planificación comunicada de Sprint 4 (16 h) sigue pendiente de aprobación docente, y a 01/01 se registran 18 h declaradas: 6 h el 20/12, 3 h el 31/12 y 9 h el 01/01. El Product Backlog conserva 32 historias oficiales, de las que siete están formalmente cerradas; las ocho del Sprint 4 se encuentran abiertas hasta su revisión. La [planificación](SPRINT_4_PLAN.md), el [registro de dedicación](SPRINT_4_WORKLOG.md) y el [registro técnico](SPRINT_4_TECHNICAL_LOG.md) constituyen la referencia de resultados y evidencias de la iteración.

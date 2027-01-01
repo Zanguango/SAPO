@@ -1,8 +1,8 @@
-# Arquitectura inicial de S.A.P.O.
+# Arquitectura de S.A.P.O.
 
 ## 1. Propósito y alcance
 
-Este documento define la arquitectura lógica prevista para el prototipo académico S.A.P.O. La solución seguirá un modelo cliente-servidor por capas. La arquitectura describe responsabilidades y comunicaciones; no significa que los componentes de software estén ya implementados.
+La arquitectura lógica de S.A.P.O. responde a un modelo cliente-servidor por capas. El diagrama representa la solución prevista para el incremento académico; en el apartado 6 se distingue la parte implementada de los componentes pendientes.
 
 El incremento práctico del 20 % se centra en el circuito simulado de personas e incidencias y contempla además autenticación/permisos básicos, CRUD mínimo de datos generales de la organización, proceso programado de seguimiento sin duplicados, dos reportes, una estadística, auditoría mínima y verificación básica de copia/restauración. Algunas piezas se implementarán en sprints posteriores al Sprint 1; eso no las convierte en alcance futuro fuera de la asignatura. No se contemplan conexiones con sistemas policiales, judiciales o administrativos reales ni despliegue en producción. La matriz vinculante está en [PROJECT_BASELINE.md](PROJECT_BASELINE.md).
 
@@ -37,7 +37,7 @@ Presenta los formularios y vistas de consulta del prototipo. Recoge entradas del
 
 ### API REST
 
-La API está implementada con Node.js y Express. Expone los endpoints técnicos `GET /api/health` y `GET /api/health/database`, los endpoints de autenticación `POST /api/auth/login` y `GET /api/auth/me`, y una API inicial protegida de PERSONA: `GET /api/personas`, `GET /api/personas/:id`, búsqueda exacta por DNI y `POST /api/personas`. La conectividad, los inicios de sesión y las pruebas HTTP negativas/de validación de PERSONA se verificaron el 31/12/2026. El 01/01/2027 se verificaron localmente alta válida, persistencia, consulta y duplicado de PERSONA. Se incorporaron GET /api/incidencias/catalogos y POST /api/incidencias, protegidas por incident:read/create; se probaron en un clúster aislado, no en la base local. El resto de módulos de negocio sigue pendiente. La API constituye el límite de entrada al backend. El trigger de alta de INCIDENTE emplea, mediante concesión administrativa controlada, un rol propio sin login y privilegios de bloqueo limitados, sin otorgar UPDATE/DELETE a sapo_app. Véase [diseño SAPO-012](INCIDENT_API_DESIGN_SPRINT4.md).
+La API REST está implementada con Node.js y Express. Expone los endpoints técnicos de salud y conexión, autenticación y consulta de identidad, operaciones de alta y consulta de PERSONA, catálogos y alta de incidencias, listado y ficha integrada, vinculación y archivo lógico. Los contratos están documentados en [autenticación](AUTHENTICATION_DESIGN_SPRINT4.md), [personas](PERSON_API_DESIGN_SPRINT4.md), [alta de incidencias](INCIDENT_API_DESIGN_SPRINT4.md) y [vinculación y consulta](INCIDENT_LINK_QUERY_DESIGN_SPRINT4.md). La interfaz se sirve desde el mismo origen y no accede a PostgreSQL directamente. Los privilegios de acceso se delimitan mediante concesiones administrativas independientes.
 
 ### Middleware de autenticación y autorización
 
@@ -45,11 +45,11 @@ Comprueba la identidad de la sesión o token y verifica los permisos básicos de
 
 ### Controladores y servicios
 
-Los controladores traducen peticiones HTTP a llamadas de aplicación y forman las respuestas. Los servicios concentran las reglas de negocio y coordinan operaciones que pueden afectar a más de una entidad, por ejemplo crear una incidencia y asociarle personas.
+Los controladores adaptan las peticiones y devuelven respuestas HTTP. Los validadores comprueban las entradas; los servicios gestionan la autenticación y la conexión. Los casos simples de PERSONA e INCIDENCIA delegan las consultas a los repositorios y las reglas de integridad a PostgreSQL. Las operaciones que requieran coordinación transaccional, como el cambio de estado auditado, incorporarán servicios específicos.
 
 ### Repositorios y persistencia
 
-Los repositorios encapsulan las consultas y operaciones sobre PostgreSQL. El acceso a datos se realizará desde el backend, con consultas parametrizadas y respetando claves, relaciones y restricciones. La interfaz no tendrá credenciales de base de datos.
+Los repositorios encapsulan las consultas y operaciones sobre PostgreSQL. El acceso a datos se realiza desde el backend, con consultas parametrizadas y respetando claves, relaciones y restricciones. La interfaz no dispone de credenciales de base de datos.
 
 ### Programador de tareas y seguimiento
 
@@ -67,13 +67,13 @@ Las operaciones relevantes de los flujos comprometidos crearán eventos de audit
 
 Los scripts de esquema y de carga se mantienen separados. El esquema canónico está versionado en [database/schema/SAPO_SCHEMA.sql](../database/schema/SAPO_SCHEMA.sql) y la migración incremental aplicada a una restauración está registrada en [database/migrations/20261127_migracion_incremental_sapo_db.sql](../database/migrations/20261127_migracion_incremental_sapo_db.sql). El diseño del esquema y las dependencias del circuito están documentados en [DATABASE_DESIGN.md](DATABASE_DESIGN.md), única referencia documental del modelo. La estrategia, las claves de negocio, el orden de dependencias y las instrucciones de carga están descritos en [database/seeds/README.md](../database/seeds/README.md). La carga idempotente de `ORGANIZACION` y `TIPO_INCIDENTE` está implementada en [database/seeds/01_catalogos_base.sql](../database/seeds/01_catalogos_base.sql), con diagnóstico de solo lectura en [VERIFICAR_SEEDS_CATALOGOS.sql](../database/diagnostics/VERIFICAR_SEEDS_CATALOGOS.sql). La tarea técnica [#51](https://github.com/Zanguango/SAPO/issues/51) se cerró el 14/12/2026 tras dos ejecuciones en cada una de dos bases aisladas y diez de diez comprobaciones correctas en ambas. Los resultados y la limitación de procedencia histórica están en [docs/SEEDS_CATALOGOS_VALIDATION.md](SEEDS_CATALOGOS_VALIDATION.md). Esta carga cubre los dos catálogos; no implica que existan CRUD funcionales ni que se haya cargado información personal o de incidencias.
 
-## 4. Flujo principal previsto
+## 4. Flujo principal del incremento
 
 1. El usuario de prueba accede a la interfaz web.
 2. La interfaz envía una petición a la API REST.
 3. El middleware comprueba autenticación y permisos.
-4. El controlador valida la forma de la petición y delega el caso de uso al servicio.
-5. El servicio aplica reglas de negocio y utiliza uno o varios repositorios.
+4. El controlador valida la petición mediante el validador correspondiente.
+5. El controlador o servicio, según el caso de uso, delega el acceso a datos al repositorio y las reglas de integridad se verifican también en PostgreSQL.
 6. Los repositorios consultan o modifican PostgreSQL.
 7. La API devuelve una respuesta HTTP/JSON y la interfaz presenta el resultado.
 
@@ -91,7 +91,8 @@ Los scripts de esquema y de carga se mantienen separados. El esquema canónico e
 
 En el Sprint 1 se documentaron la arquitectura lógica y la estructura inicial del repositorio. Entre el 02/12/2026 y el 04/12/2026 se inicializó el backend Node.js/Express, se centralizó la configuración mediante `dotenv` y se incorporó un pool PostgreSQL con `pg`. La API utiliza el rol `sapo_app` para consultar la base activa `sapo_db`. Los endpoints técnicos se verificaron localmente, incluida una respuesta controlada HTTP 503 ante un puerto PostgreSQL no disponible, la recuperación tras restaurar la configuración y reiniciar la API, y el cierre ordenado del pool.
 
-**Actualización de implementación al 31/12/2026 (Sprint 4):** se incorporaron autenticación Bearer, login, consulta del perfil autenticado, middleware de autorización por permisos y API inicial de PERSONA. Las pruebas unitarias de autenticación, autorización y validación sumaron 16/16 el 20/12; el 31/12 se verificaron health check, login y consulta HTTP de PERSONA con los perfiles ADMINISTRADOR y AGENTE, además de 7/7 pruebas HTTP negativas/de validación. El script de privilegios mínimos de PERSONA se aplicó a `sapo_db` y se verificó con `COMMIT`. Esto no completa todavía el CRUD de personas: faltan alta válida, persistencia, recuperación/búsqueda de un registro existente y duplicado. Tampoco se ha demostrado una operación de negocio permitida a un perfil y denegada a otro, por lo que SAPO-005 sigue abierta. Los módulos de incidencias, asociación, organización, scheduler, reportes, estadística, auditoría funcional y frontend siguen pendientes según el Product Backlog y las planificaciones.
+**Estado a 01/01/2027:** se encuentra implementado el circuito de autenticación, alta y consulta de personas, alta, consulta y ficha de incidencias, vinculación y archivo lógico. El acceso a las rutas de negocio requiere identidad y permiso de operación; ADMINISTRADOR y AGENTE comparten los permisos de las operaciones actualmente expuestas. Sigue pendiente demostrar una denegación HTTP real diferenciada por perfil.
 
+La interfaz HTML, CSS y JavaScript se sirve desde Express, consume la API REST y conserva el token Bearer únicamente en memoria. La validación en PostgreSQL 18.7 aislado y Chromium confirmó el recorrido integrado. En Windows se verificaron las 25 pruebas unitarias, la API de personas (16/16 HTTP) y el alta de incidencias (17/17 HTTP/SQL). La nueva concesión de vinculación y su prueba local quedan pendientes, tras realizar y comprobar una copia de seguridad previa. Los roles de validación sin login y las funciones acotadas preservan los bloqueos del modelo sin conceder UPDATE o DELETE general a sapo_app.
 
-**Actualización integrada del 01/01/2027:** se añadieron listado/búsqueda y ficha de incidencias, vinculación y archivo lógico con función específica y una interfaz HTML/CSS/JavaScript funcional servida por Express en el mismo origen. La sesión usa token Bearer solo en memoria de la página. Los datos se consultan por API y no se exponen credenciales de PostgreSQL. El circuito se verificó en Chromium contra backend y PostgreSQL aislados. Falta revisión y despliegue local de la nueva concesión; no se han implementado transición de estado, auditoría transversal, avisos, edición de organización, reportes ni estadística en este incremento. [Diseño integrado](INCIDENT_LINK_QUERY_DESIGN_SPRINT4.md).
+Las transiciones auditadas, gestión de organización, programador de tareas, avisos, reportes, estadística y auditoría transversal pertenecen al incremento práctico, pero todavía no están implementados. El [registro técnico del Sprint 4](SPRINT_4_TECHNICAL_LOG.md) conserva la secuencia de decisiones y las evidencias del desarrollo.

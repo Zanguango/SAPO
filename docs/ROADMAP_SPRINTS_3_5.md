@@ -1,6 +1,6 @@
 # Calendario y hoja de ruta de los Sprints 3–5 — S.A.P.O.
 
-**Revisión:** 31/12/2026 (reajuste de calendario y estado real de Sprint 4)  
+**Revisión:** 01/01/2027 (estado del incremento y calendario de cierre)
 **Entrega anticipada para revisión del profesor:** 14/01/2027  
 **Primera convocatoria / entrega oficial final:** 03/02/2027  
 **Herramienta de seguimiento:** https://github.com/users/Zanguango/projects/1
@@ -64,7 +64,7 @@ Sprint 5 termina el 16/01/2027, con entrega de su informe prevista para el 17/01
 
 ## 5. Condiciones de planificación
 
-- Estimar en horas cada historia y cada tarea técnica del sprint correspondiente. No se asignan horas a Sprint 4 y Sprint 5 en esta hoja de ruta; se estimarán cuando se prepare cada planificación.
+- Estimar en horas cada historia y cada tarea técnica del sprint correspondiente. Las estimaciones se recogen en las planificaciones de cada iteración; Sprint 4 dispone de una propuesta detallada de 16 h y Sprint 5 requiere su propia estimación.
 - Descomponer el trabajo técnico en tareas del Sprint Backlog, sin convertir tareas de infraestructura o implementación en historias de Product Backlog.
 - No comprometer más historias de las que puedan finalizarse dentro de la iteración. Si una historia comprometida no puede completarse, documentar la división entre funcionalidad terminada y pendiente, conforme a las directrices del profesor.
 - En los sprints que implementen operaciones auditables, incluir las tareas técnicas de auditoría en el Sprint Backlog correspondiente; si la instrumentación continúa en más de un sprint, reflejarla y estimarla en cada planificación.
@@ -77,7 +77,7 @@ Sprint 5 termina el 16/01/2027, con entrega de su informe prevista para el 17/01
 
 El Sprint 2 tuvo una estimación aprobada de 14 horas. Para su cierre se utilizó una aproximación retrospectiva de 7 horas para SAPO-002 y 5 horas para la tarea técnica #51, porque no se registró el tiempo de forma contemporánea. Este dato sirve como referencia de capacidad observada, no como límite obligatorio.
 
-Sprint 4 se planificó inicialmente con 16 h; al cierre del 31/12 se han registrado 9 h efectivas y quedan pendientes partes sustanciales del flujo funcional. El principal riesgo se desplaza a Sprint 5, que concentra transición/auditoría, automatización, reportes, estadística, pruebas funcionales y restauración. La migración JSONB ya se adoptó en Sprint 4 y no debe volver a planificarse como migración futura. La revisión del 14/01 debe reflejar con transparencia el estado real y el trabajo que continúe pendiente.
+Sprint 4 se planificó inicialmente con 16 h y a 01/01 se han declarado 18 h. El primer circuito está implementado y probado en aislamiento; queda pendiente la concesión de vinculación y la validación local integral. El principal riesgo se desplaza a Sprint 5, que concentra transición/auditoría, automatización, reportes, estadística, pruebas funcionales y restauración. La migración JSONB ya se adoptó en Sprint 4 y no debe volver a planificarse como migración futura. La revisión del 14/01 debe reflejar con transparencia el estado real y el trabajo que continúe pendiente.
 
 ## 7. Sincronización con GitHub Projects
 
@@ -138,3 +138,9 @@ Esta actualización complementa la hoja de ruta original. Para las horas y evide
 - La planificación Sprint 4 continúa pendiente de aprobación docente. Las horas estimadas inicialmente (16 h) no son deuda ni justifican cerrar historias incompletas.
 
 La migración JSONB **ya se adoptó en Sprint 4**: no debe volver a presentarse como tarea futura de Sprint 5. El foco de Sprint 5 deberá ser el trabajo funcional pendiente que aproveche el esquema adoptado —auditoría transaccional, transiciones auditadas, automatización, reportes, estadística y pruebas de recuperación— según capacidad y planificación aprobada.
+
+## 12. Estado del incremento a 01/01/2027
+
+En main se encuentra implementado el primer circuito de autenticación, alta y consulta de personas, alta, vinculación y ficha de incidencias, junto con la interfaz web mínima. Las pruebas unitarias (25/25) se verificaron también en Windows. Las suites aisladas de PERSONA, alta de INCIDENCIA y circuito integrado superaron 25/25, 40/40 y 56/56 comprobaciones, respectivamente. PERSONA y alta de INCIDENCIA tienen evidencias locales; la concesión de vinculación y el recorrido local completo quedan pendientes.
+
+La historia SAPO-005 requiere una operación de negocio explícitamente diferenciada por perfil, que puede acreditarse con la gestión de organización (SAPO-017). La planificación de Sprint 5 debe revisar esta dependencia y priorizar el cambio de estado auditado antes de la detección de pendientes y la generación de avisos; las salidas y la validación final completarán el incremento. La propuesta requiere revisión de capacidad y aprobación; no modifica el tablero ni las historias existentes. La dedicación a Sprint 4 asciende a 18 horas declaradas (16 estimadas).
