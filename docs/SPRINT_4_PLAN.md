@@ -5,7 +5,7 @@
 > **Periodo previsto revisado:** 20/12/2026–02/01/2027.  
 > **Entrega del informe:** 02/01/2027.  
 > **Hito de revisión anticipada:** 14/01/2027.  
-> **Capacidad estimada original:** 16 horas. Situación real al cierre del 31/12/2026: **9 horas efectivas** (6 h el 20/12 y 3 h el 31/12); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.  
+> **Capacidad estimada original:** 16 horas. Situación real confirmada el 01/01/2027: **13 horas efectivas** (6 h el 20/12, 3 h el 31/12 y 4 h el 01/01); 0 horas y ninguna actividad del 21 al 30/12. Las previsiones de los días sin actividad se cancelan, no se arrastran como deuda ni se fuerzan para alcanzar 16 horas. El alcance se ajustará a la capacidad efectiva restante.  
 > **Base de datos objetivo adoptada:** `sapo_db`, que desde el 20/12/2026 identifica la copia restaurada y migrada a JSONB (antes `sapo_db_jsonb_prueba_20261218`). La base pre-JSONB se conserva como `sapo_db_pre_jsonb_20261220` y la histórica como `sapo_db_original_20261128`. El intercambio de nombres está ejecutado y verificado. La nueva `sapo_db` acepta conexiones y el diagnóstico posterior al renombrado ha confirmado 25 tablas/191 columnas, `AUDITORIA_CAMPO`, catálogos y privilegios de autenticación de `sapo_app`. La base anterior y la histórica permanecen bloqueadas. La conexión real del backend se ha probado: el pool devuelve `sapo_db`, `sapo_app`, `public` y PostgreSQL 18.7.
 
 ## 1. Objetivo del Sprint
@@ -224,3 +224,6 @@ Backend inicial de alta/catálogos de incidencias implementado y verificado en a
 ### Evidencia local posterior del 01/01/2027 — SAPO-012
 
 Con autorización expresa, copia local comprobada y concesión revisada, el backend de alta de incidencias se validó en Windows: 22/22 unitarias y 17/17 comprobaciones HTTP/SQL, con registro ficticio persistido en REGISTRADO. [Registro técnico, apartado 35](SPRINT_4_TECHNICAL_LOG.md#35-sapo-012--concesión-y-alta-validada-en-windows-01012027). SAPO-012 dispone de evidencia técnica local de backend; S08 y revisión formal pendientes. No se modifica la planificación comunicada o el tablero ni se atribuyen horas de IA al responsable.
+
+
+**Actualización horaria del 01/01 a las 17:52:** el responsable declara 4 h efectivas de la jornada, total 13 h. No se imputan horas adicionales de ejecución asistida ni se altera la planificación comunicada.
