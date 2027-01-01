@@ -18,6 +18,8 @@
 | 30/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
 | 31/12/2026 | **3 h efectivas** | Jornada realizada y cerrada | GRANTS mínimos de PERSONA aplicados y verificados; health check, login y consultas HTTP con ambos perfiles; 7/7 pruebas HTTP negativas y de validación superadas. |
 | **Total efectivo acumulado al cierre del 31/12** | **9 h efectivas** | 6 h el 20/12 + 3 h el 31/12; 0 h del 21 al 30/12 | |
+| 01/01/2027 | **4 h efectivas** | Dedicación acumulada del día comunicada por el responsable a las 17:52 | Pruebas y revisión de PERSONA e INCIDENTE; registro técnico 32–35. |
+| **Total efectivo confirmado al 01/01/2027** | **13 h efectivas** | 6 h + 3 h + 4 h; 3 h por debajo de la estimación original, no deuda de tiempo | |
 
 Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 3 horas efectivas declaradas por el responsable (2 h comunicadas previamente y 1 h adicional al cierre). El acumulado del Sprint asciende a 9 horas efectivas.
 
@@ -169,3 +171,8 @@ Se diseñó el contrato de alta/catálogos de INCIDENTE y una concesión de priv
 ### Validación local SAPO-012 — 01/01/2027
 
 Se sincronizó el commit 62f2fff en Windows, con 22/22 pruebas unitarias. Tras autorización del responsable, pgAdmin completó la copia local Custom `sapo_db_pre_incidente_20270101_1741_pgadmin.backup`; se comprobó su índice (326 entradas) sin restaurarla. El responsable ejecutó la concesión controlada de INCIDENTE; la comprobación independiente confirmó propietario/rol de validación restringido, configuración segura y los privilegios de aplicación previstos sobre PostgreSQL 18.7. Se superaron **17/17 comprobaciones HTTP/SQL locales**, incluida alta ficticia 201 (ID 6, REGISTRADO), persistencia y regresión PERSONA. Véase [registro técnico, apartado 35](SPRINT_4_TECHNICAL_LOG.md#35-sapo-012--concesión-y-alta-validada-en-windows-01012027). Se conserva la única incidencia ficticia para demostración; interfaz y otras historias pendientes. No se modificaron tablero ni issues. Dedicación efectiva del responsable pendiente de declarar.
+
+
+### Confirmación horaria del responsable — 01/01/2027
+
+El responsable comunicó a las 17:52 CET **4 horas efectivas desde la mañana**. El acumulado confirmado del Sprint 4 pasa a **13 horas** (6 h del 20/12, 3 h del 31/12 y 4 h del 01/01). No se distribuye esa dedicación entre historias sin medición fiable. El trabajo técnico asistido en segundo plano posterior no se suma automáticamente a las horas del responsable. La previsión inicial de 16 h sigue siendo estimación, no obligación temporal.
