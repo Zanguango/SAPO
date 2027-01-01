@@ -1341,3 +1341,41 @@ No se guardaron secretos, hashes o tokens en el repositorio. La persona utilizad
 - SAPO-012/013/014/016 no se prueban en esta ejecución. No existe aún interfaz web funcional acreditada por esta evidencia.
 
 No se cerraron issues ni se modificó GitHub Projects. El estado académico del incremento, la revisión de la DoD y la aprobación docente siguen siendo independientes. No se imputa el tiempo de ejecución asistida por IA al responsable: el total confirmado por él sigue siendo **9 horas al 31/12/2026**; cualquier dedicación adicional requiere su declaración.
+
+
+## 33. Validación HTTP en la instalación Windows del responsable (01/01/2027)
+
+**Referencia ensayada:** rama `main`, commit `a0b2b03e79c5e3a2e5d792a9f40b4b312a1f44d8`. Continuación directa del ensayo aislado de la sección 32. Se comprobó el árbol de trabajo limpio y el backend local configurado para `localhost:5432`, base `sapo_db`, rol `sapo_app`, API en puerto 3000. No se imprimió la configuración sensible. Se inició el backend sin modificar su código y se verificó por HTTP el estado de conexión. El responsable introdujo las contraseñas de las dos cuentas ficticias en un prompt local oculto; no se registraron contraseñas, hashes, tokens ni respuestas con información ajena al registro de prueba.
+
+### 33.1. Evidencias observadas
+
+| Comprobación | Resultado |
+|---|---|
+| Health de PostgreSQL | 200, connected |
+| Login ADMINISTRADOR | 200, perfil correcto |
+| Login AGENTE | 200, perfil correcto |
+| Listado sin token | 401 |
+| Búsqueda del DNI ficticio antes del alta | 200, cero coincidencias |
+| Alta de PERSONA ficticia | 201, ID generado |
+| Detalle por ID como AGENTE | 200, mismo registro |
+| Búsqueda por DNI normalizado como AGENTE | 200, una coincidencia |
+| Listado como ADMINISTRADOR | 200, campos de resumen permitidos |
+| Segundo intento con DNI normalizado duplicado | 409 |
+| Alta con campos obligatorios ausentes | 400 |
+| Alta con campo prohibido | 400 |
+| ID de formato inválido | 400 |
+| DNI vacío | 400 |
+| Recuperación final por DNI | 200, mismo único registro |
+| Comprobación posterior de alta con campo prohibido | 200, cero coincidencias |
+
+**Resultado local: 16/16 comprobaciones HTTP correctas.** Se creó un único registro, inequívocamente ficticio (`DEMO-SAPO-LOCAL-01`), retenido para la demostración académica. La recuperación posterior por ID/DNI y el recuento final acreditan el flujo de persistencia a través de la API. No se ejecutó SQL administrativo manual ni se modificaron/escribieron otros registros de PERSONA, salvo el funcionamiento ordinario de autenticación de las cuentas demo. No se cambiaron los scripts de permisos, la matriz de autorización o las credenciales.
+
+### 33.2. Revisión de criterios y alcance
+
+- [SAPO-006 (#6)](https://github.com/Zanguango/SAPO/issues/6): alta válida con ID generado, validación de entradas, persistencia y unicidad comprobadas también en la instalación local. Evidencia técnica suficiente para proponer su cierre formal.
+- [SAPO-007 (#7)](https://github.com/Zanguango/SAPO/issues/7): listado autorizado con campos de resumen, consulta por ID y DNI normalizado y ausencia de coincidencias comprobados también localmente. Evidencia técnica suficiente para proponer su cierre formal.
+- [SAPO-004 (#4)](https://github.com/Zanguango/SAPO/issues/4): ambos logins, autenticación obligatoria y las evidencias previas de bloqueo, caducidad y revocación respaldan sus criterios. Pendiente revisión/cierre formal.
+- [SAPO-005 (#5)](https://github.com/Zanguango/SAPO/issues/5): pendiente demostrar una operación real con permiso diferenciado entre ADMINISTRADOR y AGENTE. La falta de token (401) no equivale a una denegación autenticada por perfil (403). Las pruebas de PERSONA no cierran esta historia.
+- SAPO-012/013/014/016 e interfaz: fuera de esta prueba; no se declara avance por estos resultados.
+
+La prueba local se distingue de las 16 unitarias y de las 25 comprobaciones aisladas. No se cerraron issues ni se modificó el tablero. La dedicación efectiva adicional del responsable no se ha cuantificado; el acumulado declarado a 31/12 sigue en 9 horas.
