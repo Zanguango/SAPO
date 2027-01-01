@@ -65,7 +65,7 @@ El árbol resume los componentes; no reproduce todos los archivos de documentaci
 
 ## 3. Estado de validación
 
-El código integrado se encuentra en main y se sincronizó en Windows con 25/25 pruebas unitarias aprobadas. Las suites independientes verificaron PERSONA (25/25), alta de INCIDENCIA (40/40) y el recorrido integrado (56/56, seis de ellas en Chromium). PERSONA y alta de INCIDENCIA cuentan además con evidencias HTTP/SQL locales. La concesión de vinculación está probada en aislamiento, pero su aplicación a la base activa y la demostración local están pendientes. Los resultados se recogen en el [registro técnico](SPRINT_4_TECHNICAL_LOG.md).
+La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. SAPO-005 continúa pendiente de una denegación real diferenciada por perfil. Las suites aisladas superaron 27/27 PERSONA, 40/40 alta de INCIDENCIA y 56/56 del recorrido integrado. Los resultados se recogen en el [registro técnico](SPRINT_4_TECHNICAL_LOG.md).
 
 La aplicación utiliza `sapo_db` a través del rol `sapo_app`. La base previa a la normalización y la instancia histórica se conservan separadas. Los datos se validan en el servidor, el acceso SQL se parametriza y las credenciales se excluyen del repositorio.
 

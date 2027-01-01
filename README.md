@@ -12,20 +12,21 @@ El Sprint 4 comprende el periodo del 20/12/2026 al 02/01/2027. Su objetivo es de
 | SAPO-005 (#5) | Matriz de permisos y comprobaciones en servidor. Falta demostrar una operación real permitida a ADMINISTRADOR y denegada a AGENTE mediante HTTP. |
 | SAPO-006/007 (#6 y #7) | Alta, listado y consulta de personas. Persistencia, validaciones y duplicados comprobados en Windows. |
 | SAPO-012 (#12) | Alta de incidencias y catálogos, estado inicial REGISTRADO. Backend y concesión de privilegios verificados en Windows. |
-| SAPO-013/014/016 (#13, #14 y #16) | Asociación y archivo lógico, listado, búsqueda y ficha integrada. Implementación en main, probada en PostgreSQL aislado; pendiente aplicación de la concesión y demostración local. |
-| Interfaz web (T2) | Login, panel principal, formularios y consultas de personas e incidencias. Interfaz conectada a la API, probada en Chromium sobre entorno aislado. |
+| SAPO-013/014/016 (#13, #14 y #16) | Asociación y archivo lógico, listado, búsqueda y ficha integrada. Implementación en main, concesión verificada en sapo_db y 25/25 comprobaciones locales del circuito. Archivo lógico positivo probado en aislamiento. |
+| Interfaz web (T2) | Login, panel principal, formularios y consultas de personas e incidencias. Interfaz conectada a la API, probada en Chromium aislado y consulta visual de ficha y persona vinculada en Chrome local. |
 
-El código del circuito integrado está sincronizado en el ordenador de desarrollo (commit [bb9048d](https://github.com/Zanguango/SAPO/commit/bb9048d167fb90d08252143d7c6453fe8d503c8f)) y ha superado 25/25 pruebas unitarias. La concesión de vinculación requiere una ejecución administrativa separada. Se creó una copia de seguridad previa y se comprobó su índice (352 entradas); no se ha confirmado todavía la aplicación local. Las bases anteriores permanecen separadas y sin nuevas conexiones.
+La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. SAPO-005 continúa pendiente de una denegación real diferenciada por perfil. Las bases anteriores permanecen separadas y sin nuevas conexiones.
 
 | Comprobaciones | Entorno | Resultado |
 |---|---|---:|
 | Backend: pruebas unitarias | Windows, versión inicial | 25/25 |
-| Backend: pruebas de regresión y validación adicional | Copia aislada | 29/29 |
+| Backend: pruebas de regresión y validación adicional | Windows y copia aislada | 29/29 |
 | PERSONA: integración y SQL | PostgreSQL 18.7 aislado | 27/27 |
 | Alta de INCIDENCIA: integración y SQL | PostgreSQL 18.7 aislado | 40/40 |
 | Circuito integrado, incluida interfaz | PostgreSQL 18.7 aislado y Chromium | 56/56 |
 | PERSONA: HTTP local | Windows, sapo_db | 16/16 |
 | Alta de INCIDENCIA: HTTP/SQL local | Windows, sapo_db | 17/17 |
+| Circuito integrado: HTTP/SQL e interfaz servida | Windows, sapo_db | 25/25 |
 
 Los resultados corresponden a baterías distintas, detalladas en el [registro técnico de Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md). No acreditan por sí solos la aceptación docente ni la finalización formal de las historias. La planificación del Sprint 4 es de 16 h y la dedicación declarada a 01/01 asciende a 18 h. El seguimiento está documentado en el [worklog](docs/SPRINT_4_WORKLOG.md).
 

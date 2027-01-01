@@ -1,6 +1,6 @@
 # Entorno de desarrollo — S.A.P.O.
 
-> **Estado a 01/01/2027:** la base de desarrollo es `sapo_db`, correspondiente a la copia JSONB adoptada el 20/12/2026 (25 tablas y 191 columnas). El backend Node.js/Express incorpora autenticación y operaciones de personas e incidencias. La interfaz mínima y el circuito completo se verificaron en un clúster aislado con Chromium; su validación integral en Windows y la aplicación de la concesión de vinculación siguen pendientes. Los apartados históricos conservan las comprobaciones realizadas en cada fecha.
+> **Estado a 01/01/2027:** la base de desarrollo es `sapo_db`, correspondiente a la copia JSONB adoptada el 20/12/2026 (25 tablas y 191 columnas). El backend Node.js/Express incorpora autenticación y operaciones de personas e incidencias. La interfaz mínima y el circuito completo se verificaron en un clúster aislado con Chromium; se verificó también la concesión de vinculación en sapo_db, el circuito HTTP/SQL (25/25) y la consulta de la ficha integrada desde Chrome en Windows. Los apartados históricos conservan las comprobaciones realizadas en cada fecha.
 
 ## 1. Inventario del entorno (estado a 01/01/2027)
 
@@ -10,7 +10,7 @@
 | Base de datos | PostgreSQL 18.7 | Versión confirmada por la consulta SELECT version() ejecutada desde pgAdmin 4. |
 | Administración de BD | pgAdmin 4 | Versión 9.19 confirmada en Help → About; conexión activa a sapo_db. |
 | Base local | `sapo_db`, esquema `public` | Base normalizada adoptada el 20/12: 25 tablas y 191 columnas; las bases pre-JSONB e histórica se conservan separadas. El inventario previo a la normalización consta en el apartado 3. |
-| Backend | JavaScript, Node.js, Express y node-postgres | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0, dotenv 18.0.10 y pg 8.23.1. API HTTP operativa con `GET /api/health` y comprobación de conexión PostgreSQL en `GET /api/health/database`; pool configurado mediante `.env` y rol `sapo_app`. Autenticación, alta/consulta PERSONA e INCIDENCIA, vinculación y archivo lógico implementados. Concesión local de vinculación pendiente. |
+| Backend | JavaScript, Node.js, Express y node-postgres | Node.js v26.14.0 (LTS, línea Lithium), npm 11.21.3, Express 5.3.0, dotenv 18.0.10 y pg 8.23.1. API HTTP operativa con `GET /api/health` y comprobación de conexión PostgreSQL en `GET /api/health/database`; pool configurado mediante `.env` y rol `sapo_app`. Autenticación, alta/consulta PERSONA e INCIDENCIA, vinculación y archivo lógico implementados. Concesión local de vinculación verificada; 29/29 pruebas del backend tras sincronizar la versión final. |
 | Frontend | HTML, CSS y JavaScript | Interfaz de mismo origen servida por Express, validada en Chromium sobre base aislada. |
 | Control de versiones | Git y GitHub | Git 2.56.1.windows.2 instalado y reconocido desde PowerShell 5.1 el 02/12/2026. Repositorio público disponible en GitHub. |
 | Seguimiento | GitHub Projects | Tablero público; Sprint 4 asignado y fechas de las iteraciones configuradas. |
@@ -218,7 +218,7 @@ Desde la carpeta `backend/`, con Node.js y las dependencias instaladas:
 - `npm.cmd run dev`: inicia la API en modo desarrollo mediante `node --watch src/index.js` (comando recomendado en PowerShell para evitar el bloqueo de `npm.ps1`).
 - `npm.cmd start`: inicia la API mediante `node src/index.js` desde PowerShell.
 
-Las rutas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. Además, el backend incorpora autenticación Bearer y una API inicial de PERSONA (`GET` listado/búsqueda, `GET` detalle y `POST` alta) con validación y permisos en servidor. La persistencia de PERSONA y alta de INCIDENCIA se verificaron localmente el 01/01. El circuito de consulta, vinculación y ficha con interfaz web está implementado y verificado en aislamiento; falta la concesión y ejecución integral local.
+Las rutas `GET /api/health` y `GET /api/health/database` se han verificado localmente. La segunda ejecuta una consulta PostgreSQL mediante el pool configurado y devuelve un estado genérico de conexión. Además, el backend incorpora autenticación Bearer y una API inicial de PERSONA (`GET` listado/búsqueda, `GET` detalle y `POST` alta) con validación y permisos en servidor. La persistencia de PERSONA y alta de INCIDENCIA se verificaron localmente el 01/01. El circuito de consulta, vinculación y ficha con interfaz web está implementado y verificado en aislamiento y en la base activa de Windows; la prueba positiva de archivo lógico se ejecutó en aislamiento.
 
 
 ## 9. Nota operativa de PowerShell: npm.ps1 y npm.cmd — 14/12/2026

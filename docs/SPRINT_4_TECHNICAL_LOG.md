@@ -1489,3 +1489,37 @@ Tras reproducir las dos incidencias del apartado anterior, se incorporó la comp
 Las pruebas adicionales verifican el rechazo de los caracteres nulos antes de realizar consultas en la base y el tratamiento del tamaño del cuerpo. El ensayo se realizó sobre la copia aislada del repositorio y clústeres PostgreSQL nuevos. Resultado: **29/29** comprobaciones de la batería del backend (incluidas las nuevas comprobaciones HTTP de entrada), **27/27** de integración PERSONA (dos casos adicionales de rechazo de caracteres nulos, sin filas añadidas), **40/40** de alta de INCIDENCIA y **56/56** del circuito integrado, incluidas las seis comprobaciones en Chromium. El código local del ordenador del responsable no se modificó; la última batería acreditada directamente en Windows sigue siendo 25/25. Se mantienen pendientes la concesión de vinculación, su validación integral en Windows y SAPO-005.
 
 No se incluyeron nuevas funcionalidades del Product Backlog en esta corrección ni se imputó dedicación adicional.
+
+## 39. Instalación y validación local del circuito (01/01/2027)
+
+### Respaldo y concesión en la base activa
+
+Se comprobó la copia previa `sapo_db_pre_vinculacion_20270101_1811_pgadmin.backup` generada con pgAdmin en formato Custom (189.785 bytes, 352 entradas mediante pg_restore -l, incluida VINCULACION_PERSONA_INCIDENTE). El SHA-256 es `E7ED716FB75C93C4D31969AF17F2DA1EBAF976836E82A75F67268E5EC436DCDA`. La lectura del índice no constituye una restauración de prueba. Tras la reconexión del equipo se ejecutó la concesión `database/security/GRANTS_SAPO_APP_VINCULACION_SPRINT4.sql` en sapo_db como postgres. No se modificaron las bases históricas, el modelo relacional ni los datos mediante ese script.
+
+Consulta independiente mediante el pool Node.js de sapo_app:
+- Base y rol efectivos: sapo_db / sapo_app.
+- Propietario de fn_archivar_vinculacion y fn_validar_vinculacion_persona_incidente: sapo_link_validator, sin login ni privilegios administrativos y sin membresía de sapo_app.
+- Ambas funciones SECURITY DEFINER con search_path fijo pg_catalog, pg_temp. EXECUTE de la función de archivo concedido a sapo_app; ejecución directa del trigger de validación denegada.
+- Ausencia de UPDATE y DELETE directos sobre PERSONA, INCIDENTE y VINCULACION_PERSONA_INCIDENTE.
+
+### Comprobaciones locales (commit bb9048d)
+
+Se utilizaron la incidencia ficticia DEMO-SAPO-INC-LOCAL-01 (ID 6, REGISTRADO) y la persona DEMO-SAPO-LOCAL-01 (ID 3). La primera ejecución del script temporal se detuvo por una variable reservada de PowerShell tras autenticar ambos perfiles. Se verificó que no existía ningún vínculo antes de repetir la prueba con la variable corregida.
+
+| Bloque | Comprobaciones superadas |
+|---|---:|
+| Base y fixtures, conexión y autenticación de ambos perfiles | 4 |
+| Listado y detalle sin identidad | 2 |
+| Persona, listado exacto por ID con ambos perfiles, búsqueda vacía, ID inválido, incidencia inexistente y ficha inicial vacía | 7 |
+| Vinculación: sin sesión, tipo/campo inválido, referencias inexistentes, alta TESTIGO por AGENTE (201), duplicado por ADMINISTRADOR (409) | 7 |
+| Ficha integrada por ambos perfiles y archivo inexistente (404) | 3 |
+| SQL independiente: un único vínculo TESTIGO activo; interfaz HTML servida por Express | 2 |
+| **Total** | **25/25** |
+
+La asociación ficticia ID 3 quedó activa, sin duplicados. El archivo lógico positivo, la retención del histórico y la nueva asociación tras archivo se comprobaron en las pruebas aisladas del apartado 36; el vínculo de demostración no se archivó.
+
+### Sincronización de la revisión y comprobación visual
+
+Se realizó un avance rápido de main desde bb9048d hasta 11f3bb8972ae533b653af3c604b0c34e0e227940 con árbol limpio y se repitió `npm.cmd test`: 29/29 pruebas aprobadas, cero fallos. El backend final sirvió la interfaz en http://localhost:3000. En Chrome local se inició sesión con ADMINISTRADOR, se consultó la incidencia ID 6 y su vínculo TESTIGO, se abrió la ficha de la persona ID 3 y se retornó a la incidencia. La navegación recuperó los datos ficticios persistidos. No se crearon nuevas filas durante la comprobación visual ni se registraron credenciales/tokens.
+
+Los resultados concretan la validación local de SAPO-013, 014 y 016 y complementan las pruebas de SAPO-004, 006, 007 y 012. La matriz/middleware de permisos se comprobó, pero falta demostrar una denegación HTTP real diferenciada para completar SAPO-005. La revisión formal del cierre y la actualización de las historias se mantienen separadas de esta evidencia técnica. Se conservan 18 horas declaradas a 01/01; no se deduce tiempo adicional de las pruebas.
