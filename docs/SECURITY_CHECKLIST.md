@@ -70,3 +70,5 @@
 ## 8. Alcance de esta checklist
 
 Las casillas marcadas reflejan controles implementados y evidencias concretas; las notas delimitan los casos todavía no cubiertos. La autorización HTTP diferenciada por perfil y la auditoría funcional siguen pendientes. La persistencia de personas, altas de incidencias y vinculación se verificó localmente; el archivo lógico positivo y su conservación histórica se probaron en aislamiento. El registro mínimo de acciones relevantes forma parte del incremento práctico; la consulta del histórico completo de auditoría (SAPO-024) queda fuera del 20 % y se conserva como evolución futura. La propuesta incluye una prueba de copia/restauración en una base aislada; no se requiere una solución empresarial de backup automatizado. La definición detallada de este alcance está en [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md).
+
+La revisión del cierre del 01/01 dividió SAPO-005; la comprobación HTTP de una operación exclusiva de ADMINISTRADOR, denegada a AGENTE sin modificación de datos, continúa abierta en SAPO-033 (#57).

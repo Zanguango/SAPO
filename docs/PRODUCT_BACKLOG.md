@@ -5,8 +5,8 @@
 **Autor:** Ignacio Teruel Cuartero  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO)  
 **Tablero:** [SAPO – Gestión del proyecto](https://github.com/users/Zanguango/projects/1)  
-**Versión:** 1.5 — 18 de diciembre de 2026  
-**Última actualización:** registro del cierre interno de SAPO-031 y SAPO-032; sin cambios en los criterios de aceptación ni en el alcance de las 32 historias.
+**Versión:** 1.6 — 1 de enero de 2027  
+**Última actualización:** revisión y cierre interno del Sprint 4; división de SAPO-005 en la parte realizada y SAPO-033 (#57), sin ampliación del alcance.
 
 > **Naturaleza del proyecto.** S.A.P.O. es un prototipo académico de un escenario simulado y utiliza exclusivamente datos ficticios. No se conecta con sistemas policiales, judiciales ni administrativos reales. «Avanzado» alude a la integración funcional, no a inteligencia artificial ni a capacidades predictivas. El resultado es un prototipo en entorno de desarrollo o demostración, no un sistema de producción.
 
@@ -52,7 +52,7 @@ La prioridad y el alcance son atributos distintos: un elemento puede tener prior
 | SAPO-002 | Configurar conexión del backend con PostgreSQL | Alta | Incremento |
 | SAPO-003 | Definir el esquema de persistencia necesario para personas e incidencias | Alta | Incremento |
 | SAPO-004 | Implementar inicio de sesión | Alta | Incremento |
-| SAPO-005 | Aplicar permisos básicos según perfil | Alta | Incremento |
+| SAPO-005 | Implementar la matriz y el middleware de permisos por perfil | Alta | Incremento |
 | SAPO-006 | Registrar una persona ficticia | Alta | Incremento |
 | SAPO-007 | Listar, consultar y buscar personas por identificador | Alta | Incremento |
 | SAPO-008 | Actualizar los datos permitidos de una persona | Alta | Incremento |
@@ -80,8 +80,9 @@ La prioridad y el alcance son atributos distintos: un elemento puede tener prior
 | SAPO-030 | Revisar seguridad, privacidad y tratamiento de datos ficticios | Alta | Incremento |
 | SAPO-031 | Justificar la normalización del modelo completo en 1FN, 2FN y 3FN | Alta | Incremento |
 | SAPO-032 | Modelar las interfaces del 50 % del producto y las salidas | Alta | Incremento |
+| SAPO-033 | Verificar la autorización diferenciada por perfil en operaciones reales | Alta | Incremento |
 
-**Total: 32 elementos** tras incorporar los dos entregables de diseño exigidos por la asignatura. La asignación a una iteración se gestiona en GitHub Projects y no cambia la pertenencia de un elemento al Product Backlog.
+**Total: 33 elementos.** La división de SAPO-005 separa la comprobación funcional pendiente de la parte realizada; el alcance global se mantiene. La asignación a una iteración se gestiona en GitHub Projects y no cambia la pertenencia de un elemento al Product Backlog.
 
 ## 5. Historias de usuario y criterios de aceptación
 
@@ -136,17 +137,19 @@ Los criterios siguientes expresan condiciones observables para considerar acepta
 - Las credenciales inválidas no permiten acceder y generan una respuesta controlada.
 - Las contraseñas no se almacenan en texto plano y las rutas protegidas exigen autenticación.
 
-### SAPO-005 — Aplicar permisos básicos según perfil
+### SAPO-005 — Implementar la matriz y el middleware de permisos por perfil
 
 **Prioridad:** Alta  
 **Alcance:** Incremento
 
 **Historia de usuario:** Como usuario de prueba, quiero disponer de permisos según mi perfil, para limitar el acceso a operaciones autorizadas.
 
-**Criterios de aceptación:**
-- Existen al menos dos perfiles de prueba con permisos diferenciados.
-- Los permisos se comprueban en el servidor para cada operación protegida.
-- Un perfil sin permiso no puede ejecutar la operación y recibe acceso denegado.
+**Criterios de aceptación de la parte realizada (división del 01/01/2027):**
+- Existen dos perfiles ficticios de prueba (ADMINISTRADOR y AGENTE), con una matriz de permisos que diferencia operaciones compartidas y exclusivas.
+- Las operaciones del circuito implementadas en Sprint 4 comprueban autenticación y permiso en el servidor.
+- El middleware permite o deniega los permisos asignados, con pruebas unitarias de autorización (incluida denegación 403) y pruebas HTTP de las operaciones comunes y del acceso sin identidad.
+
+La acreditación HTTP de la denegación a un perfil en una operación de negocio real, criterio original pendiente, se traslada a SAPO-033 (#57). Los criterios originales permanecen recogidos en el registro de división; el alcance funcional no se reduce.
 
 ### SAPO-006 — Registrar una persona ficticia
 
@@ -499,6 +502,21 @@ Los criterios siguientes expresan condiciones observables para considerar acepta
 - Se modelan las salidas de los dos reportes y de la estadística, con campos y filtros.
 - Los prototipos/diseños se enlazan desde la documentación y se mantienen coherentes con el Product Backlog y el modelo de datos.
 
+### SAPO-033 — Verificar la autorización diferenciada por perfil en operaciones reales
+
+**Prioridad:** Alta  
+**Alcance:** Incremento
+
+**Historia de usuario:** Como responsable del prototipo, quiero que una operación reservada al perfil ADMINISTRADOR pueda ejecutarse con ese perfil y sea denegada a AGENTE, para acreditar que los permisos diferenciados se aplican de forma efectiva a las funcionalidades reales del sistema.
+
+**Criterios de aceptación:**
+- Una operación de negocio real incluida en el alcance, con permiso exclusivo de ADMINISTRADOR, está protegida por autenticación y autorización en el servidor (por ejemplo, una operación de gestión de organización prevista en SAPO-017, #17).
+- Un ADMINISTRADOR autenticado puede ejecutar esa operación mediante la API con datos ficticios válidos; un AGENTE autenticado recibe HTTP 403 y no se produce la modificación solicitada.
+- Se verifica que las operaciones compartidas entre ambos perfiles y el rechazo de solicitudes sin autenticación siguen funcionando correctamente.
+- Se documentan las pruebas HTTP y la comprobación de ausencia de efectos no autorizados.
+
+**Procedencia:** división de SAPO-005 (#5) acordada el 01/01/2027 al revisar el Sprint 4. La matriz y el middleware de permisos ya están implementados; esta historia conserva la parte funcional pendiente de acreditar, sin ampliar el alcance original ni introducir una ruta artificial. Candidata a Sprint 5; su asignación y estimación se determinan en la planificación.
+
 ## 6. Desglose técnico orientativo
 
 1. Preparación del entorno y de la conexión Node.js/Express–PostgreSQL.
@@ -579,3 +597,9 @@ Ambos cierres son internos y no anticipan una calificación ni aprobación docen
 ### Estado del Product Backlog — 01/01/2027
 
 La revisión de las issues oficiales confirma siete historias cerradas de las 32 definidas (21,9 % por recuento simple), sin incluir tareas técnicas ni duplicados archivados. Las historias #4–#7, #12–#14 y #16 del Sprint 4 figuran abiertas. La implementación de SAPO-004, 006, 007 y 012 cuenta con evidencia técnica local, y SAPO-013, 014 y 016 con evidencia integrada aislada, 25/25 comprobaciones de circuito en Windows y consulta visual de la ficha integrada en Chrome. SAPO-005 requiere todavía una operación real diferenciada por perfil. La revisión de criterios de aceptación y la decisión formal sobre el cierre corresponden al cierre de la iteración; no se modifican el alcance ni la prioridad de las historias. La [planificación](SPRINT_4_PLAN.md) y el [registro técnico](SPRINT_4_TECHNICAL_LOG.md) recogen las evidencias del incremento.
+
+### Cierre interno del Sprint 4 y división de SAPO-005 — 01/01/2027
+
+Se revisaron los criterios originales de las ocho historias comprometidas. Se cerraron SAPO-004, 006, 007, 012, 013, 014 y 016 con evidencia técnica y funcional, y se descompuso SAPO-005. La parte de implementación de la matriz y middleware se cerró como #5; la acreditación HTTP de una operación exclusiva de ADMINISTRADOR, denegada a AGENTE sin efectos no autorizados, se conserva como SAPO-033 ([#57](https://github.com/Zanguango/SAPO/issues/57)), candidata a Sprint 5 junto a SAPO-017. La división conserva los criterios originales: existencia de dos perfiles diferenciados, verificación de permisos en el servidor y denegación de acceso a un perfil sin permiso.
+
+El Product Backlog pasa de 32 a 33 historias sin añadir alcance funcional. El cierre interno queda en **15/33 historias (45,5 %)** por recuento no ponderado, frente a 7/32 (21,9 %) al cierre anterior. La variación de denominador se debe exclusivamente a la división, por lo que no representa un aumento proporcional de funcionalidades. Las tareas técnicas y duplicados archivados no cuentan. Las historias cerradas son SAPO-001–007, 012–014, 016, 028, 030–032. SAPO-033 permanece abierta. El campo Sprint y los estados de GitHub Projects quedan sujetos a la actualización del responsable. La revisión no equivale a aprobación docente.

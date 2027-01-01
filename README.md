@@ -9,13 +9,13 @@ El Sprint 4 comprende el periodo del 20/12/2026 al 02/01/2027. Su objetivo es de
 | Historia | Implementación y comprobación |
 |---|---|
 | SAPO-004 (#4) | Autenticación Bearer, login, consulta de identidad, caducidad y revocación. Evidencia técnica local; pendiente revisión formal. |
-| SAPO-005 (#5) | Matriz de permisos y comprobaciones en servidor. Falta demostrar una operación real permitida a ADMINISTRADOR y denegada a AGENTE mediante HTTP. |
+| SAPO-005 (#5) | Matriz de permisos y comprobaciones en servidor acreditadas; cerrada la parte implementada. Permanece SAPO-033 (#57) como prueba HTTP diferenciada pendiente. |
 | SAPO-006/007 (#6 y #7) | Alta, listado y consulta de personas. Persistencia, validaciones y duplicados comprobados en Windows. |
 | SAPO-012 (#12) | Alta de incidencias y catálogos, estado inicial REGISTRADO. Backend y concesión de privilegios verificados en Windows. |
 | SAPO-013/014/016 (#13, #14 y #16) | Asociación y archivo lógico, listado, búsqueda y ficha integrada. Implementación en main, concesión verificada en sapo_db y 25/25 comprobaciones locales del circuito. Archivo lógico positivo probado en aislamiento. |
 | Interfaz web (T2) | Login, panel principal, formularios y consultas de personas e incidencias. Interfaz conectada a la API, probada en Chromium aislado y consulta visual de ficha y persona vinculada en Chrome local. |
 
-La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. SAPO-005 continúa pendiente de una denegación real diferenciada por perfil. Las bases anteriores permanecen separadas y sin nuevas conexiones.
+La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. La comprobación HTTP de una operación exclusiva de ADMINISTRADOR denegada a AGENTE se conserva como SAPO-033 (#57), resultante de la división expresa de SAPO-005 en el cierre de Sprint 4. Las bases anteriores permanecen separadas y sin nuevas conexiones.
 
 | Comprobaciones | Entorno | Resultado |
 |---|---|---:|
@@ -30,7 +30,7 @@ La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de 
 
 Los resultados corresponden a baterías distintas, detalladas en el [registro técnico de Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md). No acreditan por sí solos la aceptación docente ni la finalización formal de las historias. La planificación del Sprint 4 es de 16 h y la dedicación declarada a 01/01 asciende a 18 h. El seguimiento está documentado en el [worklog](docs/SPRINT_4_WORKLOG.md).
 
-El avance formal del Product Backlog es de **7 de 32 historias cerradas (21,9 %)**. Este indicador no pondera complejidad ni trabajo realizado; las tareas técnicas y las issues duplicadas archivadas no se incluyen en el recuento. El cierre de las historias del Sprint 4 requiere revisar sus criterios de aceptación.
+El avance formal del Product Backlog es de **15 de 33 historias cerradas (45,5 %)**. Se cerraron siete historias completas y la parte acreditada de SAPO-005; la parte pendiente se registra como SAPO-033, sin ampliar el alcance. El indicador no pondera complejidad ni esfuerzo; las tareas técnicas y las issues duplicadas archivadas no se incluyen. Al cierre anterior era 7/32 (21,9 %).
 
 ## Alcance del incremento práctico
 
@@ -55,7 +55,7 @@ La [arquitectura](docs/ARCHITECTURE.md), la [estructura del proyecto](docs/PROJE
 | Sprint 1 · 19–30/11/2026 | [Plan](docs/SPRINT_1_PLAN.md) | [Registro](docs/SPRINT_1_WORKLOG.md) | [Informe](docs/SPRINT_1_CLOSURE_REPORT.md) · [Vídeo](https://youtu.be/2A_PbxtvO3E) |
 | Sprint 2 · 01–14/12/2026 | [Plan](docs/SPRINT_2_PLAN.md) | [Registro](docs/SPRINT_2_WORKLOG.md) | [Informe](docs/SPRINT_2_CLOSURE_REPORT.md) · [Vídeo](https://youtu.be/IDmnbNqbtD4) |
 | Sprint 3 · 15–19/12/2026 | [Plan](docs/SPRINT_3_PLAN.md) | [Registro](docs/SPRINT_3_WORKLOG.md) | Informe 03 entregado · [Vídeo](https://youtu.be/4fx3AdXBrGM) |
-| Sprint 4 · 20/12/2026–02/01/2027 | [Plan](docs/SPRINT_4_PLAN.md) | [Registro](docs/SPRINT_4_WORKLOG.md) · [Registro técnico](docs/SPRINT_4_TECHNICAL_LOG.md) | Pendiente de cierre |
+| Sprint 4 · 20/12/2026–02/01/2027 | [Plan](docs/SPRINT_4_PLAN.md) | [Registro](docs/SPRINT_4_WORKLOG.md) · [Registro técnico](docs/SPRINT_4_TECHNICAL_LOG.md) | [Cierre técnico](docs/SPRINT_4_CLOSURE_REPORT.md) · vídeo y entrega pendientes |
 
 El Sprint 1 y el Sprint 2 obtuvieron evaluación satisfactoria de sus avances. El Sprint 3 cerró internamente las historias de normalización e interfaces y se entregó el 19/12/2026; no consta una aceptación docente específica de su adelanto. La planificación del Sprint 4 se comunicó en el Informe 03 y se sincronizó con el tablero; sigue pendiente de aprobación docente.
 

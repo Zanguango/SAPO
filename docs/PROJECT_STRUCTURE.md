@@ -70,3 +70,5 @@ La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de 
 La aplicación utiliza `sapo_db` a través del rol `sapo_app`. La base previa a la normalización y la instancia histórica se conservan separadas. Los datos se validan en el servidor, el acceso SQL se parametriza y las credenciales se excluyen del repositorio.
 
 Quedan pendientes la prueba HTTP de autorización diferenciada entre perfiles y los módulos de edición de personas, estado de incidencia, gestión de organización, seguimiento, informes, estadísticas y auditoría transversal. La existencia de estructuras de datos para estas funcionalidades no acredita todavía su implementación.
+
+La historia SAPO-005 se cerró por la parte de matriz y middleware acreditada; la evidencia HTTP de denegación diferenciada permanece en SAPO-033 (#57), sin cambio en las funcionalidades implementadas.
