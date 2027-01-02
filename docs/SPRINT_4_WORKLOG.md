@@ -211,3 +211,9 @@ Se verificaron los criterios de las historias del sprint y se cerraron las issue
 
 
 **Confirmación de dedicación (01/01/2027):** la revisión y cierre realizados al final de la jornada están incluidos en las cinco horas declaradas retrospectivamente; se mantienen 9 h el 01/01 y 18 h acumuladas, sin añadir tiempo.
+
+### Revisión previa a la entrega — 02/01/2027
+
+Se verificó en Windows la copia local limpia y sincronizada con main (`66b9956`). La suite del backend dio 29/29 pruebas correctas. PostgreSQL 18.7 respondió mediante el rol `sapo_app` conectado a `sapo_db` (25 tablas, 191 columnas); las dos bases históricas permanecen con conexiones deshabilitadas. El servicio se inició para la demostración y los endpoints de salud de API y base de datos respondieron correctamente. La interfaz se sirvió con HTTP 200. Mediante consultas de solo lectura se confirmó la persona ficticia ID 3, la incidencia ID 6 en estado REGISTRADO y el vínculo activo TESTIGO ID 3. No se modificaron registros ni privilegios. Esta comprobación no equivale a repetir las pruebas integrales ni a una restauración de backup.
+
+La revisión de las indicaciones docentes aclara la declaración de IA en cada cierre de sprint pertinente y la conveniencia de presentar primero el resultado funcional en el vídeo, con duración máxima de cinco minutos. Se actualiza el criterio documental, manteniendo el historial de los informes previos. El resto de aclaraciones sobre el alcance práctico, permisos parametrizables, organización y entregables se contrastará con la propuesta aprobada antes de modificar la planificación del Sprint 5. No se imputan horas adicionales sin declaración del responsable.

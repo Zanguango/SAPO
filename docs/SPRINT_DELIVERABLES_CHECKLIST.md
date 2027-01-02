@@ -58,13 +58,13 @@ Este documento es la lista de control operativa que se utilizará en los Sprints
 - [ ] Explicación de cómo se validó el incremento y cómo se verificó la Definition of Done (DoD).
 - [ ] Artefactos de diseño creados/actualizados en el sprint, o indicación expresa de que no se generaron artefactos nuevos y referencia a los artefactos previos reutilizados.
 - [ ] La planificación detallada del siguiente sprint forma parte del mismo PDF y comienza en una página nueva.
-- [ ] No se exige incorporar una declaración de IA en cada informe de sprint. Preparar una declaración proporcionada para la memoria final, siguiendo la guía VIU e indicando el uso como apoyo, las tareas generales en las que intervino, la revisión del estudiante y la naturaleza de los datos utilizados.
+- [ ] Incorporar una declaración proporcionada y veraz de uso de IA en cada informe de cierre de sprint en el que haya intervenido y en la memoria final, conforme a la guía VIU y a las aclaraciones del docente. Identificar las herramientas y versiones cuando se conozcan, las tareas efectivamente asistidas, su influencia, los datos utilizados y la revisión y decisiones reales del estudiante; mantener un registro de prompts pertinentes revisable sin exponer información sensible.
 
 ### Vídeo de cierre
 
 - [ ] Duración no superior a cinco minutos.
-- [ ] Parte técnica dirigida al Scrum Master, con lenguaje técnico.
-- [ ] Parte funcional dirigida al Product Owner, con lenguaje comprensible para una persona no informática.
+- [ ] Parte funcional dirigida al Product Owner, con lenguaje comprensible para una persona no informática: presentar primero el resultado del incremento.
+- [ ] Parte técnica dirigida al Scrum Master, con lenguaje técnico y evidencia concisa.
 - [ ] Demostrar evidencias reales y diferenciar lo implementado de lo documentado o planificado.
 - [ ] No mostrar secretos, credenciales, tokens ni datos reales.
 
@@ -115,7 +115,7 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - [ ] Confirmar que el texto de entrega enviado incluye enlaces al repositorio, GitHub Projects, PDF y vídeo accesible. El PDF contiene referencias del proyecto, pero no se conserva aquí el texto exacto del mensaje de entrega.
 - [ ] El tiempo real de la revisión/entrega del 19/12 no quedó cronometrado ni confirmado. No se inventa una cifra retrospectiva; el worklog conserva esa limitación.
 - [x] El vídeo de cierre quedó grabado y publicado: https://youtu.be/4fx3AdXBrGM. El enlace se incorporó al PDF final entregado.
-- [x] La declaración de uso de IA se reserva para la memoria final y no se añade automáticamente a cada informe de sprint.
+- [ ] **Aclaración a 02/01/2027:** la revisión de las indicaciones del docente en las sesiones del curso confirma que debe declararse el uso de IA también en cada cierre de sprint pertinente. Se corrige el criterio anterior (reservar la declaración para la memoria final); el cierre del Sprint 4 deberá incorporar la declaración correspondiente. No se altera retrospectivamente el contenido de los informes ya entregados.
 
 Las casillas pendientes requieren verificación con el tablero o con el justificante/mensaje de entrega; no se marcan por inferencia.
 
