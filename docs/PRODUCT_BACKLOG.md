@@ -5,8 +5,8 @@
 **Autor:** Ignacio Teruel Cuartero  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO)  
 **Tablero:** [SAPO – Gestión del proyecto](https://github.com/users/Zanguango/projects/1)  
-**Versión:** 1.6 — 1 de enero de 2027  
-**Última actualización:** revisión y cierre interno del Sprint 4; división de SAPO-005 en la parte realizada y SAPO-033 (#57), sin ampliación del alcance.
+**Versión:** 1.7 — 2 de enero de 2027  
+**Última actualización:** revisión de mínimos docentes y alcance de Sprint 5; incorporación de SAPO-034–036 y reclasificación de SAPO-009. Pendiente de aprobación docente.
 
 > **Naturaleza del proyecto.** S.A.P.O. es un prototipo académico de un escenario simulado y utiliza exclusivamente datos ficticios. No se conecta con sistemas policiales, judiciales ni administrativos reales. «Avanzado» alude a la integración funcional, no a inteligencia artificial ni a capacidades predictivas. El resultado es un prototipo en entorno de desarrollo o demostración, no un sistema de producción.
 
@@ -18,13 +18,13 @@ Integrar información ficticia de personas e incidencias para facilitar el regis
 
 La implementación práctica se concentra en aproximadamente el 20 % del producto. No se limita al circuito personas–incidentes: también incluye las versiones mínimas expresamente seleccionadas en la propuesta aprobada, aunque se desarrollen en sprints posteriores. **Un elemento de alcance Incremento sigue comprometido para la entrega de 47GIIN aunque todavía no se haya planificado en el sprint actual.**
 
-**Dentro del incremento:** estructura y arquitectura; conexión de la API con PostgreSQL; operaciones de alta/listado/consulta/modificación de personas; circuito de incidencias asociadas a personas y actualización de estado; autenticación y permisos básicos con al menos dos perfiles de prueba; CRUD mínimo de datos generales de la organización; tarea programada de seguimiento sin duplicados; dos reportes; una estadística; registro mínimo de acciones relevantes como control transversal; pruebas y documentación. La consulta de antecedentes solo se incorpora si se justifica como necesaria para completar el circuito. La validación incluye una prueba de copia/restauración PostgreSQL en un entorno aislado, según la propuesta aprobada.
+**Dentro del incremento:** estructura y arquitectura; conexión de la API con PostgreSQL; CRUD de personas, incidencias asociadas a personas y tipos de incidencia, con archivo lógico y actualización de estado según reglas; autenticación y permisos parametrizables con al menos dos perfiles de prueba; CRUD mínimo de datos generales de la organización con logotipo configurable; tarea programada de seguimiento sin duplicados; dos reportes; una estadística; registro mínimo de acciones relevantes como control transversal; pruebas y documentación. La consulta de antecedentes solo se incorpora si se justifica como necesaria para completar el circuito. La validación incluye una prueba de copia/restauración PostgreSQL en un entorno aislado, según la propuesta aprobada.
 
-**Visión futura (fuera del incremento práctico mínimo de esta asignatura):** archivo de personas; CRUD completo de antecedentes; administración completa de usuarios y perfiles; consulta del histórico completo de auditoría; gestión CRUD de unidades organizativas, catálogos y ubicaciones; gestión completa de documentos, asignaciones y módulos auxiliares; filtros avanzados; automatización empresarial y políticas empresariales de backup/recuperación. La persistencia, catálogos y registros mínimos necesarios para las funciones comprometidas sí forman parte del prototipo.
+**Visión futura (fuera del incremento práctico mínimo de esta asignatura):** CRUD completo de antecedentes; administración completa de usuarios y perfiles; consulta del histórico completo de auditoría; gestión CRUD de unidades organizativas, restantes catálogos y ubicaciones; gestión completa de documentos, asignaciones y módulos auxiliares; filtros avanzados; automatización empresarial y políticas empresariales de backup/recuperación. La persistencia, catálogos y registros mínimos necesarios para las funciones comprometidas sí forman parte del prototipo.
 
 **Interpretación de alcance:** `Incremento` significa que se construirá durante el proyecto 47GIIN, no necesariamente en el Sprint 1. `Futuro` significa fuera del incremento comprometido para la asignatura. Consulta [docs/PROJECT_BASELINE.md](PROJECT_BASELINE.md) para la matriz de alcance y los criterios rectores.
 
-**Interpretación del requisito de CRUD:** los aproximadamente 15 CRUD corresponden a las entidades del producto completo y su arquitectura. La implementación práctica se limita a la selección del 20 % aprobada: al menos tres CRUD básicos (personas, incidencias y datos generales de organización), además de los procesos, reportes, autenticación y estadística exigidos. Cada conjunto de operaciones CRUD sobre una entidad cuenta como un CRUD, no como cuatro.
+**Interpretación del requisito de CRUD:** los aproximadamente 15 CRUD corresponden a las entidades del producto completo y su arquitectura. La implementación práctica corresponde aproximadamente al 20 % del producto. La aclaración docente contrastada el 02/01/2027 exige tres CRUD básicos además del de organización, salvo excepción expresamente acordada. Al no constar esa excepción en la propuesta aprobada, se seleccionan PERSONA, INCIDENCIA y TIPO_INCIDENTE, además de ORGANIZACION, manteniendo el circuito y los restantes mínimos. Se incorporan los archivados pendientes y el logotipo configurable; el cambio de alcance queda pendiente de aprobación docente. Cada conjunto de operaciones CRUD sobre una entidad cuenta como un CRUD, no como cuatro.
 
 **Referencia única del modelo de datos:** el diseño existente se documenta en [docs/DATABASE_DESIGN.md](DATABASE_DESIGN.md). La preparación y primera ejecución del esquema SQL son trabajo previo al Sprint 1; las historias que reutilicen esa estructura deben enlazar esta evidencia, sin volver a atribuirse la creación del modelo. Cualquier modificación futura del modelo deberá vincularse a un requisito/historia y registrarse mediante el procedimiento de control de cambios.
 
@@ -56,7 +56,7 @@ La prioridad y el alcance son atributos distintos: un elemento puede tener prior
 | SAPO-006 | Registrar una persona ficticia | Alta | Incremento |
 | SAPO-007 | Listar, consultar y buscar personas por identificador | Alta | Incremento |
 | SAPO-008 | Actualizar los datos permitidos de una persona | Alta | Incremento |
-| SAPO-009 | Archivar una persona | Baja | Futuro |
+| SAPO-009 | Archivar una persona | Alta | Incremento |
 | SAPO-010 | Consultar antecedentes ficticios asociados a una persona, si el flujo lo requiere | Media | Incremento condicionado |
 | SAPO-011 | Gestionar antecedentes mediante operaciones completas | Baja | Futuro |
 | SAPO-012 | Registrar una incidencia ficticia | Alta | Incremento |
@@ -81,8 +81,11 @@ La prioridad y el alcance son atributos distintos: un elemento puede tener prior
 | SAPO-031 | Justificar la normalización del modelo completo en 1FN, 2FN y 3FN | Alta | Incremento |
 | SAPO-032 | Modelar las interfaces del 50 % del producto y las salidas | Alta | Incremento |
 | SAPO-033 | Verificar la autorización diferenciada por perfil en operaciones reales | Alta | Incremento |
+| SAPO-034 | Archivar una incidencia | Alta | Incremento |
+| SAPO-035 | Gestionar tipos de incidencia (CRUD mínimo) | Alta | Incremento |
+| SAPO-036 | Parametrizar los permisos por perfil | Alta | Incremento |
 
-**Total: 33 elementos.** La división de SAPO-005 separa la comprobación funcional pendiente de la parte realizada; el alcance global se mantiene. La asignación a una iteración se gestiona en GitHub Projects y no cambia la pertenencia de un elemento al Product Backlog.
+**Total: 36 elementos.** SAPO-034–036 se incorporan a partir de la revisión del 02/01; SAPO-009 cambia de alcance. La división previa de SAPO-005 se mantiene. La asignación a una iteración se gestiona en GitHub Projects y no cambia la pertenencia de un elemento al Product Backlog.
 
 ## 5. Historias de usuario y criterios de aceptación
 
@@ -190,8 +193,8 @@ La acreditación HTTP de la denegación a un perfil en una operación de negocio
 
 ### SAPO-009 — Archivar una persona
 
-**Prioridad:** Baja  
-**Alcance:** Futuro
+**Prioridad:** Alta  
+**Alcance:** Incremento
 
 **Historia de usuario:** Como usuario gestor, quiero archivar una persona, para conservar su información sin eliminarla físicamente.
 
@@ -299,6 +302,7 @@ La acreditación HTTP de la denegación a un perfil en una operación de negocio
 - Se pueden crear y consultar/listar los datos generales de la organización ficticia.
 - Se pueden modificar los campos permitidos y archivar o desactivar lógicamente un dato obsoleto.
 - El archivado se rechaza si la organización mantiene unidades activas, historiales de pertenencia abiertos, incidentes activos o asignaciones activas a unidades de esa organización.
+- Se configura una referencia de logotipo ficticio validada y persistida; las cabeceras e informes utilizan la configuración.
 - Los datos se persisten en PostgreSQL y se validan en servidor.
 - Este alcance no incluye el CRUD completo de unidades organizativas, que se mantiene como evolución futura.
 
@@ -517,6 +521,55 @@ La acreditación HTTP de la denegación a un perfil en una operación de negocio
 
 **Procedencia:** división de SAPO-005 (#5) acordada el 01/01/2027 al revisar el Sprint 4. La matriz y el middleware de permisos ya están implementados; esta historia conserva la parte funcional pendiente de acreditar, sin ampliar el alcance original ni introducir una ruta artificial. Candidata a Sprint 5; su asignación y estimación se determinan en la planificación.
 
+### SAPO-034 — Archivar una incidencia
+
+**Prioridad:** Alta  
+**Alcance:** Incremento
+
+**Historia de usuario:** Como usuario autorizado, quiero archivar una incidencia ficticia, para conservar el registro histórico sin mantenerlo en la actividad ordinaria.
+
+**Criterios de aceptación:**
+- El archivo lógico conserva la identidad, datos, asociaciones y auditoría; no hay borrado físico.
+- Se respetan las dependencias, restricciones de integridad y permisos; los casos no autorizados o incompatibles se rechazan sin efectos parciales.
+- La consulta ordinaria diferencia registros activos y archivados; se verifica por HTTP y SQL con datos ficticios.
+
+**Estimación inicial:** 1 h (Sprint 5). Incorporación acordada el 02/01/2027 tras revisar los mínimos docentes. Pendiente de validación docente.
+
+**Issue:** [#58](https://github.com/Zanguango/SAPO/issues/58)
+
+### SAPO-035 — Gestionar tipos de incidencia (CRUD mínimo)
+
+**Prioridad:** Alta  
+**Alcance:** Incremento
+
+**Historia de usuario:** Como usuario autorizado de administración, quiero crear, consultar, modificar y archivar los tipos de incidencia del catálogo, para mantener las opciones del circuito sin cambiar el código.
+
+**Criterios de aceptación:**
+- Se utilizan la entidad TIPO_INCIDENTE existente y sus datos iniciales; alta, listado/detalle, edición de campos permitidos y archivo lógico con persistencia.
+- Se validan obligatoriedad, unicidad y referencias en servidor; no se archiva un tipo con incidencias activas dependientes.
+- Las opciones activas se reflejan en el formulario de incidencia; se conservan las referencias históricas y se comprueba la denegación a perfiles no autorizados.
+
+**Estimación inicial:** 3 h (Sprint 5). Incorporación acordada el 02/01/2027 tras revisar los mínimos docentes. Pendiente de validación docente.
+
+**Issue:** [#59](https://github.com/Zanguango/SAPO/issues/59)
+
+### SAPO-036 — Parametrizar los permisos por perfil
+
+**Prioridad:** Alta  
+**Alcance:** Incremento
+
+**Historia de usuario:** Como responsable de administración del prototipo, quiero que la asignación de permisos a los perfiles se configure en la base de datos, para modificar las autorizaciones sin cambiar el código de aplicación.
+
+**Criterios de aceptación:**
+- Se modela el catálogo de permisos y su relación N:M con perfiles; la carga inicial reproduce la matriz de permisos vigente.
+- El backend consulta la asignación persistida y deniega por defecto permisos no asignados, sin confiar en el cliente.
+- Se comprueba un cambio controlado de asignación sin editar código y la autorización diferenciada de SAPO-033; se mantienen los controles de acceso y los secretos fuera del repositorio.
+- Los cambios estructurales se migran y validan sobre una copia aislada antes de la promoción a sapo_db; no se implementa la administración completa de usuarios y perfiles.
+
+**Estimación inicial:** 2,5 h (Sprint 5). Incorporación acordada el 02/01/2027 tras revisar los mínimos docentes. Pendiente de validación docente.
+
+**Issue:** [#60](https://github.com/Zanguango/SAPO/issues/60)
+
 ## 6. Desglose técnico orientativo
 
 1. Preparación del entorno y de la conexión Node.js/Express–PostgreSQL.
@@ -603,3 +656,8 @@ La revisión de las issues oficiales confirma siete historias cerradas de las 32
 Se revisaron los criterios originales de las ocho historias comprometidas. Se cerraron SAPO-004, 006, 007, 012, 013, 014 y 016 con evidencia técnica y funcional, y se descompuso SAPO-005. La parte de implementación de la matriz y middleware se cerró como #5; la acreditación HTTP de una operación exclusiva de ADMINISTRADOR, denegada a AGENTE sin efectos no autorizados, se conserva como SAPO-033 ([#57](https://github.com/Zanguango/SAPO/issues/57)), candidata a Sprint 5 junto a SAPO-017. La división conserva los criterios originales: existencia de dos perfiles diferenciados, verificación de permisos en el servidor y denegación de acceso a un perfil sin permiso.
 
 El Product Backlog pasa de 32 a 33 historias sin añadir alcance funcional. El cierre interno queda en **15/33 historias (45,5 %)** por recuento no ponderado, frente a 7/32 (21,9 %) al cierre anterior. La variación de denominador se debe exclusivamente a la división, por lo que no representa un aumento proporcional de funcionalidades. Las tareas técnicas y duplicados archivados no cuentan. Las historias cerradas son SAPO-001–007, 012–014, 016, 028, 030–032. SAPO-033 permanece abierta. El campo Sprint y los estados de GitHub Projects quedan sujetos a la actualización del responsable. La revisión no equivale a aprobación docente.
+
+
+### Revisión del alcance práctico — 02/01/2027
+
+El responsable confirma la incorporación de los mínimos aclarados por el profesor. SAPO-009 (#9) se reclasifica como Alta / Incremento; se añaden SAPO-034 (#58), SAPO-035 (#59) y SAPO-036 (#60). Se amplía SAPO-017 (#17) con el logotipo configurable. El cierre histórico del Sprint 4 permanece en 15/33; el punto de partida revisado es 15/36 (41,7 % por recuento no ponderado). Se planifican dieciséis historias y seis subtareas técnicas agrupadas en #61, con 33,5 h estimadas y 5,5 h de margen. Las tareas técnicas no cuentan como historias. La asignación del tablero corresponde al responsable; aprobación docente pendiente. No se modifica la versión funcional del Sprint 4.
