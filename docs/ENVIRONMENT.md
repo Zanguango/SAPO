@@ -103,7 +103,7 @@ Tras la instalación de las herramientas, se verificó su disponibilidad desde t
 | `npm --version` | `11.21.3` | CMD |
 | `git --version` | `git version 2.56.1.windows.2` | Windows PowerShell 5.1 |
 
-Node.js 26.14.0 pertenece a la línea **26.x Lithium**, clasificada como LTS por el proyecto oficial de Node.js. Las tres herramientas se reconocieron correctamente al ejecutar sus comandos de versión. Las capturas de la comprobación se conservaron en el registro de trabajo de la conversación; no contienen rutas de instalación verificadas mediante `where.exe`.
+Node.js 26.14.0 pertenece a la línea **26.x Lithium**, clasificada como LTS por el proyecto oficial de Node.js. Las tres herramientas se reconocieron correctamente al ejecutar sus comandos de versión. Las capturas de la comprobación se conservan en el registro privado de trabajo; las rutas de instalación no se verificaron mediante `where.exe`.
 
 **Resultado para SAPO-002:** T1 — preparación y comprobación de Node.js LTS, npm y Git — completada el 02/12/2026. No implica que el backend, Express, la conexión PostgreSQL ni los CRUD estén implementados.
 

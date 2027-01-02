@@ -4,7 +4,7 @@
 **Revisión anticipada:** 14/01/2027. **Informe de cierre previsto:** 17/01/2027.  
 **Responsable:** Ignacio Teruel Cuartero.  
 **Capacidad estimada:** 33,5 h de incremento y validación; 5,5 h de margen para revisión y correcciones (39 h de capacidad orientativa).  
-**Estado:** revisión del 02/01/2027 acordada internamente; doce historias iniciales asignadas en GitHub Projects, ampliación pendiente de sincronización del tablero por el responsable y aprobación docente.
+**Estado:** planificación revisada el 02/01/2027. Las 16 historias y la tarea técnica #61 están asignadas a Sprint 5 en GitHub Projects, pendientes de ejecución y aprobación docente.
 
 ## Objetivo y alcance
 
@@ -60,11 +60,11 @@ La preparación de cada bloque precede a la implementación correspondiente; las
 - Pruebas SQL y HTTP, regresión y recorrido funcional en Windows; distinguir evidencia aislada de evidencia local.
 - sapo_db coherente con la versión publicada; ante cambios estructurales, copia comprobada, restauración aislada, migración validada y promoción controlada con posibilidad de reversión. No eliminar históricos.
 - Copia/restauración real en base aislada, con contraste de integridad; no sustituir la base de trabajo durante la prueba.
-- Código, diseño, registros y documentación técnica sincronizados; horas reales solo declaradas, sin repartirlas artificialmente. Informe y guion privado fuera del repositorio; declaración veraz del uso de IA en el cierre de la iteración y memoria final.
+- Código, diseño, registros y documentación técnica sincronizados; dedicación real registrada por historia al finalizarla, a partir de las horas declaradas; sin imputaciones no verificadas. Informe y guion privado fuera del repositorio; declaración veraz del uso de IA en el cierre de la iteración y memoria final.
 - Cierre interno exclusivamente de historias que satisfagan sus criterios; aprobación docente pendiente.
 
-## Sincronización pendiente del tablero
+## Seguimiento de la planificación en GitHub Projects
 
-Las doce historias de la planificación del 01/01 se mantienen asignadas al Sprint 5. Incorporar #9, #58–#60 (Alta / Incremento / Pendiente), y la tarea técnica #61 con subtareas S5-T1–T6; la tarea técnica no se suma al recuento de historias. Corregir #41 y #42 a Alta / Incremento; completar #52 (SAPO-031) y #53 (SAPO-032) con Alta / Incremento y sus IDs, conservando el cierre y Sprint 3. La gestión de campos e iteraciones corresponde al responsable. No se modifican las fechas de la iteración.
+El 02/01 se comprobó la asignación de las doce historias iniciales, #9 y #58–#60, así como la tarea técnica #61 (S5-T1–T6), todas en estado Pendiente y dentro del periodo 03–16/01. Las historias añadidas figuran como Alta / Incremento. Se verificaron también los campos de #41, #42, #52 y #53. Las tareas técnicas no forman parte del recuento de historias del Product Backlog.
 
 **Referencias:** [Product Backlog](PRODUCT_BACKLOG.md) · [Línea base](PROJECT_BASELINE.md) · [Hoja de ruta](ROADMAP_SPRINTS_3_5.md) · [Cierre Sprint 4](SPRINT_4_CLOSURE_REPORT.md).

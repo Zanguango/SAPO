@@ -39,7 +39,7 @@ La carga se ejecutó dos veces en `sapo_db_seeds_prueba` y dos veces en `sapo_db
 
 ## 3. Esfuerzo
 
-No se llevó registro horario contemporáneo. Se consigna una aproximación retrospectiva solicitada por el responsable; no es una medición cronometrada.
+No se llevó registro horario contemporáneo. El esfuerzo indicado corresponde a una aproximación retrospectiva, no a una medición cronometrada.
 
 | Elemento | Estimación aprobada | Aproximación retrospectiva |
 |---|---:|---:|

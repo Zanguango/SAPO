@@ -9,19 +9,19 @@
 | Fecha | Dedicación efectiva / prevista | Estado | Evidencia |
 |---|---:|---|---|
 | Domingo 20/12/2026 | **6 h** | Realizada; dedicación comunicada por el responsable | Captura local de `npm.cmd test`: 16 pruebas aprobadas, 0 fallidas. Cambios y documentación versionados en `main`. |
-| 21/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 22/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 23/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 24/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 28/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 29/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
-| 30/12/2026 | **0 h efectivas** | Sin actividad; el responsable no pudo trabajar | Confirmación del responsable, 31/12/2026 |
+| 21/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 22/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 23/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 24/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 28/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 29/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
+| 30/12/2026 | **0 h efectivas** | Sin actividad por falta de disponibilidad | Registro confirmado el 31/12/2026 |
 | 31/12/2026 | **3 h efectivas** | Jornada realizada y cerrada | GRANTS mínimos de PERSONA aplicados y verificados; health check, login y consultas HTTP con ambos perfiles; 7/7 pruebas HTTP negativas y de validación superadas. |
 | **Total efectivo acumulado al cierre del 31/12** | **9 h efectivas** | 6 h el 20/12 + 3 h el 31/12; 0 h del 21 al 30/12 | |
 | 01/01/2027 | **9 h declaradas** | 4 h comunicadas a las 17:52 y 5 h retrospectivas adicionales a las 19:05 | Pruebas y revisión de PERSONA, INCIDENCIA y circuito integrado; registro técnico 32–36. |
 | **Total efectivo declarado a 01/01/2027** | **18 h** | 6 h + 3 h + 9 h; desviación de +2 h respecto a la estimación original. | |
 
-Las seis horas del 20/12 son la dedicación efectiva total declarada por el responsable. El responsable confirma el 31/12/2026 que no pudo realizar ningún trabajo los días 21–30/12; cada una de esas jornadas queda registrada con 0 horas efectivas. No se dispone de un cronometraje desglosado por historia o tarea para el día 20; por integridad, no se distribuyen artificialmente. La jornada del 31/12 se cierra con 3 horas efectivas declaradas por el responsable (2 h comunicadas previamente y 1 h adicional al cierre). Al cierre del 31/12, el acumulado era de 9 horas efectivas. Con la declaración retrospectiva del 01/01, el total asciende a 18 horas.
+La dedicación declarada el 20/12 fue de 6 h. El 31/12 se confirmó la ausencia de actividad del 21 al 30/12 (0 h). El 31/12 se registraron 3 h de trabajo (2 h iniciales y 1 h adicional), para un acumulado de 9 h. Con las 9 h declaradas retrospectivamente el 01/01, el total del sprint asciende a 18 h. No se dispone de medición por historia o tarea.
 
 Las previsiones originales de los días 21–30 no se realizaron y no se trasladan como deuda de horas. La estimación inicial de 16 horas era capacidad prevista, no una obligación de completar horas. La jornada del 31/12 está cerrada con 3 horas efectivas; cualquier trabajo pendiente se abordará en una sesión posterior y el alcance se reducirá si es necesario, sin alargar jornadas artificialmente ni declarar historias Done sin evidencia.
 
@@ -79,9 +79,9 @@ Al terminar cada jornada:
 - no subir guiones de vídeo, contraseñas, tokens, hashes reales ni documentos privados de trabajo al repositorio.
 ## Corte de continuidad — jueves 31/12/2026
 
-El responsable confirma el 31/12/2026 que no pudo trabajar entre el 21 y el 30/12. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 3 horas efectivas, por lo que el acumulado asciende a 9 horas.
+El 31/12/2026 se confirmó que no hubo actividad entre el 21 y el 30/12 por falta de disponibilidad. Esos diez días naturales se registran con **0 horas efectivas** y sin tareas realizadas. El total confirmado al comenzar la sesión del 31/12 era de 6 horas. La jornada se cierra con 3 horas efectivas, por lo que el acumulado asciende a 9 horas.
 
-En el corte inicial de esta anotación, `main` no mostraba commits de implementación posteriores al bloque del 20/12. Esta observación es una fotografía temporal del momento de consulta, no una afirmación sobre todo el trabajo local. La confirmación posterior del responsable estableció que no hubo actividad ni horas efectivas del 21 al 30/12; la jornada del 31/12 y sus resultados se documentan a continuación.
+En el corte inicial de esta anotación, `main` no mostraba commits de implementación posteriores al bloque del 20/12. Esta observación es una fotografía temporal del momento de consulta, no una afirmación sobre todo el trabajo local. La comprobación posterior del registro confirmó que no hubo actividad ni horas efectivas del 21 al 30/12; la jornada del 31/12 y sus resultados se documentan a continuación.
 
 ### Próxima tarea técnica conocida (estado anterior a la ejecución del 31/12)
 
@@ -118,7 +118,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 - La pestaña Messages muestra: `NOTICE: Permisos mínimos de PERSONA concedidos y verificados para sapo_app en sapo_db.`, seguido de `COMMIT` y `Query returned successfully in 42 msec.`
 - **Resultado:** ejecución satisfactoria y transacción confirmada. La propia verificación `DO $verify$` del script comprobó los privilegios de lectura/alta requeridos, el uso de la secuencia identity y la ausencia de `UPDATE` (tabla/columna) y `DELETE` (tabla).
 - No se ha insertado todavía ninguna persona de prueba ni se han ejecutado aún pruebas HTTP de los endpoints. El siguiente paso es verificar las rutas con las cuentas ficticias y datos no reales.
-- La captura de pgAdmin aportada por el responsable en esta conversación constituye la evidencia visual de Messages; no se ha subido ninguna captura privada al repositorio.
+- La captura de la ejecución en pgAdmin se conserva como evidencia privada del panel Messages.
 
 
 ### Continuación y cierre de la jornada 31/12/2026 — pruebas HTTP de personas
@@ -139,7 +139,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 
 **Resultado:** 7/7 comprobaciones HTTP superadas. Las pruebas de alta fueron rechazadas por validación; no se insertaron personas ni se modificaron datos de negocio durante esta tanda. La autenticación se realizó con la cuenta ficticia `admin.demo`; no se registran contraseñas, tokens ni secretos.
 
-**Límites y siguiente paso:** queda pendiente la primera alta válida con datos íntegramente ficticios, previa comprobación de que el identificador de prueba no exista, seguida de consulta/persistencia y prueba de duplicado. SAPO-005 continúa abierta: estas pruebas verifican autenticación y validación, pero no una denegación HTTP diferenciada entre ADMINISTRADOR y AGENTE. La captura de PowerShell aportada en la conversación es la evidencia visual de los resultados; no se suben capturas ni secretos al repositorio.
+**Límites y siguiente paso:** queda pendiente la primera alta válida con datos íntegramente ficticios, previa comprobación de que el identificador de prueba no exista, seguida de consulta/persistencia y prueba de duplicado. SAPO-005 continúa abierta: estas pruebas verifican autenticación y validación, pero no una denegación HTTP diferenciada entre ADMINISTRADOR y AGENTE. La captura de PowerShell se conserva como evidencia visual privada de los resultados; los secretos no se versionan.
 
 
 ## Corte de continuidad — 01/01/2027, ejecución técnica asistida en entorno aislado
@@ -153,7 +153,7 @@ Esta anotación refleja el estado anterior al primer intento y queda superada po
 
 ### Verificación de continuidad en el ordenador Windows — 01/01/2027
 
-Con acceso concedido por el responsable al equipo local, se verificó un árbol de trabajo limpio y la rama `main`. Se sincronizó mediante `git pull --ff-only origin main` desde `cd5d96e` hasta `b5e7259`, sin conflictos ni cambios locales pendientes. Se ejecutó `npm.cmd test` en el backend instalado (Node.js v26.14.0): **16/16 aprobadas, 0 fallos, 0 omitidas**. Esta comprobación local es unitaria, no acredita alta ni persistencia contra `sapo_db` de desarrollo. No se ejecutó SQL, no se modificaron datos ni se alteraron GitHub Projects o los estados de historias. Dedicación del responsable no declarada; se mantienen las 9 h confirmadas al 31/12.
+Tras la autorización de acceso al entorno local, se verificó un árbol de trabajo limpio y la rama `main`. Se sincronizó mediante `git pull --ff-only origin main` desde `cd5d96e` hasta `b5e7259`, sin conflictos ni cambios locales pendientes. Se ejecutó `npm.cmd test` en el backend instalado (Node.js v26.14.0): **16/16 aprobadas, 0 fallos, 0 omitidas**. Esta comprobación local es unitaria, no acredita alta ni persistencia contra `sapo_db` de desarrollo. No se ejecutó SQL, no se modificaron datos ni se alteraron GitHub Projects o los estados de historias. Dedicación del responsable no declarada; se mantienen las 9 h confirmadas al 31/12.
 
 
 ### Validación HTTP local — 01/01/2027
@@ -173,9 +173,9 @@ Se diseñó el contrato de alta/catálogos de INCIDENTE y una concesión de priv
 Se sincronizó el commit 62f2fff en Windows, con 22/22 pruebas unitarias. Tras autorización del responsable, pgAdmin completó la copia local Custom `sapo_db_pre_incidente_20270101_1741_pgadmin.backup`; se comprobó su índice (326 entradas) sin restaurarla. El responsable ejecutó la concesión controlada de INCIDENTE; la comprobación independiente confirmó propietario/rol de validación restringido, configuración segura y los privilegios de aplicación previstos sobre PostgreSQL 18.7. Se superaron **17/17 comprobaciones HTTP/SQL locales**, incluida alta ficticia 201 (ID 6, REGISTRADO), persistencia y regresión PERSONA. Véase [registro técnico, apartado 35](SPRINT_4_TECHNICAL_LOG.md#35-sapo-012--concesión-y-alta-validada-en-windows-01012027). Se conserva la única incidencia ficticia para demostración; interfaz y otras historias pendientes. No se modificaron tablero ni issues. Dedicación efectiva del responsable pendiente de declarar.
 
 
-### Confirmación horaria del responsable — 01/01/2027
+### Registro de dedicación — 01/01/2027
 
-El responsable comunicó a las 17:52 CET **4 horas efectivas desde la mañana**. El acumulado confirmado del Sprint 4 pasa a **13 horas** (6 h del 20/12, 3 h del 31/12 y 4 h del 01/01). No se distribuye esa dedicación entre historias sin medición fiable. El trabajo técnico asistido en segundo plano posterior no se suma automáticamente a las horas del responsable. La previsión inicial de 16 h sigue siendo estimación, no obligación temporal.
+A las 17:52 CET se registraron **4 horas efectivas declaradas desde la mañana**. El acumulado confirmado del Sprint 4 pasa a **13 horas** (6 h del 20/12, 3 h del 31/12 y 4 h del 01/01). No se distribuye esa dedicación entre historias sin medición fiable. El trabajo técnico asistido en segundo plano posterior no se suma automáticamente a las horas del responsable. La previsión inicial de 16 h sigue siendo estimación, no obligación temporal.
 
 
 ### Continuación técnica asistida — circuito integrado (01/01/2027)
@@ -183,7 +183,7 @@ El responsable comunicó a las 17:52 CET **4 horas efectivas desde la mañana**.
 Tras la confirmación de 4 h de dedicación del responsable (13 h acumuladas), se diseñó e implementó SAPO-013/014/016 y la interfaz del circuito mínimo. Se aplicó la concesión de vinculación exclusivamente en clúster aislado; se verificaron los bloqueos, mínimo privilegio y archivo lógico. **25/25 unitarias, 25/25 regresión PERSONA, 40/40 regresión alta INCIDENCIA y 56/56 comprobaciones integradas**, de las que seis corresponden al recorrido real en navegador. [Registro técnico, apartado 36](SPRINT_4_TECHNICAL_LOG.md#36-circuito-integrado-de-incidencias-01012027). Pendiente concesión y ejecución Windows y revisión formal. SAPO-005 no cerrada; no se modificaron historias ni tablero. No se añaden horas por el trabajo asistido en segundo plano.
 
 
-### Actualización horaria del responsable — 01/01/2027, 19:05 CET
+### Actualización de dedicación — 01/01/2027, 19:05 CET
 
 El responsable comunicó retrospectivamente **5 h reales adicionales** correspondientes al tramo posterior a las 4 h ya declaradas a las 17:52. El registro queda:
 
@@ -195,7 +195,7 @@ El responsable comunicó retrospectivamente **5 h reales adicionales** correspon
 | 01/01/2027 | 9 h (4 h + 5 h) |
 | **Total acumulado** | **18 h** |
 
-La estimación original del Sprint 4 era 16 h; la desviación declarada es +2 h. Las nuevas 5 h se registran como cifra retrospectiva comunicada por el responsable, no como duración deducida de la ejecución asistida, ni repartida por historia. El tramo posterior corresponde al circuito de vinculación/consulta/ficha e interfaz (6 h planificadas nominales; T3 transversal no se vuelve a contar). Se publicó el circuito en main (bb9048d), se sincronizó Windows (25/25 pruebas unitarias) y pgAdmin creó la copia Custom previa a vinculación, con índice comprobado de 352 entradas (189.785 bytes). El script de permisos quedó preparado; no se acredita su aplicación ni el recorrido HTTP local completo debido a desconexión del PC. Se preserva la separación entre resultados ya comprobados y pendientes. No se cambian issues ni tablero.
+La estimación original del Sprint 4 era 16 h; la desviación declarada es +2 h. Las 5 h adicionales corresponden a una declaración retrospectiva, sin deducirlas del tiempo de ejecución asistida ni distribuirlas por historia. El tramo posterior corresponde al circuito de vinculación/consulta/ficha e interfaz (6 h planificadas nominales; T3 transversal no se vuelve a contar). Se publicó el circuito en main (bb9048d), se sincronizó Windows (25/25 pruebas unitarias) y pgAdmin creó la copia Custom previa a vinculación, con índice comprobado de 352 entradas (189.785 bytes). El script de permisos quedó preparado; no se acredita su aplicación ni el recorrido HTTP local completo debido a desconexión del PC. Se preserva la separación entre resultados ya comprobados y pendientes. No se cambian issues ni tablero.
 
 ### Revisión global del repositorio — 01/01/2027
 
@@ -203,7 +203,7 @@ La revisión de coherencia y regresión se recoge en el [registro técnico, apar
 
 ### Validación local y sincronización final — 01/01/2027
 
-La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. SAPO-005 continúa pendiente de una denegación real diferenciada por perfil. Se comprobó el rol restringido y la ausencia de actualización o borrado general. Se conservó el vínculo ficticio ID 3 entre persona ID 3 e incidencia ID 6. El avance rápido de main no presentó conflictos. La evidencia se recoge en el [registro técnico, apartado 39](SPRINT_4_TECHNICAL_LOG.md#39-instalación-y-validación-local-del-circuito-01012027). No se modificaron historias, tablero ni bases históricas. El acumulado de 18 h se conserva; no se añade tiempo sin declaración.
+Tras comprobar el respaldo, se aplicó la concesión de vinculación en `sapo_db` y se verificó el rol restringido de la aplicación, sin UPDATE/DELETE general. El circuito (`bb9048d`) superó 25/25 comprobaciones HTTP/SQL e interfaz servida en Windows. Se mantuvo activo el vínculo TESTIGO ID 3 entre persona ID 3 e incidencia ID 6; el archivo lógico se verificó en aislamiento. La actualización a `11f3bb8` se completó sin conflictos y con 29/29 pruebas del backend superadas. En Chrome se comprobó la ficha y navegación. En este corte seguía pendiente la prueba de autorización diferenciada de SAPO-005. No se modificaron historias, tablero ni bases históricas. Se mantienen las 18 h declaradas. Véase el [registro técnico, apartado 39](SPRINT_4_TECHNICAL_LOG.md#39-instalación-y-validación-local-del-circuito-01012027).
 
 ### Revisión y cierre interno de historias — 01/01/2027
 
@@ -216,4 +216,8 @@ Se verificaron los criterios de las historias del sprint y se cerraron las issue
 
 Se verificó en Windows la copia local limpia y sincronizada con main (`66b9956`). La suite del backend dio 29/29 pruebas correctas. PostgreSQL 18.7 respondió mediante el rol `sapo_app` conectado a `sapo_db` (25 tablas, 191 columnas); las dos bases históricas permanecen con conexiones deshabilitadas. El servicio se inició para la demostración y los endpoints de salud de API y base de datos respondieron correctamente. La interfaz se sirvió con HTTP 200. Mediante consultas de solo lectura se confirmó la persona ficticia ID 3, la incidencia ID 6 en estado REGISTRADO y el vínculo activo TESTIGO ID 3. No se modificaron registros ni privilegios. Esta comprobación no equivale a repetir las pruebas integrales ni a una restauración de backup.
 
-La revisión de las indicaciones docentes aclara la declaración de IA en cada cierre de sprint pertinente y la conveniencia de presentar primero el resultado funcional en el vídeo, con duración máxima de cinco minutos. Se actualiza el criterio documental, manteniendo el historial de los informes previos. El resto de aclaraciones sobre el alcance práctico, permisos parametrizables, organización y entregables se contrastará con la propuesta aprobada antes de modificar la planificación del Sprint 5. No se imputan horas adicionales sin declaración del responsable.
+La revisión de las indicaciones docentes aclara la declaración de IA en cada cierre de sprint pertinente y la conveniencia de presentar primero el resultado funcional en el vídeo, con duración máxima de cinco minutos. Se actualiza el criterio documental, manteniendo el historial de los informes previos. La revisión posterior de la propuesta y los mínimos docentes dio lugar a la planificación actualizada del Sprint 5: se incorporaron tres historias nuevas, se reclasificó SAPO-009 y se amplió SAPO-017. No se imputan horas adicionales sin declaración del responsable.
+
+El 02/01 se comprobaron en GitHub Projects los estados del Sprint 4, los campos de #41, #42, #52 y #53 y la asignación de las 16 historias del Sprint 5 y la tarea técnica #61. La planificación revisada estima 33,5 h y reserva 5,5 h de margen. No se modifica la dedicación declarada del Sprint 4.
+
+La consulta de solo lectura ejecutada en pgAdmin sobre `sapo_db` como `postgres` el 02/01 confirmó 25 tablas y 191 columnas. Una segunda consulta de unión devolvió la persona ficticia ID 3, la incidencia ID 6 (`REGISTRADO`) y la vinculación activa `TESTIGO`. No se modificaron datos ni se añadió dedicación efectiva no declarada.

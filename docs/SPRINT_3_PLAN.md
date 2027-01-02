@@ -73,7 +73,7 @@ La actualización del esquema está justificada por SAPO-031, SAPO-018 y SAPO-01
 
 ## 5. Calendario de trabajo por días
 
-La dedicación estimada por historias es de 18 horas: 10 h para SAPO-031 (incluye T6) y 8 h para SAPO-032. Las dos historias se completaron documentalmente y se cerraron internamente el 18/12/2026. La dedicación real registrada a esa fecha es de al menos 14 h aproximadas: unas 8 h para SAPO-031 y un mínimo conjunto de 6 h para SAPO-032; la revisión cruzada final no añade tiempo sin cronometraje independiente. A petición del responsable, el cierre del sprint se adelanta al 19/12 para entregar el Informe 03 y comenzar Sprint 4 el 20/12. La sesión de entrega del día 19 se registrará con su tiempo real una vez finalizada; no se imputan por adelantado las sesiones que figuraban entre el 21 y el 28/12 en la planificación original.
+La dedicación estimada por historias es de 18 horas: 10 h para SAPO-031 (incluye T6) y 8 h para SAPO-032. Las dos historias se completaron documentalmente y se cerraron internamente el 18/12/2026. La dedicación real registrada a esa fecha es de al menos 14 h aproximadas: unas 8 h para SAPO-031 y un mínimo conjunto de 6 h para SAPO-032; la revisión cruzada final no añade tiempo sin cronometraje independiente. El cierre del sprint se adelanta al 19/12 para entregar el Informe 03 y comenzar Sprint 4 el 20/12. La sesión de entrega del día 19 se registrará con su tiempo real una vez finalizada; no se imputan por adelantado las sesiones que figuraban entre el 21 y el 28/12 en la planificación original.
 
 | Fecha | Dedicación | Trabajo previsto |
 |---|---:|---|

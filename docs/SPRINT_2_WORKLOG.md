@@ -134,7 +134,7 @@ La prueba no acredita que estén implementados los CRUD ni otras funcionalidades
 
 ## 4. Esfuerzo estimado y aproximación retrospectiva
 
-No se llevó un registro horario contemporáneo durante la ejecución. A petición del responsable se documenta una aproximación retrospectiva, ligeramente inferior a las estimaciones aprobadas. No se presenta como medición cronometrada ni se distribuye retrospectivamente entre tareas técnicas individuales.
+No se llevó un registro horario contemporáneo durante la ejecución. Se registra una aproximación retrospectiva, ligeramente inferior a las estimaciones aprobadas, según la estimación indicada por Ignacio. No se presenta como medición cronometrada ni se distribuye retrospectivamente entre tareas técnicas individuales.
 
 | Elemento | Estimación aprobada | Aproximación retrospectiva | Diferencia |
 |---|---:|---:|---:|

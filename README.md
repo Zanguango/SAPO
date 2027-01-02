@@ -2,20 +2,20 @@
 
 Prototipo académico desarrollado para la asignatura **Proyecto de Ingeniería de Software (47GIIN), VIU**. El sistema permite gestionar un escenario simulado de registro y consulta de incidencias relacionadas con personas. El proyecto utiliza exclusivamente datos ficticios y no contempla integración con sistemas policiales, judiciales o administrativos reales ni despliegue en producción.
 
-## Estado del proyecto a 01/01/2027
+## Estado del proyecto a 02/01/2027
 
 El Sprint 4 comprende el periodo del 20/12/2026 al 02/01/2027. Su objetivo es desarrollar un primer recorrido funcional, desde la autenticación hasta la consulta de una incidencia y sus personas vinculadas.
 
 | Historia | Implementación y comprobación |
 |---|---|
-| SAPO-004 (#4) | Autenticación Bearer, login, consulta de identidad, caducidad y revocación. Evidencia técnica local; pendiente revisión formal. |
+| SAPO-004 (#4) | Autenticación Bearer, login, consulta de identidad, caducidad y revocación. Historia cerrada internamente tras la validación local. |
 | SAPO-005 (#5) | Matriz de permisos y comprobaciones en servidor acreditadas; cerrada la parte implementada. Permanece SAPO-033 (#57) como prueba HTTP diferenciada pendiente. |
 | SAPO-006/007 (#6 y #7) | Alta, listado y consulta de personas. Persistencia, validaciones y duplicados comprobados en Windows. |
 | SAPO-012 (#12) | Alta de incidencias y catálogos, estado inicial REGISTRADO. Backend y concesión de privilegios verificados en Windows. |
 | SAPO-013/014/016 (#13, #14 y #16) | Asociación y archivo lógico, listado, búsqueda y ficha integrada. Implementación en main, concesión verificada en sapo_db y 25/25 comprobaciones locales del circuito. Archivo lógico positivo probado en aislamiento. |
 | Interfaz web (T2) | Login, panel principal, formularios y consultas de personas e incidencias. Interfaz conectada a la API, probada en Chromium aislado y consulta visual de ficha y persona vinculada en Chrome local. |
 
-La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. La comprobación HTTP de una operación exclusiva de ADMINISTRADOR denegada a AGENTE se conserva como SAPO-033 (#57), resultante de la división expresa de SAPO-005 en el cierre de Sprint 4. Las bases anteriores permanecen separadas y sin nuevas conexiones.
+La base de desarrollo es `sapo_db`; las dos bases anteriores se conservan separadas, con las conexiones deshabilitadas. Tras la copia de seguridad y la concesión controlada de permisos de vinculación, se comprobó el circuito local (commit `bb9048d`). La versión de código `11f3bb8` superó las 29 pruebas del backend. La interfaz permitió consultar la ficha de incidencia y acceder a la persona vinculada. El archivo lógico se verificó en el entorno aislado; en la base activa se conserva el vínculo ficticio TESTIGO para la demostración. La prueba de autorización diferenciada queda pendiente en SAPO-033 (#57).
 
 | Comprobaciones | Entorno | Resultado |
 |---|---|---:|
@@ -28,15 +28,15 @@ La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de 
 | Alta de INCIDENCIA: HTTP/SQL local | Windows, sapo_db | 17/17 |
 | Circuito integrado: HTTP/SQL e interfaz servida | Windows, sapo_db | 25/25 |
 
-Los resultados corresponden a baterías distintas, detalladas en el [registro técnico de Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md). No acreditan por sí solos la aceptación docente ni la finalización formal de las historias. La planificación del Sprint 4 es de 16 h y la dedicación declarada a 01/01 asciende a 18 h. El seguimiento está documentado en el [worklog](docs/SPRINT_4_WORKLOG.md).
+Los resultados corresponden a baterías distintas, detalladas en el [registro técnico de Sprint 4](docs/SPRINT_4_TECHNICAL_LOG.md). El cierre interno se recoge en el informe técnico y la evaluación docente permanece pendiente. La planificación del Sprint 4 es de 16 h y la dedicación declarada a 01/01 asciende a 18 h. El seguimiento está documentado en el [worklog](docs/SPRINT_4_WORKLOG.md).
 
-El avance formal del Product Backlog es de **15 de 33 historias cerradas (45,5 %)**. Se cerraron siete historias completas y la parte acreditada de SAPO-005; la parte pendiente se registra como SAPO-033, sin ampliar el alcance. El indicador no pondera complejidad ni esfuerzo; las tareas técnicas y las issues duplicadas archivadas no se incluyen. Al cierre anterior era 7/32 (21,9 %).
+Al finalizar el Sprint 4 se contabilizaron **15 de 33 historias cerradas (45,5 %)**. Se cerraron siete historias completas y la parte acreditada de SAPO-005; la parte pendiente se registra como SAPO-033, sin ampliar el alcance. El indicador no pondera complejidad ni esfuerzo; las tareas técnicas y las issues duplicadas archivadas no se incluyen. Al cierre anterior era 7/32 (21,9 %). La revisión de alcance del Sprint 5 incorpora tres historias nuevas: el punto de partida revisado es 15/36 (41,7 %).
 
 ## Alcance del incremento práctico
 
-El incremento académico, aproximadamente el 20 % del producto, comprende autenticación y permisos, el circuito de personas e incidencias, CRUD mínimo de datos generales de organización, seguimiento automático sin duplicados, dos reportes, una estadística, auditoría mínima y pruebas, incluida copia y restauración en un entorno aislado.
+El incremento académico, aproximadamente el 20 % del producto, comprende autenticación y permisos parametrizables, el circuito de personas e incidencias, CRUD básicos de personas, incidencias y tipos de incidente, CRUD de organización con logotipo configurable, seguimiento automático sin duplicados, dos reportes, una estadística, auditoría mínima y pruebas, incluida copia y restauración en un entorno aislado.
 
-La edición de personas, las transiciones auditadas, la gestión de organización, los avisos, las salidas y la validación final siguen pendientes. Estas funcionalidades pertenecen al incremento y no se confunden con las historias clasificadas como Futuro. La definición completa y la distribución por iteraciones se recogen en la [línea base](docs/PROJECT_BASELINE.md) y el [Product Backlog](docs/PRODUCT_BACKLOG.md).
+La edición y archivo de personas, las transiciones y archivo de incidencias, la gestión de tipos de incidente y organización, los permisos parametrizables, los avisos, las salidas y la validación final siguen pendientes. Estas funcionalidades pertenecen al incremento y no se confunden con las historias clasificadas como Futuro. La definición completa y la distribución por iteraciones se recogen en la [línea base](docs/PROJECT_BASELINE.md) y el [Product Backlog](docs/PRODUCT_BACKLOG.md).
 
 ## Tecnologías y estructura
 
@@ -85,4 +85,4 @@ El repositorio conserva los artefactos de diseño anteriores a la implementació
 
 ### Continuidad: Sprint 5
 
-[Planificación Sprint 5](docs/SPRINT_5_PLAN.md): doce historias pendientes del incremento, 22,5 h estimadas y 5,5 h de margen para revisión y correcciones. Planificación interna; asignación en el tablero y aprobación docente pendientes.
+[Planificación Sprint 5](docs/SPRINT_5_PLAN.md): 16 historias y seis subtareas técnicas (issue #61), 33,5 h estimadas y 5,5 h de margen. El periodo 03–16/01 se mantiene, con revisión anticipada el 14/01. La asignación en el tablero se verificó el 02/01; aprobación docente pendiente.

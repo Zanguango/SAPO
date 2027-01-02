@@ -117,7 +117,9 @@ Cuando un guion incluya demostraciones técnicas, incorporará un anexo ejecutab
 - [x] El vídeo de cierre quedó grabado y publicado: https://youtu.be/4fx3AdXBrGM. El enlace se incorporó al PDF final entregado.
 - [ ] **Aclaración a 02/01/2027:** la revisión de las indicaciones del docente en las sesiones del curso confirma que debe declararse el uso de IA también en cada cierre de sprint pertinente. Se corrige el criterio anterior (reservar la declaración para la memoria final); el cierre del Sprint 4 deberá incorporar la declaración correspondiente. No se altera retrospectivamente el contenido de los informes ya entregados.
 
-Las casillas pendientes requieren verificación con el tablero o con el justificante/mensaje de entrega; no se marcan por inferencia.
+Las casillas pendientes requieren evidencias de entrega o verificación del tablero.
+
+**Actualización del 02/01/2027:** se verificaron las 16 historias de Sprint 5 y la tarea técnica #61 en estado Pendiente, los campos de #41, #42, #52 y #53 y el cierre de las ocho historias correspondientes a Sprint 4.
 
 ## 8. Referencias oficiales
 
@@ -132,4 +134,4 @@ Las casillas pendientes requieren verificación con el tablero o con el justific
 
 ## 10. Privacidad de los materiales internos
 
-Los guiones de vídeo y los documentos internos de trabajo preparados con ChatGPT son privados. No se guardarán, subirán, sincronizarán ni versionarán en este repositorio. Los registros técnicos y entregables académicos que formen parte del proyecto sí pueden mantenerse en GitHub, siempre que no incluyan secretos, credenciales, tokens, datos reales ni borradores privados. El material privado se conserva en las notas locales del responsable o en la conversación, fuera del repositorio.
+Los guiones de vídeo y los materiales privados de preparación, incluidos los elaborados con ChatGPT, quedan excluidos del repositorio. Los registros técnicos y entregables académicos que formen parte del proyecto sí pueden mantenerse en GitHub, siempre que no incluyan secretos, credenciales, tokens, datos reales ni borradores privados. El material privado se conserva de forma separada del repositorio, sin afectar a la obligación de declarar el uso de IA y mantener el registro pertinente.

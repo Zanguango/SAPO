@@ -3,15 +3,15 @@
 **Proyecto:** S.A.P.O. — Sistema Avanzado Policial Operativo  
 **Asignatura:** Proyecto de Ingeniería de Software (47GIIN) — VIU  
 **Responsable:** Ignacio Teruel Cuartero  
-**Revisión de coherencia:** 31/12/2026  
+**Revisión de coherencia:** 02/01/2027  
 **Repositorio:** https://github.com/Zanguango/SAPO  
 **Tablero:** https://github.com/users/Zanguango/projects/1
 
-Este documento consolida las fuentes rectoras, el alcance aprobado, las decisiones técnicas y las pautas de trabajo acordadas. Se utiliza como punto de recuperación al continuar el proyecto en otra conversación. No sustituye a la propuesta aprobada, al Product Backlog ni a los documentos específicos de cada sprint.
+La línea base recoge el alcance, los requisitos de la asignatura, las decisiones de diseño y la evolución del proyecto. Complementa la propuesta aprobada, el Product Backlog y la documentación de cada sprint.
 
 ## 1. Fuentes rectoras y orden de prevalencia
 
-Cuando dos documentos parezcan contradecirse, aplicar este orden:
+La documentación se interpreta según el siguiente orden de prioridad:
 
 1. **Requisitos oficiales de la asignatura:** `2024-25_47GIIN - Requisitos implementación(1).pdf`. Exigen arquitectura, modelo completo en al menos 1FN–3FN, modelado de interfaces del 50 % del producto, modelado de reportes, alrededor de 15 CRUD en la arquitectura global, gestión de acceso, auditoría y backups descritos, y para la implementación del 20 % al menos un circuito CRUD, tres CRUD básicos, CRUD de datos generales de organización, un proceso automatizado, inicio de sesión/permisos, dos reportes, persistencia y una estadística.
 2. **Propuesta final entregada:** `47GIIN_IgnacioTeruelCuartero_PropuestaFinalFinal(1).pdf`, fechada el 10/11/2026. Es la referencia principal para el alcance funcional seleccionado, restricciones y planificación inicial.
@@ -38,7 +38,7 @@ S.A.P.O. es exclusivamente un **prototipo académico de un escenario simulado**:
 
 ## 3. Interpretación obligatoria del alcance
 
-**Distinguir el alcance del proyecto del sprint en curso.**
+El alcance del proyecto y la planificación de cada iteración se consideran por separado.
 
 - **Incremento** significa que la funcionalidad forma parte del prototipo que debe entregarse en 47GIIN. Puede implementarse en el Sprint 2, 3, 4 o 5; no deja de estar comprometida por no haberse trabajado en el Sprint 1.
 - **Futuro** significa que la funcionalidad queda fuera del incremento comprometido para esta asignatura y se conserva como visión del producto completo.
@@ -50,7 +50,7 @@ Por tanto, los siguientes elementos **sí forman parte del prototipo de 47GIIN a
 
 ## 4. Alcance funcional mínimo comprometido
 
-La selección del apartado 8 de la propuesta final establece el siguiente incremento aproximado del 20 %:
+La tabla recoge la selección inicial del apartado 8 de la propuesta final, aproximadamente el 20 % del producto. La revisión del 02/01/2027, descrita en el apartado 21, incorpora el archivo de personas e incidencias, el CRUD de tipos de incidente y la parametrización de permisos y logotipo.
 
 | Área | Resultado mínimo comprometido | Historias relacionadas |
 |---|---|---|
@@ -87,7 +87,7 @@ La propuesta enumera 15 entidades CRUD para la arquitectura completa. Esto **no 
 
 Los 15 CRUD globales son: Personas; Antecedentes; Incidentes; Usuarios; Perfiles; Datos de organización; Unidades organizativas; Tipos de incidente; Estados de incidente; Tipos de antecedente; Ubicaciones simuladas; Avisos de seguimiento; Documentos asociados; Vinculaciones persona–incidente; y Asignaciones de incidentes.
 
-No contar Create, Read, Update y Delete como cuatro CRUD independientes: el conjunto de operaciones sobre una entidad es un CRUD. En las entidades que requieren trazabilidad, se prefiere archivado lógico frente a borrado físico.
+Las operaciones Create, Read, Update y Delete de una misma entidad constituyen un único CRUD. En las entidades que requieren trazabilidad, se prefiere archivado lógico frente a borrado físico.
 
 ## 7. Diseño de base de datos y decisiones técnicas
 
@@ -280,8 +280,8 @@ Antes de cambiar cualquier documento, issue o componente:
 - Sprint 2 incluye la historia SAPO-002 (estimación aprobada: 8 h) y la tarea técnica #51 (estimación aprobada: 6 h). La #51 es una tarea técnica vinculada a SAPO-003, no una historia adicional del Product Backlog.
 - Ambas actividades figuran cerradas. No se llevó un registro horario contemporáneo; el registro de Sprint 2 consigna una aproximación retrospectiva explícita de 7 h para SAPO-002 y 5 h para la tarea técnica #51. Estas cifras no se presentan como tiempos cronometrados. El detalle de ejecución y evidencias se documenta en `docs/SPRINT_2_WORKLOG.md`; el resumen de cierre está en `docs/SPRINT_2_CLOSURE_REPORT.md` y el enlace del vídeo quedó incorporado.
 - La vista Kanban de GitHub Projects muestra 27 elementos pendientes, 0 en curso, 0 en revisión y 9 finalizados. El Product Backlog oficial contiene 32 historias; el resto de elementos finalizados incluye tareas técnicas. No calcular el avance funcional dividiendo las tarjetas completadas del tablero entre todas las tarjetas, porque se mezclarían historias y tareas técnicas.
-- El responsable ha ajustado en GitHub Projects la iteración Sprint 2 para que coincida con el periodo aprobado 01–14/12/2026. La discrepancia detectada en la revisión anterior queda resuelta según confirmación del responsable.
-- El responsable confirma que el tablero GitHub Projects tiene visibilidad pública y que el profesor puede acceder. La ausencia de observaciones de acceso en las correcciones es coherente con esa confirmación. Mantener pública la herramienta y el repositorio durante todos los sprints.
+- La iteración Sprint 2 de GitHub Projects se ajustó al periodo aprobado 01–14/12/2026, resolviendo la discrepancia detectada anteriormente.
+- El tablero GitHub Projects y el repositorio tienen visibilidad pública. La disponibilidad de ambos se mantiene durante la asignatura para facilitar el seguimiento docente.
 - El vídeo de cierre del Sprint 2 fue grabado y el responsable facilitó el enlace https://youtu.be/IDmnbNqbtD4. Se incorpora al README y al registro `docs/SPRINT_2_WORKLOG.md`.
 
 
@@ -366,7 +366,7 @@ Sprint 4 y Sprint 5 continúan como hoja de ruta, no como compromiso ni estimaci
 
 Esta sección establece las fechas operativas revisadas y complementa el calendario originalmente recogido en el apartado 13. No reescribe el hecho histórico de que el profesor aprobó la planificación inicial de Sprint 3 para el periodo 15–28/12/2026.
 
-El trabajo de Sprint 3 se concentró intensivamente entre el 15 y el 18/12 y permitió completar anticipadamente SAPO-031 y SAPO-032. Para aprovechar ese adelanto y comenzar antes el siguiente incremento, el responsable decide entregar el Informe 03 el 19/12/2026 y cerrar operativamente Sprint 3 en esa fecha, iniciando Sprint 4 el 20/12. El periodo original aprobado era 15–28/12/2026 (14 días); el periodo efectivo es de 5 días naturales. Se trata de una excepción puntual, no de una pauta recurrente; no consta aprobación docente específica de este cambio. La propuesta de Sprint 4 sigue pendiente de aprobación docente.
+El trabajo de Sprint 3 se concentró intensivamente entre el 15 y el 18/12 y permitió completar anticipadamente SAPO-031 y SAPO-032. Para aprovechar ese adelanto y comenzar antes el siguiente incremento, se decidió entregar el Informe 03 el 19/12/2026 y cerrar operativamente Sprint 3 en esa fecha, iniciando Sprint 4 el 20/12. El periodo original aprobado era 15–28/12/2026 (14 días); el periodo efectivo es de 5 días naturales. Se trata de una excepción puntual, no de una pauta recurrente; no consta aprobación docente específica de este cambio. La propuesta de Sprint 4 sigue pendiente de aprobación docente.
 
 | Iteración o hito | Inicio revisado | Fin revisado | Entrega / resultado |
 |---|---|---|---|
@@ -386,7 +386,7 @@ Esta actualización complementa los estados históricos de los apartados 15 y 16
 - Registro diario de horas efectivas, cronología y evidencias: `docs/SPRINT_4_WORKLOG.md`.
 - Registro técnico y decisiones de base de datos: `docs/SPRINT_4_TECHNICAL_LOG.md`.
 
-El 20/12/2026 el responsable comunica 6 horas de trabajo efectivo. La jornada incluye adopción verificada de la copia JSONB como `sapo_db`, autenticación y pruebas de seguridad con cuentas ficticias, primera matriz/middleware de autorización, primera API protegida de personas y actualización local del repositorio. La batería unitaria completa ejecutada tras el pull pasó con **16/16 pruebas, 0 fallos**.
+El 20/12/2026 se registraron 6 horas de dedicación efectiva declarada. La jornada incluye adopción verificada de la copia JSONB como `sapo_db`, autenticación y pruebas de seguridad con cuentas ficticias, primera matriz/middleware de autorización, primera API protegida de personas y actualización local del repositorio. La batería unitaria completa ejecutada tras el pull pasó con **16/16 pruebas, 0 fallos**.
 
 La API inicial de personas está incorporada en `main` y sus cinco pruebas de validación están aprobadas. Aún no se ha ejecutado el script de privilegios de PERSONA ni se han acreditado pruebas HTTP/persistencia contra PostgreSQL. SAPO-006/007 no se marcan Done. SAPO-005 tampoco se cierra: falta demostrar por HTTP una operación real permitida y otra denegada por perfil.
 
@@ -394,9 +394,9 @@ La propuesta de Sprint 4 conserva una capacidad estimada de 16 horas. Tras regis
 
 ## 18. Corrección de dedicación real del Sprint 4 — 31/12/2026
 
-El responsable confirma que no pudo trabajar del 21 al 30/12/2026. Por tanto, el calendario efectivo es: 6 horas realizadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada el 31/12, con dedicación aún pendiente de cierre. La previsión inicial de 16 horas no se trata como obligación ni como deuda horaria. Las historias incompletas se trasladarán con su estado y evidencia reales.
+La falta de disponibilidad entre el 21 y el 30/12/2026 se confirmó el 31/12. El calendario efectivo fue: 6 horas realizadas el 20/12; 0 horas y ninguna actividad del 21 al 30/12; sesión reanudada el 31/12, con dedicación aún pendiente de cierre. La previsión inicial de 16 horas no se trata como obligación ni como deuda horaria. Las historias incompletas se trasladarán con su estado y evidencia reales.
 
-El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` todavía no se ha ejecutado en `sapo_db`; no existe evidencia de ejecución en la conversación y el responsable confirma que no lo ha hecho. La siguiente sesión debe revisar el script, verificar pgAdmin conectado como `postgres` a `sapo_db`, conceder únicamente los privilegios mínimos de PERSONA y realizar pruebas HTTP con datos ficticios. No ejecutar el script sobre ninguna base histórica o de pruebas.
+El script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` constaba pendiente de ejecución en `sapo_db` al inicio de la jornada del 31/12. La actuación prevista consistía en revisar el script, confirmar la conexión como `postgres` a `sapo_db` en pgAdmin, conceder los privilegios mínimos de PERSONA y realizar las pruebas HTTP con datos ficticios. Las bases históricas y de pruebas quedan excluidas de esa concesión.
 
 ## 19. Estado consolidado y corrección de continuidad — 31/12/2026
 
@@ -406,7 +406,7 @@ Esta sección prevalece sobre las fotografías anteriores de Sprint 4 contenidas
 
 - Sprint 4: 20/12/2026–02/01/2027; su planificación continúa como propuesta pendiente de aprobación docente.
 - 20/12: 6 horas efectivas.
-- 21–30/12: 0 horas efectivas y sin actividad, según confirmación del responsable.
+- 21–30/12: 0 horas efectivas y sin actividad (registro confirmado el 31/12).
 - 31/12: 3 horas efectivas.
 - **Acumulado real: 9 horas efectivas** (6 h + 3 h). La capacidad original de 16 h era una estimación, no una deuda horaria.
 
@@ -446,11 +446,11 @@ Siguiente secuencia recomendada: comprobar que el DNI ficticio elegido no existe
 
 El incremento de Sprint 4 comprende autenticación, operaciones de alta y consulta de PERSONA, alta y consulta de INCIDENCIA, vinculación y ficha integrada con archivo lógico de asociaciones e interfaz HTML/CSS/JavaScript. La comprobación HTTP de una operación exclusiva de ADMINISTRADOR denegada a AGENTE se conserva como SAPO-033 (#57), resultante de la división expresa de SAPO-005 en el cierre de Sprint 4. No se considera implementada la edición de personas, gestión de organización, cambio de estado auditado, seguimiento, informes, estadística o auditoría transversal.
 
-La base activa es `sapo_db`, procedente de la copia normalizada adoptada el 20/12/2026. La concesión controlada de PERSONA y alta de INCIDENCIA se verificó localmente. La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. La comprobación HTTP de una operación exclusiva de ADMINISTRADOR denegada a AGENTE se conserva como SAPO-033 (#57), resultante de la división expresa de SAPO-005 en el cierre de Sprint 4. Las pruebas independientes de PERSONA (27/27), alta de INCIDENCIA (40/40) y circuito integrado (56/56, seis de navegador) se realizaron en clústeres PostgreSQL 18.7 aislados. Los resultados locales de PERSONA (16/16 HTTP) y alta de INCIDENCIA (17/17 HTTP/SQL) se distinguen de los ensayos aislados.
+Desde el 20/12/2026, `sapo_db` corresponde a la copia normalizada adoptada como base de desarrollo. Las concesiones de PERSONA, alta de INCIDENCIA y vinculación se verificaron en Windows; el circuito (`bb9048d`) superó 25/25 comprobaciones HTTP/SQL tras comprobar el respaldo previo. La versión `11f3bb8` superó 29/29 pruebas del backend. Chrome permitió consultar la ficha integrada y navegar a la persona asociada. El vínculo TESTIGO ficticio permanece activo, dado que el archivo positivo se ensayó en aislamiento. Las suites independientes en PostgreSQL 18.7 obtuvieron 27/27 para PERSONA, 40/40 para alta de INCIDENCIA y 56/56 para el circuito (seis de navegador); las comprobaciones locales de PERSONA (16/16 HTTP) y alta de INCIDENCIA (17/17 HTTP/SQL) se realizaron de forma separada. La prueba HTTP de autorización diferenciada se registra en SAPO-033 (#57).
 
 La planificación comunicada de Sprint 4 (16 h) sigue pendiente de aprobación docente, y a 01/01 se registran 18 h declaradas: 6 h el 20/12, 3 h el 31/12 y 9 h el 01/01. La revisión interna del Sprint 4 cerró las siete historias completas y la parte realizada de SAPO-005. La división conserva el criterio de denegación HTTP pendiente en SAPO-033 (#57), sin ampliar el alcance. El Product Backlog pasa a 33 historias, 15 cerradas (45,5 %); antes del cierre era 7/32 (21,9 %). La [planificación](SPRINT_4_PLAN.md), el [registro de dedicación](SPRINT_4_WORKLOG.md) y el [registro técnico](SPRINT_4_TECHNICAL_LOG.md) constituyen la referencia de resultados y evidencias de la iteración.
 
 
 ## 21. Revisión de planificación de continuidad — 02/01/2027
 
-Tras revisar las indicaciones docentes y la propuesta aprobada, se acuerda incorporar al Sprint 5 los tres CRUD básicos completos (PERSONA, INCIDENCIA, TIPO_INCIDENTE) además de ORGANIZACION con logotipo configurable; permisos parametrizables en base de datos, ayuda contextual, presentación de informes y validación de recuperación. No consta una excepción escrita al número mínimo de CRUD. El cambio está acordado internamente, pendiente de aprobación docente. Las historias SAPO-009 (#9), SAPO-034 (#58), SAPO-035 (#59) y SAPO-036 (#60) se añaden a las doce ya asignadas; SAPO-017 amplía su criterio de logotipo. La tarea técnica #61 recoge S5-T1–T6 sin sumar historias al Product Backlog. El [plan revisado](SPRINT_5_PLAN.md) estima 33,5 h más 5,5 h de margen, preserva el periodo 03–16/01 y la revisión de 14/01. El cierre de Sprint 4 queda en 15/33; el nuevo denominador de 36 no altera las historias cerradas ni las horas declaradas. El nuevo punto de partida es 15/36 (41,7 %), sin confundir el indicador no ponderado con funcionalidad implementada. Por tratarse de una ampliación de planificación, no se modifica código, esquema ni datos del Sprint 4. La asignación de los nuevos elementos al tablero corresponde al responsable.
+Tras revisar las indicaciones docentes y la propuesta aprobada, se acuerda incorporar al Sprint 5 los tres CRUD básicos completos (PERSONA, INCIDENCIA, TIPO_INCIDENTE) además de ORGANIZACION con logotipo configurable; permisos parametrizables en base de datos, ayuda contextual, presentación de informes y validación de recuperación. No consta una excepción escrita al número mínimo de CRUD. El cambio está acordado internamente, pendiente de aprobación docente. Las historias SAPO-009 (#9), SAPO-034 (#58), SAPO-035 (#59) y SAPO-036 (#60) se añaden a las doce ya asignadas; SAPO-017 amplía su criterio de logotipo. La tarea técnica #61 recoge S5-T1–T6 sin sumar historias al Product Backlog. El [plan revisado](SPRINT_5_PLAN.md) estima 33,5 h más 5,5 h de margen, preserva el periodo 03–16/01 y la revisión de 14/01. El cierre de Sprint 4 queda en 15/33; el nuevo denominador de 36 no altera las historias cerradas ni las horas declaradas. El nuevo punto de partida es 15/36 (41,7 %), sin confundir el indicador no ponderado con funcionalidad implementada. Por tratarse de una ampliación de planificación, no se modifica código, esquema ni datos del Sprint 4. El 02/01 se comprobó en GitHub Projects la asignación de las 16 historias y la tarea técnica #61 al Sprint 5, con estado Pendiente.

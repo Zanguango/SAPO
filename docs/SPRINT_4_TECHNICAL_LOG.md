@@ -406,7 +406,7 @@ Quedan pendientes:
 - Verificar nombres, permisos de conexión y estructura después del intercambio.
 - Cambiar/probar la conexión de backend solo después de comprobar el resultado.
 
-**No se ha ejecutado ningún renombrado todavía.** El CSV y la captura de esta verificación se mantienen como evidencia de conversación; no se suben al repositorio. La conclusión y los valores agregados quedan registrados aquí.
+**No se ha ejecutado ningún renombrado todavía.** El CSV y la captura se conservan como evidencia privada, fuera del repositorio. La conclusión y los valores agregados quedan registrados aquí.
 
 
 ## 13. Diagnóstico de sesiones antes del intercambio de nombres (20/12/2026)
@@ -1155,9 +1155,9 @@ Endpoints: `GET /api/personas`, `GET /api/personas?dni=...`, `GET /api/personas/
 
 ## 25. Dedicación efectiva y distribución del trabajo (20/12/2026)
 
-El responsable comunica **6 horas de trabajo efectivo** realizadas durante esta jornada. Se registra la cifra agregada, sin atribución horaria artificial por historia o tarea, porque no existe un desglose fiable por actividad.
+La dedicación declarada para esta jornada fue de **6 horas efectivas**, sin desglose por historia o tarea.
 
-El plan propuso originalmente una capacidad de 16 horas. El responsable confirma el 31/12 que solo se realizaron 6 horas el 20/12 y que no pudo trabajar del 21 al 30/12 (0 horas). La previsión de 10 horas restantes quedó sin realizar y se cancela; no constituye deuda horaria. La sesión se reanuda el 31/12 y el trabajo que no pueda verificarse se trasladará con transparencia al siguiente periodo.
+El plan propuso originalmente una capacidad de 16 horas. El registro confirmado el 31/12 recoge 6 horas el 20/12 y ausencia de actividad del 21 al 30/12 (0 horas). La previsión de 10 horas restantes quedó sin realizar y se cancela; no constituye deuda horaria. La sesión se reanuda el 31/12 y el trabajo que no pueda verificarse se trasladará con transparencia al siguiente periodo.
 
 ## 26. Corte de continuidad a 31/12/2026
 
@@ -1183,7 +1183,7 @@ El responsable aclara que no pudo realizar trabajo alguno entre el 21 y el 30 de
 
 La estimación inicial de 16 horas era una previsión de capacidad. Las 10 horas previstas para los días 21–31 no se consideran horas realizadas ni deuda que deba recuperarse; el trabajo se ajustará a la disponibilidad real y las historias incompletas continuarán en el siguiente periodo/iteración si fuera necesario.
 
-**Siguiente dependencia técnica confirmada:** el script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` no se ha ejecutado. El responsable confirma que no le consta haberlo hecho y no existe resultado de ejecución en la conversación. El script fue revisado el 31/12 y reforzado para comprobar también privilegios `UPDATE`/`DELETE` a nivel de tabla y columna. La ejecución permanece pendiente de revisión final y confirmación de conexión `sapo_db/postgres` en pgAdmin.
+**Siguiente dependencia técnica confirmada:** el script `database/security/GRANTS_SAPO_APP_PERSONA_SPRINT4.sql` no se ha ejecutado. La ejecución no consta en el registro de trabajo y se confirmó como pendiente el 31/12. El script fue revisado el 31/12 y reforzado para comprobar también privilegios `UPDATE`/`DELETE` a nivel de tabla y columna. La ejecución permanece pendiente de revisión final y confirmación de conexión `sapo_db/postgres` en pgAdmin.
 
 ## 28. Corrección del script de privilegios PERSONA (31/12/2026)
 
@@ -1298,7 +1298,7 @@ Estas pruebas complementan, pero no sustituyen, las 16 pruebas unitarias 16/16 d
 
 ## 32. Pruebas independientes de integración PERSONA (01/01/2027)
 
-**Origen y alcance:** ejecución asistida por IA, realizada en un entorno Linux aislado distinto del equipo Windows del responsable. Referencia de código ensayada: `cd5d96e282f625ff993bc99dd58a54d76ef74588` (rama `main`). Node.js 24.24.0, PostgreSQL 18.7 real, Express y pg de `backend/package-lock.json`. No se accedió a la base local activa ni a sus copias históricas; no se utilizaron datos, contraseñas ni tokens del responsable. La evidencia se debe revisar por el responsable antes del cierre formal de las historias.
+**Origen y alcance:** ejecución asistida por IA, realizada en un entorno Linux aislado distinto del equipo Windows del responsable. Referencia de código ensayada: `cd5d96e282f625ff993bc99dd58a54d76ef74588` (rama `main`). Node.js 24.24.0, PostgreSQL 18.7 real, Express y pg de `backend/package-lock.json`. No se accedió a la base local activa ni a sus copias históricas; no se utilizaron datos, contraseñas ni tokens del responsable. La evidencia queda sujeta a revisión antes del cierre formal de las historias.
 
 ### 32.1. Preparación y reproducibilidad
 
@@ -1441,7 +1441,7 @@ Se conserva una incidencia inequívocamente ficticia `DEMO-SAPO-INC-LOCAL-01` (I
 
 ## 36. Circuito integrado de incidencias (01/01/2027)
 
-Con 13 h efectivas confirmadas por el responsable (6+3+4), se continuó el incremento sin imputar dedicación asistida. Se preparó el [diseño](INCIDENT_LINK_QUERY_DESIGN_SPRINT4.md) antes de escribir los componentes de SAPO-013, 014, 016 y la interfaz mínima. El preensayo del apartado 34 había reproducido 42501 en el bloqueo PERSONA de vínculos; ahora se conserva ese bloqueo en un validador SECURITY DEFINER aislado, propietario sin login/roles administrativos y privilegios por columna. La función independiente de archivo solo permite marcar un vínculo activo como archivado y actualizar su fecha; se preservan identidad y registro histórico, sin UPDATE/DELETE directo a sapo_app. La [concesión de vinculación](../database/security/GRANTS_SAPO_APP_VINCULACION_SPRINT4.sql) se aplicó exclusivamente en clúster descartable, pendiente autorización y validación en Windows.
+A partir de las 13 h efectivas declaradas (6+3+4), se continuó la implementación. La ejecución asistida no se contabiliza como dedicación personal. Se preparó el [diseño](INCIDENT_LINK_QUERY_DESIGN_SPRINT4.md) antes de escribir los componentes de SAPO-013, 014, 016 y la interfaz mínima. El preensayo del apartado 34 había reproducido 42501 en el bloqueo PERSONA de vínculos; ahora se conserva ese bloqueo en un validador SECURITY DEFINER aislado, propietario sin login/roles administrativos y privilegios por columna. La función independiente de archivo solo permite marcar un vínculo activo como archivado y actualizar su fecha; se preservan identidad y registro histórico, sin UPDATE/DELETE directo a sapo_app. La [concesión de vinculación](../database/security/GRANTS_SAPO_APP_VINCULACION_SPRINT4.sql) se aplicó exclusivamente en clúster descartable, pendiente autorización y validación en Windows.
 
 Se implementaron listado (máx. 100, búsqueda ID), ficha integrada y rutas de asociación/archivo. Interfaz mínima funcional con login, listado/alta/ficha de PERSONA, listado/alta/ficha de INCIDENCIA, asociación y archivo. El navegador usa API y token Bearer solo en memoria, CSP mismo origen y no almacena credenciales. No presenta funciones no implementadas (transición, avisos, auditoría, organización, reportes, estadística).
 

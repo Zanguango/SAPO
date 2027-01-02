@@ -76,7 +76,7 @@ La prioridad y el alcance son atributos distintos: un elemento puede tener prior
 | SAPO-026 | Incorporar filtros avanzados de búsqueda | Baja | Futuro |
 | SAPO-027 | Verificar el flujo mediante pruebas funcionales y de integración | Alta | Incremento |
 | SAPO-028 | Documentar instalación, configuración y uso del prototipo | Media | Incremento |
-| SAPO-029 | Verificar copia y restauración básica de PostgreSQL en entorno de prueba | Media | Incremento |
+| SAPO-029 | Verificar copia y restauración básica de PostgreSQL en entorno de prueba | Alta | Incremento |
 | SAPO-030 | Revisar seguridad, privacidad y tratamiento de datos ficticios | Alta | Incremento |
 | SAPO-031 | Justificar la normalización del modelo completo en 1FN, 2FN y 3FN | Alta | Incremento |
 | SAPO-032 | Modelar las interfaces del 50 % del producto y las salidas | Alta | Incremento |
@@ -453,7 +453,7 @@ La acreditación HTTP de la denegación a un perfil en una operación de negocio
 
 ### SAPO-029 — Verificar copia y restauración básica de PostgreSQL en entorno de prueba
 
-**Prioridad:** Media  
+**Prioridad:** Alta  
 **Alcance:** Incremento
 
 **Historia de usuario:** Como responsable del prototipo, quiero disponer de un procedimiento básico de copia y restauración y verificarlo en una base aislada, para demostrar la recuperación de la persistencia.
@@ -660,4 +660,4 @@ El Product Backlog pasa de 32 a 33 historias sin añadir alcance funcional. El c
 
 ### Revisión del alcance práctico — 02/01/2027
 
-El responsable confirma la incorporación de los mínimos aclarados por el profesor. SAPO-009 (#9) se reclasifica como Alta / Incremento; se añaden SAPO-034 (#58), SAPO-035 (#59) y SAPO-036 (#60). Se amplía SAPO-017 (#17) con el logotipo configurable. El cierre histórico del Sprint 4 permanece en 15/33; el punto de partida revisado es 15/36 (41,7 % por recuento no ponderado). Se planifican dieciséis historias y seis subtareas técnicas agrupadas en #61, con 33,5 h estimadas y 5,5 h de margen. Las tareas técnicas no cuentan como historias. La asignación del tablero corresponde al responsable; aprobación docente pendiente. No se modifica la versión funcional del Sprint 4.
+La revisión del alcance incorpora los mínimos aclarados por el profesor. SAPO-009 (#9) se reclasifica como Alta / Incremento; se añaden SAPO-034 (#58), SAPO-035 (#59) y SAPO-036 (#60). Se amplía SAPO-017 (#17) con el logotipo configurable y SAPO-029 (#49) pasa a prioridad Alta para asegurar la validación de recuperación. El cierre histórico del Sprint 4 permanece en 15/33; el punto de partida revisado es 15/36 (41,7 % por recuento no ponderado). Se planifican dieciséis historias y seis subtareas técnicas agrupadas en #61, con 33,5 h estimadas y 5,5 h de margen. Las tareas técnicas no cuentan como historias. La asignación de las 16 historias y la tarea técnica #61 a Sprint 5 se verificó el 02/01; aprobación docente pendiente. No se modifica la versión funcional del Sprint 4.

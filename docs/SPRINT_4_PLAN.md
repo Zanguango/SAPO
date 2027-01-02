@@ -97,7 +97,7 @@ Estas historias siguen perteneciendo al incremento del proyecto, no pasan a ser 
 
 ## 6. Calendario y registro de dedicación
 
-El responsable confirma que no pudo trabajar del 21 al 30/12: se registran 0 horas efectivas y ninguna actividad en esas fechas. El total efectivo confirmado al cierre del 31/12 es de 9 horas (6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12). Véase `docs/SPRINT_4_WORKLOG.md`.
+Entre el 21 y el 30/12 no hubo actividad por falta de disponibilidad; se registran 0 horas efectivas. El total efectivo confirmado al cierre del 31/12 es de 9 horas (6 h el 20/12 y 3 h el 31/12; 0 h del 21 al 30/12). Véase `docs/SPRINT_4_WORKLOG.md`.
 
 | Fecha | Dedicación efectiva | Trabajo / estado real |
 |---|---:|---|
@@ -226,7 +226,7 @@ Backend inicial de alta/catálogos de incidencias implementado y verificado en a
 Con autorización expresa, copia local comprobada y concesión revisada, el backend de alta de incidencias se validó en Windows: 22/22 unitarias y 17/17 comprobaciones HTTP/SQL, con registro ficticio persistido en REGISTRADO. [Registro técnico, apartado 35](SPRINT_4_TECHNICAL_LOG.md#35-sapo-012--concesión-y-alta-validada-en-windows-01012027). SAPO-012 dispone de evidencia técnica local de backend; S08 y revisión formal pendientes. No se modifica la planificación comunicada o el tablero ni se atribuyen horas de IA al responsable.
 
 
-**Actualización horaria del 01/01 a las 17:52:** el responsable declara 4 h efectivas de la jornada, total 13 h. No se imputan horas adicionales de ejecución asistida ni se altera la planificación comunicada.
+**Actualización horaria del 01/01 a las 17:52:** se registran 4 h de dedicación efectiva declarada, con un acumulado de 13 h. No se imputan horas adicionales de ejecución asistida ni se altera la planificación comunicada.
 
 
 ### Corte integrado del 01/01/2027
@@ -236,11 +236,11 @@ Se dispone del circuito backend e interfaz mínima del objetivo comprometido, ve
 
 ### Actualización de dedicación del 01/01/2027 a las 19:05 CET
 
-El responsable declara retrospectivamente 5 h reales adicionales desde el último corte de 4 h. La jornada del 01/01 suma 9 h y el Sprint 4 acumula **18 h declaradas**, 2 h por encima de la estimación original de 16 h. Se mantiene la planificación comunicada y no se presume aprobación docente. El alcance con estimación nominal del tramo posterior es SAPO-013 (1,5 h), SAPO-014 (1,5 h), SAPO-016 (1 h) y T2 (2 h): 6 h; T3 es transversal a toda la iteración (1,5 h), no se duplica. No hay un desglose fiable de las 5 h reales entre tickets. El código está publicado y sincronizado; 25/25 unitarias en Windows y copia previa a vinculación verificada; la concesión y la validación HTTP local siguen pendientes por desconexión del equipo. No se modifican las historias ni el tablero.
+Se registran retrospectivamente 5 h reales adicionales desde el último corte de 4 h. La jornada del 01/01 suma 9 h y el Sprint 4 acumula **18 h declaradas**, 2 h por encima de la estimación original de 16 h. Se mantiene la planificación comunicada y no se presume aprobación docente. El alcance con estimación nominal del tramo posterior es SAPO-013 (1,5 h), SAPO-014 (1,5 h), SAPO-016 (1 h) y T2 (2 h): 6 h; T3 es transversal a toda la iteración (1,5 h), no se duplica. No hay un desglose fiable de las 5 h reales entre tickets. El código está publicado y sincronizado; 25/25 unitarias en Windows y copia previa a vinculación verificada; la concesión y la validación HTTP local siguen pendientes por desconexión del equipo. No se modifican las historias ni el tablero.
 
 ### Validación local posterior del 01/01/2027
 
-La concesión de vinculación se aplicó en sapo_db tras comprobar una copia de seguridad previa. El circuito bb9048d superó 25/25 comprobaciones locales HTTP/SQL e interfaz servida; se conservó un vínculo TESTIGO ficticio activo. La revisión final 11f3bb8 se sincronizó en Windows con 29/29 pruebas del backend. Chrome confirmó la consulta de la ficha integrada y la navegación a la persona vinculada. El archivo lógico positivo se verificó en aislamiento; no se archivó el vínculo de demostración. SAPO-005 continúa pendiente de una denegación real diferenciada por perfil. La dedicación declarada continúa en 18 h y las historias quedan pendientes de la revisión formal de cierre. [registro técnico, apartado 39](SPRINT_4_TECHNICAL_LOG.md#39-instalación-y-validación-local-del-circuito-01012027).
+En la instalación local se aplicó la concesión de vinculación después de comprobar el respaldo de `sapo_db`. El circuito (`bb9048d`) superó 25/25 comprobaciones HTTP/SQL e interfaz servida; `11f3bb8` superó 29/29 pruebas del backend en Windows. Chrome confirmó la ficha y navegación a la persona vinculada. El archivo lógico se verificó en aislamiento y se mantuvo activo el vínculo ficticio TESTIGO de demostración. En este corte, SAPO-005 aún requería una prueba real de autorización diferenciada y el cierre formal permanecía pendiente. Dedicación declarada: 18 h. Véase el [registro técnico, apartado 39](SPRINT_4_TECHNICAL_LOG.md#39-instalación-y-validación-local-del-circuito-01012027).
 
 ### Resultado de revisión interna — 01/01/2027
 
