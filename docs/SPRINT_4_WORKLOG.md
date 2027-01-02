@@ -225,3 +225,5 @@ La consulta de solo lectura ejecutada en pgAdmin sobre `sapo_db` como `postgres`
 ### Vídeo e informe de cierre — 02/01/2027
 
 El [vídeo de cierre del Sprint 4](https://youtu.be/yLOob1_goa8) se grabó y publicó el 02/01. Se incorporó el enlace al informe PDF de cierre y a las referencias de GitHub. La entrega académica permanece pendiente de confirmación; no se añade tiempo al total declarado sin un registro de dedicación.
+
+La entrega académica del Informe 04 se confirmó el 02/01/2027. Se conserva el cierre interno de 15/33 historias y 18 h de dedicación declarada, sin imputar dedicación adicional no comunicada. La evaluación docente sigue pendiente. La planificación del Sprint 5 queda registrada por separado, con 16 historias y 33,5 h estimadas más 5,5 h de margen.

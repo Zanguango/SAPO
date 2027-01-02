@@ -2,12 +2,12 @@
 
 **Periodo:** 20/12/2026–02/01/2027.  
 **Revisión interna:** 01/01/2027.  
-**Entrega académica prevista:** 02/01/2027.  
+**Entrega académica:** 02/01/2027, confirmada por Ignacio; evaluación docente pendiente.  
 **Planificación:** 16 h, comunicada con el Informe 03; sin aprobación docente específica confirmada.  
 **Dedicación efectiva declarada al cierre de la revisión:** 18 h.  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO) · [Tablero](https://github.com/users/Zanguango/projects/1).
 
-Este documento registra la revisión interna y las evidencias técnicas. El informe PDF se conserva por separado. El [vídeo de cierre del Sprint 4](https://youtu.be/yLOob1_goa8) se publicó el 02/01/2027; entrega académica pendiente de confirmación.
+Este documento registra la revisión interna y las evidencias técnicas. El informe PDF se conserva por separado. El [vídeo de cierre del Sprint 4](https://youtu.be/yLOob1_goa8) se publicó el 02/01/2027; informe entregado el 02/01/2027, según confirmación de Ignacio; evaluación docente pendiente.
 
 ## Objetivo e incremento
 
