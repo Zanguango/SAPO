@@ -55,7 +55,7 @@ La [arquitectura](docs/ARCHITECTURE.md), la [estructura del proyecto](docs/PROJE
 | Sprint 1 · 19–30/11/2026 | [Plan](docs/SPRINT_1_PLAN.md) | [Registro](docs/SPRINT_1_WORKLOG.md) | [Informe](docs/SPRINT_1_CLOSURE_REPORT.md) · [Vídeo](https://youtu.be/2A_PbxtvO3E) |
 | Sprint 2 · 01–14/12/2026 | [Plan](docs/SPRINT_2_PLAN.md) | [Registro](docs/SPRINT_2_WORKLOG.md) | [Informe](docs/SPRINT_2_CLOSURE_REPORT.md) · [Vídeo](https://youtu.be/IDmnbNqbtD4) |
 | Sprint 3 · 15–19/12/2026 | [Plan](docs/SPRINT_3_PLAN.md) | [Registro](docs/SPRINT_3_WORKLOG.md) | Informe 03 entregado · [Vídeo](https://youtu.be/4fx3AdXBrGM) |
-| Sprint 4 · 20/12/2026–02/01/2027 | [Plan](docs/SPRINT_4_PLAN.md) | [Registro](docs/SPRINT_4_WORKLOG.md) · [Registro técnico](docs/SPRINT_4_TECHNICAL_LOG.md) | [Cierre técnico](docs/SPRINT_4_CLOSURE_REPORT.md) · vídeo y entrega pendientes |
+| Sprint 4 · 20/12/2026–02/01/2027 | [Plan](docs/SPRINT_4_PLAN.md) | [Registro](docs/SPRINT_4_WORKLOG.md) · [Registro técnico](docs/SPRINT_4_TECHNICAL_LOG.md) | [Cierre técnico](docs/SPRINT_4_CLOSURE_REPORT.md) · [Vídeo](https://youtu.be/yLOob1_goa8) · entrega pendiente |
 
 El Sprint 1 y el Sprint 2 obtuvieron evaluación satisfactoria de sus avances. El Sprint 3 cerró internamente las historias de normalización e interfaces y se entregó el 19/12/2026; no consta una aceptación docente específica de su adelanto. La planificación del Sprint 4 se comunicó en el Informe 03 y se sincronizó con el tablero; sigue pendiente de aprobación docente.
 

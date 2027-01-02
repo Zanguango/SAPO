@@ -221,3 +221,7 @@ La revisión de las indicaciones docentes aclara la declaración de IA en cada c
 El 02/01 se comprobaron en GitHub Projects los estados del Sprint 4, los campos de #41, #42, #52 y #53 y la asignación de las 16 historias del Sprint 5 y la tarea técnica #61. La planificación revisada estima 33,5 h y reserva 5,5 h de margen. No se modifica la dedicación declarada del Sprint 4.
 
 La consulta de solo lectura ejecutada en pgAdmin sobre `sapo_db` como `postgres` el 02/01 confirmó 25 tablas y 191 columnas. Una segunda consulta de unión devolvió la persona ficticia ID 3, la incidencia ID 6 (`REGISTRADO`) y la vinculación activa `TESTIGO`. No se modificaron datos ni se añadió dedicación efectiva no declarada.
+
+### Vídeo e informe de cierre — 02/01/2027
+
+El [vídeo de cierre del Sprint 4](https://youtu.be/yLOob1_goa8) se grabó y publicó el 02/01. Se incorporó el enlace al informe PDF de cierre y a las referencias de GitHub. La entrega académica permanece pendiente de confirmación; no se añade tiempo al total declarado sin un registro de dedicación.

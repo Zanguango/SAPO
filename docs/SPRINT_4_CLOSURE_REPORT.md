@@ -7,7 +7,7 @@
 **Dedicación efectiva declarada al cierre de la revisión:** 18 h.  
 **Repositorio:** [Zanguango/SAPO](https://github.com/Zanguango/SAPO) · [Tablero](https://github.com/users/Zanguango/projects/1).
 
-Este documento registra la revisión interna y las evidencias técnicas. El PDF de entrega y el vídeo se preparan por separado.
+Este documento registra la revisión interna y las evidencias técnicas. El informe PDF se conserva por separado. El [vídeo de cierre del Sprint 4](https://youtu.be/yLOob1_goa8) se publicó el 02/01/2027; entrega académica pendiente de confirmación.
 
 ## Objetivo e incremento
 
